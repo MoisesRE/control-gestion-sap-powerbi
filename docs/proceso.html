@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Proceso y controles: cómo cuadran las cifras — anexo del caso</title>
+<meta name="description" content="Anexo del caso: cómo un libro de Control de Gestión con datos simulados llega a un P&amp;L publicado (Excel, SQL Server, Power BI), los controles que lo cuadran con el P&amp;L oficial y el informe de Power BI.">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <div class="identidad">
+      <a class="marca-sitio" href="index.html">
+        <svg class="glifo" width="190" height="66" viewBox="0 0 196 68" aria-hidden="true">
+          <line x1="10" y1="56" x2="74" y2="56" stroke="var(--cabecera-suave)" stroke-opacity=".35" stroke-width="1.5"></line>
+          <rect x="14" y="39" width="8" height="17" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="28" y="29" width="8" height="27" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".86"></rect>
+          <rect x="42" y="34" width="8" height="22" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="56" y="18" width="8" height="38" rx="1.5" fill="var(--acento-cabecera-fuerte)"></rect>
+          <line x1="86" y1="14" x2="86" y2="54" stroke="var(--cabecera-suave)" stroke-opacity=".28"></line>
+          <path d="M110 18H107Q104 18 104 21V47Q104 50 107 50H110" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M114 28L119 34L114 40M123 28L128 34L123 40" fill="none" stroke="#c3b9a7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="131" y="42" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing=".2" fill="#f3efe7">P<tspan fill="#d9ad63">&amp;</tspan>L</text>
+          <path d="M180 18H183Q186 18 186 21V47Q186 50 183 50H180" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>
+          <span class="nombre">Moisés Retuerto Espinoza</span>
+          <span class="cargo">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</span>
+        </span>
+      </a>
+      <nav class="enlaces-cabecera" aria-label="Perfiles y proyecto">
+        <a href="https://www.linkedin.com/in/moises-retuerto-b5882747/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<nav class="tira-nav" aria-label="Principal">
+  <div class="contenedor">
+    <button class="alternar" type="button" aria-expanded="false" aria-controls="menu">Secciones</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="powerbi.html">Power BI</a>
+      <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+      <a href="defender-las-cifras.html">Defender las cifras</a>
+      <a href="que-automatizar.html">Qu&eacute; automatizar</a>
+      <a href="que-puede-salir-mal.html">Qu&eacute; puede salir mal</a>
+      <details class="grupo-menu">
+  <summary>Caso Ejemplo</summary>
+  <div class="submenu">
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</details>
+<span class="separador" role="presentation"></span>
+    </div>
+  </div>
+</nav>
+
+<main>
+<nav class="recorrido-caso" aria-label="Recorrido del Caso Ejemplo">
+  <div class="contenedor">
+    <span class="rotulo-recorrido">Recorrido del caso</span>
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</nav>
+
+<div class="contenedor">
+  <div class="portada portada-grafico">
+    <div>
+      <p class="rotulo"><span class="tema">Cómo se hace</span></p>
+      <h1>Cómo se automatiza un reporte financiero, paso a paso</h1>
+      <p class="entradilla">
+        Primero el método, que sirve para cualquier reporte recurrente: qué se
+        hace en cada paso y qué tiene que demostrar antes de pasar al
+        siguiente. Después, cómo se aplicó en un caso concreto, con el código
+        que lo resuelve, y la prueba de que sus cifras cuadran con el P&amp;L
+        oficial.
+      </p>
+      <p class="meta-articulo">
+        <span>Anexo de <a href="caso.html">Resultado y desviaciones</a></span>
+        <span>&middot;</span>
+        <span><a href="#prueba">Ir a la prueba de que cuadra</a></span>
+      </p>
+    </div>
+    <div class="marco-grafico">
+      <p class="rotulo">Lo que de verdad cambia</p>
+      <h2>El trabajo se desplaza, no desaparece</h2>
+      <p class="glosa-grafico">
+        Automatizar la preparación del dato no quita trabajo: cambia en qué se
+        gasta. Lo que crece es la parte que nadie puede delegar.
+      </p>
+      <figure id="figura-antes-despues"></figure>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>El método, antes del caso</h2>
+      <p>
+        Esto no depende de las herramientas que uses. Son los cinco pasos que
+        tiene cualquier automatización de un reporte recurrente, y lo que cada
+        uno debe demostrar para que el siguiente se pueda apoyar en él.
+      </p>
+    </div>
+
+    <div class="rejilla tres">
+      <div class="tarjeta">
+        <p class="rotulo">Paso 1</p>
+        <h3>Traer el dato sin tocarlo a mano</h3>
+        <p>
+          Nada de copiar y pegar. Si el origen es una exportación del sistema
+          contable, el proceso tiene que leerla solo.
+          <strong>Demuestra:</strong> que puedes repetirlo mañana sin ti.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <p class="rotulo">Paso 2</p>
+        <h3>Decidir qué entra y qué no</h3>
+        <p>
+          Declarar las columnas que necesitas y descartar el resto con el
+          motivo escrito. <strong>Demuestra:</strong> que sabes qué información
+          usas y cuál estás dejando fuera a propósito.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <p class="rotulo">Paso 3</p>
+        <h3>Cuadrar contra la cifra oficial</h3>
+        <p>
+          Comparar con el reporte que la empresa ya publica, antes de seguir.
+          <strong>Demuestra:</strong> que lo que has extraído es lo mismo que
+          la organización reconoce como suyo.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <p class="rotulo">Paso 4</p>
+        <h3>Guardarlo con las reglas dentro</h3>
+        <p>
+          Que el propio almacén impida lo que no puede ocurrir: una línea
+          duplicada, un centro que no existe. <strong>Demuestra:</strong> que
+          un dato mal formado se rechaza en vez de entrar.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <p class="rotulo">Paso 5</p>
+        <h3>Calcular y presentar</h3>
+        <p>
+          Las medidas, los acumulados y el informe. <strong>Demuestra:</strong>
+          que la cifra se reproduce por un camino distinto del que la generó.
+        </p>
+      </div>
+      <div class="tarjeta" style="border-color: var(--marca)">
+        <p class="rotulo">En todo momento</p>
+        <h3>Que se detenga si no cuadra</h3>
+        <p>
+          Un proceso que avisa pero continúa se convierte en un aviso que todo
+          el mundo ignora en tres meses. <strong>Demuestra:</strong> que puedes
+          confiar en lo que publica.
+        </p>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <p>
+        <strong>El orden importa más que las herramientas.</strong> El error más
+        caro es empezar por el informe, porque es lo que se ve. Cada capa que
+        construyes encima de otra que todavía no cuadra hay que rehacerla
+        entera. El paso 3 va antes que el 4 a propósito: es donde el proyecto
+        puede fallar barato.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Y ahora el caso concreto</h2>
+      <p>
+        Lo que sigue es cómo se resolvió cada paso en un caso de ejemplo con
+        datos simulados, con el código. Si solo te interesaba el método, ya lo
+        tienes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>El recorrido completo</h2>
+      <p>
+        Cada caja transforma y debajo va lo que la comprueba. El proceso se
+        detiene en el primer control que falla, antes de dejar nada escrito: un
+        modelo a medio cargar es peor que no tener modelo.
+      </p>
+    </div>
+    <div class="tarjeta">
+      <figure id="diagrama-flujo"></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Etapa 1 &middot; El Excel simulado y la carga</h2>
+    </div>
+
+    <div class="pasos">
+      <div class="paso">
+        <h3>Un libro de origen reproducible</h3>
+        <p>
+          Un generador con semilla fija escribe <code>datos/fuente_simulada.xlsx</code>
+          a partir de un catálogo versionado de 88 centros de coste y 152
+          cuentas: siete hojas, del resultado por escenario, mes, centro y cuenta
+          al detalle de apuntes y al P&amp;L oficial. Con la misma semilla, el
+          libro sale <strong>idéntico byte a byte</strong>, y una prueba lo
+          comprueba.
+        </p>
+      </div>
+
+      <div class="paso">
+        <h3>Céntimos enteros, para que todo cuadre por construcción</h3>
+        <p>
+          La simulación no trabaja con decimales sino con céntimos enteros. Al
+          partir el resultado de cada celda en apuntes, el último trozo absorbe
+          el resto, de modo que los apuntes suman exactamente el resultado real
+          y el P&amp;L oficial cuadra al céntimo con cada escenario.
+        </p>
+        <div class="codigo">
+          <header><span class="ruta">scripts/generar_excel.py</span><span class="lengua">Python</span></header>
+<pre><code>def _repartir(total: int, partes: int, rng: np.random.Generator) -&gt; np.ndarray:
+    """Divide un importe en centimos en `partes` del mismo signo que suman exacto."""
+    if partes == 1:
+        return np.array([total], dtype=np.int64)
+    pesos = rng.dirichlet(np.full(partes, 1.5))
+    trozos = np.floor(pesos * abs(total)).astype(np.int64)
+    trozos[-1] += abs(total) - trozos.sum()
+    return np.sign(total) * trozos</code></pre>
+        </div>
+      </div>
+
+      <div class="paso">
+        <h3>Reconciliar antes de dar la carga por buena</h3>
+        <p>
+          La carga a SQL Server va en una sola transacción. Antes de confirmarla
+          compara las filas de cada tabla y los totales por escenario con los
+          del libro, y ejecuta las vistas de control. Si algo no coincide al
+          céntimo, <strong>deshace la transacción entera</strong>: no hay carga a
+          medias. Dos cargas seguidas dejan la base idéntica.
+        </p>
+        <div class="codigo">
+          <header><span class="ruta">src/finanzas_etl/carga_sqlserver.py</span><span class="lengua">Python</span></header>
+<pre><code>en_base = filas_base(conexion)
+for carga in CARGAS:
+    esperadas = len(hojas[carga.hoja])
+    if en_base[carga.tabla] != esperadas:
+        problemas.append(
+            f"{carga.tabla}: {en_base[carga.tabla]} filas en la base, "
+            f"{esperadas} en la hoja {carga.hoja}"
+        )</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Etapa 2 &middot; La capa SQL Server</h2>
+      <p>
+        El modelo se carga en tres esquemas que separan el almacen, la
+        presentación y el diagnóstico. El detalle completo está en
+        <a href="datos.html">Modelo de datos</a>.
+      </p>
+    </div>
+    <div class="rejilla tres">
+      <div class="tarjeta">
+        <h3>core</h3>
+        <p>
+          Las seis tablas del esquema en estrella. Solo lo consumen el cargador
+          y las vistas.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>pl</h3>
+        <p>
+          Seis vistas que reconstruyen la cuenta de resultados. Es lo que lee
+          quien analiza.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>qa</h3>
+        <p>
+          El P&amp;L oficial y seis vistas de control que devuelven cero filas
+          cuando el modelo está sano.
+        </p>
+      </div>
+    </div>
+    <div class="aviso">
+      <p>
+        <strong>Los importes son <code>decimal(18, 2)</code>, nunca
+        <code>float</code>.</strong> Sumados en coma flotante, los 99.031 apuntes
+        dan <code>...,620000004</code> en lugar de <code>...,62</code>, y el total
+        podría cambiar según el orden en que el motor agregue las filas. Con
+        decimales exactos, la misma consulta da siempre el mismo céntimo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Etapa 3 &middot; El modelo semántico</h2>
+      <p>
+        El informe se versiona en formato PBIP: el modelo en TMDL y las páginas
+        en PBIR, todo texto. Un <code>.pbix</code> es un binario que no se puede
+        revisar, comparar ni fusionar. El detalle está en
+        <a href="#informe-powerbi">el anexo de Power BI</a>, más abajo.
+      </p>
+    </div>
+    <div class="aviso">
+      <p>
+        <strong>La misma cifra por dos caminos independientes.</strong> El DAX
+        agrega el esquema en estrella en VertiPaq y el SQL lo agrega en
+        SQL Server. Si las dos coinciden al céntimo, un error de modelado
+        tendría que haberse repetido idéntico en los dos sitios para pasar
+        desapercibido. Esta web añade un tercer camino: recompone el estado de
+        resultados en el navegador desde las siete líneas de importe.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="publicacion">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Etapa 4 &middot; La publicación</h2>
+      <p>
+        Publicar es la parte donde un error lo ve todo el mundo. Cuatro
+        decisiones gobiernan esta capa.
+      </p>
+    </div>
+
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>Ninguna cifra escrita a mano</h3>
+        <p>
+          El HTML no contiene un solo importe: los lee de
+          <a href="cifras.json">cifras.json</a>, que genera un script desde
+          SQL Server. Ese script es además una puerta: ejecuta antes las vistas
+          de control y <strong>se niega a escribir</strong> si alguna devuelve
+          filas o si la reconciliación no cuadra.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>Sin dependencias externas</h3>
+        <p>
+          Los gráficos son SVG construidos en JavaScript plano. Una librería
+          habría sido menos código, pero un portafolio tiene que seguir
+          funcionando dentro de unos años, y un script traido de un CDN puede
+          caducar o estar bloqueado. Además no estaría en el repositorio, de
+          modo que sería la única parte del sitio sin auditar.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>El repositorio se publica sin historial</h3>
+        <p>
+          El repositorio público no es el de trabajo: es una copia limpia con un
+          único commit. Antes de crearla, una auditoría revisa todo el texto que
+          va a salir y exige que cada binario sea de un tipo permitido; si algo
+          no pasa, no se publica.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>El informe va en capturas, no en un PBIX</h3>
+        <p>
+          Un <code>.pbix</code> es un binario que no se puede revisar ni comparar,
+          y abrirlo exige Power BI Desktop. El informe se versiona como texto
+          (PBIP) y se enseña en capturas generadas desde el modelo refrescado:
+          quien entra en la web lo ve sin instalar nada.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Tres trampas que el modelo evita</h2>
+      <p>
+        Los controles no son decorativos: cada uno cierra una forma concreta de
+        publicar una cifra equivocada sin que nada falle. Estas son tres; el
+        resto de decisiones está en la
+        <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi/blob/main/proyectos/pl-sap-costes/README.md">memoria técnica</a>.
+      </p>
+    </div>
+    <ul class="lista-limpia">
+      <li>
+        <span><strong>Contar el real dos veces.</strong> El real vive en las dos
+        tablas de hechos: en la comparativa y en el detalle de apuntes. Una
+        medida que sumase las dos lo duplicaría. La medida «Cuadre de Hechos»
+        compara ambas dentro de los escenarios reales y tiene que dar cero.</span>
+      </li>
+      <li>
+        <span><strong>Un perímetro de ingresos que no es el oficial.</strong>
+        Marcar como ingreso toda cuenta de ingreso incluiría «Ingresos Diversos»,
+        que la línea Ingresos del P&amp;L oficial no contiene. El perímetro es el
+        grupo oficial, y un control compara la capa de presentación con la base
+        para que no diverjan.</span>
+      </li>
+      <li>
+        <span><strong>Cifras donde no hay nada que medir.</strong> DAX trata el
+        vacío como cero en una resta, y eso basta para inventarse datos: sin
+        protección, la variación interanual daría al primer ejercicio del
+        modelo una subida desde la nada. Las medidas devuelven vacío cuando no
+        hay con qué comparar.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="prueba">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>La prueba de que cuadra</h2>
+      <p>
+        Lo que un jefe de Control de Gestión pregunta primero: ¿esto coincide con
+        contabilidad? Los ingresos del modelo, mes a mes, contra el P&amp;L
+        oficial que publicaría el área, con la tolerancia derivada del número
+        de apuntes.
+      </p>
+    </div>
+    <div class="rejilla cuatro kpi-fin">
+      <div class="kpi">
+        <p class="etiqueta">Periodos reconciliados</p>
+        <p class="valor bien" id="kpi-periodos">—</p>
+        <p class="pie">cuatro escenarios contra el P&amp;L oficial</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Diferencia máxima</p>
+        <p class="valor bien" id="kpi-diferencia">—</p>
+        <p class="pie">en todos los periodos y escenarios</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Controles que paran la publicación</p>
+        <p class="valor">6</p>
+        <p class="pie">vistas <code>qa.v_control_*</code>, más las pruebas automáticas</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Tiempo de reproceso</p>
+        <p class="valor">~30 s</p>
+        <p class="pie">del Excel a la base cargada y controlada</p>
+      </div>
+    </div>
+    <div class="tarjeta" style="margin-top:24px">
+      <figure id="grafico-reconciliacion" style="max-width:760px;margin:0 auto"></figure>
+    </div>
+    <div class="marco-tabla" style="margin-top:24px">
+      <table class="datos" id="tabla-reconciliacion">
+        <caption class="solo-lectores">Ingresos del modelo contra el P&amp;L oficial por escenario, con su tolerancia.</caption>
+      </table>
+    </div>
+    <div class="lectura">
+      <p>
+        Que la diferencia sea cero no es suerte: la simulación trabaja en
+        céntimos enteros y la base guarda decimales exactos. Aun así, el control
+        de reconciliación tiene una tolerancia, y no se eligió a ojo: redondear
+        <em>n</em> importes puede desviar su suma hasta <em>n</em> medias
+        centésimas, de modo que la tolerancia <strong>se deriva del número de
+        apuntes de cada periodo</strong>. Es la regla que haría falta con un
+        origen real, que no cuadra por construcción.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="contenedor" id="informe-powerbi">
+  <div class="portada">
+    <p class="rotulo">Anexo · Power BI y DAX</p>
+    <h2>El cuadro de mando: así quedó el informe</h2>
+    <p class="entradilla">
+      Estas son las cinco páginas del informe que se construyó para este caso de
+      ejemplo. Debajo de cada una hay un modelo de datos y 48 cálculos que
+      reproducen el estado de resultados oficial y el análisis de desviaciones, y todo ello se guarda como
+      texto para poder revisar cualquier cambio como se revisa un documento.
+    </p>
+    <ul class="cifras-clave">
+      <li><span class="numero">8</span><span class="glosa">tablas</span></li>
+      <li><span class="numero">10</span><span class="glosa">relaciones</span></li>
+      <li><span class="numero">48</span><span class="glosa">medidas DAX</span></li>
+      <li><span class="numero">5</span><span class="glosa">páginas</span></li>
+      <li><span class="numero">33</span><span class="glosa">visuales</span></li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <div class="contenedor">
+    <div class="contexto">
+      <div class="icono" aria-hidden="true">i</div>
+      <div>
+        <h2>Qué estás viendo</h2>
+        <p>
+          Un cuadro de mando construido para este caso de ejemplo, no el informe
+          de ninguna empresa. Todas las cifras son simuladas: las proporciones
+          son verosímiles y los importes no corresponden a nadie.
+        </p>
+      </div>
+    </div>
+    <div class="cabecera-seccion">
+      <h2>Las cinco páginas del informe</h2>
+      <p>
+        Capturadas del modelo con sus datos cargados. Cada una arranca con un
+        escenario ya elegido y no en «todos»: sumar el presupuesto con el real
+        da una cifra que no significa nada, y un informe no debería abrirse
+        enseñándola.
+      </p>
+    </div>
+    <div id="galeria"></div>
+  </div>
+</section>
+
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Las medidas, por carpeta</h2>
+      <p>
+        Agrupadas, con descripción, y repartidas entre la tabla que les
+        corresponde en lugar de amontonadas en una tabla de medidas.
+      </p>
+    </div>
+    <div class="tarjeta">
+      <figure id="grafico-medidas"></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Se importa el estrella, no las vistas del P&amp;L</h2>
+      <p>
+        Import mode sobre las seis tablas del esquema en estrella más el patrón
+        de reconciliación. Las vistas del P&amp;L no se importan, y el motivo de
+        peso no es el rendimiento.
+      </p>
+    </div>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>Una vista agregada mata el drill-down</h3>
+        <p>
+          Importar una vista ya agregada por línea del P&amp;L impide bajar a
+          cuenta y a centro, y obliga a recalcular en DAX lo que el modelo
+          debería dar solo.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>Las vistas llevan la lógica horneada</h3>
+        <p>
+          Importarlas haría que el informe heredase sus decisiones sin poder
+          discutirlas. Importar el estrella deja el DAX libre y habilita el
+          contraste que de verdad vale: <strong>la misma cifra calculada en SQL
+          y en DAX por caminos independientes</strong>.
+        </p>
+      </div>
+    </div>
+    <div class="aviso">
+      <p>
+        Cada partición trae su SQL enumerando las columnas en lugar de navegar a
+        la tabla entera: la proyección la hace SQL Server y el repositorio deja
+        ver exactamente qué sale de la base. Del detalle no llegan las columnas
+        de identificador que, con decenas de miles de valores distintos, serían
+        los mayores diccionarios del modelo sin aportar un solo análisis.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Una sola medida para las 31 filas del P&amp;L</h2>
+      <p>
+        La alternativa -- una medida por línea -- multiplicaría por treinta el
+        modelo y obligaría a recordar cual va en cada fila. Así el eje de la
+        tabla es la propia lista de líneas y la medida responde a la que toque.
+        Es la misma cascada que recompone el
+        <a href="caso.html#dashboard">estado de resultados</a> del caso.
+      </p>
+    </div>
+    <div class="codigo">
+      <header><span class="ruta">ResultadoFinanciero.SemanticModel/tables/Resultado.tmdl</span><span class="lengua">DAX</span></header>
+<pre><code>VAR _ingresos      = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "Ingresos")
+VAR _costos        = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "Costos Ventas")
+VAR _gastos        = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "Gastos Adm/Ventas")
+VAR _depreciacion  = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "Depreciacion")
+VAR _excepcionales = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "I/E. Excepcionales")
+VAR _financieros   = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "I/E. Financieros")
+VAR _tipoCambio    = CALCULATE(SUM('Resultado'[Importe]),
+                         'Cuenta'[Linea Oficial] = "Tipo de Cambio")
+
+VAR _bruta        = _ingresos + _costos
+VAR _operativa    = _bruta + _gastos + _depreciacion + _excepcionales
+VAR _netaSinVenta = _operativa + _financieros
+VAR _netaTotal    = _netaSinVenta + _tipoCambio
+VAR _ebitda       = _operativa - _depreciacion
+RETURN
+    SWITCH(_linea,
+        "Ingresos",                    _ingresos,
+        "Costos Ventas",               _costos,
+        "Utilidad Bruta",              _bruta,
+        "% Margen Bruto",              DIVIDE(_bruta, _ingresos),
+        ...
+    )</code></pre>
+    </div>
+
+    <div class="rejilla tres">
+      <div class="tarjeta">
+        <h3>DIVIDE y no la barra</h3>
+        <p>
+          Un mes sin facturación devuelve vacio en lugar de romper el cálculo:
+          un margen indefinido no es un margen del cero por ciento.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>KEEPFILTERS y no reemplazo</h3>
+        <p>
+          Con reemplazo, una tabla desglosada por línea del P&amp;L repetiría el
+          ingreso total en cada fila en lugar de dejarlo solo en la suya.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>El formato depende de la fila</h3>
+        <p>
+          Un P&amp;L mezcla soles y porcentajes en la misma columna. Una cadena
+          de formato dinámica decide por el tipo de línea, de modo que una sola
+          medida sirve para las treinta y una.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>Inteligencia temporal escrita a mano</h2>
+      <p>
+        La dimensión de tiempo tiene grano mensual y ninguna columna de fecha,
+        de modo que <strong>no es una tabla de fechas</strong> y la familia
+        <code>TOTALYTD</code> / <code>SAMEPERIODLASTYEAR</code> no se le puede
+        aplicar. La alternativa era extenderla a grano diario. Se descarto por
+        tres razones.
+      </p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <h3>Multiplicaría por treinta una dimensión sin ganar nada</h3>
+        <p>Ninguna columna util aparece al bajar a día.</p>
+      </div>
+      <div class="paso">
+        <h3>Mentiría sobre el grano del dato</h3>
+        <p>
+          Lo que determina en que mes se reconoce un resultado es el periodo
+          contable, no la fecha del documento.
+        </p>
+      </div>
+      <div class="paso">
+        <h3>Un calendario diario no puede representar un periodo 13</h3>
+        <p>
+          SAP tiene periodos de cierre que estos datos no traen. Una dimensión
+          de periodos sí los admitiría, sin rehacer el modelo.
+        </p>
+      </div>
+    </div>
+    <div class="aviso">
+      <p>
+        Y la parte difícil no la resolvería igualmente: la variación interanual
+        se recorta al número de periodos cubiertos, que es atributo del
+        escenario y no del tiempo. <code>SAMEPERIODLASTYEAR</code> no sabe nada
+        de eso: con un real a medio ejercicio compararía meses que todavía no
+        existen contra meses cerrados, y la caída que mostrase sería inventada.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2>La validación contra el SQL</h2>
+      <p>
+        Que las medidas den una cifra no demuestra nada; que den la misma cifra
+        que la capa SQL por un camino independiente, si. Siete consultas DAX
+        llevan el valor esperado en el comentario y se ejecutan contra el modelo
+        refrescado.
+      </p>
+    </div>
+    <div class="marco-tabla">
+      <table class="datos" id="tabla-validacion"></table>
+    </div>
+    <p>
+      Las cinco primeras exigen igualdad exacta al céntimo: DAX y SQL recorren
+      las mismas filas de la misma tabla y ningun paso pierde precisión, de modo
+      que una tolerancia solo serviría para esconder un error de modelado.
+    </p>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="contenedor">
+    <div class="lectura">
+      <h2 id="donde-acelero">Dónde aceleró la IA y dónde no la dejé entrar</h2>
+
+      <p>
+        Este proyecto se construyó con asistencia de IA, y conviene ser preciso
+        sobre qué significa eso, porque el mercado está lleno de promesas sin
+        denominador.
+      </p>
+
+      <p><strong>Donde aceleró de verdad:</strong></p>
+      <ul>
+        <li>
+          Escribir el generador de datos y la carga a la base. Es código de
+          infraestructura, tedioso y bien documentado: exactamente donde un
+          asistente rinde.
+        </li>
+        <li>
+          Traducir reglas de negocio que yo ya tenía en la cabeza a restricciones
+          de base de datos y a DAX. Yo sé qué significa «el grano es escenario por
+          centro, cuenta y mes»; escribirlo como clave primaria es mecánico.
+        </li>
+        <li>
+          Redactar las pruebas. No las que comprueban que todo va bien, sino las
+          que <strong>rompen el modelo a propósito</strong> para ver si el control
+          lo detecta.
+        </li>
+        <li>
+          Discutir decisiones de diseño. Plantear la alternativa y obligarme a
+          justificar por qué la descarto me hizo cambiar de opinión más de una vez.
+        </li>
+      </ul>
+
+      <p><strong>Donde no la dejé entrar:</strong></p>
+      <ul>
+        <li>
+          <strong>En el cálculo de las cifras.</strong> Ninguna cifra de este sitio
+          la produce un modelo de lenguaje. Las calcula SQL Server y las verifica
+          DAX por otro camino. Un modelo escribe con fluidez; no es una
+          calculadora fiable.
+        </li>
+        <li>
+          <strong>En el criterio contable.</strong> Qué entra en el perímetro de
+          ingresos, cómo se mapea un grupo de gasto a su línea del P&amp;L, cuándo
+          una desviación es favorable: eso sale del libro de Control de Gestión y
+          de saber leerlo.
+        </li>
+        <li>
+          <strong>En decidir qué es un error.</strong> Más de una vez el asistente
+          propuso subir una tolerancia para que un control pasara. Esa es
+          exactamente la decisión que no se puede delegar.
+        </li>
+      </ul>
+
+      <div class="aviso">
+        <p>
+          <strong>La regla que acabé aplicando:</strong> la IA escribe el proceso,
+          el motor calcula la cifra y el control decide si se publica. En cuanto
+          se invierte ese orden, lo que obtienes es un informe fluido que no
+          puedes defender. Lo desarrollo en
+          <a href="ia-en-el-cierre.html">IA para Finanzas</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie pie-global">
+  <div class="contenedor">
+    <div class="pie-global-cabecera">
+      <div class="pie-global-perfil">
+        <p class="pie-global-etiqueta">FINANZAS · DATOS · CONTROL</p>
+        <p class="firma">Moisés Retuerto Espinoza</p>
+        <p class="cargo-pie">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</p>
+        <a class="pie-global-contacto" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn <span aria-hidden="true">↗</span></a>
+        <p id="sello"></p>
+      </div>
+
+      <nav class="pie-global-rutas" aria-label="Explorar el sitio">
+        <div class="pie-global-grupo">
+          <h2>Temas</h2>
+          <a href="powerbi.html">Power BI</a>
+          <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+          <a href="defender-las-cifras.html">Defender las cifras</a>
+          <a href="que-automatizar.html">Qué automatizar</a>
+          <a href="que-puede-salir-mal.html">Qué puede salir mal</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Caso aplicado</h2>
+          <a href="caso.html">Resultado y desviaciones</a>
+          <a href="proceso.html">Proceso y controles</a>
+          <a href="datos.html">Modelo de datos</a>
+          <a href="explorador.html">Explorador de datos</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Recursos</h2>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub</a>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi/tree/main/proyectos/pl-sap-costes#readme">Memoria técnica</a>
+          <a href="cifras.json">Datos del informe (JSON)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import { lienzo, nodo } from "./assets/comun.js";
+import { antesYDespues } from "./assets/figuras.js";
+document.getElementById("figura-antes-despues").replaceChildren(antesYDespues());
+
+// El diagrama se dibuja y no se escribe como imagen: un SVG generado hereda los
+// colores del tema, se lee igual en claro y en oscuro, y pesa menos que un PNG.
+const ETAPAS = [
+  { titulo: "Excel", glosa: "simulado, 7 hojas", control: "15 pruebas del libro" },
+  { titulo: "Carga", glosa: "Python + pyodbc", control: "Totales contra el libro" },
+  { titulo: "SQL Server", glosa: "core / pl / qa", control: "6 vistas de control" },
+  { titulo: "Power BI", glosa: "TMDL + PBIR", control: "7 consultas DAX" },
+  { titulo: "Web", glosa: "esta página", control: "cifras.json contra la base" },
+];
+
+function dibujar() {
+  const ancho = 1060, alto = 230;
+  const svg = lienzo(ancho, alto, "Flujo del proceso: Excel simulado, carga en Python, SQL Server, Power BI y web, con el control que verifica cada paso");
+  const paso = ancho / ETAPAS.length;
+  const cajaAncho = paso - 26;
+
+  ETAPAS.forEach((etapa, i) => {
+    const x = i * paso + 13;
+    const y = 54;
+
+    svg.appendChild(nodo("rect", {
+      x, y, width: cajaAncho, height: 62, rx: 8,
+      fill: "var(--marca-tinte)", stroke: "var(--marca)", "stroke-width": 1.2,
+    }));
+    svg.appendChild(nodo("text", {
+      x: x + cajaAncho / 2, y: y + 26, "text-anchor": "middle",
+      fill: "var(--marca)", "font-size": 15, "font-weight": 600,
+      "font-family": "var(--texto)",
+    }, etapa.titulo));
+    svg.appendChild(nodo("text", {
+      x: x + cajaAncho / 2, y: y + 46, "text-anchor": "middle",
+      fill: "var(--tinta-media)", "font-size": 11.5, "font-family": "var(--texto)",
+    }, etapa.glosa));
+
+    // El control cuelga de cada caja: el mensaje es que ningun paso avanza sin
+    // haber demostrado algo.
+    svg.appendChild(nodo("line", {
+      x1: x + cajaAncho / 2, x2: x + cajaAncho / 2, y1: y + 62, y2: y + 84,
+      stroke: "var(--linea-fuerte)", "stroke-width": 1, "stroke-dasharray": "3 3",
+    }));
+    const palabras = etapa.control.split(" ");
+    const lineas = palabras.length > 2
+      ? [palabras.slice(0, 2).join(" "), palabras.slice(2).join(" ")]
+      : [etapa.control];
+    lineas.forEach((texto, j) => {
+      svg.appendChild(nodo("text", {
+        x: x + cajaAncho / 2, y: y + 100 + j * 14, "text-anchor": "middle",
+        fill: "var(--tinta-suave)", "font-size": 11, "font-family": "var(--texto)",
+      }, texto));
+    });
+
+    if (i < ETAPAS.length - 1) {
+      const desde = x + cajaAncho + 2;
+      svg.appendChild(nodo("path", {
+        d: `M ${desde} ${y + 31} L ${desde + 20} ${y + 31} M ${desde + 14} ${y + 26} L ${desde + 20} ${y + 31} L ${desde + 14} ${y + 36}`,
+        stroke: "var(--linea-fuerte)", "stroke-width": 1.5, fill: "none",
+        "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+    }
+  });
+
+  svg.appendChild(nodo("text", {
+    x: 13, y: 26, fill: "var(--tinta-suave)", "font-size": 11.5,
+    "font-family": "var(--texto)",
+  }, "Transformación"));
+  svg.appendChild(nodo("text", {
+    x: 13, y: 196, fill: "var(--tinta-suave)", "font-size": 11.5,
+    "font-family": "var(--texto)",
+  }, "Lo que demuestra cada paso"));
+
+  document.getElementById("diagrama-flujo").replaceChildren(svg);
+}
+
+dibujar();
+</script>
+<script type="module">
+import { cargarDatos, crear, dosDecimales } from "./assets/comun.js";
+import { reconciliacionPorPeriodo } from "./assets/figuras.js";
+
+// La reconciliacion contra el P&L oficial, leida de cifras.json: ninguna cifra
+// de esta seccion esta escrita en el HTML.
+const datos = await cargarDatos("cifras.json", null);
+if (datos) {
+  const periodos = datos.reconciliacion_periodo;
+  const cuadran = periodos.filter((f) => Math.abs(f.diferencia) <= f.tolerancia).length;
+  document.getElementById("kpi-periodos").textContent = `${cuadran} de ${periodos.length}`;
+  const maxima = Math.max(...periodos.map((f) => Math.abs(f.diferencia)));
+  document.getElementById("kpi-diferencia").textContent = dosDecimales(maxima);
+  document.getElementById("grafico-reconciliacion").replaceChildren(reconciliacionPorPeriodo(periodos));
+
+  const tabla = document.getElementById("tabla-reconciliacion");
+  const cabeza = tabla.createTHead().insertRow();
+  for (const titulo of ["Escenario", "P&L oficial", "Modelo", "Diferencia", "Tolerancia", "Veredicto"]) {
+    const th = crear("th", null, titulo);
+    th.scope = "col";
+    cabeza.appendChild(th);
+  }
+  const cuerpo = tabla.createTBody();
+  for (const fila of datos.reconciliacion) {
+    const tr = cuerpo.insertRow();
+    tr.insertCell().textContent = fila.escenario;
+    for (const valor of [fila.maqueta, fila.pipeline, fila.diferencia, fila.tolerancia]) {
+      const td = tr.insertCell();
+      td.className = "cifra";
+      td.textContent = dosDecimales(valor);
+    }
+    const cuadra = Math.abs(fila.diferencia) <= fila.tolerancia;
+    const td = tr.insertCell();
+    td.innerHTML = `<span class="semaforo ${cuadra ? "bien" : "mal"}"></span> ${cuadra ? "Cuadra" : "Descuadre"}`;
+    td.className = cuadra ? "var-bien" : "var-mal";
+  }
+}
+</script>
+<script type="module">
+import { crear, escalaBonita, lienzo, nodo } from "./assets/comun.js";
+
+// Contadas sobre el TMDL del modelo, no estimadas. Suman 48.
+const CARPETAS = [
+  { nombre: "03 Ejecucion presupuestaria", medidas: 10 },
+  { nombre: "06 Estado de resultados", medidas: 9 },
+  { nombre: "04 Variacion interanual", medidas: 8 },
+  { nombre: "01 Cuenta de resultados", medidas: 7 },
+  { nombre: "05 Control y reconciliacion", medidas: 6 },
+  { nombre: "07 Formato del P&L", medidas: 6 },
+  { nombre: "02 Acumulado del ejercicio", medidas: 2 },
+];
+
+const VALIDACION = [
+  ["P&L por escenario", "Ingresos, costes, resultado y margen de los cuatro", "Exacta"],
+  ["Identidad del perimetro", "El grupo oficial, no es_ingreso", "Exacta"],
+  ["Acumulado del ejercicio", "Sin TOTALYTD, con aritmetica sobre el periodo", "Exacta"],
+  ["Ejecucion presupuestaria", "Real contra presupuesto recortado", "Exacta"],
+  ["Variacion interanual", "Sobre periodos comparables", "Exacta"],
+  ["Cuadre contra el P&L oficial", "Ingresos del modelo contra PL_Oficial", "Tolerancia derivada"],
+  ["Medidas con error", "Debe devolver cero filas", "Cero filas"],
+];
+
+function medidas() {
+  const ancho = 940, altoFila = 38;
+  const alto = CARPETAS.length * altoFila + 12;
+  const svg = lienzo(ancho, alto, "Numero de medidas DAX por carpeta del modelo");
+  const etiqueta = 260, pie = 60;
+  const tope = escalaBonita(Math.max(...CARPETAS.map((c) => c.medidas)));
+
+  CARPETAS.forEach((carpeta, i) => {
+    const y = i * altoFila + 6;
+    svg.appendChild(nodo("text", {
+      x: 0, y: y + 20, "font-family": "var(--texto)", "font-size": 12.5,
+      fill: "var(--tinta)",
+    }, carpeta.nombre));
+    svg.appendChild(nodo("rect", {
+      x: etiqueta, y: y + 7, rx: 3, height: 18,
+      width: Math.max(2, (carpeta.medidas / tope) * (ancho - etiqueta - pie)),
+      fill: "var(--serie-1)",
+    }));
+    svg.appendChild(nodo("text", {
+      x: etiqueta + (carpeta.medidas / tope) * (ancho - etiqueta - pie) + 10, y: y + 21,
+      "font-family": "var(--texto)", "font-size": 12.5, "font-weight": 600, fill: "var(--tinta)",
+    }, String(carpeta.medidas)));
+  });
+  document.getElementById("grafico-medidas").replaceChildren(svg);
+}
+
+function validacion() {
+  const tabla = document.getElementById("tabla-validacion");
+  const cabeza = tabla.createTHead().insertRow();
+  for (const titulo of ["Consulta", "Que compara", "Criterio"]) {
+    const th = crear("th", null, titulo);
+    th.scope = "col";
+    cabeza.appendChild(th);
+  }
+  const cuerpo = tabla.createTBody();
+  for (const [nombre, compara, criterio] of VALIDACION) {
+    const fila = cuerpo.insertRow();
+    fila.insertCell().textContent = nombre;
+    const que = fila.insertCell();
+    que.textContent = compara;
+    que.style.textAlign = "left";
+    const td = fila.insertCell();
+    td.textContent = criterio;
+    td.className = criterio === "Exacta" ? "var-bien" : "";
+  }
+}
+
+async function galeria() {
+  let indice;
+  try {
+    const respuesta = await fetch("capturas/indice.json", { cache: "no-cache" });
+    if (!respuesta.ok) return;
+    indice = await respuesta.json();
+  } catch {
+    // Sin capturas la pagina sigue siendo util: la seccion queda vacia en lugar
+    // de ensenar imagenes rotas.
+    return;
+  }
+  if (!indice.paginas?.length) return;
+
+  const caja = document.getElementById("galeria");
+  caja.className = "galeria";
+  for (const pagina of indice.paginas) {
+    // La captura se lee en la pagina, sin enlace que la abra a tamano
+    // completo: saltar al fichero suelto saca al lector del informe y lo deja
+    // delante de un PNG sin contexto.
+    const figura = document.createElement("figure");
+    const imagen = document.createElement("img");
+    imagen.src = `capturas/${pagina.fichero}`;
+    imagen.alt = `Pagina ${pagina.nombre} del informe de Power BI`;
+    imagen.loading = "lazy";
+
+    const pie = document.createElement("figcaption");
+    pie.appendChild(crear("span", "titulo", pagina.nombre));
+    if (pagina.oculta) {
+      pie.appendChild(crear("span", "etiqueta-oculta", "Oculta en la vista de lectura"));
+      pie.appendChild(crear("span", null,
+        "No retirada: es la prueba de que las cifras cuadran, y quien audite el modelo la necesita."));
+    }
+    figura.append(imagen, pie);
+    caja.appendChild(figura);
+  }
+}
+
+medidas();
+validacion();
+galeria();
+</script>
+  <script defer src="assets/portadas-visual.js"></script>
+</body>
+</html>

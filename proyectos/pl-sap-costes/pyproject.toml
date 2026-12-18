@@ -1,0 +1,38 @@
+[project]
+name = "finanzas-etl"
+version = "1.0.0"
+description = "Excel simulado -> SQL Server -> Power BI: control de gestion sobre un P&L por centros de coste"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "pyodbc>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
+
+[project.scripts]
+finanzas-etl = "finanzas_etl.carga_sqlserver:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "PD"]
+# E501: hay lineas largas de SQL y de comentarios que partirlas empeora la lectura.
+# N818: `ErrorDeControl` nombra el dominio (el control no cuadra); no se renombra por la regla.
+ignore = ["E501", "N818"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"

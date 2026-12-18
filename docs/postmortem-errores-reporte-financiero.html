@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Qué puede salir mal al automatizar un reporte financiero</title>
+<meta name="description" content="Las cuatro formas de equivocarse al automatizar un reporte financiero o al apoyarse en inteligencia artificial, y el mecanismo que cierra cada una en un caso de ejemplo.">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <div class="identidad">
+      <a class="marca-sitio" href="index.html">
+        <svg class="glifo" width="190" height="66" viewBox="0 0 196 68" aria-hidden="true">
+          <line x1="10" y1="56" x2="74" y2="56" stroke="var(--cabecera-suave)" stroke-opacity=".35" stroke-width="1.5"></line>
+          <rect x="14" y="39" width="8" height="17" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="28" y="29" width="8" height="27" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".86"></rect>
+          <rect x="42" y="34" width="8" height="22" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="56" y="18" width="8" height="38" rx="1.5" fill="var(--acento-cabecera-fuerte)"></rect>
+          <line x1="86" y1="14" x2="86" y2="54" stroke="var(--cabecera-suave)" stroke-opacity=".28"></line>
+          <path d="M110 18H107Q104 18 104 21V47Q104 50 107 50H110" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M114 28L119 34L114 40M123 28L128 34L123 40" fill="none" stroke="#c3b9a7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="131" y="42" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing=".2" fill="#f3efe7">P<tspan fill="#d9ad63">&amp;</tspan>L</text>
+          <path d="M180 18H183Q186 18 186 21V47Q186 50 183 50H180" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>
+          <span class="nombre">Moisés Retuerto Espinoza</span>
+          <span class="cargo">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</span>
+        </span>
+      </a>
+      <nav class="enlaces-cabecera" aria-label="Perfiles y proyecto">
+        <a href="https://www.linkedin.com/in/moises-retuerto-b5882747/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<nav class="tira-nav" aria-label="Principal">
+  <div class="contenedor">
+    <button class="alternar" type="button" aria-expanded="false" aria-controls="menu">Secciones</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="powerbi.html">Power BI</a>
+      <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+      <a href="defender-las-cifras.html">Defender las cifras</a>
+      <a href="que-automatizar.html">Qu&eacute; automatizar</a>
+      <a href="que-puede-salir-mal.html">Qu&eacute; puede salir mal</a>
+      <details class="grupo-menu">
+  <summary>Caso Ejemplo</summary>
+  <div class="submenu">
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</details>
+<span class="separador" role="presentation"></span>
+    </div>
+  </div>
+</nav>
+
+<nav class="navegacion-articulos" aria-label="Artículos de Qu&#233; puede salir mal"><div class="contenedor"><div class="navegacion-articulos-cabecera"><div class="navegacion-articulos-ruta"><a href="index.html">Inicio</a><span aria-hidden="true">›</span><a href="que-puede-salir-mal.html">Qu&#233; puede salir mal</a></div><span class="navegacion-articulos-contador">Artículo 04 de 04</span></div><div class="navegacion-articulos-lista"><a class="navegacion-articulos-opcion" href="refresh-no-es-reporte-listo.html" title="Refresh correcto, reporte desactualizado"><span class="navegacion-articulos-numero">01</span><span class="navegacion-articulos-titulo">Refresh ≠ listo</span></a><a class="navegacion-articulos-opcion" href="revisar-finanzas-antes-publicar.html" title="El reporte cuadra, pero algo está mal"><span class="navegacion-articulos-numero">02</span><span class="navegacion-articulos-titulo">Revisión previa</span></a><a class="navegacion-articulos-opcion" href="corregir-error-reporte-publicado.html" title="Se publicó un error: cómo contenerlo y corregirlo"><span class="navegacion-articulos-numero">03</span><span class="navegacion-articulos-titulo">Corregir un error</span></a><span class="navegacion-articulos-opcion" aria-current="page" title="Qué puede salir mal al automatizar un reporte financiero"><span class="navegacion-articulos-numero">04</span><span class="navegacion-articulos-titulo">Cuatro errores</span></span></div></div></nav>
+<main>
+<article>
+
+<div class="contenedor">
+  <div class="portada portada-grafico">
+    <div>
+    <p class="rotulo"><span class="tema">Artículo 04 · Cuatro errores</span></p>
+    <h1>Qué puede salir mal al automatizar un reporte financiero</h1>
+    <p class="entradilla">
+      Los casos de éxito se publican limpios, como si el camino hubiera sido
+      recto. Nunca lo es. Aquí están las cuatro formas de equivocarse que se
+      repiten al automatizar un reporte o al apoyarse en inteligencia
+      artificial, y cómo un caso de ejemplo cierra cada una. Casi ninguna es un
+      fallo técnico: son errores de criterio.
+    </p>
+    <div class="meta-articulo">
+      <span>Lectura de 11 minutos</span>
+      <span>&middot;</span>
+      <span>Primero el patrón general, después el caso</span>
+    </div>
+    </div>
+    <div class="marco-grafico">
+      <p class="rotulo">El patrón</p>
+      <h2>Cuatro formas de equivocarse</h2>
+      <p class="glosa-grafico">Ninguna es un fallo de la herramienta: las cuatro son decisiones humanas que la herramienta ejecuta muy deprisa.</p>
+      <figure id="figura-patrones"></figure>
+    </div>
+  </div>
+</div>
+
+<div class="contenedor">
+  <div class="articulo">
+    <div class="lectura">
+
+
+    <h2 id="general">Lo que suele salir mal, en general</h2>
+
+    <p>
+      Antes del caso concreto, el patrón. Al automatizar un reporte financiero,
+      los problemas no son treinta cosas distintas: son cuatro formas de
+      equivocarse que se repiten, y que vas a reconocer aunque tu proyecto no
+      se parezca en nada a este.
+    </p>
+
+    <h3>1. Tratar «no hay dato» como «el dato es cero»</h3>
+    <p>
+      Es la más frecuente y la más silenciosa. Cuando un sistema encuentra un
+      hueco y lo convierte en un cero, empieza a inventar información: una
+      variación contra un año que no existe, un margen del 0% donde en realidad
+      no hay margen que calcular, un total que incluye lo que todavía no ha
+      pasado. Nada falla, nada avisa, y la cifra está mal.
+    </p>
+    <p>
+      <strong>Cómo se evita:</strong> obligando a distinguir las dos
+      situaciones. «No aplica» y «vale cero» tienen que verse distintos en el
+      informe, porque significan cosas distintas para quien decide.
+    </p>
+
+    <h3>2. Comparar perímetros que no son comparables</h3>
+    <p>
+      El cálculo está bien; lo que está mal es qué se incluye en cada lado.
+      Comparar diez meses de ejecución contra doce de presupuesto. Sumar
+      partidas que el reporte oficial no suma. Enfrentar escenarios que miden
+      cosas distintas. El resultado es una desviación que parece un hallazgo de
+      negocio y es un error de definición.
+    </p>
+    <p>
+      <strong>Cómo se evita:</strong> escribiendo el perímetro antes que la
+      fórmula, y recortando siempre la comparación al menor de los dos lados.
+    </p>
+
+    <h3>3. Dar por buena una afirmación que nunca se midió</h3>
+    <p>
+      «Esto conserva los ratios», «aquí no hay pérdida de precisión», «ese caso
+      no se da nunca». Suenan razonables, se repiten en las reuniones y acaban
+      en la documentación sin que nadie las compruebe. Y una IA las redacta con
+      la misma convicción, sean ciertas o no.
+    </p>
+    <p>
+      <strong>Cómo se evita:</strong> cada afirmación que sostiene una decisión
+      necesita una comprobación que pueda desmentirla. Si no se puede
+      comprobar, no es un argumento: es una opinión.
+    </p>
+
+    <h3>4. Poner el control donde no está el problema</h3>
+    <p>
+      Un control que vigila lo que ya es imposible da una falsa sensación de
+      rigor. Y uno que busca en el sitio equivocado es peor, porque pasa
+      siempre: por ejemplo, una revisión que busca nombres propios cuando lo que
+      se está publicando son importes.
+    </p>
+    <p>
+      <strong>Cómo se evita:</strong> preguntando de cada control cuándo fue la
+      última vez que falló. Si nunca lo ha hecho, rómpelo a propósito y
+      comprueba que salta.
+    </p>
+
+    <div class="aviso">
+      <p>
+        <strong>Y uno que aplica en especial a la IA:</strong> el exceso de
+        confianza. Una herramienta que redacta con soltura desarma la sospecha,
+        porque asociamos la buena redacción con el rigor. La defensa no es
+        desconfiar de todo —es inoperante— sino tener una cifra externa contra
+        la que contrastar.
+      </p>
+    </div>
+
+    <h2 id="el-caso">Y ahora el caso: cómo se cierra cada una</h2>
+
+    <p>
+      Lo anterior no se queda en consejo. En el
+      <a href="caso.html">caso de ejemplo</a>, un P&amp;L por centros de coste
+      con datos simulados, cada una de las cuatro formas de equivocarse tiene un
+      mecanismo concreto que la cierra. Ninguno depende de que alguien se
+      acuerde de revisarlo.
+    </p>
+
+    <blockquote>
+      Un control no vale por lo que promete, sino por el error concreto que
+      impide y por la prueba que demuestra que salta.
+    </blockquote>
+
+    <h3 id="no-hay-dato">1. «No hay dato» no se convierte en cero</h3>
+
+    <p>
+      Al restar, DAX trata un valor ausente como cero. Sin protección, la
+      variación interanual daría al primer ejercicio del modelo una variación
+      igual a su propio resultado: una subida inventada desde la nada.
+    </p>
+    <p>
+      La protección no es «si sale vacío, no muestres nada». Es preguntar la
+      condición correcta: <strong>¿existe el ejercicio anterior como
+      periodo?</strong> Una línea del P&amp;L que el año pasado no tuvo importe sí
+      debe arrojar variación; un año que no está en el modelo, no. Y los
+      márgenes se calculan con <code>DIVIDE</code>, de modo que un mes sin
+      facturación da vacío y no un 0 %.
+    </p>
+
+    <h3 id="perimetro">2. Los perímetros se escriben antes que la fórmula</h3>
+
+    <p>
+      Tres perímetros están fijados y vigilados:
+    </p>
+    <ul>
+      <li>
+        <strong>Los ingresos son el grupo oficial</strong>, no cualquier cuenta
+        marcada como ingreso: esa marca incluye «Ingresos Diversos», que la línea
+        Ingresos del P&amp;L oficial no contiene. Un control compara la capa de
+        presentación con la base para que las dos definiciones no diverjan.
+      </li>
+      <li>
+        <strong>El real no se cuenta dos veces.</strong> Vive en la tabla
+        comparativa y en el detalle de apuntes. Una medida que sumase las dos lo
+        duplicaría; «Cuadre de Hechos» compara ambas dentro de los escenarios
+        reales y tiene que dar cero.
+      </li>
+      <li>
+        <strong>El presupuesto se recorta a los periodos que el real
+        cubre.</strong> Con los dos ejercicios completos el recorte no cambia
+        nada, y una prueba lo comprueba; con un real a medio año evitaría
+        comparar diez meses contra doce.
+      </li>
+    </ul>
+
+    <h3 id="medir">3. Las afirmaciones van con su medida</h3>
+
+    <p>
+      «La coma flotante pierde céntimos» suena a teoría. Aquí se midió: los
+      99.031 apuntes, sumados en coma flotante, dan <code>…,620000004</code> en
+      lugar de <code>…,62</code>. Por eso los importes son decimales exactos en
+      la base y céntimos enteros en la simulación, y la diferencia contra el
+      P&amp;L oficial es 0,00 en los 48 periodos.
+    </p>
+    <p>
+      Lo mismo con el resto: el libro de origen sale idéntico byte a byte con la
+      misma semilla, y una prueba lo comprueba; los tiempos de las vistas que
+      publica el <a href="datos.html">modelo de datos</a> están medidos, no
+      estimados.
+    </p>
+
+    <h3 id="control">4. Cada control se rompe a propósito</h3>
+
+    <p>
+      Un control que nunca ha fallado no demuestra nada. Por eso hay pruebas que
+      rompen algo deliberadamente y comprueban que el control salta:
+    </p>
+    <ul>
+      <li>Suman un céntimo a un importe y la carga lo detecta.</li>
+      <li>Provocan un fallo a mitad de carga y la base no queda a medias.</li>
+      <li>
+        Cuelan un término prohibido, un binario desconocido o una consulta que
+        lee fuera de los esquemas auditados, y la auditoría lo denuncia.
+      </li>
+    </ul>
+    <div class="aviso">
+      <p>
+        <strong>Y lo que ningún control automático cubre.</strong> El script que
+        captura el informe comprueba que no falte ninguna página, pero no puede
+        saber si una imagen salió con los visuales vacíos. Eso se resuelve
+        mirándolas, y está escrito para que nadie lo dé por hecho.
+      </p>
+    </div>
+
+    <h2 id="leccion">La lección</h2>
+
+    <p>
+      Revisar el propio trabajo tiene un límite conocido: uno lee lo que quiso
+      escribir. Por eso el entregable de un proyecto así no es el dashboard. Es
+      el conjunto de mecanismos que se detienen cuando algo no cuadra, y la
+      disciplina de no subirles el umbral cuando molestan.
+    </p>
+
+    <p>
+      Está desarrollado en
+      <a href="defender-las-cifras.html">Defender las cifras</a>, y el proyecto
+      completo en <a href="caso.html">el caso</a>.
+    </p>
+
+    <aside class="caja-autor">
+      <div class="iniciales" aria-hidden="true">MR</div>
+      <div>
+        <p class="rotulo">Sobre el autor</p>
+        <h2>Moisés Retuerto Espinoza</h2>
+        <p>
+          Profesional con m&aacute;s de 7 a&ntilde;os de experiencia en Control de Gesti&oacute;n y
+          Planeamiento Financiero en los sectores de servicios, log&iacute;stica,
+          miner&iacute;a y construcci&oacute;n. Experto en transformar grandes vol&uacute;menes de
+          datos en insights accionables (Power BI, SQL, Python) para optimizar
+          costos y potenciar la rentabilidad del negocio.
+        </p>
+        <div class="contacto">
+          <a class="boton-enlace" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn</a>
+          <a class="boton-enlace secundario" href="https://github.com/MoisesRE/control-gestion-sap-powerbi/blob/main/proyectos/pl-sap-costes/README.md">Ver la memoria técnica</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="siguiente">
+      <a href="caso.html">
+        <p class="rotulo">El caso</p>
+        <strong>De un Excel de Control de Gestión a un P&amp;L automatizado</strong>
+      </a>
+      <a href="que-automatizar.html">
+        <p class="rotulo">También</p>
+        <strong>Cómo decidir qué automatizar, y en qué orden</strong>
+      </a>
+    </div>
+    </div>
+
+    <aside class="rail">
+      <div class="bloque">
+        <h2>En esta página</h2>
+        <ol>
+          <li><a href="#general">Lo que suele salir mal, en general</a></li>
+          <li><a href="#el-caso">Y ahora el caso</a></li>
+          <li><a href="#no-hay-dato">«No hay dato» no es cero</a></li>
+          <li><a href="#perimetro">Los perímetros, primero</a></li>
+          <li><a href="#medir">Las afirmaciones, medidas</a></li>
+          <li><a href="#control">Cada control, roto a propósito</a></li>
+          <li><a href="#leccion">La lección</a></li>
+        </ol>
+      </div>
+      <div class="bloque">
+        <h2>Del caso de ejemplo</h2>
+        <div class="dato">
+          <span class="numero">6</span>
+          <span class="glosa">vistas de control que deben devolver cero filas</span>
+        </div>
+        <div class="dato">
+          <span class="numero">5</span>
+          <span class="glosa">pruebas que rompen algo a propósito</span>
+        </div>
+        <div class="dato">
+          <span class="numero">0,00</span>
+          <span class="glosa">de diferencia contra el P&amp;L oficial en 48 periodos</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</article>
+</main>
+
+<footer class="pie pie-global">
+  <div class="contenedor">
+    <div class="pie-global-cabecera">
+      <div class="pie-global-perfil">
+        <p class="pie-global-etiqueta">FINANZAS · DATOS · CONTROL</p>
+        <p class="firma">Moisés Retuerto Espinoza</p>
+        <p class="cargo-pie">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</p>
+        <a class="pie-global-contacto" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn <span aria-hidden="true">↗</span></a>
+        <p id="sello"></p>
+      </div>
+
+      <nav class="pie-global-rutas" aria-label="Explorar el sitio">
+        <div class="pie-global-grupo">
+          <h2>Temas</h2>
+          <a href="powerbi.html">Power BI</a>
+          <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+          <a href="defender-las-cifras.html">Defender las cifras</a>
+          <a href="que-automatizar.html">Qué automatizar</a>
+          <a href="que-puede-salir-mal.html">Qué puede salir mal</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Caso aplicado</h2>
+          <a href="caso.html">Resultado y desviaciones</a>
+          <a href="proceso.html">Proceso y controles</a>
+          <a href="datos.html">Modelo de datos</a>
+          <a href="explorador.html">Explorador de datos</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Recursos</h2>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub</a>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi/tree/main/proyectos/pl-sap-costes#readme">Memoria técnica</a>
+          <a href="cifras.json">Datos del informe (JSON)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/comun.js"></script>
+<script type="module">
+import { cuatroPatrones } from "./assets/figuras.js";
+document.getElementById("figura-patrones").replaceChildren(cuatroPatrones());
+</script>
+  <script defer src="assets/portadas-visual.js"></script>
+</body>
+</html>

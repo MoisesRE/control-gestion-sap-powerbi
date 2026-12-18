@@ -1,0 +1,74 @@
+# Las reglas van con `**/` delante para que valgan en cualquier proyecto de
+# `proyectos/`: una regla con barra se ancla a esta carpeta, y un proyecto
+# nuevo quedaria sin cubrir sin que nada avisase.
+
+# ---------------------------------------------------------------------------
+# Datos de origen: NUNCA se publican. Contienen cifras reales identificables.
+# ---------------------------------------------------------------------------
+*.xlsx
+*.xlsb
+*.xls
+# Unica excepcion: el Excel simulado de pl-sap-costes, sin una sola cifra real
+# (lo genera scripts/generar_excel.py con semilla fija). Ruta exacta y no un
+# patron, para que ningun otro libro se cuele por la misma puerta.
+!/proyectos/pl-sap-costes/datos/fuente_simulada.xlsx
+**/data/raw/
+**/data/interim/
+
+# El salt de pseudonimizacion y las credenciales son secretos.
+.env
+*.key
+
+# El mapa de reversion (pseudonimo -> valor real) permite deshacer la
+# anonimizacion. Se conserva en local para auditoria, jamas en el repositorio.
+**/data/processed/_mapa_reversion*.csv
+**/data/processed/_mapa_reversion*.json
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Power BI
+# ---------------------------------------------------------------------------
+*.pbix.bak
+.pbi/localSettings.json
+**/.pbi/cache/
+
+# Power BI Desktop deja el modelo importado en cache.abf al guardar el PBIP.
+# Es un binario que contiene LOS DATOS, no metadatos: el PBIP se versiona por su
+# TMDL y su PBIR, que son texto, y el cache se reconstruye al refrescar.
+**/.pbi/
+*.abf
+
+# Ajustes locales de Power BI Desktop: rutas y credenciales de la maquina.
+**/localSettings.json
+
+# Logs de ejecucion: cambian en cada run y no aportan al repositorio.
+**/reports/*.log
+
+# Configuracion local de herramientas: rutas y puertos de esta maquina.
+# No forma parte del repositorio y la auditoria de lo publicable no la cubre.
+.claude/
+
+# Documentos de traspaso entre sesiones de trabajo: notas internas de
+# continuidad, no documentacion del proyecto. El README ya explica cada
+# decision de diseno y las alternativas descartadas, que es lo que un
+# lector del repositorio necesita.
+**/handoff-*.md
+
+# Datos reales y derivados movidos fuera de cada proyecto al simplificar (sesion 4):
+# no se publican nunca y ya no los usa ningun codigo.
+/proyectos/datos/
+
+# Lista local de terminos que no pueden aparecer en lo publicado (la lee herramientas/auditar.py).
+herramientas/terminos_prohibidos.txt

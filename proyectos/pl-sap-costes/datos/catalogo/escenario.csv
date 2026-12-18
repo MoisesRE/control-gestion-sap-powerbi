@@ -1,0 +1,5 @@
+escenario_clave,escenario,tipo_escenario,ejercicio,periodos_cubiertos,orden_escenario
+P2025,Presupuesto 2025,Presupuesto,2025,12,10
+R2025,Real 2025,Real,2025,12,20
+P2026,Presupuesto 2026,Presupuesto,2026,12,30
+R2026,Real 2026,Real,2026,10,40

@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Automatización financiera con control | Moisés Retuerto Espinoza</title>
+<meta name="description" content="Un caso de ejemplo, con datos simulados, muestra cómo llevar un archivo financiero a un informe Power BI con conciliación y controles. Explora guías de BI, IA, automatización y calidad de cifras.">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+</head>
+<body class="pagina-inicio">
+
+<header class="cabecera">
+  <div class="contenedor">
+    <div class="identidad">
+      <a class="marca-sitio" href="index.html">
+        <svg class="glifo" width="190" height="66" viewBox="0 0 196 68" aria-hidden="true">
+          <line x1="10" y1="56" x2="74" y2="56" stroke="var(--cabecera-suave)" stroke-opacity=".35" stroke-width="1.5"></line>
+          <rect x="14" y="39" width="8" height="17" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="28" y="29" width="8" height="27" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".86"></rect>
+          <rect x="42" y="34" width="8" height="22" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="56" y="18" width="8" height="38" rx="1.5" fill="var(--acento-cabecera-fuerte)"></rect>
+          <line x1="86" y1="14" x2="86" y2="54" stroke="var(--cabecera-suave)" stroke-opacity=".28"></line>
+          <path d="M110 18H107Q104 18 104 21V47Q104 50 107 50H110" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M114 28L119 34L114 40M123 28L128 34L123 40" fill="none" stroke="#c3b9a7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="131" y="42" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing=".2" fill="#f3efe7">P<tspan fill="#d9ad63">&amp;</tspan>L</text>
+          <path d="M180 18H183Q186 18 186 21V47Q186 50 183 50H180" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>
+          <span class="nombre">Moisés Retuerto Espinoza</span>
+          <span class="cargo">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</span>
+        </span>
+      </a>
+      <nav class="enlaces-cabecera" aria-label="Perfiles y proyecto">
+        <a href="https://www.linkedin.com/in/moises-retuerto-b5882747/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<nav class="tira-nav" aria-label="Principal">
+  <div class="contenedor">
+    <button class="alternar" type="button" aria-expanded="false" aria-controls="menu">Secciones</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="powerbi.html">Power BI</a>
+      <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+      <a href="defender-las-cifras.html">Defender las cifras</a>
+      <a href="que-automatizar.html">Qué automatizar</a>
+      <a href="que-puede-salir-mal.html">Qué puede salir mal</a>
+      <details class="grupo-menu">
+  <summary>Caso Ejemplo</summary>
+  <div class="submenu">
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</details>
+<span class="separador" role="presentation"></span>
+    </div>
+  </div>
+</nav>
+
+<main class="inicio">
+  <section class="inicio-seccion inicio-animacion" aria-label="Recorrido animado por el sitio">
+    <div class="contenedor">
+      <figure class="portada-animada" id="portada-animada">
+
+        <!-- ================================================================
+             VERSIÓN APAISADA
+             ================================================================ -->
+        <svg class="svg-d" viewBox="0 0 1200 560" role="img" aria-labelledby="pa-tit-d pa-desc-d"
+             preserveAspectRatio="xMidYMid meet">
+          <title id="pa-tit-d">Del dato financiero a la decisión: análisis, automatización y criterio</title>
+          <desc id="pa-desc-d">Recorrido por la web en el orden del menú. Power BI: el modelo semántico en el centro, consultado por los informes y por los agentes a través de MCP. IA para Finanzas: la IA redacta, el cálculo sigue una regla declarada y la aprobación es de una persona. Defender las cifras: el recorrido del indicador hasta el asiento que lo originó. Qué automatizar: priorizar por repetición y valor, preparar las reglas y medir después del piloto. Qué puede salir mal: un informe puede fallar con la actualización completa y el total cuadrado. Y el Caso Ejemplo: cuatro etapas con tres controles de bloqueo, el modelo de dos hechos y cuatro dimensiones, y los 48 cierres mensuales con diferencia cero contra el P&amp;L oficial.</desc>
+
+          <g class="anim">
+
+            <!-- ===================== 01 · POWER BI ===================== -->
+            <g class="escena e1">
+              <line class="t1" x1="80" y1="118" x2="140" y2="118" stroke="var(--a-cian)" stroke-width="3"/>
+              <text class="et t1" x="80" y="94">01 · EXPLORA LA WEB</text>
+              <text class="tit t1" x="80" y="176">Power BI</text>
+              <text class="rot t1" x="1120" y="176" text-anchor="end">4 LECTURAS</text>
+              <text class="pie t1" x="80" y="212">Informes, Fabric, MCP y el papel del BI en las empresas.</text>
+
+              <g class="t1" style="animation-delay:.05s">
+                <rect class="caja" x="150" y="262" width="210" height="68" rx="4"/>
+                <text class="nom-sm" x="170" y="294">OneLake · Fabric</text>
+                <text class="sub" x="170" y="314">Dato preparado</text>
+              </g>
+              <g class="t1" style="animation-delay:.25s">
+                <rect class="caja-acento" x="495" y="262" width="210" height="68" rx="4"/>
+                <text class="nom-sm" x="515" y="294">Modelo semántico</text>
+                <text class="sub" x="515" y="314">Medidas y reglas</text>
+              </g>
+              <g class="t1" style="animation-delay:.45s">
+                <rect class="caja" x="840" y="262" width="210" height="68" rx="4"/>
+                <text class="nom-sm" x="860" y="294">Informe Power BI</text>
+                <text class="sub" x="860" y="314">Lo que ve el negocio</text>
+              </g>
+
+              <path class="d1" stroke="var(--a-cian)" stroke-width="1.5" fill="none" pathLength="400"
+                    d="M360 296 H480 M472 290 L480 296 L472 302"/>
+              <path class="d1" stroke="var(--a-cian)" stroke-width="1.5" fill="none" pathLength="400"
+                    style="animation-delay:.2s"
+                    d="M705 296 H825 M817 290 L825 296 L817 302"/>
+
+              <g class="t1" style="animation-delay:.65s">
+                <rect class="caja" x="495" y="400" width="210" height="60" rx="4"/>
+                <text class="nom-sm" x="515" y="430">Agente de IA</text>
+                <text class="sub" x="515" y="448">Pregunta en lenguaje natural</text>
+              </g>
+              <path class="d1" stroke="var(--a-cian-claro)" stroke-width="1.5" fill="none" pathLength="400"
+                    style="animation-delay:.35s"
+                    d="M600 400 V344 M594 352 L600 344 L606 352"/>
+              <text class="rot t1" x="616" y="378" style="animation-delay:.65s">MCP</text>
+
+              <text class="pie t1" x="80" y="506" style="animation-delay:.8s">El modelo semántico queda en el centro: lo consultan los informes y también los agentes.</text>
+            </g>
+
+            <!-- ================= 02 · IA PARA FINANZAS ================= -->
+            <g class="escena e2">
+              <line class="t2" x1="80" y1="118" x2="140" y2="118" stroke="var(--a-cian-claro)" stroke-width="3"/>
+              <text class="et t2" x="80" y="94">02 · EXPLORA LA WEB</text>
+              <text class="tit t2" x="80" y="176">IA para Finanzas</text>
+              <text class="rot t2" x="1120" y="176" text-anchor="end">4 LECTURAS</text>
+              <text class="pie t2" x="80" y="212">Análisis, flujo de caja, depreciación y trabajo de cierre.</text>
+
+              <g class="t2" style="animation-delay:.05s">
+                <rect class="caja" x="80" y="262" width="320" height="120" rx="4"/>
+                <rect x="80" y="262" width="320" height="4" fill="var(--a-cian)"/>
+                <text class="rot" x="100" y="292" fill="var(--a-cian)">AQUÍ ENTRA LA IA</text>
+                <text class="nom" x="100" y="322">Redactar y explicar</text>
+                <text class="sub" x="100" y="346">Variaciones, comentarios,</text>
+                <text class="sub" x="100" y="364">escenarios de caja.</text>
+              </g>
+              <g class="t2" style="animation-delay:.25s">
+                <rect class="caja" x="440" y="262" width="320" height="120" rx="4"/>
+                <text class="rot" x="460" y="292">LA REGLA NO SE IMPROVISA</text>
+                <text class="nom" x="460" y="322">Calcular</text>
+                <text class="sub" x="460" y="346">La depreciación la decide</text>
+                <text class="sub" x="460" y="364">el ERP, no el modelo.</text>
+              </g>
+              <g class="t2" style="animation-delay:.45s">
+                <rect class="caja" x="800" y="262" width="320" height="120" rx="4"/>
+                <text class="rot" x="820" y="292">NO SE DELEGA</text>
+                <text class="nom" x="820" y="322">Aprobar</text>
+                <text class="sub" x="820" y="346">La firma sigue siendo</text>
+                <text class="sub" x="820" y="364">de una persona.</text>
+              </g>
+
+              <path class="d2" stroke="var(--a-linea)" stroke-width="1.5" fill="none" pathLength="400"
+                    d="M400 322 H425 M418 316 L425 322 L418 328"/>
+              <path class="d2" stroke="var(--a-linea)" stroke-width="1.5" fill="none" pathLength="400"
+                    style="animation-delay:.2s"
+                    d="M760 322 H785 M778 316 L785 322 L778 328"/>
+
+              <text class="pie-fuerte t2" x="80" y="446" style="animation-delay:.65s">Una previsión no es un compromiso, y un borrador no es un cierre.</text>
+              <text class="pie t2" x="80" y="474" style="animation-delay:.75s">Separar las tres cosas es lo que permite acelerar sin perder la trazabilidad.</text>
+            </g>
+
+            <!-- =============== 03 · DEFENDER LAS CIFRAS =============== -->
+            <g class="escena e3">
+              <line class="t3" x1="80" y1="118" x2="140" y2="118" stroke="var(--a-azul)" stroke-width="3"/>
+              <text class="et t3" x="80" y="94">03 · EXPLORA LA WEB</text>
+              <text class="tit t3" x="80" y="176">Defender las cifras</text>
+              <text class="rot t3" x="1120" y="176" text-anchor="end">4 LECTURAS</text>
+              <text class="pie t3" x="80" y="212">Calidad del dato, trazabilidad y análisis de excepciones.</text>
+
+              <text class="rot t3" x="80" y="272" style="animation-delay:.05s">DEL INDICADOR AL ASIENTO</text>
+
+              <g class="t3" style="animation-delay:.1s">
+                <rect class="caja-acento" x="80" y="292" width="150" height="62" rx="4"/>
+                <text class="nom-sm" x="98" y="320">Informe</text>
+                <text class="sub" x="98" y="338">La cifra publicada</text>
+              </g>
+              <g class="t3" style="animation-delay:.22s">
+                <rect class="caja" x="295" y="292" width="150" height="62" rx="4"/>
+                <text class="nom-sm" x="313" y="320">Medida</text>
+                <text class="sub" x="313" y="338">Cómo se calcula</text>
+              </g>
+              <g class="t3" style="animation-delay:.34s">
+                <rect class="caja" x="510" y="292" width="150" height="62" rx="4"/>
+                <text class="nom-sm" x="528" y="320">Tabla</text>
+                <text class="sub" x="528" y="338">Dónde se guarda</text>
+              </g>
+              <g class="t3" style="animation-delay:.46s">
+                <rect class="caja" x="725" y="292" width="150" height="62" rx="4"/>
+                <text class="nom-sm" x="743" y="320">Carga</text>
+                <text class="sub" x="743" y="338">Qué entró y qué no</text>
+              </g>
+              <g class="t3" style="animation-delay:.58s">
+                <rect class="caja" x="940" y="292" width="150" height="62" rx="4"/>
+                <text class="nom-sm" x="958" y="320">Asiento</text>
+                <text class="sub" x="958" y="338">El origen</text>
+              </g>
+
+              <path class="d3" stroke="var(--a-azul)" stroke-width="1.5" fill="none" pathLength="400"
+                    d="M230 323 H282 M275 317 L282 323 L275 329"/>
+              <path class="d3" stroke="var(--a-azul)" stroke-width="1.5" fill="none" pathLength="400" style="animation-delay:.12s"
+                    d="M445 323 H497 M490 317 L497 323 L490 329"/>
+              <path class="d3" stroke="var(--a-azul)" stroke-width="1.5" fill="none" pathLength="400" style="animation-delay:.24s"
+                    d="M660 323 H712 M705 317 L712 323 L705 329"/>
+              <path class="d3" stroke="var(--a-azul)" stroke-width="1.5" fill="none" pathLength="400" style="animation-delay:.36s"
+                    d="M875 323 H927 M920 317 L927 323 L920 329"/>
+
+              <g class="t3" style="animation-delay:.7s">
+                <circle cx="737" cy="386" r="9" fill="none" stroke="var(--a-naranja)" stroke-width="1.5"/>
+                <path d="M737 381 V387" stroke="var(--a-naranja)" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="737" cy="390.5" r="1.2" fill="var(--a-naranja)"/>
+                <text class="sub" x="754" y="390" fill="var(--a-naranja)">Las excepciones se revisan primero</text>
+              </g>
+
+              <text class="pie-fuerte t3" x="80" y="450" style="animation-delay:.8s">Una cifra se sostiene si puedes recorrerla hasta el asiento que la originó.</text>
+              <text class="pie t3" x="80" y="478" style="animation-delay:.88s">Cada paso deja registro: quién revisó, cuándo y qué encontró.</text>
+            </g>
+
+            <!-- ================= 04 · QUÉ AUTOMATIZAR ================= -->
+            <g class="escena e4">
+              <line class="t4" x1="80" y1="118" x2="140" y2="118" stroke="var(--a-ok)" stroke-width="3"/>
+              <text class="et t4" x="80" y="94">04 · EXPLORA LA WEB</text>
+              <text class="tit t4" x="80" y="176">Qué automatizar</text>
+              <text class="rot t4" x="1120" y="176" text-anchor="end">4 LECTURAS</text>
+              <text class="pie t4" x="80" y="212">Priorizar procesos, definir reglas y medir resultados.</text>
+
+              <text class="rot t4" x="80" y="256" style="animation-delay:.05s">VALOR Y RIESGO ↑</text>
+              <g class="t4" style="animation-delay:.1s">
+                <rect class="caja" x="80" y="268" width="400" height="180" rx="4"/>
+                <line x1="280" y1="268" x2="280" y2="448" stroke="var(--a-suave)" stroke-dasharray="3 4" opacity=".3"/>
+                <line x1="80" y1="358" x2="480" y2="358" stroke="var(--a-suave)" stroke-dasharray="3 4" opacity=".3"/>
+              </g>
+              <g class="t4" style="animation-delay:.3s">
+                <circle cx="138" cy="420" r="5" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="186" cy="392" r="5" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="232" cy="414" r="5" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="160" cy="330" r="5" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="330" cy="400" r="5" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="356" cy="336" r="5" fill="var(--a-azul)"/>
+                <circle cx="412" cy="300" r="9" fill="var(--a-ok)"/>
+              </g>
+              <text class="rot t4" x="398" y="282" text-anchor="end" fill="var(--a-ok)"
+                    style="animation-delay:.45s">EMPIEZA AQUÍ</text>
+              <text class="rot t4" x="480" y="472" text-anchor="end" style="animation-delay:.1s">REPETICIÓN Y VOLUMEN →</text>
+
+              <g class="t4" style="animation-delay:.5s">
+                <text class="num" x="560" y="296">01</text>
+                <text class="nom-sm" x="604" y="296">Priorizar por valor, volumen y riesgo</text>
+                <line x1="560" y1="314" x2="1120" y2="314" stroke="var(--a-linea)"/>
+              </g>
+              <g class="t4" style="animation-delay:.62s">
+                <text class="num" x="560" y="356">02</text>
+                <text class="nom-sm" x="604" y="356">Preparar reglas, responsables y excepciones</text>
+                <line x1="560" y1="374" x2="1120" y2="374" stroke="var(--a-linea)"/>
+              </g>
+              <g class="t4" style="animation-delay:.74s">
+                <text class="num" x="560" y="416">03</text>
+                <text class="nom-sm" x="604" y="416">Medir y mantener después del piloto</text>
+                <line x1="560" y1="434" x2="1120" y2="434" stroke="var(--a-linea)"/>
+              </g>
+
+              <text class="pie t4" x="560" y="472" style="animation-delay:.85s">El error más caro es empezar por el informe, porque es lo que se ve.</text>
+            </g>
+
+            <!-- =============== 05 · QUÉ PUEDE SALIR MAL =============== -->
+            <g class="escena e5">
+              <line class="t5" x1="80" y1="118" x2="140" y2="118" stroke="var(--a-naranja)" stroke-width="3"/>
+              <text class="et t5" x="80" y="94">05 · EXPLORA LA WEB</text>
+              <text class="tit t5" x="80" y="176">Qué puede salir mal</text>
+              <text class="rot t5" x="1120" y="176" text-anchor="end">4 LECTURAS</text>
+              <text class="pie t5" x="80" y="212">Detectar fallos, revisar informes y corregir errores publicados.</text>
+
+              <g class="t5" style="animation-delay:.05s">
+                <rect class="caja" x="80" y="256" width="240" height="56" rx="4"/>
+                <path d="M102 284 L110 292 L124 276" fill="none" stroke="var(--a-ok)"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="138" y="290">Refresh completo</text>
+              </g>
+              <g class="t5" style="animation-delay:.17s">
+                <rect class="caja" x="346" y="256" width="240" height="56" rx="4"/>
+                <path d="M368 284 L376 292 L390 276" fill="none" stroke="var(--a-ok)"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="404" y="290">Los totales cuadran</text>
+              </g>
+              <g class="t5" style="animation-delay:.29s">
+                <rect class="caja" x="612" y="256" width="240" height="56" rx="4"/>
+                <path d="M634 284 L642 292 L656 276" fill="none" stroke="var(--a-ok)"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="670" y="290">El proceso no dio error</text>
+              </g>
+              <g class="t5" style="animation-delay:.55s">
+                <rect x="878" y="256" width="242" height="56" rx="4"
+                      fill="none" stroke="var(--a-naranja)" stroke-width="1.5"/>
+                <circle cx="908" cy="284" r="10" fill="none" stroke="var(--a-naranja)" stroke-width="1.5"/>
+                <path d="M908 278 V285" stroke="var(--a-naranja)" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="908" cy="289" r="1.3" fill="var(--a-naranja)"/>
+                <text class="nom-sm" x="930" y="290" fill="var(--a-naranja)">La clasificación, mal</text>
+              </g>
+
+              <text class="pie-fuerte t5" x="80" y="372" style="animation-delay:.7s">Todo parece correcto, y el informe sigue estando mal.</text>
+
+              <text class="rot t5" x="80" y="422" style="animation-delay:.8s">SI YA SE PUBLICÓ</text>
+              <g class="t5" style="animation-delay:.88s">
+                <text class="nom-sm" x="80" y="458">Contener</text>
+                <text class="nom-sm" x="286" y="458">Corregir</text>
+                <text class="nom-sm" x="492" y="458">Comunicar</text>
+                <text class="nom-sm" x="718" y="458">Prevenir</text>
+              </g>
+              <path class="d5" stroke="var(--a-naranja)" stroke-width="1.5" fill="none" pathLength="400"
+                    d="M186 453 H268 M261 447 L268 453 L261 459
+                       M374 453 H474 M467 447 L474 453 L467 459
+                       M606 453 H700 M693 447 L700 453 L693 459"/>
+            </g>
+
+            <!-- ===================== CASO EJEMPLO ===================== -->
+            <g class="escena e6">
+              <text class="et" x="80" y="94">CASO EJEMPLO</text>
+              <text class="tit" x="80" y="158">De la hoja de cálculo al informe que cuadra.</text>
+              <text class="rot c-on" x="1120" y="180" text-anchor="end">4 ETAPAS · 3 CONTROLES DE BLOQUEO</text>
+
+              <path d="M265 223 H345 M530 223 H610 M795 223 H875"
+                    stroke="var(--a-linea)" stroke-width="2" fill="none"/>
+              <path class="c-via" pathLength="810" fill="none"
+                    d="M265 223 H345 M530 223 H610 M795 223 H875"/>
+
+              <rect class="caja" x="80" y="196" width="185" height="54" rx="4"/>
+              <rect class="caja-acento c-on" x="80" y="196" width="185" height="54" rx="4"/>
+              <text class="nom-sm" x="98" y="228">Excel simulado</text>
+
+              <rect class="caja" x="345" y="196" width="185" height="54" rx="4"/>
+              <rect class="caja-acento c-on" x="345" y="196" width="185" height="54" rx="4" style="animation-delay:.15s"/>
+              <text class="nom-sm" x="363" y="228">Python</text>
+
+              <rect class="caja" x="610" y="196" width="185" height="54" rx="4"/>
+              <rect class="caja-acento c-on" x="610" y="196" width="185" height="54" rx="4" style="animation-delay:.3s"/>
+              <text class="nom-sm" x="628" y="228">SQL Server</text>
+
+              <rect class="caja" x="875" y="196" width="185" height="54" rx="4"/>
+              <rect class="caja-acento c-on" x="875" y="196" width="185" height="54" rx="4" style="animation-delay:.45s"/>
+              <text class="nom-sm" x="893" y="228">Power BI</text>
+
+              <path d="M305 211 L317 223 L305 235 L293 223 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M305 211 L317 223 L305 235 L293 223 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.5" style="animation-delay:.08s"/>
+              <path class="c-tick" d="M299.5 223 L303.5 227 L311 219" style="animation-delay:.08s"/>
+
+              <path d="M570 211 L582 223 L570 235 L558 223 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M570 211 L582 223 L570 235 L558 223 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.5" style="animation-delay:.23s"/>
+              <path class="c-tick" d="M564.5 223 L568.5 227 L576 219" style="animation-delay:.23s"/>
+
+              <path d="M835 211 L847 223 L835 235 L823 223 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M835 211 L847 223 L835 235 L823 223 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.5" style="animation-delay:.38s"/>
+              <path class="c-tick" d="M829.5 223 L833.5 227 L841 219" style="animation-delay:.38s"/>
+
+              <text class="rot c-modelo" x="80" y="322">EL MODELO · LAS REGLAS VIVEN DENTRO DE LA BASE</text>
+              <g class="c-modelo" style="animation-delay:.07s">
+                <text class="tabla" x="80" y="358">core.fact_resultado</text>
+                <text class="tabla-n" x="400" y="358" text-anchor="end">99.031</text>
+                <line x1="80" y1="372" x2="520" y2="372" stroke="var(--a-linea)"/>
+              </g>
+              <g class="c-modelo" style="animation-delay:.14s">
+                <text class="tabla" x="80" y="400">core.fact_escenario</text>
+                <text class="tabla-n" x="400" y="400" text-anchor="end">57.330</text>
+                <line x1="80" y1="414" x2="520" y2="414" stroke="var(--a-linea)"/>
+              </g>
+              <g class="c-modelo" style="animation-delay:.21s">
+                <text class="tabla" x="80" y="442">4 dimensiones</text>
+                <text class="sub" x="400" y="442" text-anchor="end">escenario · tiempo · centro · cuenta</text>
+                <line x1="80" y1="456" x2="520" y2="456" stroke="var(--a-linea)"/>
+              </g>
+
+              <text class="rot c-modelo" x="620" y="322" style="animation-delay:.14s">LA RECONCILIACIÓN · 48 DE 48 PERIODOS</text>
+              <rect class="banda" x="620" y="352" width="500" height="44"/>
+              <rect class="banda-borde" x="620" y="352" width="500" height="44"/>
+              <line class="cero" x1="620" y1="374" x2="1120" y2="374" stroke-dasharray="2 4"/>
+              <g id="pa-puntos"></g>
+              <text class="rot c-modelo" x="620" y="420" style="animation-delay:.28s">DIFERENCIA 0,00 · SI SALE DE LA BANDA, NO SE PUBLICA</text>
+              <text class="rot c-modelo" x="620" y="446" style="animation-delay:.28s">24 PERIODOS DE PRESUPUESTO · 24 DE REAL</text>
+            </g>
+
+            <!-- ======================= CIERRE ======================= -->
+            <g class="escena e7">
+              <line class="regla-cierre" x1="564" y1="160" x2="636" y2="160"/>
+              <text class="claim c7" x="600" y="232" text-anchor="middle">Del dato financiero a la decisión:</text>
+              <text class="claim c7" x="600" y="286" text-anchor="middle"
+                    style="animation-delay:.5s">análisis, automatización y criterio.</text>
+              <text class="sub-cierre c7" x="600" y="346" text-anchor="middle"
+                    style="animation-delay:1s">Una web para explorar métodos, controles y automatizaciones</text>
+              <text class="sub-cierre c7" x="600" y="372" text-anchor="middle"
+                    style="animation-delay:1s">que hacen más fiable y útil el reporting de gestión.</text>
+              <line class="regla-cierre-2" x1="564" y1="418" x2="636" y2="418"/>
+            </g>
+
+            <line x1="80" y1="540" x2="1070" y2="540" stroke="var(--a-linea)" stroke-width="2"/>
+            <line class="progreso" x1="80" y1="540" x2="1070" y2="540"
+                  stroke="var(--a-cian)" stroke-width="2"/>
+          </g>
+        </svg>
+
+        <!-- ================================================================
+             VERSIÓN VERTICAL (móvil)
+             ================================================================ -->
+        <svg class="svg-m" viewBox="0 0 390 600" role="img" aria-labelledby="pa-tit-m pa-desc-m"
+             preserveAspectRatio="xMidYMid meet">
+          <title id="pa-tit-m">Del dato financiero a la decisión: análisis, automatización y criterio</title>
+          <desc id="pa-desc-m">La misma secuencia que la versión apaisada, dispuesta en vertical: las cinco rutas del menú con su diagrama, el Caso Ejemplo y el cierre.</desc>
+
+          <g class="anim">
+
+            <!-- ===================== 01 · POWER BI ===================== -->
+            <g class="escena e1">
+              <line class="t1" x1="20" y1="44" x2="56" y2="44" stroke="var(--a-cian)" stroke-width="2.5"/>
+              <text class="et t1" x="20" y="30">01 · EXPLORA LA WEB</text>
+              <text class="tit t1" x="20" y="82">Power BI</text>
+              <text class="pie t1" x="20" y="106">Informes, Fabric, MCP y el papel</text>
+              <text class="pie t1" x="20" y="123">del BI en las empresas.</text>
+              <text class="rot t1" x="20" y="148">4 LECTURAS</text>
+
+              <g class="t1" style="animation-delay:.05s">
+                <rect class="caja" x="20" y="172" width="350" height="54" rx="3"/>
+                <text class="nom" x="34" y="198">OneLake · Fabric</text>
+                <text class="sub" x="34" y="215">Dato preparado</text>
+              </g>
+              <path class="d1" stroke="var(--a-cian)" stroke-width="1.3" fill="none" pathLength="400"
+                    d="M195 226 V248 M190 243 L195 248 L200 243"/>
+              <g class="t1" style="animation-delay:.25s">
+                <rect class="caja-acento" x="20" y="256" width="350" height="54" rx="3"/>
+                <text class="nom" x="34" y="282">Modelo semántico</text>
+                <text class="sub" x="34" y="299">Medidas y reglas</text>
+              </g>
+              <path class="d1" stroke="var(--a-cian)" stroke-width="1.3" fill="none" pathLength="400"
+                    style="animation-delay:.2s"
+                    d="M195 310 V328 M105 328 H285 M105 328 V348 M100 343 L105 348 L110 343
+                       M285 328 V348 M280 343 L285 348 L290 343"/>
+              <g class="t1" style="animation-delay:.5s">
+                <rect class="caja" x="20" y="356" width="168" height="62" rx="3"/>
+                <text class="nom-sm" x="32" y="382">Informe Power BI</text>
+                <text class="sub" x="32" y="399">Lo que ve el negocio</text>
+              </g>
+              <g class="t1" style="animation-delay:.65s">
+                <rect class="caja" x="202" y="356" width="168" height="62" rx="3"/>
+                <text class="nom-sm" x="214" y="382">Agente de IA</text>
+                <text class="sub" x="214" y="399">En lenguaje natural</text>
+              </g>
+              <text class="rot t1" x="292" y="342" style="animation-delay:.5s">MCP</text>
+
+              <text class="pie t1" x="20" y="537" style="animation-delay:.8s">El modelo semántico queda en el centro:</text>
+              <text class="pie t1" x="20" y="556" style="animation-delay:.8s">lo consultan los informes y también los agentes.</text>
+            </g>
+
+            <!-- ================= 02 · IA PARA FINANZAS ================= -->
+            <g class="escena e2">
+              <line class="t2" x1="20" y1="44" x2="56" y2="44" stroke="var(--a-cian-claro)" stroke-width="2.5"/>
+              <text class="et t2" x="20" y="30">02 · EXPLORA LA WEB</text>
+              <text class="tit t2" x="20" y="82">IA para Finanzas</text>
+              <text class="pie t2" x="20" y="106">Análisis, flujo de caja, depreciación</text>
+              <text class="pie t2" x="20" y="123">y trabajo de cierre.</text>
+              <text class="rot t2" x="20" y="148">4 LECTURAS</text>
+
+              <g class="t2" style="animation-delay:.05s">
+                <rect class="caja" x="20" y="166" width="350" height="82" rx="3"/>
+                <rect x="20" y="166" width="350" height="3" fill="var(--a-cian)"/>
+                <text class="rot" x="34" y="190" fill="var(--a-cian)">AQUÍ ENTRA LA IA</text>
+                <text class="nom" x="34" y="214">Redactar y explicar</text>
+                <text class="sub" x="34" y="234">Variaciones, comentarios y escenarios de caja.</text>
+              </g>
+              <path class="d2" stroke="var(--a-linea)" stroke-width="1.3" fill="none" pathLength="400"
+                    d="M195 248 V266 M190 261 L195 266 L200 261"/>
+              <g class="t2" style="animation-delay:.25s">
+                <rect class="caja" x="20" y="274" width="350" height="82" rx="3"/>
+                <text class="rot" x="34" y="298">LA REGLA NO SE IMPROVISA</text>
+                <text class="nom" x="34" y="322">Calcular</text>
+                <text class="sub" x="34" y="342">La depreciación la decide el ERP, no el modelo.</text>
+              </g>
+              <path class="d2" stroke="var(--a-linea)" stroke-width="1.3" fill="none" pathLength="400"
+                    style="animation-delay:.2s"
+                    d="M195 356 V374 M190 369 L195 374 L200 369"/>
+              <g class="t2" style="animation-delay:.45s">
+                <rect class="caja" x="20" y="382" width="350" height="82" rx="3"/>
+                <text class="rot" x="34" y="406">NO SE DELEGA</text>
+                <text class="nom" x="34" y="430">Aprobar</text>
+                <text class="sub" x="34" y="450">La firma sigue siendo de una persona.</text>
+              </g>
+
+              <text class="pie-fuerte t2" x="20" y="492" style="animation-delay:.65s">Una previsión no es un compromiso,</text>
+              <text class="pie-fuerte t2" x="20" y="510" style="animation-delay:.65s">y un borrador no es un cierre.</text>
+              <text class="pie t2" x="20" y="538" style="animation-delay:.75s">Separar las tres cosas permite acelerar</text>
+              <text class="pie t2" x="20" y="556" style="animation-delay:.75s">sin perder la trazabilidad.</text>
+            </g>
+
+            <!-- =============== 03 · DEFENDER LAS CIFRAS =============== -->
+            <g class="escena e3">
+              <line class="t3" x1="20" y1="44" x2="56" y2="44" stroke="var(--a-azul)" stroke-width="2.5"/>
+              <text class="et t3" x="20" y="30">03 · EXPLORA LA WEB</text>
+              <text class="tit t3" x="20" y="82">Defender las cifras</text>
+              <text class="pie t3" x="20" y="106">Calidad del dato, trazabilidad</text>
+              <text class="pie t3" x="20" y="123">y análisis de excepciones.</text>
+              <text class="rot t3" x="20" y="148">4 LECTURAS</text>
+
+              <text class="rot t3" x="20" y="172" style="animation-delay:.05s">DEL INDICADOR AL ASIENTO</text>
+
+              <path class="d3" stroke="var(--a-azul)" stroke-width="1.3" fill="none" pathLength="400"
+                    d="M32 190 V424 M27 417 L32 424 L37 417"/>
+
+              <g class="t3" style="animation-delay:.1s">
+                <circle cx="32" cy="190" r="5" fill="var(--a-cian)"/>
+                <text class="nom-sm" x="54" y="194">Informe</text>
+                <text class="sub" x="54" y="209">La cifra publicada</text>
+              </g>
+              <g class="t3" style="animation-delay:.22s">
+                <circle cx="32" cy="244" r="5" fill="var(--a-fondo)" stroke="var(--a-azul)" stroke-width="1.6"/>
+                <text class="nom-sm" x="54" y="248">Medida</text>
+                <text class="sub" x="54" y="263">Cómo se calcula</text>
+              </g>
+              <g class="t3" style="animation-delay:.34s">
+                <circle cx="32" cy="298" r="5" fill="var(--a-fondo)" stroke="var(--a-azul)" stroke-width="1.6"/>
+                <text class="nom-sm" x="54" y="302">Tabla</text>
+                <text class="sub" x="54" y="317">Dónde se guarda</text>
+              </g>
+              <g class="t3" style="animation-delay:.46s">
+                <circle cx="32" cy="352" r="5" fill="var(--a-fondo)" stroke="var(--a-azul)" stroke-width="1.6"/>
+                <text class="nom-sm" x="54" y="356">Carga</text>
+                <text class="sub" x="54" y="371">Qué entró y qué no</text>
+                <circle cx="200" cy="352" r="7" fill="none" stroke="var(--a-naranja)" stroke-width="1.3"/>
+                <path d="M200 348 V353" stroke="var(--a-naranja)" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="200" cy="356" r="1" fill="var(--a-naranja)"/>
+                <text class="sub" x="214" y="356" fill="var(--a-naranja)">Las excepciones, primero</text>
+              </g>
+              <g class="t3" style="animation-delay:.58s">
+                <circle cx="32" cy="406" r="5" fill="var(--a-fondo)" stroke="var(--a-azul)" stroke-width="1.6"/>
+                <text class="nom-sm" x="54" y="410">Asiento</text>
+                <text class="sub" x="54" y="425">El origen</text>
+              </g>
+
+              <text class="pie-fuerte t3" x="20" y="490" style="animation-delay:.8s">Una cifra se sostiene si puedes recorrerla</text>
+              <text class="pie-fuerte t3" x="20" y="508" style="animation-delay:.8s">hasta el asiento que la originó.</text>
+              <text class="pie t3" x="20" y="538" style="animation-delay:.88s">Cada paso deja registro: quién revisó,</text>
+              <text class="pie t3" x="20" y="556" style="animation-delay:.88s">cuándo y qué encontró.</text>
+            </g>
+
+            <!-- ================= 04 · QUÉ AUTOMATIZAR ================= -->
+            <g class="escena e4">
+              <line class="t4" x1="20" y1="44" x2="56" y2="44" stroke="var(--a-ok)" stroke-width="2.5"/>
+              <text class="et t4" x="20" y="30">04 · EXPLORA LA WEB</text>
+              <text class="tit t4" x="20" y="82">Qué automatizar</text>
+              <text class="pie t4" x="20" y="106">Priorizar procesos, definir reglas</text>
+              <text class="pie t4" x="20" y="123">y medir resultados.</text>
+              <text class="rot t4" x="20" y="148">4 LECTURAS</text>
+
+              <text class="rot t4" x="20" y="168" style="animation-delay:.05s">VALOR Y RIESGO ↑</text>
+              <g class="t4" style="animation-delay:.1s">
+                <rect class="caja" x="20" y="176" width="220" height="170" rx="3"/>
+                <line x1="130" y1="176" x2="130" y2="346" stroke="var(--a-suave)" stroke-dasharray="3 4" opacity=".3"/>
+                <line x1="20" y1="261" x2="240" y2="261" stroke="var(--a-suave)" stroke-dasharray="3 4" opacity=".3"/>
+              </g>
+              <g class="t4" style="animation-delay:.3s">
+                <circle cx="48" cy="318" r="4" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="72" cy="292" r="4" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="96" cy="310" r="4" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="58" cy="232" r="4" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="160" cy="300" r="4" fill="var(--a-suave)" opacity=".5"/>
+                <circle cx="176" cy="240" r="4" fill="var(--a-azul)"/>
+                <circle cx="206" cy="208" r="6.5" fill="var(--a-ok)"/>
+              </g>
+              <text class="rot t4" x="250" y="212" fill="var(--a-ok)" style="animation-delay:.45s">EMPIEZA AQUÍ</text>
+              <text class="rot t4" x="240" y="364" text-anchor="end" style="animation-delay:.1s">REPETICIÓN →</text>
+
+              <g class="t4" style="animation-delay:.5s">
+                <text class="num" x="20" y="402">01</text>
+                <text class="nom-sm" x="46" y="402">Priorizar por valor, volumen y riesgo</text>
+                <line x1="20" y1="414" x2="370" y2="414" stroke="var(--a-linea)"/>
+              </g>
+              <g class="t4" style="animation-delay:.62s">
+                <text class="num" x="20" y="436">02</text>
+                <text class="nom-sm" x="46" y="436">Preparar reglas, responsables y excepciones</text>
+                <line x1="20" y1="448" x2="370" y2="448" stroke="var(--a-linea)"/>
+              </g>
+              <g class="t4" style="animation-delay:.74s">
+                <text class="num" x="20" y="470">03</text>
+                <text class="nom-sm" x="46" y="470">Medir y mantener después del piloto</text>
+                <line x1="20" y1="482" x2="370" y2="482" stroke="var(--a-linea)"/>
+              </g>
+
+              <text class="pie t4" x="20" y="538" style="animation-delay:.85s">El error más caro es empezar por el informe,</text>
+              <text class="pie t4" x="20" y="556" style="animation-delay:.85s">porque es lo que se ve.</text>
+            </g>
+
+            <!-- =============== 05 · QUÉ PUEDE SALIR MAL =============== -->
+            <g class="escena e5">
+              <line class="t5" x1="20" y1="44" x2="56" y2="44" stroke="var(--a-naranja)" stroke-width="2.5"/>
+              <text class="et t5" x="20" y="30">05 · EXPLORA LA WEB</text>
+              <text class="tit t5" x="20" y="82">Qué puede salir mal</text>
+              <text class="pie t5" x="20" y="106">Detectar fallos, revisar informes</text>
+              <text class="pie t5" x="20" y="123">y corregir errores publicados.</text>
+              <text class="rot t5" x="20" y="148">4 LECTURAS</text>
+
+              <g class="t5" style="animation-delay:.05s">
+                <rect class="caja" x="20" y="164" width="350" height="40" rx="3"/>
+                <path d="M36 185 L42 191 L52 179" fill="none" stroke="var(--a-ok)"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="64" y="189">Refresh completo</text>
+              </g>
+              <g class="t5" style="animation-delay:.17s">
+                <rect class="caja" x="20" y="212" width="350" height="40" rx="3"/>
+                <path d="M36 233 L42 239 L52 227" fill="none" stroke="var(--a-ok)"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="64" y="237">Los totales cuadran</text>
+              </g>
+              <g class="t5" style="animation-delay:.29s">
+                <rect class="caja" x="20" y="260" width="350" height="40" rx="3"/>
+                <path d="M36 281 L42 287 L52 275" fill="none" stroke="var(--a-ok)"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="nom-sm" x="64" y="285">El proceso no dio error</text>
+              </g>
+              <g class="t5" style="animation-delay:.55s">
+                <rect x="20" y="308" width="350" height="40" rx="3"
+                      fill="none" stroke="var(--a-naranja)" stroke-width="1.3"/>
+                <circle cx="44" cy="328" r="7.5" fill="none" stroke="var(--a-naranja)" stroke-width="1.3"/>
+                <path d="M44 324 V329" stroke="var(--a-naranja)" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="44" cy="332" r="1" fill="var(--a-naranja)"/>
+                <text class="nom-sm" x="64" y="333" fill="var(--a-naranja)">La clasificación, mal</text>
+              </g>
+
+              <text class="pie-fuerte t5" x="20" y="410" style="animation-delay:.7s">Todo parece correcto, y el informe</text>
+              <text class="pie-fuerte t5" x="20" y="428" style="animation-delay:.7s">sigue estando mal.</text>
+
+              <text class="rot t5" x="20" y="490" style="animation-delay:.8s">SI YA SE PUBLICÓ</text>
+              <g class="t5" style="animation-delay:.88s">
+                <text class="nom-sm" x="20" y="524">Contener</text>
+                <text class="nom-sm" x="114" y="524">Corregir</text>
+                <text class="nom-sm" x="206" y="524">Comunicar</text>
+                <text class="nom-sm" x="310" y="524">Prevenir</text>
+              </g>
+              <path class="d5" stroke="var(--a-naranja)" stroke-width="1.3" fill="none" pathLength="400"
+                    d="M86 520 H106 M101 515 L106 520 L101 525
+                       M178 520 H198 M193 515 L198 520 L193 525
+                       M284 520 H302 M297 515 L302 520 L297 525"/>
+            </g>
+
+            <!-- ===================== CASO EJEMPLO ===================== -->
+            <g class="escena e6">
+              <text class="et" x="20" y="30">CASO EJEMPLO</text>
+              <text class="tit" x="20" y="74">De la hoja de cálculo</text>
+              <text class="tit" x="20" y="104">al informe que cuadra.</text>
+              <text class="rot c-on" x="20" y="128">4 ETAPAS · 3 CONTROLES DE BLOQUEO</text>
+
+              <path d="M195 174 V192 M195 226 V244 M195 278 V296"
+                    stroke="var(--a-linea)" stroke-width="1.6" fill="none"/>
+              <path class="c-via" pathLength="810" fill="none" stroke-width="1.6"
+                    d="M195 174 V192 M195 226 V244 M195 278 V296"/>
+
+              <rect class="caja" x="20" y="140" width="350" height="34" rx="3"/>
+              <rect class="caja-acento c-on" x="20" y="140" width="350" height="34" rx="3"/>
+              <text class="nom-sm" x="34" y="162">Excel simulado</text>
+
+              <rect class="caja" x="20" y="192" width="350" height="34" rx="3"/>
+              <rect class="caja-acento c-on" x="20" y="192" width="350" height="34" rx="3" style="animation-delay:.15s"/>
+              <text class="nom-sm" x="34" y="214">Python</text>
+
+              <rect class="caja" x="20" y="244" width="350" height="34" rx="3"/>
+              <rect class="caja-acento c-on" x="20" y="244" width="350" height="34" rx="3" style="animation-delay:.3s"/>
+              <text class="nom-sm" x="34" y="266">SQL Server</text>
+
+              <rect class="caja" x="20" y="296" width="350" height="34" rx="3"/>
+              <rect class="caja-acento c-on" x="20" y="296" width="350" height="34" rx="3" style="animation-delay:.45s"/>
+              <text class="nom-sm" x="34" y="318">Power BI</text>
+
+              <path d="M195 174 L204 183 L195 192 L186 183 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M195 174 L204 183 L195 192 L186 183 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.3" style="animation-delay:.08s"/>
+              <path class="c-tick" pathLength="18" d="M190.5 183 L194 186.5 L200 180" style="animation-delay:.08s"/>
+
+              <path d="M195 226 L204 235 L195 244 L186 235 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M195 226 L204 235 L195 244 L186 235 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.3" style="animation-delay:.23s"/>
+              <path class="c-tick" pathLength="18" d="M190.5 235 L194 238.5 L200 232" style="animation-delay:.23s"/>
+
+              <path d="M195 278 L204 287 L195 296 L186 287 Z" fill="var(--a-fondo)"
+                    stroke="var(--a-linea)" stroke-width="1"/>
+              <path class="c-on" d="M195 278 L204 287 L195 296 L186 287 Z" fill="none"
+                    stroke="var(--a-ok)" stroke-width="1.3" style="animation-delay:.38s"/>
+              <path class="c-tick" pathLength="18" d="M190.5 287 L194 290.5 L200 284" style="animation-delay:.38s"/>
+
+              <text class="rot c-modelo" x="20" y="366">EL MODELO · REGLAS DENTRO DE LA BASE</text>
+              <g class="c-modelo" style="animation-delay:.07s">
+                <text class="tabla" x="20" y="390">core.fact_resultado</text>
+                <text class="tabla-n" x="370" y="390" text-anchor="end">99.031</text>
+                <line x1="20" y1="400" x2="370" y2="400" stroke="var(--a-linea)"/>
+              </g>
+              <g class="c-modelo" style="animation-delay:.14s">
+                <text class="tabla" x="20" y="418">core.fact_escenario</text>
+                <text class="tabla-n" x="370" y="418" text-anchor="end">57.330</text>
+                <line x1="20" y1="428" x2="370" y2="428" stroke="var(--a-linea)"/>
+              </g>
+              <g class="c-modelo" style="animation-delay:.21s">
+                <text class="tabla" x="20" y="446">4 dimensiones</text>
+                <text class="sub" x="370" y="446" text-anchor="end">escenario · tiempo · centro · cuenta</text>
+                <line x1="20" y1="456" x2="370" y2="456" stroke="var(--a-linea)"/>
+              </g>
+
+              <text class="rot c-modelo" x="20" y="490" style="animation-delay:.14s">LA RECONCILIACIÓN · 48 DE 48 PERIODOS</text>
+              <rect class="banda" x="20" y="504" width="350" height="28"/>
+              <rect class="banda-borde" x="20" y="504" width="350" height="28"/>
+              <line class="cero" x1="20" y1="518" x2="370" y2="518" stroke-dasharray="2 4"/>
+              <g id="pa-puntos-m"></g>
+              <text class="rot c-modelo" x="20" y="552" style="animation-delay:.28s">DIFERENCIA 0,00 · SI SALE, NO SE PUBLICA</text>
+              <text class="rot c-modelo" x="20" y="568" style="animation-delay:.28s">24 PERIODOS DE PRESUPUESTO · 24 DE REAL</text>
+            </g>
+
+            <!-- ======================= CIERRE ======================= -->
+            <g class="escena e7">
+              <line class="regla-cierre" x1="159" y1="160" x2="231" y2="160"/>
+              <text class="claim c7" x="195" y="212" text-anchor="middle">Del dato financiero</text>
+              <text class="claim c7" x="195" y="244" text-anchor="middle">a la decisión:</text>
+              <text class="claim c7" x="195" y="276" text-anchor="middle"
+                    style="animation-delay:.5s">análisis, automatización</text>
+              <text class="claim c7" x="195" y="308" text-anchor="middle"
+                    style="animation-delay:.5s">y criterio.</text>
+              <text class="sub-cierre c7" x="195" y="352" text-anchor="middle"
+                    style="animation-delay:1s">Una web para explorar métodos, controles</text>
+              <text class="sub-cierre c7" x="195" y="370" text-anchor="middle"
+                    style="animation-delay:1s">y automatizaciones que hacen más fiable</text>
+              <text class="sub-cierre c7" x="195" y="388" text-anchor="middle"
+                    style="animation-delay:1s">y útil el reporting de gestión.</text>
+              <line class="regla-cierre-2" x1="159" y1="430" x2="231" y2="430"/>
+            </g>
+
+            <line x1="20" y1="584" x2="330" y2="584" stroke="var(--a-linea)" stroke-width="2"/>
+            <line class="progreso" x1="20" y1="584" x2="330" y2="584"
+                  stroke="var(--a-cian)" stroke-width="2"/>
+          </g>
+        </svg>
+
+        <button type="button" class="boton-pausa" id="pa-btn-pausa"
+                aria-label="Pausar la animación" aria-pressed="false">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" id="pa-icono-pausa">
+            <rect x="2" y="1.5" width="3" height="9" fill="currentColor"/>
+            <rect x="7" y="1.5" width="3" height="9" fill="currentColor"/>
+          </svg>
+        </button>
+      </figure>
+
+      <script>
+        (function () {
+          /* Los 48 cierres mensuales (cuatro escenarios por doce meses). La
+             diferencia contra el P&L oficial es 0,00 en todos (docs/cifras.json,
+             reconciliacion_periodo), así que todos caen sobre la línea del cero.
+             Los 24 primeros son presupuesto; los 24 últimos, real. */
+          var desvios = [];
+          for (var k = 0; k < 48; k++) desvios.push(0);
+
+          function pintarPuntos(id, x0, x1, y0, escala, radio) {
+            var capa = document.getElementById(id);
+            if (!capa) return;
+            var paso = (x1 - x0) / (desvios.length - 1);
+            desvios.forEach(function (d, i) {
+              var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              c.setAttribute('cx', (x0 + i * paso).toFixed(1));
+              c.setAttribute('cy', (y0 + d * escala).toFixed(1));
+              c.setAttribute('r', radio);
+              c.setAttribute('fill', i < 24 ? 'var(--a-azul)' : 'var(--a-cian)');
+              c.setAttribute('class', 'punto');
+              c.style.animationDelay = (i * 0.03).toFixed(2) + 's';
+              capa.appendChild(c);
+            });
+          }
+
+          pintarPuntos('pa-puntos',   634, 1106, 374, 0.72, 3.6);
+          pintarPuntos('pa-puntos-m',  30,  360, 518, 0.44, 2.6);
+
+          var portada = document.getElementById('portada-animada');
+          var btn = document.getElementById('pa-btn-pausa');
+          var icono = document.getElementById('pa-icono-pausa');
+          btn.addEventListener('click', function () {
+            var pausada = portada.classList.toggle('pausa');
+            btn.setAttribute('aria-pressed', String(pausada));
+            btn.setAttribute('aria-label', pausada ? 'Reanudar la animación' : 'Pausar la animación');
+            icono.innerHTML = pausada
+              ? '<path d="M3 1.5 L10 6 L3 10.5 Z" fill="currentColor"/>'
+              : '<rect x="2" y="1.5" width="3" height="9" fill="currentColor"/>' +
+                '<rect x="7" y="1.5" width="3" height="9" fill="currentColor"/>';
+          });
+        })();
+      </script>
+
+      <hr class="inicio-separador">
+    </div>
+  </section>
+
+  <section class="inicio-hero" aria-labelledby="titulo-inicio">
+    <div class="contenedor inicio-hero-grid">
+      <div class="inicio-presentacion">
+        <p class="inicio-kicker">FINANZAS · DATOS · CONTROL DE GESTIÓN</p>
+        <h1 id="titulo-inicio">Del Excel al informe financiero, con cifras que se pueden explicar.</h1>
+        <p class="inicio-bajada">Un caso de ejemplo conecta un libro de Control de Gestión con un P&amp;L en Power BI: el flujo, la conciliación y los controles están documentados paso a paso. Y alrededor del caso, cómo aplicar BI, IA y automatización en Finanzas.</p>
+        <div class="inicio-acciones">
+          <a class="boton-enlace" href="caso.html">Ver el caso completo</a>
+          <a class="boton-enlace secundario" href="#temas">Explorar temas</a>
+        </div>
+        <p class="inicio-transparencia">Caso de ejemplo · Todos los datos son simulados (2025 y 2026) · Ninguna cifra es de una empresa real</p>
+      </div>
+
+      <aside class="inicio-flujo" aria-labelledby="titulo-flujo">
+        <p class="rotulo">RECORRIDO DEL DATO</p>
+        <h2 id="titulo-flujo">De la fuente a la decisión</h2>
+        <ol class="inicio-pipeline">
+          <li><span class="inicio-pipeline-num">01</span><span><strong>Excel simulado</strong><small>Archivo de origen</small></span></li>
+          <li><span class="inicio-pipeline-num">02</span><span><strong>Python</strong><small>Generación y carga</small></span></li>
+          <li><span class="inicio-pipeline-num">03</span><span><strong>SQL Server</strong><small>Reglas, datos y controles</small></span></li>
+          <li><span class="inicio-pipeline-num">04</span><span><strong>Power BI</strong><small>Modelo y reporte financiero</small></span></li>
+        </ol>
+        <p class="inicio-pipeline-pie">La conciliación contra el reporte oficial es la condición para publicar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="inicio-seccion inicio-temas" id="temas" aria-labelledby="titulo-temas">
+    <div class="contenedor">
+      <header class="inicio-encabezado">
+        <p class="inicio-kicker">01 · TEMAS DEL SITIO</p>
+        <h2 id="titulo-temas">¿Qué quieres resolver?</h2>
+        <p>Elige una ruta. Cada sección reúne sus artículos y casos para profundizar en un tema concreto.</p>
+      </header>
+
+      <div class="inicio-temas-grid">
+        <a class="inicio-topico" href="powerbi.html"><span class="inicio-topico-num">01</span><span class="inicio-topico-cuerpo"><strong>Power BI</strong><small>Informes, Fabric, MCP y el papel del BI en las empresas.</small></span><span class="inicio-flecha" aria-hidden="true">↗</span></a>
+        <a class="inicio-topico" href="ia-en-el-cierre.html"><span class="inicio-topico-num">02</span><span class="inicio-topico-cuerpo"><strong>IA para Finanzas</strong><small>Análisis, flujo de caja, depreciación y trabajo de cierre.</small></span><span class="inicio-flecha" aria-hidden="true">↗</span></a>
+        <a class="inicio-topico" href="defender-las-cifras.html"><span class="inicio-topico-num">03</span><span class="inicio-topico-cuerpo"><strong>Defender las cifras</strong><small>Calidad del dato, trazabilidad y análisis de excepciones.</small></span><span class="inicio-flecha" aria-hidden="true">↗</span></a>
+        <a class="inicio-topico" href="que-automatizar.html"><span class="inicio-topico-num">04</span><span class="inicio-topico-cuerpo"><strong>Qué automatizar</strong><small>Priorizar procesos, definir reglas y medir resultados.</small></span><span class="inicio-flecha" aria-hidden="true">↗</span></a>
+        <a class="inicio-topico" href="que-puede-salir-mal.html"><span class="inicio-topico-num">05</span><span class="inicio-topico-cuerpo"><strong>Qué puede salir mal</strong><small>Detectar fallos, revisar informes y corregir errores publicados.</small></span><span class="inicio-flecha" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="inicio-seccion inicio-detalle" id="detalle" aria-labelledby="titulo-detalle">
+    <div class="contenedor">
+      <header class="inicio-encabezado inicio-encabezado-compacto">
+        <p class="inicio-kicker">02 · CASO EJEMPLO</p>
+        <h2 id="titulo-detalle">Revisa cómo se construyó.</h2>
+        <p>El caso aplicado de principio a fin: por qué el resultado se desvió del presupuesto, cómo se comprueba que cuadra, el modelo que lo sostiene y las tablas que puedes inspeccionar.</p>
+      </header>
+      <div class="inicio-detalle-grid">
+        <a href="caso.html"><span>01</span><strong>Resultado y desviaciones</strong><small>Real frente a presupuesto por causa y por centro, con recomendación de comité.</small></a>
+        <a href="proceso.html"><span>02</span><strong>Proceso y controles</strong><small>Del Excel a SQL Server y Power BI, con el cuadre contra el P&amp;L oficial.</small></a>
+        <a href="datos.html"><span>03</span><strong>Modelo de datos</strong><small>Esquema, reglas de negocio, validaciones y consultas.</small></a>
+        <a href="explorador.html"><span>04</span><strong>Explorador de datos</strong><small>Inspecciona las tablas del caso con filtros interactivos.</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie pie-global">
+  <div class="contenedor">
+    <div class="pie-global-cabecera">
+      <div class="pie-global-perfil">
+        <p class="pie-global-etiqueta">FINANZAS · DATOS · CONTROL</p>
+        <p class="firma">Moisés Retuerto Espinoza</p>
+        <p class="cargo-pie">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</p>
+        <a class="pie-global-contacto" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn <span aria-hidden="true">↗</span></a>
+        <p id="sello"></p>
+      </div>
+
+      <nav class="pie-global-rutas" aria-label="Explorar el sitio">
+        <div class="pie-global-grupo">
+          <h2>Temas</h2>
+          <a href="powerbi.html">Power BI</a>
+          <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+          <a href="defender-las-cifras.html">Defender las cifras</a>
+          <a href="que-automatizar.html">Qué automatizar</a>
+          <a href="que-puede-salir-mal.html">Qué puede salir mal</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Caso aplicado</h2>
+          <a href="caso.html">Resultado y desviaciones</a>
+          <a href="proceso.html">Proceso y controles</a>
+          <a href="datos.html">Modelo de datos</a>
+          <a href="explorador.html">Explorador de datos</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Recursos</h2>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub</a>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi/tree/main/proyectos/pl-sap-costes#readme">Memoria técnica</a>
+          <a href="cifras.json">Datos del informe (JSON)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Esta página ya no dibuja ninguna serie: la evidencia numérica vive en el
+     caso. Se importa comun.js igualmente porque al cargarse monta el menú y
+     el sello de fecha del pie, que sí son de todas las páginas. -->
+<script type="module">
+import "./assets/comun.js";
+</script>
+  <script defer src="assets/portadas-visual.js"></script>
+</body>
+</html>

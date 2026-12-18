@@ -1,0 +1,12 @@
+/// Instancia de SQL Server (localhost es la instancia por defecto, con autenticacion de Windows). Centralizado como parametro para que mover el informe a otro servidor no obligue a editar el M de las siete particiones.
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 63bd74a7-3d01-40f5-abed-ee0cce26595b
+
+	annotation PBI_ResultType = Text
+
+/// Base de datos de SQL Server que contiene los esquemas core, pl y qa, cargada desde el Excel simulado.
+expression BaseDatos = "finanzas_pl" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 909fd0af-36e8-4fc5-9d4d-ee5ab38e91e5
+
+	annotation PBI_ResultType = Text
+

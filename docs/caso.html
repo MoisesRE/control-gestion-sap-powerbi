@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Real frente a presupuesto: por qué cayó el margen — caso de ejemplo</title>
+<meta name="description" content="Caso de Control de Gestión con datos simulados: desviación del resultado real frente al presupuesto explicada por actividad, eficiencia y plantilla, por centro de coste, con recomendación de comité.">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <div class="identidad">
+      <a class="marca-sitio" href="index.html">
+        <svg class="glifo" width="190" height="66" viewBox="0 0 196 68" aria-hidden="true">
+          <line x1="10" y1="56" x2="74" y2="56" stroke="var(--cabecera-suave)" stroke-opacity=".35" stroke-width="1.5"></line>
+          <rect x="14" y="39" width="8" height="17" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="28" y="29" width="8" height="27" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".86"></rect>
+          <rect x="42" y="34" width="8" height="22" rx="1.5" fill="var(--acento-cabecera-fuerte)" opacity=".72"></rect>
+          <rect x="56" y="18" width="8" height="38" rx="1.5" fill="var(--acento-cabecera-fuerte)"></rect>
+          <line x1="86" y1="14" x2="86" y2="54" stroke="var(--cabecera-suave)" stroke-opacity=".28"></line>
+          <path d="M110 18H107Q104 18 104 21V47Q104 50 107 50H110" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M114 28L119 34L114 40M123 28L128 34L123 40" fill="none" stroke="#c3b9a7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="131" y="42" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing=".2" fill="#f3efe7">P<tspan fill="#d9ad63">&amp;</tspan>L</text>
+          <path d="M180 18H183Q186 18 186 21V47Q186 50 183 50H180" fill="none" stroke="#d2c7b2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>
+          <span class="nombre">Moisés Retuerto Espinoza</span>
+          <span class="cargo">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</span>
+        </span>
+      </a>
+      <nav class="enlaces-cabecera" aria-label="Perfiles y proyecto">
+        <a href="https://www.linkedin.com/in/moises-retuerto-b5882747/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<nav class="tira-nav" aria-label="Principal">
+  <div class="contenedor">
+    <button class="alternar" type="button" aria-expanded="false" aria-controls="menu">Secciones</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="powerbi.html">Power BI</a>
+      <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+      <a href="defender-las-cifras.html">Defender las cifras</a>
+      <a href="que-automatizar.html">Qu&eacute; automatizar</a>
+      <a href="que-puede-salir-mal.html">Qu&eacute; puede salir mal</a>
+      <details class="grupo-menu">
+  <summary>Caso Ejemplo</summary>
+  <div class="submenu">
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</details>
+<span class="separador" role="presentation"></span>
+    </div>
+  </div>
+</nav>
+
+<main>
+<nav class="recorrido-caso" aria-label="Recorrido del Caso Ejemplo">
+  <div class="contenedor">
+    <span class="rotulo-recorrido">Recorrido del caso</span>
+    <a href="caso.html">Resultado y desviaciones</a>
+    <a href="proceso.html">Proceso y controles</a>
+    <a href="datos.html">Modelo de datos</a>
+    <a href="explorador.html">Explorador de datos</a>
+  </div>
+</nav>
+
+<article class="caso-compacto">
+
+<div class="contenedor">
+  <div class="portada portada-grafico">
+    <div>
+    <p class="rotulo"><span class="tema">Caso de ejemplo</span> · Control de Gestión y FP&amp;A</p>
+    <h1>Por qué el margen de 2025 cerró en <span data-cifra="margen_r25">—</span> y no en <span data-cifra="margen_p25">—</span></h1>
+    <p class="entradilla">
+      Una empresa con 88 centros de coste presupuestó ganar
+      S/ <span data-cifra="res_p25">—</span> y ganó S/ <span data-cifra="res_r25">—</span>.
+      Así explicaría la diferencia en un comité de dirección.
+    </p>
+    <div class="aviso">
+      <p>
+        <strong>Los datos son simulados; el método es el de mi trabajo:</strong>
+        más de 7 años cerrando P&amp;L de hasta USD 8 M al mes y 5 unidades de negocio.
+      </p>
+    </div>
+    <ul class="etiquetas-caso" aria-label="Competencias del caso">
+      <li>P&amp;L</li><li>Presupuesto vs real</li><li>Forecast</li>
+      <li>Centros de coste</li><li>SAP CO</li><li>Power BI</li><li>SQL</li>
+    </ul>
+    <div class="contacto">
+      <a class="boton-enlace" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Contactar en LinkedIn</a>
+      <a class="boton-enlace secundario" href="#analisis">Ver el análisis</a>
+    </div>
+    </div>
+    <div class="marco-grafico">
+      <p class="rotulo">Puente del resultado</p>
+      <h2 id="titulo-puente">Del presupuesto al real</h2>
+      <p class="glosa-grafico">Millones de soles. Cada barra es una causa: verde suma al resultado, rojo resta.</p>
+      <div class="grupo-botones" id="ejercicio-puente" role="group" aria-label="Ejercicio del puente"></div>
+      <figure id="grafico-puente"></figure>
+    </div>
+  </div>
+</div>
+
+<section>
+<div class="contenedor">
+  <div class="rejilla cuatro kpi-fin" id="kpis-caso" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="conclusion">La conclusión para el comité</h2>
+    </div>
+    <div class="rejilla tres kpi-fin">
+      <div class="kpi">
+        <p class="etiqueta">Qué pasó</p>
+        <p class="valor mal"><span data-cifra="desv_ing_pct_signo25">—</span></p>
+        <p class="pie">vendió menos de lo presupuestado, pero el coste casi no se movió (<span data-cifra="desv_cos_pct25">—</span>)</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Por qué</p>
+        <p class="valor mal"><span data-cifra="absorcion_cien25">—</span> de cada S/ 100</p>
+        <p class="pie">de ingreso perdido se recuperaron bajando el coste: la estructura no se ajustó a la menor venta</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Dónde</p>
+        <p class="valor mal"><span data-cifra="top10_pct25">—</span></p>
+        <p class="pie">de la desviación está en 10 centros, pero <span data-cifra="centros_bajo25">—</span> de <span data-cifra="centros_total25">—</span> quedaron por debajo: es un problema de toda la red</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="logros">Resultados que he conseguido en empresas reales</h2>
+      <p>Cifras de mi experiencia en Control de Gestión. A diferencia del caso, son reales.</p>
+    </div>
+    <div class="rejilla tres-fija kpi-fin">
+      <div class="kpi">
+        <p class="etiqueta">Costeo ABC en 5 canales</p>
+        <p class="valor">20 %</p>
+        <p class="pie">de los clientes resultó no rentable</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Análisis de uso de flota</p>
+        <p class="valor">15 %</p>
+        <p class="pie">de ahorro recurrente en depreciación</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Estructura de costes</p>
+        <p class="valor">7 %</p>
+        <p class="pie">de ahorro tras el rediseño</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">P&amp;L consolidado</p>
+        <p class="valor">USD 8 M</p>
+        <p class="pie">al mes, 5 unidades de negocio</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Presupuesto a cargo</p>
+        <p class="valor">USD 2,5 M</p>
+        <p class="pie">al mes, con forecast para comité</p>
+      </div>
+      <div class="kpi">
+        <p class="etiqueta">Balanced Scorecard</p>
+        <p class="valor">3 empresas</p>
+        <p class="pie">con KPIs y control semanal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="metodo">Cómo analizo una desviación</h2>
+    </div>
+    <div class="rejilla cuatro metodo-caso">
+      <div class="tarjeta">
+        <p class="numero-metodo">01</p>
+        <h3>Separo volumen de gestión</h3>
+        <p>Si se vende menos, cierto gasto debe bajar. Lo comparo con lo que tocaba gastar a ese nivel de venta: el presupuesto flexible.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">02</p>
+        <h3>El personal, aparte</h3>
+        <p>No sube ni baja solo con la venta, y ajustarlo es la decisión que más tarda. Se mira por separado.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">03</p>
+        <h3>Digo lo que no se puede saber</h3>
+        <p>Sin volúmenes ni tarifas no se separa precio de cantidad. Lo dejo escrito en lugar de suponerlo.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">04</p>
+        <h3>Cuadro antes de presentar</h3>
+        <p>Cada cifra coincide con el P&amp;L contable: <span data-cifra="periodos_cuadran">—</span> meses, diferencia 0,00. <a href="proceso.html#prueba">Ver la prueba</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contenedor" id="analisis">
+  <div class="portada">
+    <p class="rotulo">El análisis completo</p>
+    <h2>Dónde está la desviación</h2>
+    <p class="entradilla">
+      Qué partidas de gasto y qué centros explican la diferencia. Cambia el
+      año para ver 2026.
+    </p>
+    <div class="grupo-botones" id="ejercicio-tablas" role="group" aria-label="Ejercicio del análisis"></div>
+  </div>
+</div>
+
+<section>
+  <div class="contenedor">
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>Qué partidas se desviaron</h3>
+        <p class="lectura-clave" id="clave-partidas"></p>
+        <p class="glosa-tarjeta">Millones de soles. Rojo: se gastó más de lo que tocaba. «var.»: gasto variable, comparado con el presupuesto flexible.</p>
+        <figure id="grafico-partidas"></figure>
+      </div>
+      <div class="tarjeta">
+        <h3>Qué centros se desviaron</h3>
+        <p class="lectura-clave" id="clave-centros"></p>
+        <p class="glosa-tarjeta">Cada barra es un centro de coste, del peor al mejor frente a su presupuesto.</p>
+        <figure id="grafico-centros"></figure>
+        <p class="glosa-tarjeta" id="resumen-centros"></p>
+      </div>
+    </div>
+    <details class="detalle-caso">
+      <summary>Ver los 10 centros con más desviación</summary>
+      <div class="marco-tabla">
+        <table class="datos" id="tabla-centros">
+          <caption class="solo-lectores">Los diez centros de coste con mayor desviación del resultado frente a su presupuesto.</caption>
+        </table>
+      </div>
+      <p class="glosa-tarjeta">
+        Miles de soles. «Δ Coste» positivo es gastar menos que el presupuesto.
+        Todos los centros están en el <a href="explorador.html">explorador de datos</a>.
+      </p>
+    </details>
+    <p class="nota-caso">
+      Supuesto del análisis: las partidas marcadas «var.» se mueven en
+      proporción a la venta; el resto se compara con su presupuesto original.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="2026">2025 frente a 2026</h2>
+      <p>Al año siguiente el coste se ajustó y el margen se triplicó, aunque el presupuesto volvió a ser demasiado optimista.</p>
+    </div>
+    <div class="rejilla cuatro kpi-fin" id="kpis-2026"></div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="recomendacion">Qué recomiendo al comité</h2>
+    </div>
+    <div class="rejilla tres">
+      <div class="tarjeta">
+        <p class="numero-metodo">01</p>
+        <h3>Presupuestar sobre la base real</h3>
+        <p>Dos años con el ingreso presupuestado por encima de lo alcanzable: partir del real del año anterior, no de la meta.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">02</p>
+        <h3>Control flexible cada mes</h3>
+        <p>Gasto variable y personal contra la venta real de cada mes, para corregir antes del cierre del año.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">03</p>
+        <h3>Foco en 10 centros</h3>
+        <p>Revisión mensual con sus responsables de los centros que más pesan, separando ingreso y coste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contenedor">
+  <div class="cabecera-seccion">
+    <h2 id="dashboard">El estado de resultados completo</h2>
+    <p>El mismo reporte que se entrega cada mes, con todas sus líneas. Elige año y mes.</p>
+  </div>
+</div>
+
+<div id="cargando" class="contenedor cargando">Cargando las cifras&hellip;</div>
+
+<div id="contenido" hidden>
+  <section>
+    <div class="contenedor">
+      <div class="controles">
+        <div class="control">
+          <span id="r-ejercicio">Ejercicio</span>
+          <div class="grupo-botones" id="ejercicios" role="group" aria-labelledby="r-ejercicio"></div>
+        </div>
+        <label class="control">
+          <span>Periodo</span>
+          <select id="periodo"></select>
+        </label>
+        <div class="control">
+          <span id="r-vista">Vista</span>
+          <div class="grupo-botones" id="vista" role="group" aria-labelledby="r-vista">
+            <button type="button" data-vista="mes" aria-pressed="false">Mes</button>
+            <button type="button" data-vista="acumulado" aria-pressed="true">Acumulado</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="aviso-perimetro"></div>
+      <div class="rejilla cuatro" id="kpis"></div>
+
+      <div class="marco-tabla">
+        <table class="pl" id="tabla-pl">
+          <caption class="solo-lectores">Estado de resultados por línea, con la variación contra el presupuesto y contra el ejercicio anterior.</caption>
+        </table>
+      </div>
+      <p class="glosa-tarjeta">
+        Miles de soles; el negativo, entre paréntesis. Verde y rojo marcan la
+        variación favorable y la desfavorable.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="tarjeta">
+        <h3>El ejercicio mes a mes</h3>
+        <div class="leyenda">
+          <span><i class="muestra" style="background: var(--serie-1)"></i>Ingresos</span>
+          <span><i class="muestra" style="background: var(--serie-2)"></i>Costes</span>
+          <span><i class="muestra trazo" style="background: var(--serie-3)"></i>Resultado acumulado real</span>
+          <span><i class="muestra trazo" style="background: var(--serie-3); opacity:.6"></i>Presupuestado (discontinuo)</span>
+        </div>
+        <figure id="grafico-mensual"></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section>
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <h2 id="replicar">Se replica en cualquier área de Control de Gestión</h2>
+    </div>
+    <div class="rejilla tres">
+      <div class="tarjeta">
+        <p class="numero-metodo">01</p>
+        <h3>Extraer</h3>
+        <p>El gasto real por centro y cuenta, desde el ERP (SAP CO u otro) o el Excel de cierre.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">02</p>
+        <h3>Mapear con criterio</h3>
+        <p>Cuenta a línea del P&amp;L, centro a unidad, partida a variable o fija.</p>
+      </div>
+      <div class="tarjeta">
+        <p class="numero-metodo">03</p>
+        <h3>Cargar y publicar</h3>
+        <p>Cuadre contra el P&amp;L contable y Power BI encima. Se actualiza en unos 30 segundos.</p>
+      </div>
+    </div>
+    <p class="glosa-tarjeta" style="margin-top:16px">
+      Cómo está construido: <a href="proceso.html">Proceso y controles</a>. Qué hizo
+      la IA y qué no: <a href="ia-en-el-cierre.html">IA para Finanzas</a>.
+    </p>
+  </div>
+</section>
+
+<div class="contenedor">
+  <div class="lectura">
+    <aside class="caja-autor">
+      <div class="iniciales" aria-hidden="true">MR</div>
+      <div>
+        <p class="rotulo">Sobre el autor</p>
+        <h2>Moisés Retuerto Espinoza</h2>
+        <p>
+          Control de Gestión y FP&amp;A en Lima, con más de 7 años en P&amp;L,
+          presupuesto, forecast y costos. Construyo mis propios modelos (SQL,
+          Power BI, Python) para que el análisis llegue al comité a tiempo y con
+          cifras que cuadran con contabilidad.
+        </p>
+        <div class="contacto">
+          <a class="boton-enlace" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn</a>
+          <a class="boton-enlace secundario" href="proceso.html">Ver proceso y controles</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="siguiente">
+      <a href="proceso.html">
+        <p class="rotulo">Siguiente</p>
+        <strong>Proceso y controles: cómo sé que estas cifras cuadran</strong>
+      </a>
+      <a href="defender-las-cifras.html">
+        <p class="rotulo">También</p>
+        <strong>El problema no es generar el informe, es poder defenderlo</strong>
+      </a>
+    </div>
+  </div>
+</div>
+
+</article>
+
+</main>
+
+<footer class="pie pie-global">
+  <div class="contenedor">
+    <div class="pie-global-cabecera">
+      <div class="pie-global-perfil">
+        <p class="pie-global-etiqueta">FINANZAS · DATOS · CONTROL</p>
+        <p class="firma">Moisés Retuerto Espinoza</p>
+        <p class="cargo-pie">Planeamiento Financiero | Business &amp; Data Analyst | Control de Gestión</p>
+        <a class="pie-global-contacto" href="https://www.linkedin.com/in/moises-retuerto-b5882747/">Conectar en LinkedIn <span aria-hidden="true">↗</span></a>
+        <p id="sello"></p>
+      </div>
+
+      <nav class="pie-global-rutas" aria-label="Explorar el sitio">
+        <div class="pie-global-grupo">
+          <h2>Temas</h2>
+          <a href="powerbi.html">Power BI</a>
+          <a href="ia-en-el-cierre.html">IA para Finanzas</a>
+          <a href="defender-las-cifras.html">Defender las cifras</a>
+          <a href="que-automatizar.html">Qué automatizar</a>
+          <a href="que-puede-salir-mal.html">Qué puede salir mal</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Caso aplicado</h2>
+          <a href="caso.html">Resultado y desviaciones</a>
+          <a href="proceso.html">Proceso y controles</a>
+          <a href="datos.html">Modelo de datos</a>
+          <a href="explorador.html">Explorador de datos</a>
+        </div>
+        <div class="pie-global-grupo">
+          <h2>Recursos</h2>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi">Repositorio en GitHub</a>
+          <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi/tree/main/proyectos/pl-sap-costes#readme">Memoria técnica</a>
+          <a href="cifras.json">Datos del informe (JSON)</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/panel-pl.js"></script>
+<script type="module" src="assets/caso.js"></script>
+  <script defer src="assets/portadas-visual.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+// ===========================================================================
+// validacion.dax -- Las medidas contra la cifra oficial.
+//
+// Un informe financiero no se valida porque se abra sin error, sino porque sus
+// cifras coinciden con el reporte que la organizacion ya publica. Estas seis
+// consultas comparan cada familia de medidas contra el valor que la capa SQL
+// devuelve por un camino independiente: el DAX agrega el esquema en estrella en
+// VertiPaq, el SQL lo agrega en SQL Server, y las dos cifras tienen que ser la
+// misma. Si coinciden, ninguna de las dos esta mal.
+//
+// Las cifras de los comentarios son las que devuelven las vistas de SQL Server
+// (base finanzas_pl, cargada desde datos/fuente_simulada.xlsx), no las que se
+// esperaban al escribirlas. Todos los datos son simulados. Cuatro fallos de
+// modelado salieron de estas consultas cuando el origen era otro y estan
+// contados en la seccion "Lo que salio mal" del README.
+//
+// Como ejecutarlas
+// ----------------
+// Abrir powerbi/ResultadoFinanciero.pbip en Power BI Desktop, refrescar, y
+// conectar DAX Studio a esa instancia (Advanced > Connect > Power BI Desktop).
+// DAX Studio ejecuta la consulta seleccionada: seleccionar un bloque y F5.
+//
+// El valor esperado de cada columna va en el comentario de su consulta, y la
+// vista de SQL Server con la que contrastarlo en la linea "Contrastar con"
+// (sqlcmd -S localhost -E -C -d finanzas_pl -Q "SELECT ...").
+//
+// Las dos tolerancias, y por que son distintas
+// ---------------------------------------------
+// Las consultas 1 a 5 exigen IGUALDAD EXACTA al centimo. DAX y SQL agregan las
+// mismas filas de la misma tabla y ninguno de los dos pasos pierde precision,
+// de modo que cualquier diferencia seria un error de modelado y una tolerancia
+// solo serviria para esconderlo.
+//
+// La consulta 6 compara contra la maqueta, no contra el modelo, y ahi si hay
+// una tolerancia: redondear n importes puede desviar su suma hasta n medias
+// centesimas. Con los datos simulados la maqueta cuadra al centimo, pero la
+// regla se mantiene porque una maqueta real no tiene por que hacerlo. La tolerancia es funcion del numero de importes agregados
+// y no un umbral elegido a ojo, que es la misma regla que aplica
+// qa.v_control_reconciliacion_ingresos.
+// ===========================================================================
+
+
+// --- 1. La cuenta de resultados por escenario ------------------------------
+//
+// Es la tabla contra la que se valida todo lo demas.
+//
+//   Escenario           Ingresos         Costes      Resultado    Margen
+//   Presupuesto 2025  75.985.459,25  -69.634.434,58  6.807.290,96   8,9587%
+//   Presupuesto 2026  76.435.821,21  -68.570.576,41  8.331.509,08  10,9000%
+//   Real 2025         70.110.634,59  -68.850.900,04  1.687.643,68   2,4071%
+//   Real 2026         73.138.146,42  -68.022.875,87  5.546.012,94   7,5829%
+//
+// Resultado Neto no es Ingresos mas Costes: la diferencia es Ingresos
+// Diversos, que la fila INGRESOS de la maqueta no cuenta como ingreso.
+// Contrastar con:  SELECT escenario, SUM(ingresos), SUM(ingresos_diversos),
+//                         SUM(costes), SUM(resultado)
+//                    FROM pl.v_pl_resumen GROUP BY escenario
+//                  (la vista da los costes en positivo; la medida, con el signo de SAP)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Escenario'[Escenario],
+    "Ingresos",          [Ingresos],
+    "Ingresos Diversos", [Ingresos Diversos],
+    "Costes",            [Costes],
+    "Resultado Neto",    [Resultado Neto],
+    "Margen %",          [Margen %]
+)
+ORDER BY 'Escenario'[Escenario]
+
+
+// --- 2. La identidad del perimetro -----------------------------------------
+//
+// Resultado Neto - Ingresos - Ingresos Diversos - Costes debe dar CERO EXACTO en
+// los cuatro escenarios. Si no, alguna medida se dejo fuera un grupo del P&L.
+//
+// El cero exacto depende de que las columnas de importe sean decimal fijo. Con
+// coma flotante esta consulta devolvia 7,45e-09, que es el epsilon de la doble
+// precision y la primera senal de que el tipo no era el declarado.
+//
+//   Ingresos Diversos esperado: P2025 456.266,29 | R2025 427.909,13
+//                               P2026 466.264,28 | R2026 430.742,39
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Escenario'[Escenario],
+    "Descuadre del perimetro",
+        [Resultado Neto] - [Ingresos] - [Ingresos Diversos] - [Costes]
+)
+ORDER BY 'Escenario'[Escenario]
+
+
+// --- 3. El acumulado del ejercicio -----------------------------------------
+//
+// El acumulado del ultimo periodo cubierto tiene que igualar el total del
+// ejercicio. Es la comprobacion de que la aritmetica explicita sobre Periodo
+// hace lo que TOTALYTD haria con una tabla de fechas.
+//
+//   Real 2025, periodo 12 -> 1.687.643,68
+//   Real 2026, periodo 12 -> 5.546.012,94
+// Contrastar con:  SELECT escenario_clave, periodo, resultado_acumulado
+//                    FROM pl.v_pl_resumen
+// Cuidado al escribir esta comprobacion: MAX('Periodo Contable'[Periodo]) dentro
+// de un contexto de escenario NO devuelve el ultimo periodo con datos, sino el
+// mayor de la dimension. Filtrar el escenario filtra el hecho, pero no la
+// dimension de tiempo, que no tiene por que seguirlo. Lo que se compara aqui es
+// el acumulado del ultimo periodo contra el total, que es lo que importa.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Escenario'[Escenario],
+    'Periodo Contable'[Periodo],
+    "Resultado Neto",      [Resultado Neto],
+    "Resultado Acumulado", [Resultado Acumulado]
+)
+ORDER BY 'Escenario'[Escenario], 'Periodo Contable'[Periodo]
+
+
+// --- 4. La ejecucion presupuestaria ----------------------------------------
+//
+// El presupuesto se recorta a los periodos que el real cubre. Hoy los dos reales
+// cubren doce y el recorte no cambia nada, pero un real en curso -- diez meses
+// contra doce de presupuesto -- daria una ejecucion inventada sin el.
+//
+//   Ejercicio  Ingresos Real   Ingresos Ppto   Ejecucion  Desviacion     Periodos
+//   2025       70.110.634,59   75.985.459,25     92,3%    -5.874.824,66    12
+//   2026       73.138.146,42   76.435.821,21     95,7%    -3.297.674,79    12
+//
+// Contrastar con:  SELECT ejercicio, SUM(importe_real), SUM(importe_presupuesto)
+//                    FROM pl.v_ejecucion_presupuestaria
+//                   WHERE periodo_comparable = 1 AND linea_pl = 'Ingresos'
+//                   GROUP BY ejercicio
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Periodo Contable'[Ejercicio],
+    "Ingresos Real",         [Ingresos Real],
+    "Ingresos Presupuesto",  [Ingresos Presupuesto],
+    "Ejecucion Ingresos %",  [Ejecucion Ingresos %],
+    "Desviacion Ingresos",   [Desviacion Ingresos],
+    "Periodos Cubiertos",    [Periodos Cubiertos Real]
+)
+ORDER BY 'Periodo Contable'[Ejercicio]
+
+
+// --- 5. La variacion interanual --------------------------------------------
+//
+// Recortada a los periodos que ambos reales cubren, hoy los doce. Si un real
+// cubriera menos, comparar los totales sin recortar inventaria una caida de
+// los meses que faltan.
+//
+//   Ejercicio 2026, sobre periodos 1-12:
+//     Resultado Real Comparable      5.546.012,94
+//     Resultado Ejercicio Anterior   1.687.643,68
+//     Variacion Interanual           3.858.369,26
+//     Variacion Interanual %               228,6%
+//     Ingresos Real Comparable      73.138.146,42
+//     Ingresos Ejercicio Anterior   70.110.634,59
+//     Variacion Ingresos %                   4,3%
+//     Periodos Comparables                     12
+//
+//   Ejercicio 2025: ejercicio anterior, variacion y porcentaje EN BLANCO, porque
+//   2024 no esta en el modelo. Blanco y no cero: no hay dato, no hay caida.
+//   Que la variacion salga en blanco y no igual al resultado de 2025 es el
+//   arreglo de uno de los fallos que esta consulta encontro.
+// Contrastar con:  SELECT ejercicio, SUM(importe_actual), SUM(importe_anterior),
+//                         SUM(variacion)
+//                    FROM pl.v_variacion_interanual GROUP BY ejercicio
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Periodo Contable'[Ejercicio],
+    "Real Comparable",        [Resultado Real Comparable],
+    "Ejercicio Anterior",     [Resultado Ejercicio Anterior],
+    "Variacion Interanual",   [Variacion Interanual],
+    "Variacion Interanual %", [Variacion Interanual %],
+    "Ingresos Comparables",   [Ingresos Real Comparable],
+    "Ingresos Anteriores",    [Ingresos Ejercicio Anterior],
+    "Variacion Ingresos %",   [Variacion Ingresos %],
+    "Periodos Comparables",   [Periodos Comparables]
+)
+ORDER BY 'Periodo Contable'[Ejercicio]
+
+
+// --- 6. Los dos controles --------------------------------------------------
+//
+// Reconciliacion contra la maqueta de Control de Gestion, mes a mes:
+//
+//   Escenario          Ingresos Oficiales   Diferencia  Cuadre de Hechos  Apuntes
+//   Presupuesto 2025      75.985.459,25        0,00       (en blanco)          -
+//   Presupuesto 2026      76.435.821,21        0,00       (en blanco)          -
+//   Real 2025             70.110.634,59        0,00          0,00         49.505
+//   Real 2026             73.138.146,42        0,00          0,00         49.526
+//
+// La maqueta (hoja PL_Oficial del Excel simulado) tiene patron para los cuatro
+// escenarios y Reconciliacion Cuadra debe decir "Cuadra" en todos y en el
+// TOTAL. La medida sigue midiendo solo sobre los escenarios que tienen patron:
+// si alguno faltara en la maqueta, su ingreso no apareceria como descuadre.
+//
+// Cuadre de Hechos compara, escenario a escenario, el detalle de apuntes contra
+// el hecho comparativo de los reales y debe dar 0,00 EXACTO, tambien en el
+// TOTAL (los dos reales contra los dos reales): es la medida que impide que las
+// dos tablas de hechos divergan en silencio. En los presupuestos sale en blanco
+// porque no tienen detalle.
+// Contrastar con:  SELECT * FROM qa.v_control_reconciliacion_ingresos
+//                  SELECT * FROM qa.v_control_cuadre_hechos
+//                  (las dos devuelven cero filas cuando el modelo esta sano)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Escenario'[Escenario],
+    "Ingresos del modelo",     [Ingresos],
+    "Ingresos Oficiales",      [Ingresos Oficiales],
+    "Diferencia",              [Diferencia Reconciliacion],
+    "Veredicto",               [Reconciliacion Cuadra],
+    "Cuadre de Hechos",        [Cuadre de Hechos],
+    "Apuntes Contabilizados",  [Apuntes Contabilizados]
+)
+ORDER BY 'Escenario'[Escenario]
+
+
+// --- 7. Las medidas no tienen errores --------------------------------------
+//
+// Devuelve una fila por medida con su mensaje de error. Debe salir vacia.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER( INFO.MEASURES(), NOT ISBLANK([ErrorMessage]) ),
+    "Medida", [Name],
+    "Error",  [ErrorMessage]
+)

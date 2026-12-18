@@ -1,0 +1,89 @@
+ceco_codigo,ceco_nombre,ambito,estructura,unidad_negocio
+CC-1043,Centro Fuentes - Administracion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1046,Planta Farallon - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1340,Planta Riscos - Almacen,Red de Sucursales,,
+CC-1361,Base Farallon - Distribucion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1411,Base Altamira - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1427,Centro Yungas - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1432,Sede Olivares - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1449,Planta Encinas - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1465,Sede Encinas - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1521,Planta Bellavista - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1565,Oficina Umbral - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1626,Planta Canteras - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1757,Oficina Monteverde - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1779,Base Horizonte - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1832,Centro Zafiro - Servicio,Servicios,Unidad de Negocio,Operaciones
+CC-1870,Base Terrazas - Administracion,Unidad de Negocio,Unidad de Negocio,Comercial - Dedicado
+CC-1884,Centro Cumbres - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1933,Planta Yungas - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-1978,Base Brisas - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2029,Base Cumbres - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2072,Base Altamira - Distribucion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2149,Base Valle Alto - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2270,Sede Farallon - Almacen,Servicios,Unidad de Negocio,Operaciones
+CC-2508,Oficina Encinas - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2533,Oficina Quebrada - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2640,Oficina Fuentes - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-2682,Base Delta - Almacen,Servicios,Unidad de Negocio,Operaciones
+CC-2972,Base Encinas - Comercial,Servicios,Unidad de Negocio,Operaciones
+CC-2999,Oficina Riscos - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3034,Centro Altamira - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3044,Sede Cumbres - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3073,Centro Delta - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3152,Centro Terrazas - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3468,Centro Dos Rios - Mantenimiento,Unidad de Negocio,Unidad de Negocio,Segmento 03
+CC-3471,Sede Encinas - Administracion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3575,Planta Fuentes - Administracion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3635,Centro Quebrada - Distribucion,Unidad de Negocio,Unidad de Negocio,Segmento 02
+CC-3773,Sede Monteverde - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3783,Planta Valle Alto - Distribucion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-3888,Base Valle Alto - Comercial,Unidad de Negocio,Unidad de Negocio,Mantenimiento
+CC-4256,Base Horizonte - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-4705,Base Isla Verde - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-4950,Base Farallon - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-4966,Base Quebrada - Soporte,Servicios,Unidad de Negocio,Direccion
+CC-5097,Planta Horizonte - Comercial,Red de Sucursales,,
+CC-5225,Base Terrazas - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-5386,Base Quebrada - Administracion,Segmento 02,,
+CC-5656,Sede Horizonte - Comercial,Unidad de Negocio,Unidad de Negocio,Segmento 01
+CC-5684,Oficina Terrazas - Soporte,Servicios,Unidad de Negocio,Operaciones
+CC-5700,Oficina Canteras - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-5727,Base Arrecife - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-5769,Sede Quebrada - Administracion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-5870,Centro Dos Rios - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-5968,Sede Naranjal - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6038,Centro Terrazas - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6070,Sede Valle Alto - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6119,Planta Isla Verde - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6187,Sede Arrecife - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6200,Sede Fuentes - Servicio,Unidad de Negocio,Unidad de Negocio,Mantenimiento
+CC-6394,Planta El Mirador - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6470,Sede Granada - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6791,Base Canteras - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-6871,Sede Fuentes - Soporte,Unidad de Negocio,Unidad de Negocio,Segmento 02
+CC-7168,Planta Monteverde - Administracion,Servicios,Unidad de Negocio,Operaciones
+CC-7259,Oficina Delta - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7281,Sede Naranjal - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7309,Sede Dos Rios - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7437,Centro Naranjal - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7773,Sede Riscos - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7782,Sede Altamira - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7866,Centro Dos Rios - Distribucion,Unidad de Negocio,Unidad de Negocio,Segmento 01
+CC-7890,Base Canteras - Operaciones,Unidad de Negocio,Unidad de Negocio,Comercial - Comun
+CC-7907,Centro Lomas - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-7943,Planta Brisas - Administracion,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-8322,Centro Riscos - Almacen,Unidad de Negocio,Unidad de Negocio,Operaciones
+CC-8461,Oficina Naranjal - Distribucion,Red de Sucursales,,
+CC-8495,Oficina Encinas - Soporte,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-8601,Oficina Farallon - Operaciones,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-8765,Planta Canteras - Almacen,Servicios,Unidad de Negocio,Operaciones
+CC-8771,Sede Brisas - Servicio,Servicios,Unidad de Negocio,Operaciones
+CC-8839,Planta Horizonte - Mantenimiento,Unidad de Negocio,Unidad de Negocio,Red de Sucursales
+CC-8870,Base Farallon - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-9261,Base Yungas - Soporte,Unidad de Negocio,Unidad de Negocio,Operaciones
+CC-9321,Planta Arrecife - Servicio,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-9616,Planta Delta - Mantenimiento,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-9858,Planta Lomas - Servicio,Servicios,Unidad de Negocio,Operaciones
+CC-9874,Base La Rambla - Comercial,Unidad de Negocio,Red de Sucursales,Red de Sucursales
+CC-9983,Base Monteverde - Almacen,Unidad de Negocio,Red de Sucursales,Red de Sucursales

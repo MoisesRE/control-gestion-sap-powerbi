@@ -1,0 +1,7286 @@
+{
+  "generado_utc": "2026-12-18T05:49:10+00:00",
+  "origen": {
+    "base": "finanzas_pl",
+    "vistas": [
+      "pl.v_pl_resumen",
+      "pl.v_pl_mensual",
+      "pl.v_ejecucion_presupuestaria",
+      "pl.v_resultado_por_centro",
+      "qa.control_reconciliacion"
+    ],
+    "perimetro_ingresos": "Ingresos",
+    "costes_variables": [
+      "Energía operativa",
+      "Tasas de operación",
+      "Comisiones",
+      "Servicio de terceros",
+      "Atención al cliente",
+      "Servicio de limpieza"
+    ]
+  },
+  "escenarios": [
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "tipo_escenario": "Presupuesto",
+      "periodos": 12,
+      "ingresos": 75985459.25,
+      "ingresos_diversos": 456266.29,
+      "costes": 69634434.58,
+      "resultado": 6807290.96,
+      "margen_pct": 8.96
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "tipo_escenario": "Real",
+      "periodos": 12,
+      "ingresos": 70110634.59,
+      "ingresos_diversos": 427909.13,
+      "costes": 68850900.04,
+      "resultado": 1687643.68,
+      "margen_pct": 2.41
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "tipo_escenario": "Presupuesto",
+      "periodos": 12,
+      "ingresos": 76435821.21,
+      "ingresos_diversos": 466264.28,
+      "costes": 68570576.41,
+      "resultado": 8331509.08,
+      "margen_pct": 10.9
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "tipo_escenario": "Real",
+      "periodos": 12,
+      "ingresos": 73138146.42,
+      "ingresos_diversos": 430742.39,
+      "costes": 68022875.87,
+      "resultado": 5546012.94,
+      "margen_pct": 7.58
+    }
+  ],
+  "mensual": [
+    {
+      "escenario_clave": "P2025",
+      "periodo": 1,
+      "etiqueta_mes": "Ene 2025",
+      "ingresos": 6901003.26,
+      "costes": 6055092.81,
+      "resultado": 887323.03,
+      "resultado_acumulado": 887323.03
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 2,
+      "etiqueta_mes": "Feb 2025",
+      "ingresos": 6585559.78,
+      "costes": 5912763.73,
+      "resultado": 712259.61,
+      "resultado_acumulado": 1599582.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 3,
+      "etiqueta_mes": "Mar 2025",
+      "ingresos": 6023866.88,
+      "costes": 5659688.5,
+      "resultado": 400342.29,
+      "resultado_acumulado": 1999924.93
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 4,
+      "etiqueta_mes": "Abr 2025",
+      "ingresos": 6131609.26,
+      "costes": 5718113.4,
+      "resultado": 450462.67,
+      "resultado_acumulado": 2450387.6
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 5,
+      "etiqueta_mes": "May 2025",
+      "ingresos": 5871432.34,
+      "costes": 5605522.86,
+      "resultado": 301234.13,
+      "resultado_acumulado": 2751621.73
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 6,
+      "etiqueta_mes": "Jun 2025",
+      "ingresos": 5832063.47,
+      "costes": 5580734.81,
+      "resultado": 286298.07,
+      "resultado_acumulado": 3037919.8
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 7,
+      "etiqueta_mes": "Jul 2025",
+      "ingresos": 6789488.29,
+      "costes": 5988140.17,
+      "resultado": 842042.93,
+      "resultado_acumulado": 3879962.73
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 8,
+      "etiqueta_mes": "Ago 2025",
+      "ingresos": 6454413.56,
+      "costes": 5858198.38,
+      "resultado": 634957.89,
+      "resultado_acumulado": 4514920.62
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 9,
+      "etiqueta_mes": "Sep 2025",
+      "ingresos": 6010775.47,
+      "costes": 5676551.0,
+      "resultado": 370424.16,
+      "resultado_acumulado": 4885344.78
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 10,
+      "etiqueta_mes": "Oct 2025",
+      "ingresos": 6224304.12,
+      "costes": 5751446.99,
+      "resultado": 510094.25,
+      "resultado_acumulado": 5395439.03
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 11,
+      "etiqueta_mes": "Nov 2025",
+      "ingresos": 6270695.08,
+      "costes": 5777773.66,
+      "resultado": 530601.95,
+      "resultado_acumulado": 5926040.98
+    },
+    {
+      "escenario_clave": "P2025",
+      "periodo": 12,
+      "etiqueta_mes": "Dic 2025",
+      "ingresos": 6890247.74,
+      "costes": 6050408.27,
+      "resultado": 881249.98,
+      "resultado_acumulado": 6807290.96
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 1,
+      "etiqueta_mes": "Ene 2026",
+      "ingresos": 6945835.91,
+      "costes": 5955314.41,
+      "resultado": 1032877.9,
+      "resultado_acumulado": 1032877.9
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 2,
+      "etiqueta_mes": "Feb 2026",
+      "ingresos": 6627277.6,
+      "costes": 5820982.01,
+      "resultado": 846672.97,
+      "resultado_acumulado": 1879550.87
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 3,
+      "etiqueta_mes": "Mar 2026",
+      "ingresos": 6034883.39,
+      "costes": 5588816.7,
+      "resultado": 483050.8,
+      "resultado_acumulado": 2362601.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 4,
+      "etiqueta_mes": "Abr 2026",
+      "ingresos": 6188387.62,
+      "costes": 5629782.13,
+      "resultado": 596174.48,
+      "resultado_acumulado": 2958776.15
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 5,
+      "etiqueta_mes": "May 2026",
+      "ingresos": 5920193.62,
+      "costes": 5516493.07,
+      "resultado": 439854.88,
+      "resultado_acumulado": 3398631.03
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 6,
+      "etiqueta_mes": "Jun 2026",
+      "ingresos": 5856015.69,
+      "costes": 5506560.65,
+      "resultado": 385203.66,
+      "resultado_acumulado": 3783834.69
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 7,
+      "etiqueta_mes": "Jul 2026",
+      "ingresos": 6807096.15,
+      "costes": 5908032.63,
+      "resultado": 940646.13,
+      "resultado_acumulado": 4724480.82
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 8,
+      "etiqueta_mes": "Ago 2026",
+      "ingresos": 6505431.86,
+      "costes": 5761975.03,
+      "resultado": 783119.58,
+      "resultado_acumulado": 5507600.4
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 9,
+      "etiqueta_mes": "Sep 2026",
+      "ingresos": 6073311.73,
+      "costes": 5578643.38,
+      "resultado": 531614.48,
+      "resultado_acumulado": 6039214.88
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 10,
+      "etiqueta_mes": "Oct 2026",
+      "ingresos": 6228234.61,
+      "costes": 5653114.41,
+      "resultado": 613255.15,
+      "resultado_acumulado": 6652470.03
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 11,
+      "etiqueta_mes": "Nov 2026",
+      "ingresos": 6308117.18,
+      "costes": 5695385.49,
+      "resultado": 651166.57,
+      "resultado_acumulado": 7303636.6
+    },
+    {
+      "escenario_clave": "P2026",
+      "periodo": 12,
+      "etiqueta_mes": "Dic 2026",
+      "ingresos": 6941035.85,
+      "costes": 5955476.5,
+      "resultado": 1027872.48,
+      "resultado_acumulado": 8331509.08
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 1,
+      "etiqueta_mes": "Ene 2025",
+      "ingresos": 6380604.75,
+      "costes": 5707566.32,
+      "resultado": 710794.63,
+      "resultado_acumulado": 710794.63
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 2,
+      "etiqueta_mes": "Feb 2025",
+      "ingresos": 6032427.06,
+      "costes": 5829174.43,
+      "resultado": 241238.69,
+      "resultado_acumulado": 952033.32
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 3,
+      "etiqueta_mes": "Mar 2025",
+      "ingresos": 5549746.11,
+      "costes": 5533769.7,
+      "resultado": 49756.3,
+      "resultado_acumulado": 1001789.62
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 4,
+      "etiqueta_mes": "Abr 2025",
+      "ingresos": 5665611.59,
+      "costes": 5724849.09,
+      "resultado": -23883.74,
+      "resultado_acumulado": 977905.88
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 5,
+      "etiqueta_mes": "May 2025",
+      "ingresos": 5510922.81,
+      "costes": 5590121.96,
+      "resultado": -45636.79,
+      "resultado_acumulado": 932269.09
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 6,
+      "etiqueta_mes": "Jun 2025",
+      "ingresos": 5514611.95,
+      "costes": 5490463.74,
+      "resultado": 57193.29,
+      "resultado_acumulado": 989462.38
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 7,
+      "etiqueta_mes": "Jul 2025",
+      "ingresos": 6406576.9,
+      "costes": 5938985.07,
+      "resultado": 505094.57,
+      "resultado_acumulado": 1494556.95
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 8,
+      "etiqueta_mes": "Ago 2025",
+      "ingresos": 5915077.53,
+      "costes": 5828086.64,
+      "resultado": 123140.42,
+      "resultado_acumulado": 1617697.37
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 9,
+      "etiqueta_mes": "Sep 2025",
+      "ingresos": 5361351.3,
+      "costes": 5715826.45,
+      "resultado": -321304.28,
+      "resultado_acumulado": 1296393.09
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 10,
+      "etiqueta_mes": "Oct 2025",
+      "ingresos": 5620247.41,
+      "costes": 5749083.83,
+      "resultado": -93568.8,
+      "resultado_acumulado": 1202824.29
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 11,
+      "etiqueta_mes": "Nov 2025",
+      "ingresos": 5703355.34,
+      "costes": 5711943.85,
+      "resultado": 26978.56,
+      "resultado_acumulado": 1229802.85
+    },
+    {
+      "escenario_clave": "R2025",
+      "periodo": 12,
+      "etiqueta_mes": "Dic 2025",
+      "ingresos": 6450101.84,
+      "costes": 6031028.96,
+      "resultado": 457840.83,
+      "resultado_acumulado": 1687643.68
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 1,
+      "etiqueta_mes": "Ene 2026",
+      "ingresos": 6534332.85,
+      "costes": 5912009.89,
+      "resultado": 663108.41,
+      "resultado_acumulado": 663108.41
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 2,
+      "etiqueta_mes": "Feb 2026",
+      "ingresos": 6263352.26,
+      "costes": 5716975.33,
+      "resultado": 583996.27,
+      "resultado_acumulado": 1247104.68
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 3,
+      "etiqueta_mes": "Mar 2026",
+      "ingresos": 5796026.35,
+      "costes": 5515892.4,
+      "resultado": 313993.62,
+      "resultado_acumulado": 1561098.3
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 4,
+      "etiqueta_mes": "Abr 2026",
+      "ingresos": 6014816.4,
+      "costes": 5651999.97,
+      "resultado": 398360.35,
+      "resultado_acumulado": 1959458.65
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 5,
+      "etiqueta_mes": "May 2026",
+      "ingresos": 5739145.1,
+      "costes": 5539225.16,
+      "resultado": 230712.09,
+      "resultado_acumulado": 2190170.74
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 6,
+      "etiqueta_mes": "Jun 2026",
+      "ingresos": 5605826.69,
+      "costes": 5429040.11,
+      "resultado": 208727.88,
+      "resultado_acumulado": 2398898.62
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 7,
+      "etiqueta_mes": "Jul 2026",
+      "ingresos": 6495406.71,
+      "costes": 5838074.84,
+      "resultado": 696007.8,
+      "resultado_acumulado": 3094906.42
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 8,
+      "etiqueta_mes": "Ago 2026",
+      "ingresos": 6397182.11,
+      "costes": 5785796.27,
+      "resultado": 646599.24,
+      "resultado_acumulado": 3741505.66
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 9,
+      "etiqueta_mes": "Sep 2026",
+      "ingresos": 5759535.01,
+      "costes": 5601723.08,
+      "resultado": 191722.56,
+      "resultado_acumulado": 3933228.22
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 10,
+      "etiqueta_mes": "Oct 2026",
+      "ingresos": 5951948.79,
+      "costes": 5651522.14,
+      "resultado": 336254.25,
+      "resultado_acumulado": 4269482.47
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 11,
+      "etiqueta_mes": "Nov 2026",
+      "ingresos": 6044945.85,
+      "costes": 5602598.39,
+      "resultado": 479161.9,
+      "resultado_acumulado": 4748644.37
+    },
+    {
+      "escenario_clave": "R2026",
+      "periodo": 12,
+      "etiqueta_mes": "Dic 2026",
+      "ingresos": 6535628.3,
+      "costes": 5778018.29,
+      "resultado": 797368.57,
+      "resultado_acumulado": 5546012.94
+    }
+  ],
+  "pl_oficial": [
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6901003.26
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4868750.2
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -655152.99
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379295.33
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 22130.9
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -128267.76
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4344.85
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6585559.78
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4748754.3
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -637738.43
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379268.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 20337.23
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -127543.38
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -332.65
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6023866.88
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4521876.79
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -608002.73
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380483.19
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17329.36
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125756.62
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4734.62
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6131609.26
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4580260.26
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -614598.68
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380594.68
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18068.41
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125886.58
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2125.2
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5871432.34
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4479750.65
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -602335.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379138.79
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 16566.76
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125228.52
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -311.37
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5832063.47
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4454659.96
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -598122.08
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379910.46
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 16213.27
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125422.05
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3864.12
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6789488.29
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4807900.86
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -648382.31
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379941.29
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 21481.02
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -128375.32
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4326.6
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6454413.56
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4704764.19
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -630837.89
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -378765.74
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 19641.18
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126804.94
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2075.91
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6010775.47
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4539205.53
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -608071.17
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380052.44
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17272.39
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125909.93
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4384.63
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6224304.12
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4609556.92
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -618010.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379224.24
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18327.29
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126381.48
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 636.12
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6270695.08
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4624503.39
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -620704.25
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380931.24
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18744.51
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126394.7
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -6304.06
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6890247.74
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4866080.16
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -654819.36
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379698.6
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 22130.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -128097.09
+    },
+    {
+      "escenario_clave": "P2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -2433.19
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6945835.91
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4779238.87
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -646444.23
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -381937.71
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 23974.39
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125306.92
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4004.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6627277.6
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4667398.14
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -629672.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380743.17
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 22185.06
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -124603.34
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -372.37
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6034883.39
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4463524.73
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -600309.14
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380322.43
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 19069.86
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122271.76
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4474.39
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6188387.62
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4503522.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -606636.51
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380679.92
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 19515.6
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123196.35
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2306.71
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5920193.62
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4404128.22
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -591476.06
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380253.6
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18276.37
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122472.82
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -284.41
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5856015.69
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4391861.66
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -590443.33
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380049.06
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17871.32
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122287.16
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4042.14
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6807096.15
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4742082.7
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -638924.98
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379278.32
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 23343.96
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125329.27
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4178.71
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6505431.86
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4619533.4
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -621925.79
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380567.4
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 21499.3
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123696.02
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 1911.03
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6073311.73
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4454296.43
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -599202.27
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380523.43
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18986.05
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122568.14
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4093.03
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6228234.61
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4523853.35
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -608337.05
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380791.97
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 20060.7
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122813.41
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 755.62
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6308117.18
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4552065.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -613655.52
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -381929.35
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 20332.63
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123358.92
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -6273.78
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6941035.85
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4780732.62
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -647305.35
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -381274.06
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 23988.63
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125453.97
+    },
+    {
+      "escenario_clave": "P2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -2386.0
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6380604.75
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4550047.74
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -646028.23
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -366320.24
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18015.61
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -121559.73
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 1,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3869.79
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6032427.06
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4694761.29
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -619665.32
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -369335.54
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 19633.6
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126651.11
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 2,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -408.71
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5549746.11
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4408024.02
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -606333.07
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -371222.81
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 14721.16
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -124789.69
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 3,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4341.38
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5665611.59
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4588198.63
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -606153.87
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -381611.52
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 16098.96
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -132315.49
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 4,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2685.22
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5510922.81
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4470551.42
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -597593.7
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -375719.39
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 15332.37
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -128345.75
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 5,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 318.29
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5514611.95
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4361478.85
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -598774.32
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -380779.02
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 13899.25
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126520.87
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 6,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3764.85
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6406576.9
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4776140.92
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -637608.01
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -371642.17
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18888.39
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -130361.97
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 7,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4617.65
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5915077.53
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4679076.58
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -631745.2
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -369715.61
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 16989.8
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -130867.92
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 8,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2478.4
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5361351.3
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4589122.63
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -602061.47
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -377166.6
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 15628.74
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125858.57
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 9,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4075.05
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5620247.41
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4636943.24
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -609080.04
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -362799.0
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17063.21
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123489.11
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 10,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 1431.97
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5703355.34
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4559495.8
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -620497.13
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379590.06
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17402.73
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -127982.89
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 11,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -6213.63
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6450101.84
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4856300.71
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -648449.73
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -374446.63
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 20385.53
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -130879.29
+    },
+    {
+      "escenario_clave": "R2025",
+      "ejercicio": 2025,
+      "periodo": 12,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -2570.18
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6534332.85
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4765692.82
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -646410.89
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -351550.52
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 21993.5
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126256.87
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 1,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3306.84
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6263352.26
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4575093.97
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -626497.13
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -370199.94
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 19440.39
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -126597.68
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 2,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -407.66
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5796026.35
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4408867.51
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -580540.16
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379453.61
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 15916.18
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -124885.82
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 3,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4201.81
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6014816.4
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4543729.36
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -602530.38
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -364197.99
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17182.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123758.98
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 4,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 578.39
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5739145.1
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4440927.19
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -583003.97
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -375929.11
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 12588.36
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -120724.61
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 5,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -436.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5605826.69
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4371741.92
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -560181.45
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -351630.56
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 13840.98
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123400.69
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 6,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3985.17
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6495406.71
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4730231.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -593846.11
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -372000.83
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 20438.41
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -119690.38
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 7,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4068.73
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6397182.11
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4680268.89
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -603560.74
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -362415.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 17250.91
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123793.28
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 8,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 2204.4
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5759535.01
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4486470.65
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -597356.33
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -372370.47
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 15983.97
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -122973.26
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 9,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -4625.71
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 5951948.79
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4549873.68
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -586951.13
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -374183.71
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18181.03
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -123550.05
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 10,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": 683.0
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6044945.85
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4470389.97
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -609908.03
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -379196.71
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 18838.93
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -118124.9
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 11,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -7003.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 1,
+      "linea": "Ingresos",
+      "importe": 6535628.3
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 2,
+      "linea": "Costos Ventas",
+      "importe": -4605862.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 3,
+      "linea": "Gastos Adm/Ventas",
+      "importe": -653493.3
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 4,
+      "linea": "Depreciacion",
+      "importe": -373252.05
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 5,
+      "linea": "I/E. Excepcionales",
+      "importe": 22761.19
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 6,
+      "linea": "I/E. Financieros",
+      "importe": -125110.84
+    },
+    {
+      "escenario_clave": "R2026",
+      "ejercicio": 2026,
+      "periodo": 12,
+      "orden": 7,
+      "linea": "Tipo de Cambio",
+      "importe": -3302.24
+    }
+  ],
+  "reconciliacion": [
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodos": 12,
+      "maqueta": 75985459.25,
+      "pipeline": 75985459.25,
+      "diferencia": 0.0,
+      "tolerancia": 5.94
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodos": 12,
+      "maqueta": 70110634.59,
+      "pipeline": 70110634.59,
+      "diferencia": 0.0,
+      "tolerancia": 5.8
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodos": 12,
+      "maqueta": 76435821.21,
+      "pipeline": 76435821.21,
+      "diferencia": 0.0,
+      "tolerancia": 5.94
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodos": 12,
+      "maqueta": 73138146.42,
+      "pipeline": 73138146.42,
+      "diferencia": 0.0,
+      "tolerancia": 5.84
+    }
+  ],
+  "reconciliacion_periodo": [
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 1,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 2,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 3,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 4,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 5,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 6,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 7,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 8,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 9,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 10,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 11,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2025",
+      "escenario": "Presupuesto 2025",
+      "periodo": 12,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 1,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 2,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 3,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 4,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 5,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 6,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 7,
+      "diferencia": 0.0,
+      "tolerancia": 0.49
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 8,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 9,
+      "diferencia": 0.0,
+      "tolerancia": 0.475
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 10,
+      "diferencia": 0.0,
+      "tolerancia": 0.47
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 11,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    },
+    {
+      "escenario_clave": "R2025",
+      "escenario": "Real 2025",
+      "periodo": 12,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 1,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 2,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 3,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 4,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 5,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 6,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 7,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 8,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 9,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 10,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 11,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "P2026",
+      "escenario": "Presupuesto 2026",
+      "periodo": 12,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 1,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 2,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 3,
+      "diferencia": 0.0,
+      "tolerancia": 0.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 4,
+      "diferencia": 0.0,
+      "tolerancia": 0.495
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 5,
+      "diferencia": 0.0,
+      "tolerancia": 0.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 6,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 7,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 8,
+      "diferencia": 0.0,
+      "tolerancia": 0.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 9,
+      "diferencia": 0.0,
+      "tolerancia": 0.485
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 10,
+      "diferencia": 0.0,
+      "tolerancia": 0.49
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 11,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    },
+    {
+      "escenario_clave": "R2026",
+      "escenario": "Real 2026",
+      "periodo": 12,
+      "diferencia": 0.0,
+      "tolerancia": 0.48
+    }
+  ],
+  "ejecucion": [
+    {
+      "ejercicio": 2025,
+      "periodos_comparables": 12,
+      "periodos_totales": 12,
+      "real_comparable": 70110634.59,
+      "presupuesto_comparable": 75985459.25,
+      "real_total": 70110634.59,
+      "presupuesto_total": 75985459.25,
+      "ejecucion_pct": 92.27,
+      "ejecucion_pct_sin_recorte": 92.27
+    },
+    {
+      "ejercicio": 2026,
+      "periodos_comparables": 12,
+      "periodos_totales": 12,
+      "real_comparable": 73138146.42,
+      "presupuesto_comparable": 76435821.21,
+      "real_total": 73138146.42,
+      "presupuesto_total": 76435821.21,
+      "ejecucion_pct": 95.69,
+      "ejecucion_pct_sin_recorte": 95.69
+    }
+  ],
+  "coste_por_grupo": [
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Mano de Obra",
+      "costes": 21276474.79
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Energía operativa",
+      "costes": 9126311.75
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Servicio de terceros",
+      "costes": 8359695.8
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Depreciacion",
+      "costes": 4557304.64
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Mantenimiento de equipos",
+      "costes": 3416981.44
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Comisiones",
+      "costes": 2659612.81
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Otros Gastos Personal",
+      "costes": 2656328.22
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Alquileres",
+      "costes": 2281766.61
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Tasas de operación",
+      "costes": 1900680.51
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Gasto Financiero",
+      "costes": 1520068.37
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Servicios Diversos",
+      "costes": 1519055.47
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Seguros",
+      "costes": 1366756.61
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Atención al cliente",
+      "costes": 1366276.36
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Mantenimiento Diversos",
+      "costes": 1138325.79
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Suministros",
+      "costes": 912612.26
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Tributos",
+      "costes": 912094.83
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Seguridad",
+      "costes": 912033.08
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Publicidad",
+      "costes": 761579.8
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Asesorias",
+      "costes": 760348.99
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Servicios Basicos",
+      "costes": 608179.99
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Servicios de Comunicación",
+      "costes": 608112.94
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Gastos de Viaje",
+      "costes": 455611.3
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Servicio de limpieza",
+      "costes": 304000.03
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Egresos Diversos",
+      "costes": 228023.33
+    },
+    {
+      "escenario_clave": "P2025",
+      "grupo": "Diferencia de Cambio",
+      "costes": 26198.86
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Mano de Obra",
+      "costes": 21094134.57
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Energía operativa",
+      "costes": 8983867.85
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Servicio de terceros",
+      "costes": 8170639.02
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Depreciacion",
+      "costes": 4568350.42
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Mantenimiento de equipos",
+      "costes": 3371043.61
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Comisiones",
+      "costes": 2614351.72
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Otros Gastos Personal",
+      "costes": 2538079.44
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Alquileres",
+      "costes": 2286138.3
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Tasas de operación",
+      "costes": 1866476.97
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Servicios Diversos",
+      "costes": 1497378.17
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Gasto Financiero",
+      "costes": 1483358.08
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Atención al cliente",
+      "costes": 1356476.33
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Seguros",
+      "costes": 1329624.54
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Mantenimiento Diversos",
+      "costes": 1119256.67
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Suministros",
+      "costes": 883862.53
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Seguridad",
+      "costes": 869910.99
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Tributos",
+      "costes": 863647.93
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Publicidad",
+      "costes": 754362.25
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Asesorias",
+      "costes": 741697.42
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Servicios Basicos",
+      "costes": 607056.01
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Servicios de Comunicación",
+      "costes": 586092.1
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Gastos de Viaje",
+      "costes": 442158.34
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Servicio de limpieza",
+      "costes": 300316.6
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Egresos Diversos",
+      "costes": 217160.41
+    },
+    {
+      "escenario_clave": "P2026",
+      "grupo": "Diferencia de Cambio",
+      "costes": 25136.14
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Mano de Obra",
+      "costes": 21724308.76
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Energía operativa",
+      "costes": 8725664.32
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Servicio de terceros",
+      "costes": 7935729.86
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Depreciacion",
+      "costes": 4480348.59
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Mantenimiento de equipos",
+      "costes": 3274831.11
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Otros Gastos Personal",
+      "costes": 2616581.26
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Comisiones",
+      "costes": 2539146.99
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Alquileres",
+      "costes": 2357862.48
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Tasas de operación",
+      "costes": 1813605.11
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Servicios Diversos",
+      "costes": 1544969.49
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Gasto Financiero",
+      "costes": 1529622.39
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Seguros",
+      "costes": 1371837.0
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Atención al cliente",
+      "costes": 1317249.9
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Mantenimiento Diversos",
+      "costes": 1154198.89
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Suministros",
+      "costes": 911559.68
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Seguridad",
+      "costes": 897628.94
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Tributos",
+      "costes": 889587.47
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Publicidad",
+      "costes": 777364.82
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Asesorias",
+      "costes": 764777.26
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Servicios Basicos",
+      "costes": 625846.46
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Servicios de Comunicación",
+      "costes": 604131.12
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Gastos de Viaje",
+      "costes": 455686.54
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Servicio de limpieza",
+      "costes": 291564.46
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Egresos Diversos",
+      "costes": 223849.78
+    },
+    {
+      "escenario_clave": "R2025",
+      "grupo": "Diferencia de Cambio",
+      "costes": 22947.36
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Mano de Obra",
+      "costes": 21409567.78
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Energía operativa",
+      "costes": 8820471.02
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Servicio de terceros",
+      "costes": 8016551.65
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Depreciacion",
+      "costes": 4426380.77
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Mantenimiento de equipos",
+      "costes": 3321704.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Comisiones",
+      "costes": 2536049.12
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Otros Gastos Personal",
+      "costes": 2515535.98
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Alquileres",
+      "costes": 2227769.28
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Tasas de operación",
+      "costes": 1820140.55
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Servicios Diversos",
+      "costes": 1517313.43
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Gasto Financiero",
+      "costes": 1478867.36
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Atención al cliente",
+      "costes": 1305089.21
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Seguros",
+      "costes": 1303722.64
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Mantenimiento Diversos",
+      "costes": 1105030.79
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Suministros",
+      "costes": 876092.17
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Seguridad",
+      "costes": 851076.13
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Tributos",
+      "costes": 848320.55
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Asesorias",
+      "costes": 744181.04
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Publicidad",
+      "costes": 742492.14
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Servicios Basicos",
+      "costes": 595900.97
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Servicios de Comunicación",
+      "costes": 585420.08
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Gastos de Viaje",
+      "costes": 446641.36
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Servicio de limpieza",
+      "costes": 284359.18
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Egresos Diversos",
+      "costes": 216326.27
+    },
+    {
+      "escenario_clave": "R2026",
+      "grupo": "Diferencia de Cambio",
+      "costes": 27872.13
+    }
+  ],
+  "centros": [
+    {
+      "escenario_clave": "P2025",
+      "puesto": 1,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 4519484.65
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 2,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "ambito": "Unidad de Negocio",
+      "costes": 3332491.98
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 3,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 3264800.15
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 4,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 3113303.02
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 5,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 2259624.84
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 6,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "ambito": "Unidad de Negocio",
+      "costes": 2179124.72
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 7,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "ambito": "Red de Sucursales",
+      "costes": 2152438.23
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 8,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1805621.18
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 9,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1624289.47
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 10,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1566326.23
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 11,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 1548010.79
+    },
+    {
+      "escenario_clave": "P2025",
+      "puesto": 12,
+      "ceco_codigo": "CC-1449",
+      "ceco_nombre": "Planta Encinas - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1545582.88
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 1,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 4564296.38
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 2,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "ambito": "Unidad de Negocio",
+      "costes": 3395091.91
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 3,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 3234676.92
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 4,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 3191927.89
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 5,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 2280325.99
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 6,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "ambito": "Red de Sucursales",
+      "costes": 2075833.88
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 7,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "ambito": "Unidad de Negocio",
+      "costes": 2040264.57
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 8,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1765404.92
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 9,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1578056.21
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 10,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1518042.61
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 11,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 1516236.32
+    },
+    {
+      "escenario_clave": "P2026",
+      "puesto": 12,
+      "ceco_codigo": "CC-5870",
+      "ceco_nombre": "Centro Dos Rios - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 1515412.82
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 1,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 4642575.15
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 2,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "ambito": "Unidad de Negocio",
+      "costes": 3433217.42
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 3,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 3308187.99
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 4,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 3251811.97
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 5,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 2281674.78
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 6,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "ambito": "Red de Sucursales",
+      "costes": 2112977.67
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 7,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "ambito": "Unidad de Negocio",
+      "costes": 2080617.9
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 8,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1735753.07
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 9,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1567640.91
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 10,
+      "ceco_codigo": "CC-5870",
+      "ceco_nombre": "Centro Dos Rios - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 1544648.36
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 11,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1514074.24
+    },
+    {
+      "escenario_clave": "R2025",
+      "puesto": 12,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 1484684.61
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 1,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 4531733.07
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 2,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 3445139.16
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 3,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "ambito": "Unidad de Negocio",
+      "costes": 3413362.34
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 4,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 2982774.42
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 5,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "ambito": "Unidad de Negocio",
+      "costes": 2284487.72
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 6,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "ambito": "Red de Sucursales",
+      "costes": 2203740.4
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 7,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "ambito": "Unidad de Negocio",
+      "costes": 2083433.4
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 8,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1748822.55
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 9,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "ambito": "Unidad de Negocio",
+      "costes": 1529343.17
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 10,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1515848.48
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 11,
+      "ceco_codigo": "CC-1449",
+      "ceco_nombre": "Planta Encinas - Almacen",
+      "ambito": "Unidad de Negocio",
+      "costes": 1487612.68
+    },
+    {
+      "escenario_clave": "R2026",
+      "puesto": 12,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "ambito": "Unidad de Negocio",
+      "costes": 1477877.48
+    }
+  ],
+  "desviacion_grupos": [
+    {
+      "ejercicio": 2025,
+      "orden_pl": 10,
+      "grupo": "Ingresos",
+      "naturaleza": "Ingreso",
+      "real": 70110634.59,
+      "presupuesto": 75985459.25,
+      "presupuesto_flexible": 75985459.25,
+      "desviacion": -5874824.66
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 20,
+      "grupo": "Ingresos Diversos",
+      "naturaleza": "Resto",
+      "real": 427909.13,
+      "presupuesto": 456266.29,
+      "presupuesto_flexible": 456266.29,
+      "desviacion": -28357.16
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 30,
+      "grupo": "Servicio de terceros",
+      "naturaleza": "Variable",
+      "real": -7935729.86,
+      "presupuesto": -8359695.8,
+      "presupuesto_flexible": -7713364.94,
+      "desviacion": 423965.94
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 40,
+      "grupo": "Mano de Obra",
+      "naturaleza": "Mano de obra",
+      "real": -21724308.76,
+      "presupuesto": -21276474.79,
+      "presupuesto_flexible": -21276474.79,
+      "desviacion": -447833.97
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 50,
+      "grupo": "Otros Gastos Personal",
+      "naturaleza": "Resto",
+      "real": -2616581.26,
+      "presupuesto": -2656328.22,
+      "presupuesto_flexible": -2656328.22,
+      "desviacion": 39746.96
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 60,
+      "grupo": "Energía operativa",
+      "naturaleza": "Variable",
+      "real": -8725664.32,
+      "presupuesto": -9126311.75,
+      "presupuesto_flexible": -8420709.89,
+      "desviacion": 400647.43
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 70,
+      "grupo": "Mantenimiento de equipos",
+      "naturaleza": "Resto",
+      "real": -3274831.11,
+      "presupuesto": -3416981.44,
+      "presupuesto_flexible": -3416981.44,
+      "desviacion": 142150.33
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 80,
+      "grupo": "Mantenimiento Diversos",
+      "naturaleza": "Resto",
+      "real": -1154198.89,
+      "presupuesto": -1138325.79,
+      "presupuesto_flexible": -1138325.79,
+      "desviacion": -15873.1
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 90,
+      "grupo": "Tasas de operación",
+      "naturaleza": "Variable",
+      "real": -1813605.11,
+      "presupuesto": -1900680.51,
+      "presupuesto_flexible": -1753729.17,
+      "desviacion": 87075.4
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 100,
+      "grupo": "Alquileres",
+      "naturaleza": "Resto",
+      "real": -2357862.48,
+      "presupuesto": -2281766.61,
+      "presupuesto_flexible": -2281766.61,
+      "desviacion": -76095.87
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 110,
+      "grupo": "Seguridad",
+      "naturaleza": "Resto",
+      "real": -897628.94,
+      "presupuesto": -912033.08,
+      "presupuesto_flexible": -912033.08,
+      "desviacion": 14404.14
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 120,
+      "grupo": "Seguros",
+      "naturaleza": "Resto",
+      "real": -1371837.0,
+      "presupuesto": -1366756.61,
+      "presupuesto_flexible": -1366756.61,
+      "desviacion": -5080.39
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 130,
+      "grupo": "Suministros",
+      "naturaleza": "Resto",
+      "real": -911559.68,
+      "presupuesto": -912612.26,
+      "presupuesto_flexible": -912612.26,
+      "desviacion": 1052.58
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 140,
+      "grupo": "Servicios Diversos",
+      "naturaleza": "Resto",
+      "real": -1544969.49,
+      "presupuesto": -1519055.47,
+      "presupuesto_flexible": -1519055.47,
+      "desviacion": -25914.02
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 150,
+      "grupo": "Servicios de Comunicación",
+      "naturaleza": "Resto",
+      "real": -604131.12,
+      "presupuesto": -608112.94,
+      "presupuesto_flexible": -608112.94,
+      "desviacion": 3981.82
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 160,
+      "grupo": "Servicios Basicos",
+      "naturaleza": "Resto",
+      "real": -625846.46,
+      "presupuesto": -608179.99,
+      "presupuesto_flexible": -608179.99,
+      "desviacion": -17666.47
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 170,
+      "grupo": "Gastos de Viaje",
+      "naturaleza": "Resto",
+      "real": -455686.54,
+      "presupuesto": -455611.3,
+      "presupuesto_flexible": -455611.3,
+      "desviacion": -75.24
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 180,
+      "grupo": "Publicidad",
+      "naturaleza": "Resto",
+      "real": -777364.82,
+      "presupuesto": -761579.8,
+      "presupuesto_flexible": -761579.8,
+      "desviacion": -15785.02
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 190,
+      "grupo": "Comisiones",
+      "naturaleza": "Variable",
+      "real": -2539146.99,
+      "presupuesto": -2659612.81,
+      "presupuesto_flexible": -2453984.53,
+      "desviacion": 120465.82
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 200,
+      "grupo": "Asesorias",
+      "naturaleza": "Resto",
+      "real": -764777.26,
+      "presupuesto": -760348.99,
+      "presupuesto_flexible": -760348.99,
+      "desviacion": -4428.27
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 210,
+      "grupo": "Atención al cliente",
+      "naturaleza": "Variable",
+      "real": -1317249.9,
+      "presupuesto": -1366276.36,
+      "presupuesto_flexible": -1260642.54,
+      "desviacion": 49026.46
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 215,
+      "grupo": "Servicio de limpieza",
+      "naturaleza": "Variable",
+      "real": -291564.46,
+      "presupuesto": -304000.03,
+      "presupuesto_flexible": -280496.23,
+      "desviacion": 12435.57
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 220,
+      "grupo": "Tributos",
+      "naturaleza": "Resto",
+      "real": -889587.47,
+      "presupuesto": -912094.83,
+      "presupuesto_flexible": -912094.83,
+      "desviacion": 22507.36
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 230,
+      "grupo": "Depreciacion",
+      "naturaleza": "Resto",
+      "real": -4480348.59,
+      "presupuesto": -4557304.64,
+      "presupuesto_flexible": -4557304.64,
+      "desviacion": 76956.05
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 240,
+      "grupo": "Diferencia de Cambio",
+      "naturaleza": "Resto",
+      "real": -22947.36,
+      "presupuesto": -26198.86,
+      "presupuesto_flexible": -26198.86,
+      "desviacion": 3251.5
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 250,
+      "grupo": "Gasto Financiero",
+      "naturaleza": "Resto",
+      "real": -1529622.39,
+      "presupuesto": -1520068.37,
+      "presupuesto_flexible": -1520068.37,
+      "desviacion": -9554.02
+    },
+    {
+      "ejercicio": 2025,
+      "orden_pl": 260,
+      "grupo": "Egresos Diversos",
+      "naturaleza": "Resto",
+      "real": -223849.78,
+      "presupuesto": -228023.33,
+      "presupuesto_flexible": -228023.33,
+      "desviacion": 4173.55
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 10,
+      "grupo": "Ingresos",
+      "naturaleza": "Ingreso",
+      "real": 73138146.42,
+      "presupuesto": 76435821.21,
+      "presupuesto_flexible": 76435821.21,
+      "desviacion": -3297674.79
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 20,
+      "grupo": "Ingresos Diversos",
+      "naturaleza": "Resto",
+      "real": 430742.39,
+      "presupuesto": 466264.28,
+      "presupuesto_flexible": 466264.28,
+      "desviacion": -35521.89
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 30,
+      "grupo": "Servicio de terceros",
+      "naturaleza": "Variable",
+      "real": -8016551.65,
+      "presupuesto": -8170639.02,
+      "presupuesto_flexible": -7818132.7,
+      "desviacion": 154087.37
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 40,
+      "grupo": "Mano de Obra",
+      "naturaleza": "Mano de obra",
+      "real": -21409567.78,
+      "presupuesto": -21094134.57,
+      "presupuesto_flexible": -21094134.57,
+      "desviacion": -315433.21
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 50,
+      "grupo": "Otros Gastos Personal",
+      "naturaleza": "Resto",
+      "real": -2515535.98,
+      "presupuesto": -2538079.44,
+      "presupuesto_flexible": -2538079.44,
+      "desviacion": 22543.46
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 60,
+      "grupo": "Energía operativa",
+      "naturaleza": "Variable",
+      "real": -8820471.02,
+      "presupuesto": -8983867.85,
+      "presupuesto_flexible": -8596276.35,
+      "desviacion": 163396.83
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 70,
+      "grupo": "Mantenimiento de equipos",
+      "naturaleza": "Resto",
+      "real": -3321704.27,
+      "presupuesto": -3371043.61,
+      "presupuesto_flexible": -3371043.61,
+      "desviacion": 49339.34
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 80,
+      "grupo": "Mantenimiento Diversos",
+      "naturaleza": "Resto",
+      "real": -1105030.79,
+      "presupuesto": -1119256.67,
+      "presupuesto_flexible": -1119256.67,
+      "desviacion": 14225.88
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 90,
+      "grupo": "Tasas de operación",
+      "naturaleza": "Variable",
+      "real": -1820140.55,
+      "presupuesto": -1866476.97,
+      "presupuesto_flexible": -1785951.45,
+      "desviacion": 46336.42
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 100,
+      "grupo": "Alquileres",
+      "naturaleza": "Resto",
+      "real": -2227769.28,
+      "presupuesto": -2286138.3,
+      "presupuesto_flexible": -2286138.3,
+      "desviacion": 58369.02
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 110,
+      "grupo": "Seguridad",
+      "naturaleza": "Resto",
+      "real": -851076.13,
+      "presupuesto": -869910.99,
+      "presupuesto_flexible": -869910.99,
+      "desviacion": 18834.86
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 120,
+      "grupo": "Seguros",
+      "naturaleza": "Resto",
+      "real": -1303722.64,
+      "presupuesto": -1329624.54,
+      "presupuesto_flexible": -1329624.54,
+      "desviacion": 25901.9
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 130,
+      "grupo": "Suministros",
+      "naturaleza": "Resto",
+      "real": -876092.17,
+      "presupuesto": -883862.53,
+      "presupuesto_flexible": -883862.53,
+      "desviacion": 7770.36
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 140,
+      "grupo": "Servicios Diversos",
+      "naturaleza": "Resto",
+      "real": -1517313.43,
+      "presupuesto": -1497378.17,
+      "presupuesto_flexible": -1497378.17,
+      "desviacion": -19935.26
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 150,
+      "grupo": "Servicios de Comunicación",
+      "naturaleza": "Resto",
+      "real": -585420.08,
+      "presupuesto": -586092.1,
+      "presupuesto_flexible": -586092.1,
+      "desviacion": 672.02
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 160,
+      "grupo": "Servicios Basicos",
+      "naturaleza": "Resto",
+      "real": -595900.97,
+      "presupuesto": -607056.01,
+      "presupuesto_flexible": -607056.01,
+      "desviacion": 11155.04
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 170,
+      "grupo": "Gastos de Viaje",
+      "naturaleza": "Resto",
+      "real": -446641.36,
+      "presupuesto": -442158.34,
+      "presupuesto_flexible": -442158.34,
+      "desviacion": -4483.02
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 180,
+      "grupo": "Publicidad",
+      "naturaleza": "Resto",
+      "real": -742492.14,
+      "presupuesto": -754362.25,
+      "presupuesto_flexible": -754362.25,
+      "desviacion": 11870.11
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 190,
+      "grupo": "Comisiones",
+      "naturaleza": "Variable",
+      "real": -2536049.12,
+      "presupuesto": -2614351.72,
+      "presupuesto_flexible": -2501560.6,
+      "desviacion": 78302.6
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 200,
+      "grupo": "Asesorias",
+      "naturaleza": "Resto",
+      "real": -744181.04,
+      "presupuesto": -741697.42,
+      "presupuesto_flexible": -741697.42,
+      "desviacion": -2483.62
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 210,
+      "grupo": "Atención al cliente",
+      "naturaleza": "Variable",
+      "real": -1305089.21,
+      "presupuesto": -1356476.33,
+      "presupuesto_flexible": -1297953.8,
+      "desviacion": 51387.12
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 215,
+      "grupo": "Servicio de limpieza",
+      "naturaleza": "Variable",
+      "real": -284359.18,
+      "presupuesto": -300316.6,
+      "presupuesto_flexible": -287360.02,
+      "desviacion": 15957.42
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 220,
+      "grupo": "Tributos",
+      "naturaleza": "Resto",
+      "real": -848320.55,
+      "presupuesto": -863647.93,
+      "presupuesto_flexible": -863647.93,
+      "desviacion": 15327.38
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 230,
+      "grupo": "Depreciacion",
+      "naturaleza": "Resto",
+      "real": -4426380.77,
+      "presupuesto": -4568350.42,
+      "presupuesto_flexible": -4568350.42,
+      "desviacion": 141969.65
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 240,
+      "grupo": "Diferencia de Cambio",
+      "naturaleza": "Resto",
+      "real": -27872.13,
+      "presupuesto": -25136.14,
+      "presupuesto_flexible": -25136.14,
+      "desviacion": -2735.99
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 250,
+      "grupo": "Gasto Financiero",
+      "naturaleza": "Resto",
+      "real": -1478867.36,
+      "presupuesto": -1483358.08,
+      "presupuesto_flexible": -1483358.08,
+      "desviacion": 4490.72
+    },
+    {
+      "ejercicio": 2026,
+      "orden_pl": 260,
+      "grupo": "Egresos Diversos",
+      "naturaleza": "Resto",
+      "real": -216326.27,
+      "presupuesto": -217160.41,
+      "presupuesto_flexible": -217160.41,
+      "desviacion": 834.14
+    }
+  ],
+  "desviacion_centros": [
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "unidad_negocio": "Comercial - Dedicado",
+      "ingresos_real": 1956001.56,
+      "ingresos_presupuesto": 2238474.97,
+      "costes_real": 3308187.99,
+      "costes_presupuesto": 3113303.02,
+      "resultado_real": -1352186.43,
+      "resultado_presupuesto": -874828.05,
+      "desviacion": -477358.38
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 2044627.71,
+      "ingresos_presupuesto": 2370478.13,
+      "costes_real": 4642575.15,
+      "costes_presupuesto": 4519484.65,
+      "resultado_real": -2597947.44,
+      "resultado_presupuesto": -2149006.52,
+      "desviacion": -448940.92
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1736149.0,
+      "ingresos_presupuesto": 2123666.95,
+      "costes_real": 3251811.97,
+      "costes_presupuesto": 3264800.15,
+      "resultado_real": -1515662.97,
+      "resultado_presupuesto": -1141133.2,
+      "desviacion": -374529.77
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-4256",
+      "ceco_nombre": "Base Horizonte - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1340106.2,
+      "ingresos_presupuesto": 1687835.16,
+      "costes_real": 957609.62,
+      "costes_presupuesto": 982951.37,
+      "resultado_real": 409434.4,
+      "resultado_presupuesto": 733506.85,
+      "desviacion": -324072.45
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2640",
+      "ceco_nombre": "Oficina Fuentes - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 910516.01,
+      "ingresos_presupuesto": 1245705.74,
+      "costes_real": 451671.49,
+      "costes_presupuesto": 463953.34,
+      "resultado_real": 458844.52,
+      "resultado_presupuesto": 781752.4,
+      "desviacion": -322907.88
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1820287.98,
+      "ingresos_presupuesto": 2167310.65,
+      "costes_real": 1567640.91,
+      "costes_presupuesto": 1624289.47,
+      "resultado_real": 252647.07,
+      "resultado_presupuesto": 543021.18,
+      "desviacion": -290374.11
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5727",
+      "ceco_nombre": "Base Arrecife - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 826419.15,
+      "ingresos_presupuesto": 1044623.92,
+      "costes_real": 697522.97,
+      "costes_presupuesto": 692886.71,
+      "resultado_real": 128896.18,
+      "resultado_presupuesto": 351737.21,
+      "desviacion": -222841.03
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1757",
+      "ceco_nombre": "Oficina Monteverde - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1421090.03,
+      "ingresos_presupuesto": 1625404.13,
+      "costes_real": 681365.21,
+      "costes_presupuesto": 722101.54,
+      "resultado_real": 765025.04,
+      "resultado_presupuesto": 930721.24,
+      "desviacion": -165696.2
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8839",
+      "ceco_nombre": "Planta Horizonte - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 475541.33,
+      "ingresos_presupuesto": 610433.08,
+      "costes_real": 630404.73,
+      "costes_presupuesto": 623845.72,
+      "resultado_real": -144124.62,
+      "resultado_presupuesto": -2981.0,
+      "desviacion": -141143.62
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-4705",
+      "ceco_nombre": "Base Isla Verde - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1182445.51,
+      "ingresos_presupuesto": 1326335.83,
+      "costes_real": 548025.96,
+      "costes_presupuesto": 568358.02,
+      "resultado_real": 654383.2,
+      "resultado_presupuesto": 780475.93,
+      "desviacion": -126092.73
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2072",
+      "ceco_nombre": "Base Altamira - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 844322.12,
+      "ingresos_presupuesto": 938019.78,
+      "costes_real": 690127.62,
+      "costes_presupuesto": 686427.95,
+      "resultado_real": 169540.14,
+      "resultado_presupuesto": 267467.47,
+      "desviacion": -97927.33
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1427",
+      "ceco_nombre": "Centro Yungas - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 857211.92,
+      "ingresos_presupuesto": 919410.63,
+      "costes_real": 1285945.52,
+      "costes_presupuesto": 1256644.89,
+      "resultado_real": -413925.95,
+      "resultado_presupuesto": -321704.7,
+      "desviacion": -92221.25
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 3808913.02,
+      "ingresos_presupuesto": 3878213.1,
+      "costes_real": 2281674.78,
+      "costes_presupuesto": 2259624.84,
+      "resultado_real": 1527238.24,
+      "resultado_presupuesto": 1618588.26,
+      "desviacion": -91350.02
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2999",
+      "ceco_nombre": "Oficina Riscos - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 608817.2,
+      "ingresos_presupuesto": 693296.28,
+      "costes_real": 553704.84,
+      "costes_presupuesto": 549002.87,
+      "resultado_real": 66360.59,
+      "resultado_presupuesto": 155923.43,
+      "desviacion": -89562.84
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1986743.71,
+      "ingresos_presupuesto": 2146001.79,
+      "costes_real": 1735753.07,
+      "costes_presupuesto": 1805621.18,
+      "resultado_real": 250990.64,
+      "resultado_presupuesto": 340380.61,
+      "desviacion": -89389.97
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "unidad_negocio": "Segmento 02",
+      "ingresos_real": 2293330.8,
+      "ingresos_presupuesto": 2445975.93,
+      "costes_real": 1484684.61,
+      "costes_presupuesto": 1548010.79,
+      "resultado_real": 808646.19,
+      "resultado_presupuesto": 897965.14,
+      "desviacion": -89318.95
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2508",
+      "ceco_nombre": "Oficina Encinas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 324324.24,
+      "ingresos_presupuesto": 411246.3,
+      "costes_real": 222289.82,
+      "costes_presupuesto": 223043.36,
+      "resultado_real": 102034.42,
+      "resultado_presupuesto": 188202.94,
+      "desviacion": -86168.52
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2149",
+      "ceco_nombre": "Base Valle Alto - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 556420.92,
+      "ingresos_presupuesto": 771682.96,
+      "costes_real": 1210414.29,
+      "costes_presupuesto": 1341997.43,
+      "resultado_real": -641266.84,
+      "resultado_presupuesto": -557250.17,
+      "desviacion": -84016.67
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3044",
+      "ceco_nombre": "Sede Cumbres - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 626388.54,
+      "ingresos_presupuesto": 724205.85,
+      "costes_real": 439624.13,
+      "costes_presupuesto": 454814.44,
+      "resultado_real": 197690.5,
+      "resultado_presupuesto": 281661.63,
+      "desviacion": -83971.13
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1779",
+      "ceco_nombre": "Base Horizonte - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 578434.57,
+      "ingresos_presupuesto": 703655.42,
+      "costes_real": 292952.96,
+      "costes_presupuesto": 336029.67,
+      "resultado_real": 297297.18,
+      "resultado_presupuesto": 379553.83,
+      "desviacion": -82256.65
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7281",
+      "ceco_nombre": "Sede Naranjal - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1202426.23,
+      "ingresos_presupuesto": 1283610.86,
+      "costes_real": 754112.34,
+      "costes_presupuesto": 753443.27,
+      "resultado_real": 448313.89,
+      "resultado_presupuesto": 530167.59,
+      "desviacion": -81853.7
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5870",
+      "ceco_nombre": "Centro Dos Rios - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 786749.23,
+      "ingresos_presupuesto": 834717.33,
+      "costes_real": 1544648.36,
+      "costes_presupuesto": 1510912.09,
+      "resultado_real": -757899.13,
+      "resultado_presupuesto": -676194.76,
+      "desviacion": -81704.37
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7890",
+      "ceco_nombre": "Base Canteras - Operaciones",
+      "unidad_negocio": "Comercial - Comun",
+      "ingresos_real": 1326969.94,
+      "ingresos_presupuesto": 1471916.41,
+      "costes_real": 725656.06,
+      "costes_presupuesto": 798397.75,
+      "resultado_real": 601313.88,
+      "resultado_presupuesto": 673518.66,
+      "desviacion": -72204.78
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7907",
+      "ceco_nombre": "Centro Lomas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 890063.45,
+      "ingresos_presupuesto": 977614.99,
+      "costes_real": 589781.69,
+      "costes_presupuesto": 608072.02,
+      "resultado_real": 300281.76,
+      "resultado_presupuesto": 369542.97,
+      "desviacion": -69261.21
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5769",
+      "ceco_nombre": "Sede Quebrada - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 431155.75,
+      "ingresos_presupuesto": 494972.25,
+      "costes_real": 392817.74,
+      "costes_presupuesto": 390380.99,
+      "resultado_real": 45198.06,
+      "resultado_presupuesto": 112974.8,
+      "desviacion": -67776.74
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1043",
+      "ceco_nombre": "Centro Fuentes - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1760493.18,
+      "ingresos_presupuesto": 1885630.0,
+      "costes_real": 932837.94,
+      "costes_presupuesto": 994511.32,
+      "resultado_real": 827655.24,
+      "resultado_presupuesto": 891118.68,
+      "desviacion": -63463.44
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6791",
+      "ceco_nombre": "Base Canteras - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 249942.69,
+      "ingresos_presupuesto": 320207.7,
+      "costes_real": 252673.89,
+      "costes_presupuesto": 259605.57,
+      "resultado_real": -2731.2,
+      "resultado_presupuesto": 60602.13,
+      "desviacion": -63333.33
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1411",
+      "ceco_nombre": "Base Altamira - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 457674.53,
+      "ingresos_presupuesto": 528755.77,
+      "costes_real": 287401.55,
+      "costes_presupuesto": 295450.52,
+      "resultado_real": 170272.98,
+      "resultado_presupuesto": 233305.25,
+      "desviacion": -63032.27
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5097",
+      "ceco_nombre": "Planta Horizonte - Comercial",
+      "unidad_negocio": null,
+      "ingresos_real": 402498.8,
+      "ingresos_presupuesto": 455745.82,
+      "costes_real": 885928.22,
+      "costes_presupuesto": 881983.9,
+      "resultado_real": -483429.42,
+      "resultado_presupuesto": -426238.08,
+      "desviacion": -57191.34
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1671207.94,
+      "ingresos_presupuesto": 1780284.86,
+      "costes_real": 1514074.24,
+      "costes_presupuesto": 1566326.23,
+      "resultado_real": 157133.7,
+      "resultado_presupuesto": 213958.63,
+      "desviacion": -56824.93
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7866",
+      "ceco_nombre": "Centro Dos Rios - Distribucion",
+      "unidad_negocio": "Segmento 01",
+      "ingresos_real": 553374.3,
+      "ingresos_presupuesto": 633986.75,
+      "costes_real": 1149695.07,
+      "costes_presupuesto": 1173580.99,
+      "resultado_real": -596320.77,
+      "resultado_presupuesto": -539594.24,
+      "desviacion": -56726.53
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3635",
+      "ceco_nombre": "Centro Quebrada - Distribucion",
+      "unidad_negocio": "Segmento 02",
+      "ingresos_real": 501123.54,
+      "ingresos_presupuesto": 562203.87,
+      "costes_real": 354030.8,
+      "costes_presupuesto": 361030.66,
+      "resultado_real": 155380.78,
+      "resultado_presupuesto": 210727.47,
+      "desviacion": -55346.69
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6187",
+      "ceco_nombre": "Sede Arrecife - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 640069.13,
+      "ingresos_presupuesto": 694343.0,
+      "costes_real": 266825.74,
+      "costes_presupuesto": 269317.09,
+      "resultado_real": 373243.39,
+      "resultado_presupuesto": 425025.91,
+      "desviacion": -51782.52
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5386",
+      "ceco_nombre": "Base Quebrada - Administracion",
+      "unidad_negocio": null,
+      "ingresos_real": 630430.35,
+      "ingresos_presupuesto": 692614.69,
+      "costes_real": 422238.45,
+      "costes_presupuesto": 438001.57,
+      "resultado_real": 218618.09,
+      "resultado_presupuesto": 266335.82,
+      "desviacion": -47717.73
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5656",
+      "ceco_nombre": "Sede Horizonte - Comercial",
+      "unidad_negocio": "Segmento 01",
+      "ingresos_real": 611039.66,
+      "ingresos_presupuesto": 636686.2,
+      "costes_real": 1011613.87,
+      "costes_presupuesto": 991978.61,
+      "resultado_real": -400574.21,
+      "resultado_presupuesto": -355292.41,
+      "desviacion": -45281.8
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1432",
+      "ceco_nombre": "Sede Olivares - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 428125.96,
+      "ingresos_presupuesto": 464012.92,
+      "costes_real": 441262.72,
+      "costes_presupuesto": 433445.13,
+      "resultado_real": -13136.76,
+      "resultado_presupuesto": 30567.79,
+      "desviacion": -43704.55
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8870",
+      "ceco_nombre": "Base Farallon - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 247339.42,
+      "ingresos_presupuesto": 295960.85,
+      "costes_real": 139904.96,
+      "costes_presupuesto": 146581.63,
+      "resultado_real": 112432.45,
+      "resultado_presupuesto": 154388.41,
+      "desviacion": -41955.96
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5700",
+      "ceco_nombre": "Oficina Canteras - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 705361.49,
+      "ingresos_presupuesto": 754139.75,
+      "costes_real": 441028.09,
+      "costes_presupuesto": 448556.84,
+      "resultado_real": 276428.34,
+      "resultado_presupuesto": 318306.19,
+      "desviacion": -41877.85
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1361",
+      "ceco_nombre": "Base Farallon - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 402201.46,
+      "ingresos_presupuesto": 435597.96,
+      "costes_real": 766241.77,
+      "costes_presupuesto": 758134.82,
+      "resultado_real": -364040.31,
+      "resultado_presupuesto": -322536.86,
+      "desviacion": -41503.45
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9616",
+      "ceco_nombre": "Planta Delta - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 595143.15,
+      "ingresos_presupuesto": 594266.62,
+      "costes_real": 998565.37,
+      "costes_presupuesto": 959686.67,
+      "resultado_real": -394099.46,
+      "resultado_presupuesto": -355354.58,
+      "desviacion": -38744.88
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8495",
+      "ceco_nombre": "Oficina Encinas - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1881471.58,
+      "ingresos_presupuesto": 1996587.63,
+      "costes_real": 1249941.42,
+      "costes_presupuesto": 1330291.18,
+      "resultado_real": 661557.89,
+      "resultado_presupuesto": 700292.13,
+      "desviacion": -38734.24
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1449",
+      "ceco_nombre": "Planta Encinas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 3215268.48,
+      "ingresos_presupuesto": 3359666.28,
+      "costes_real": 1439374.35,
+      "costes_presupuesto": 1545582.88,
+      "resultado_real": 1775894.13,
+      "resultado_presupuesto": 1814083.4,
+      "desviacion": -38189.27
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2682",
+      "ceco_nombre": "Base Delta - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 664733.19,
+      "costes_presupuesto": 627393.99,
+      "resultado_real": -664733.19,
+      "resultado_presupuesto": -627393.99,
+      "desviacion": -37339.2
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2533",
+      "ceco_nombre": "Oficina Quebrada - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 273306.74,
+      "ingresos_presupuesto": 290306.84,
+      "costes_real": 464776.4,
+      "costes_presupuesto": 445881.34,
+      "resultado_real": -186729.42,
+      "resultado_presupuesto": -150643.75,
+      "desviacion": -36085.67
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7309",
+      "ceco_nombre": "Sede Dos Rios - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 527259.18,
+      "ingresos_presupuesto": 558306.88,
+      "costes_real": 314099.36,
+      "costes_presupuesto": 311209.44,
+      "resultado_real": 213159.82,
+      "resultado_presupuesto": 247097.44,
+      "desviacion": -33937.62
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8771",
+      "ceco_nombre": "Sede Brisas - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 517761.93,
+      "costes_presupuesto": 487950.82,
+      "resultado_real": -512077.85,
+      "resultado_presupuesto": -481743.14,
+      "desviacion": -30334.71
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9874",
+      "ceco_nombre": "Base La Rambla - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1337230.7,
+      "ingresos_presupuesto": 1399569.73,
+      "costes_real": 741380.51,
+      "costes_presupuesto": 773728.65,
+      "resultado_real": 619445.83,
+      "resultado_presupuesto": 649618.47,
+      "desviacion": -30172.64
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7943",
+      "ceco_nombre": "Planta Brisas - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 809927.46,
+      "ingresos_presupuesto": 887403.59,
+      "costes_real": 635015.52,
+      "costes_presupuesto": 683179.97,
+      "resultado_real": 174911.94,
+      "resultado_presupuesto": 204223.62,
+      "desviacion": -29311.68
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1978",
+      "ceco_nombre": "Base Brisas - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 225911.22,
+      "ingresos_presupuesto": 255360.48,
+      "costes_real": 128225.58,
+      "costes_presupuesto": 130190.72,
+      "resultado_real": 101389.82,
+      "resultado_presupuesto": 129475.66,
+      "desviacion": -28085.84
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1884",
+      "ceco_nombre": "Centro Cumbres - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 174099.18,
+      "ingresos_presupuesto": 207801.54,
+      "costes_real": 111550.47,
+      "costes_presupuesto": 117490.2,
+      "resultado_real": 65863.94,
+      "resultado_presupuesto": 93838.17,
+      "desviacion": -27974.23
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7259",
+      "ceco_nombre": "Oficina Delta - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 191803.64,
+      "ingresos_presupuesto": 223465.13,
+      "costes_real": 134079.42,
+      "costes_presupuesto": 138110.78,
+      "resultado_real": 57724.22,
+      "resultado_presupuesto": 85354.35,
+      "desviacion": -27630.13
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8601",
+      "ceco_nombre": "Oficina Farallon - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 571507.59,
+      "ingresos_presupuesto": 600272.83,
+      "costes_real": 295520.47,
+      "costes_presupuesto": 298684.09,
+      "resultado_real": 275987.12,
+      "resultado_presupuesto": 301588.74,
+      "desviacion": -25601.62
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5968",
+      "ceco_nombre": "Sede Naranjal - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 500535.76,
+      "ingresos_presupuesto": 534570.72,
+      "costes_real": 412400.14,
+      "costes_presupuesto": 421053.34,
+      "resultado_real": 88135.62,
+      "resultado_presupuesto": 113517.38,
+      "desviacion": -25381.76
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7773",
+      "ceco_nombre": "Sede Riscos - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 462602.14,
+      "ingresos_presupuesto": 488509.69,
+      "costes_real": 154890.8,
+      "costes_presupuesto": 157341.86,
+      "resultado_real": 315001.4,
+      "resultado_presupuesto": 339459.5,
+      "desviacion": -24458.1
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1340",
+      "ceco_nombre": "Planta Riscos - Almacen",
+      "unidad_negocio": null,
+      "ingresos_real": 1572904.79,
+      "ingresos_presupuesto": 1599476.76,
+      "costes_real": 1061371.24,
+      "costes_presupuesto": 1067122.11,
+      "resultado_real": 539006.65,
+      "resultado_presupuesto": 559537.75,
+      "desviacion": -20531.1
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1465",
+      "ceco_nombre": "Sede Encinas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 436974.06,
+      "ingresos_presupuesto": 447561.71,
+      "costes_real": 403774.31,
+      "costes_presupuesto": 396187.1,
+      "resultado_real": 33199.75,
+      "resultado_presupuesto": 51374.61,
+      "desviacion": -18174.86
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1892276.06,
+      "ingresos_presupuesto": 1809135.02,
+      "costes_real": 3433217.42,
+      "costes_presupuesto": 3332491.98,
+      "resultado_real": -1540941.36,
+      "resultado_presupuesto": -1523356.96,
+      "desviacion": -17584.4
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1933",
+      "ceco_nombre": "Planta Yungas - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 150284.63,
+      "ingresos_presupuesto": 168955.61,
+      "costes_real": 113605.47,
+      "costes_presupuesto": 116774.08,
+      "resultado_real": 36679.16,
+      "resultado_presupuesto": 52181.53,
+      "desviacion": -15502.37
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7168",
+      "ceco_nombre": "Planta Monteverde - Administracion",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 231658.79,
+      "costes_presupuesto": 216979.1,
+      "resultado_real": -231658.79,
+      "resultado_presupuesto": -216979.1,
+      "desviacion": -14679.69
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3773",
+      "ceco_nombre": "Sede Monteverde - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 390615.4,
+      "ingresos_presupuesto": 402329.12,
+      "costes_real": 117048.86,
+      "costes_presupuesto": 118159.76,
+      "resultado_real": 279434.13,
+      "resultado_presupuesto": 290977.45,
+      "desviacion": -11543.32
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3888",
+      "ceco_nombre": "Base Valle Alto - Comercial",
+      "unidad_negocio": "Mantenimiento",
+      "ingresos_real": 281526.84,
+      "ingresos_presupuesto": 293495.04,
+      "costes_real": 562180.31,
+      "costes_presupuesto": 563504.07,
+      "resultado_real": -280653.47,
+      "resultado_presupuesto": -270009.03,
+      "desviacion": -10644.44
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3152",
+      "ceco_nombre": "Centro Terrazas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 113819.3,
+      "ingresos_presupuesto": 128952.26,
+      "costes_real": 115158.69,
+      "costes_presupuesto": 121506.9,
+      "resultado_real": -1339.39,
+      "resultado_presupuesto": 7445.36,
+      "desviacion": -8784.75
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1626",
+      "ceco_nombre": "Planta Canteras - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1107412.81,
+      "ingresos_presupuesto": 1123437.54,
+      "costes_real": 409369.14,
+      "costes_presupuesto": 419214.83,
+      "resultado_real": 698043.67,
+      "resultado_presupuesto": 704222.71,
+      "desviacion": -6179.04
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3073",
+      "ceco_nombre": "Centro Delta - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 347796.7,
+      "ingresos_presupuesto": 337604.34,
+      "costes_real": 700073.15,
+      "costes_presupuesto": 684561.46,
+      "resultado_real": -352276.45,
+      "resultado_presupuesto": -346957.12,
+      "desviacion": -5319.33
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2270",
+      "ceco_nombre": "Sede Farallon - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 1046972.04,
+      "costes_presupuesto": 1043763.55,
+      "resultado_real": -1034031.28,
+      "resultado_presupuesto": -1030787.97,
+      "desviacion": -3243.31
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6038",
+      "ceco_nombre": "Centro Terrazas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 97422.97,
+      "ingresos_presupuesto": 99731.26,
+      "costes_real": 60274.15,
+      "costes_presupuesto": 59937.7,
+      "resultado_real": 38632.1,
+      "resultado_presupuesto": 41478.24,
+      "desviacion": -2846.14
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-5684",
+      "ceco_nombre": "Oficina Terrazas - Soporte",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 367765.7,
+      "costes_presupuesto": 365330.37,
+      "resultado_real": -367765.7,
+      "resultado_presupuesto": -365330.37,
+      "desviacion": -2435.33
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9858",
+      "ceco_nombre": "Planta Lomas - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 107099.11,
+      "costes_presupuesto": 105087.98,
+      "resultado_real": -97614.39,
+      "resultado_presupuesto": -95273.24,
+      "desviacion": -2341.15
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1521",
+      "ceco_nombre": "Planta Bellavista - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 319515.05,
+      "ingresos_presupuesto": 340807.35,
+      "costes_real": 274121.76,
+      "costes_presupuesto": 293660.0,
+      "resultado_real": 45393.29,
+      "resultado_presupuesto": 47147.35,
+      "desviacion": -1754.06
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9321",
+      "ceco_nombre": "Planta Arrecife - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1396565.14,
+      "ingresos_presupuesto": 1387358.33,
+      "costes_real": 757182.36,
+      "costes_presupuesto": 747106.65,
+      "resultado_real": 639382.78,
+      "resultado_presupuesto": 640251.68,
+      "desviacion": -868.9
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7782",
+      "ceco_nombre": "Sede Altamira - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 928006.76,
+      "ingresos_presupuesto": 928335.29,
+      "costes_real": 916229.92,
+      "costes_presupuesto": 917369.48,
+      "resultado_real": 26725.49,
+      "resultado_presupuesto": 26704.69,
+      "desviacion": 20.8
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8765",
+      "ceco_nombre": "Planta Canteras - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 304719.37,
+      "costes_presupuesto": 309106.44,
+      "resultado_real": -291550.85,
+      "resultado_presupuesto": -292730.75,
+      "desviacion": 1179.9
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9983",
+      "ceco_nombre": "Base Monteverde - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 484418.48,
+      "ingresos_presupuesto": 472887.62,
+      "costes_real": 975830.04,
+      "costes_presupuesto": 966183.28,
+      "resultado_real": -491411.56,
+      "resultado_presupuesto": -493295.66,
+      "desviacion": 1884.1
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-1832",
+      "ceco_nombre": "Centro Zafiro - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 86777.48,
+      "costes_presupuesto": 89845.42,
+      "resultado_real": -86777.48,
+      "resultado_presupuesto": -89845.42,
+      "desviacion": 3067.94
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2972",
+      "ceco_nombre": "Base Encinas - Comercial",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 81148.53,
+      "costes_presupuesto": 86377.76,
+      "resultado_real": -81148.53,
+      "resultado_presupuesto": -86377.76,
+      "desviacion": 5229.23
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "unidad_negocio": null,
+      "ingresos_real": 1242618.28,
+      "ingresos_presupuesto": 1273931.55,
+      "costes_real": 2112977.67,
+      "costes_presupuesto": 2152438.23,
+      "resultado_real": -870359.39,
+      "resultado_presupuesto": -878506.68,
+      "desviacion": 8147.29
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3468",
+      "ceco_nombre": "Centro Dos Rios - Mantenimiento",
+      "unidad_negocio": "Segmento 03",
+      "ingresos_real": 406323.33,
+      "ingresos_presupuesto": 410632.3,
+      "costes_real": 147329.67,
+      "costes_presupuesto": 160841.96,
+      "resultado_real": 258993.66,
+      "resultado_presupuesto": 249790.34,
+      "desviacion": 9203.32
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-8322",
+      "ceco_nombre": "Centro Riscos - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 523334.88,
+      "ingresos_presupuesto": 517262.68,
+      "costes_real": 247215.83,
+      "costes_presupuesto": 251126.63,
+      "resultado_real": 276119.05,
+      "resultado_presupuesto": 266136.05,
+      "desviacion": 9983.0
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-4950",
+      "ceco_nombre": "Base Farallon - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 755380.94,
+      "ingresos_presupuesto": 783933.47,
+      "costes_real": 571430.27,
+      "costes_presupuesto": 617570.87,
+      "resultado_real": 197446.93,
+      "resultado_presupuesto": 179682.62,
+      "desviacion": 17764.31
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6394",
+      "ceco_nombre": "Planta El Mirador - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 732524.12,
+      "ingresos_presupuesto": 715858.37,
+      "costes_real": 268156.15,
+      "costes_presupuesto": 274941.31,
+      "resultado_real": 464367.97,
+      "resultado_presupuesto": 440917.06,
+      "desviacion": 23450.91
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6200",
+      "ceco_nombre": "Sede Fuentes - Servicio",
+      "unidad_negocio": "Mantenimiento",
+      "ingresos_real": 476003.76,
+      "ingresos_presupuesto": 482828.26,
+      "costes_real": 254189.27,
+      "costes_presupuesto": 285001.69,
+      "resultado_real": 221814.49,
+      "resultado_presupuesto": 197826.57,
+      "desviacion": 23987.92
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-6070",
+      "ceco_nombre": "Sede Valle Alto - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 709597.26,
+      "ingresos_presupuesto": 691716.72,
+      "costes_real": 461045.81,
+      "costes_presupuesto": 468940.37,
+      "resultado_real": 248551.45,
+      "resultado_presupuesto": 222776.35,
+      "desviacion": 25775.1
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1156169.66,
+      "ingresos_presupuesto": 1227718.22,
+      "costes_real": 2080617.9,
+      "costes_presupuesto": 2179124.72,
+      "resultado_real": -904394.62,
+      "resultado_presupuesto": -930496.94,
+      "desviacion": 26102.32
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3471",
+      "ceco_nombre": "Sede Encinas - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 312387.48,
+      "ingresos_presupuesto": 320895.55,
+      "costes_real": 543029.8,
+      "costes_presupuesto": 579254.51,
+      "resultado_real": -230642.32,
+      "resultado_presupuesto": -258358.96,
+      "desviacion": 27716.64
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-3034",
+      "ceco_nombre": "Centro Altamira - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 766511.1,
+      "ingresos_presupuesto": 767209.02,
+      "costes_real": 401609.09,
+      "costes_presupuesto": 430896.77,
+      "resultado_real": 364902.01,
+      "resultado_presupuesto": 336312.25,
+      "desviacion": 28589.76
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-9261",
+      "ceco_nombre": "Base Yungas - Soporte",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 1126213.12,
+      "ingresos_presupuesto": 1163353.36,
+      "costes_real": 791287.95,
+      "costes_presupuesto": 860448.47,
+      "resultado_real": 353760.49,
+      "resultado_presupuesto": 322597.21,
+      "desviacion": 31163.28
+    },
+    {
+      "ejercicio": 2025,
+      "ceco_codigo": "CC-2029",
+      "ceco_nombre": "Base Cumbres - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1521626.28,
+      "ingresos_presupuesto": 1418985.96,
+      "costes_real": 777356.72,
+      "costes_presupuesto": 808900.69,
+      "resultado_real": 744269.56,
+      "resultado_presupuesto": 610085.27,
+      "desviacion": 134184.29
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1565",
+      "ceco_nombre": "Oficina Umbral - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1607361.61,
+      "ingresos_presupuesto": 1896517.17,
+      "costes_real": 3445139.16,
+      "costes_presupuesto": 3191927.89,
+      "resultado_real": -1837777.55,
+      "resultado_presupuesto": -1295410.72,
+      "desviacion": -542366.83
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8495",
+      "ceco_nombre": "Oficina Encinas - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1740388.45,
+      "ingresos_presupuesto": 2051810.14,
+      "costes_real": 1304884.73,
+      "costes_presupuesto": 1260680.61,
+      "resultado_real": 468427.23,
+      "resultado_presupuesto": 823771.58,
+      "desviacion": -355344.35
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-4705",
+      "ceco_nombre": "Base Isla Verde - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1032274.16,
+      "ingresos_presupuesto": 1283984.79,
+      "costes_real": 567642.45,
+      "costes_presupuesto": 540403.72,
+      "resultado_real": 482442.93,
+      "resultado_presupuesto": 765303.91,
+      "desviacion": -282860.98
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2029",
+      "ceco_nombre": "Base Cumbres - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1348127.02,
+      "ingresos_presupuesto": 1661214.3,
+      "costes_real": 760431.03,
+      "costes_presupuesto": 791202.03,
+      "resultado_real": 587695.99,
+      "resultado_presupuesto": 870012.27,
+      "desviacion": -282316.28
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8461",
+      "ceco_nombre": "Oficina Naranjal - Distribucion",
+      "unidad_negocio": null,
+      "ingresos_real": 1233584.08,
+      "ingresos_presupuesto": 1356581.81,
+      "costes_real": 2203740.4,
+      "costes_presupuesto": 2075833.88,
+      "resultado_real": -970156.32,
+      "resultado_presupuesto": -719252.07,
+      "desviacion": -250904.25
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5870",
+      "ceco_nombre": "Centro Dos Rios - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 627468.75,
+      "ingresos_presupuesto": 854596.72,
+      "costes_real": 1470236.56,
+      "costes_presupuesto": 1515412.82,
+      "resultado_real": -842767.81,
+      "resultado_presupuesto": -660816.1,
+      "desviacion": -181951.71
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1757",
+      "ceco_nombre": "Oficina Monteverde - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1339246.51,
+      "ingresos_presupuesto": 1552858.37,
+      "costes_real": 646544.72,
+      "costes_presupuesto": 688780.48,
+      "resultado_real": 719211.61,
+      "resultado_presupuesto": 891608.37,
+      "desviacion": -172396.76
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5700",
+      "ceco_nombre": "Oficina Canteras - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 648980.8,
+      "ingresos_presupuesto": 770849.09,
+      "costes_real": 434945.38,
+      "costes_presupuesto": 442139.46,
+      "resultado_real": 228944.67,
+      "resultado_presupuesto": 341949.68,
+      "desviacion": -113005.01
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7943",
+      "ceco_nombre": "Planta Brisas - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 811678.21,
+      "ingresos_presupuesto": 886773.05,
+      "costes_real": 674983.4,
+      "costes_presupuesto": 637418.16,
+      "resultado_real": 136694.81,
+      "resultado_presupuesto": 249354.89,
+      "desviacion": -112660.08
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6394",
+      "ceco_nombre": "Planta El Mirador - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 698107.9,
+      "ingresos_presupuesto": 797847.95,
+      "costes_real": 275290.59,
+      "costes_presupuesto": 270779.87,
+      "resultado_real": 422817.31,
+      "resultado_presupuesto": 527068.08,
+      "desviacion": -104250.77
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5386",
+      "ceco_nombre": "Base Quebrada - Administracion",
+      "unidad_negocio": null,
+      "ingresos_real": 593415.79,
+      "ingresos_presupuesto": 686404.79,
+      "costes_real": 437284.34,
+      "costes_presupuesto": 429289.41,
+      "resultado_real": 164803.49,
+      "resultado_presupuesto": 268463.85,
+      "desviacion": -103660.36
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1046",
+      "ceco_nombre": "Planta Farallon - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 4046472.3,
+      "ingresos_presupuesto": 4144867.94,
+      "costes_real": 2284487.72,
+      "costes_presupuesto": 2280325.99,
+      "resultado_real": 1761984.58,
+      "resultado_presupuesto": 1864541.95,
+      "desviacion": -102557.37
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-4256",
+      "ceco_nombre": "Base Horizonte - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1382767.03,
+      "ingresos_presupuesto": 1456939.85,
+      "costes_real": 975244.98,
+      "costes_presupuesto": 964681.01,
+      "resultado_real": 434147.07,
+      "resultado_presupuesto": 521639.93,
+      "desviacion": -87492.86
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1043",
+      "ceco_nombre": "Centro Fuentes - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1823840.05,
+      "ingresos_presupuesto": 1926021.37,
+      "costes_real": 922035.07,
+      "costes_presupuesto": 938735.47,
+      "resultado_real": 901804.98,
+      "resultado_presupuesto": 987285.9,
+      "desviacion": -85480.92
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-4950",
+      "ceco_nombre": "Base Farallon - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 741826.62,
+      "ingresos_presupuesto": 825438.12,
+      "costes_real": 581568.79,
+      "costes_presupuesto": 581823.97,
+      "resultado_real": 173579.54,
+      "resultado_presupuesto": 258316.74,
+      "desviacion": -84737.2
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3468",
+      "ceco_nombre": "Centro Dos Rios - Mantenimiento",
+      "unidad_negocio": "Segmento 03",
+      "ingresos_real": 360170.86,
+      "ingresos_presupuesto": 442829.49,
+      "costes_real": 141724.46,
+      "costes_presupuesto": 148074.93,
+      "resultado_real": 218446.4,
+      "resultado_presupuesto": 294754.56,
+      "desviacion": -76308.16
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7437",
+      "ceco_nombre": "Centro Naranjal - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1249821.73,
+      "ingresos_presupuesto": 1266258.73,
+      "costes_real": 2083433.4,
+      "costes_presupuesto": 2040264.57,
+      "resultado_real": -813828.4,
+      "resultado_presupuesto": -752140.55,
+      "desviacion": -61687.85
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2072",
+      "ceco_nombre": "Base Altamira - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 848876.37,
+      "ingresos_presupuesto": 923090.98,
+      "costes_real": 680167.26,
+      "costes_presupuesto": 696399.4,
+      "resultado_real": 184591.08,
+      "resultado_presupuesto": 243411.92,
+      "desviacion": -58820.84
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3635",
+      "ceco_nombre": "Centro Quebrada - Distribucion",
+      "unidad_negocio": "Segmento 02",
+      "ingresos_real": 481439.87,
+      "ingresos_presupuesto": 544407.17,
+      "costes_real": 353278.22,
+      "costes_presupuesto": 358544.39,
+      "resultado_real": 136329.05,
+      "resultado_presupuesto": 194914.91,
+      "desviacion": -58585.86
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8322",
+      "ceco_nombre": "Centro Riscos - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 504082.26,
+      "ingresos_presupuesto": 571079.77,
+      "costes_real": 239432.05,
+      "costes_presupuesto": 249367.23,
+      "resultado_real": 264650.21,
+      "resultado_presupuesto": 321712.54,
+      "desviacion": -57062.33
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9321",
+      "ceco_nombre": "Planta Arrecife - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1455364.25,
+      "ingresos_presupuesto": 1525074.22,
+      "costes_real": 742702.59,
+      "costes_presupuesto": 757963.59,
+      "resultado_real": 712661.66,
+      "resultado_presupuesto": 767110.63,
+      "desviacion": -54448.97
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3073",
+      "ceco_nombre": "Centro Delta - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 365935.74,
+      "ingresos_presupuesto": 380163.99,
+      "costes_real": 726835.01,
+      "costes_presupuesto": 692741.16,
+      "resultado_real": -360899.27,
+      "resultado_presupuesto": -312577.17,
+      "desviacion": -48322.1
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8601",
+      "ceco_nombre": "Oficina Farallon - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 560911.06,
+      "ingresos_presupuesto": 623602.44,
+      "costes_real": 284776.57,
+      "costes_presupuesto": 301322.1,
+      "resultado_real": 276134.49,
+      "resultado_presupuesto": 322280.34,
+      "desviacion": -46145.85
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2149",
+      "ceco_nombre": "Base Valle Alto - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 513765.16,
+      "ingresos_presupuesto": 605804.43,
+      "costes_real": 1153765.25,
+      "costes_presupuesto": 1201989.74,
+      "resultado_real": -628248.97,
+      "resultado_presupuesto": -582337.13,
+      "desviacion": -45911.84
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9983",
+      "ceco_nombre": "Base Monteverde - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 505562.89,
+      "ingresos_presupuesto": 530452.53,
+      "costes_real": 988100.85,
+      "costes_presupuesto": 967265.35,
+      "resultado_real": -482537.96,
+      "resultado_presupuesto": -436812.82,
+      "desviacion": -45725.14
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6871",
+      "ceco_nombre": "Sede Fuentes - Soporte",
+      "unidad_negocio": "Segmento 02",
+      "ingresos_real": 2427676.33,
+      "ingresos_presupuesto": 2504626.55,
+      "costes_real": 1477877.48,
+      "costes_presupuesto": 1516236.32,
+      "resultado_real": 949798.85,
+      "resultado_presupuesto": 988390.23,
+      "desviacion": -38591.38
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7907",
+      "ceco_nombre": "Centro Lomas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 933865.25,
+      "ingresos_presupuesto": 965805.84,
+      "costes_real": 605474.04,
+      "costes_presupuesto": 599830.3,
+      "resultado_real": 328391.21,
+      "resultado_presupuesto": 365975.54,
+      "desviacion": -37584.33
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3575",
+      "ceco_nombre": "Planta Fuentes - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 2107321.08,
+      "ingresos_presupuesto": 2161353.17,
+      "costes_real": 1748822.55,
+      "costes_presupuesto": 1765404.92,
+      "resultado_real": 358498.53,
+      "resultado_presupuesto": 395948.25,
+      "desviacion": -37449.72
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1432",
+      "ceco_nombre": "Sede Olivares - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 435130.92,
+      "ingresos_presupuesto": 468487.82,
+      "costes_real": 450612.11,
+      "costes_presupuesto": 446664.97,
+      "resultado_real": -15481.19,
+      "resultado_presupuesto": 21822.85,
+      "desviacion": -37304.04
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6119",
+      "ceco_nombre": "Planta Isla Verde - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1771636.28,
+      "ingresos_presupuesto": 1810874.63,
+      "costes_real": 1515848.48,
+      "costes_presupuesto": 1518042.61,
+      "resultado_real": 255787.8,
+      "resultado_presupuesto": 292832.02,
+      "desviacion": -37044.22
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8870",
+      "ceco_nombre": "Base Farallon - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 232817.46,
+      "ingresos_presupuesto": 271087.2,
+      "costes_real": 136395.97,
+      "costes_presupuesto": 142031.5,
+      "resultado_real": 101772.27,
+      "resultado_presupuesto": 134507.04,
+      "desviacion": -32734.77
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9261",
+      "ceco_nombre": "Base Yungas - Soporte",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 1175452.68,
+      "ingresos_presupuesto": 1226831.58,
+      "costes_real": 779520.89,
+      "costes_presupuesto": 801556.39,
+      "resultado_real": 413105.94,
+      "resultado_presupuesto": 445759.42,
+      "desviacion": -32653.48
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2682",
+      "ceco_nombre": "Base Delta - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 679005.2,
+      "costes_presupuesto": 646677.32,
+      "resultado_real": -679005.2,
+      "resultado_presupuesto": -646677.32,
+      "desviacion": -32327.88
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5656",
+      "ceco_nombre": "Sede Horizonte - Comercial",
+      "unidad_negocio": "Segmento 01",
+      "ingresos_real": 641785.85,
+      "ingresos_presupuesto": 664664.15,
+      "costes_real": 999771.87,
+      "costes_presupuesto": 992608.53,
+      "resultado_real": -357986.02,
+      "resultado_presupuesto": -327944.38,
+      "desviacion": -30041.64
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1411",
+      "ceco_nombre": "Base Altamira - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 465843.1,
+      "ingresos_presupuesto": 498850.65,
+      "costes_real": 283516.81,
+      "costes_presupuesto": 287796.12,
+      "resultado_real": 182326.29,
+      "resultado_presupuesto": 211054.53,
+      "desviacion": -28728.24
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7773",
+      "ceco_nombre": "Sede Riscos - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 476306.56,
+      "ingresos_presupuesto": 503820.73,
+      "costes_real": 155020.05,
+      "costes_presupuesto": 156152.0,
+      "resultado_real": 328426.49,
+      "resultado_presupuesto": 355570.91,
+      "desviacion": -27144.42
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2640",
+      "ceco_nombre": "Oficina Fuentes - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 966417.77,
+      "ingresos_presupuesto": 991562.84,
+      "costes_real": 450891.38,
+      "costes_presupuesto": 454054.85,
+      "resultado_real": 515526.39,
+      "resultado_presupuesto": 537507.99,
+      "desviacion": -21981.6
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1978",
+      "ceco_nombre": "Base Brisas - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 219918.07,
+      "ingresos_presupuesto": 245011.38,
+      "costes_real": 124409.04,
+      "costes_presupuesto": 129149.07,
+      "resultado_real": 99257.18,
+      "resultado_presupuesto": 119897.8,
+      "desviacion": -20640.62
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2270",
+      "ceco_nombre": "Sede Farallon - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 1038798.9,
+      "costes_presupuesto": 1019076.71,
+      "resultado_real": -1025442.85,
+      "resultado_presupuesto": -1004940.2,
+      "desviacion": -20502.65
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3888",
+      "ceco_nombre": "Base Valle Alto - Comercial",
+      "unidad_negocio": "Mantenimiento",
+      "ingresos_real": 294256.71,
+      "ingresos_presupuesto": 306696.3,
+      "costes_real": 561692.95,
+      "costes_presupuesto": 555160.88,
+      "resultado_real": -267436.24,
+      "resultado_presupuesto": -248464.58,
+      "desviacion": -18971.66
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5968",
+      "ceco_nombre": "Sede Naranjal - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 517032.81,
+      "ingresos_presupuesto": 544118.17,
+      "costes_real": 408125.09,
+      "costes_presupuesto": 418207.58,
+      "resultado_real": 108907.72,
+      "resultado_presupuesto": 125910.59,
+      "desviacion": -17002.87
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7890",
+      "ceco_nombre": "Base Canteras - Operaciones",
+      "unidad_negocio": "Comercial - Comun",
+      "ingresos_real": 1403371.01,
+      "ingresos_presupuesto": 1447821.25,
+      "costes_real": 706388.63,
+      "costes_presupuesto": 735082.23,
+      "resultado_real": 696982.38,
+      "resultado_presupuesto": 712739.02,
+      "desviacion": -15756.64
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1884",
+      "ceco_nombre": "Centro Cumbres - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 168773.94,
+      "ingresos_presupuesto": 189603.4,
+      "costes_real": 107139.74,
+      "costes_presupuesto": 113439.48,
+      "resultado_real": 65379.43,
+      "resultado_presupuesto": 79773.79,
+      "desviacion": -14394.36
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2508",
+      "ceco_nombre": "Oficina Encinas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 335103.38,
+      "ingresos_presupuesto": 353906.02,
+      "costes_real": 220277.16,
+      "costes_presupuesto": 225265.84,
+      "resultado_real": 114826.22,
+      "resultado_presupuesto": 128640.18,
+      "desviacion": -13813.96
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8839",
+      "ceco_nombre": "Planta Horizonte - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 508869.62,
+      "ingresos_presupuesto": 518686.8,
+      "costes_real": 633055.46,
+      "costes_presupuesto": 633242.29,
+      "resultado_real": -114042.32,
+      "resultado_presupuesto": -102840.84,
+      "desviacion": -11201.48
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3783",
+      "ceco_nombre": "Planta Valle Alto - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1931257.05,
+      "ingresos_presupuesto": 1989485.2,
+      "costes_real": 1529343.17,
+      "costes_presupuesto": 1578056.21,
+      "resultado_real": 401913.88,
+      "resultado_presupuesto": 411428.99,
+      "desviacion": -9515.11
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1521",
+      "ceco_nombre": "Planta Bellavista - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 331940.33,
+      "ingresos_presupuesto": 349172.36,
+      "costes_real": 269521.71,
+      "costes_presupuesto": 277514.35,
+      "resultado_real": 62418.62,
+      "resultado_presupuesto": 71658.01,
+      "desviacion": -9239.39
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3044",
+      "ceco_nombre": "Sede Cumbres - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 662232.55,
+      "ingresos_presupuesto": 685285.7,
+      "costes_real": 421589.05,
+      "costes_presupuesto": 438371.19,
+      "resultado_real": 250160.22,
+      "resultado_presupuesto": 258809.25,
+      "desviacion": -8649.03
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6791",
+      "ceco_nombre": "Base Canteras - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 268451.16,
+      "ingresos_presupuesto": 273029.52,
+      "costes_real": 257932.5,
+      "costes_presupuesto": 254492.01,
+      "resultado_real": 10518.66,
+      "resultado_presupuesto": 18537.51,
+      "desviacion": -8018.85
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6200",
+      "ceco_nombre": "Sede Fuentes - Servicio",
+      "unidad_negocio": "Mantenimiento",
+      "ingresos_real": 497973.42,
+      "ingresos_presupuesto": 518650.37,
+      "costes_real": 247215.5,
+      "costes_presupuesto": 260102.84,
+      "resultado_real": 250757.92,
+      "resultado_presupuesto": 258547.53,
+      "desviacion": -7789.61
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3152",
+      "ceco_nombre": "Centro Terrazas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 115518.8,
+      "ingresos_presupuesto": 123704.82,
+      "costes_real": 116246.03,
+      "costes_presupuesto": 116683.4,
+      "resultado_real": -727.23,
+      "resultado_presupuesto": 7021.42,
+      "desviacion": -7748.65
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1361",
+      "ceco_nombre": "Base Farallon - Distribucion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 378349.27,
+      "ingresos_presupuesto": 438100.08,
+      "costes_real": 697533.27,
+      "costes_presupuesto": 750281.17,
+      "resultado_real": -319184.0,
+      "resultado_presupuesto": -312181.09,
+      "desviacion": -7002.91
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1832",
+      "ceco_nombre": "Centro Zafiro - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 89275.09,
+      "costes_presupuesto": 86407.53,
+      "resultado_real": -89275.09,
+      "resultado_presupuesto": -86407.53,
+      "desviacion": -2867.56
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3034",
+      "ceco_nombre": "Centro Altamira - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 815053.73,
+      "ingresos_presupuesto": 837366.96,
+      "costes_real": 386163.55,
+      "costes_presupuesto": 407041.1,
+      "resultado_real": 428890.18,
+      "resultado_presupuesto": 430325.86,
+      "desviacion": -1435.68
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5727",
+      "ceco_nombre": "Base Arrecife - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 880633.99,
+      "ingresos_presupuesto": 896662.21,
+      "costes_real": 681119.86,
+      "costes_presupuesto": 696342.88,
+      "resultado_real": 199514.13,
+      "resultado_presupuesto": 200319.33,
+      "desviacion": -805.2
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6038",
+      "ceco_nombre": "Centro Terrazas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 104557.1,
+      "ingresos_presupuesto": 106342.94,
+      "costes_real": 59575.25,
+      "costes_presupuesto": 60731.29,
+      "resultado_real": 46653.96,
+      "resultado_presupuesto": 47228.14,
+      "desviacion": -574.18
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7168",
+      "ceco_nombre": "Planta Monteverde - Administracion",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 225806.16,
+      "costes_presupuesto": 225304.79,
+      "resultado_real": -225806.16,
+      "resultado_presupuesto": -225304.79,
+      "desviacion": -501.37
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1779",
+      "ceco_nombre": "Base Horizonte - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 609947.95,
+      "ingresos_presupuesto": 630699.49,
+      "costes_real": 269578.67,
+      "costes_presupuesto": 293177.99,
+      "resultado_real": 351600.45,
+      "resultado_presupuesto": 350394.36,
+      "desviacion": 1206.09
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8765",
+      "ceco_nombre": "Planta Canteras - Almacen",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 294338.15,
+      "costes_presupuesto": 296879.76,
+      "resultado_real": -281136.63,
+      "resultado_presupuesto": -282559.27,
+      "desviacion": 1422.64
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2972",
+      "ceco_nombre": "Base Encinas - Comercial",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 75311.63,
+      "costes_presupuesto": 78709.92,
+      "resultado_real": -75311.63,
+      "resultado_presupuesto": -78709.92,
+      "desviacion": 3398.29
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7259",
+      "ceco_nombre": "Oficina Delta - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 210925.29,
+      "ingresos_presupuesto": 208595.88,
+      "costes_real": 133775.37,
+      "costes_presupuesto": 135065.23,
+      "resultado_real": 77149.92,
+      "resultado_presupuesto": 73530.65,
+      "desviacion": 3619.27
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5684",
+      "ceco_nombre": "Oficina Terrazas - Soporte",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 365107.25,
+      "costes_presupuesto": 369306.91,
+      "resultado_real": -365107.25,
+      "resultado_presupuesto": -369306.91,
+      "desviacion": 4199.66
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-8771",
+      "ceco_nombre": "Sede Brisas - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 503413.57,
+      "costes_presupuesto": 507743.69,
+      "resultado_real": -497319.17,
+      "resultado_presupuesto": -501538.27,
+      "desviacion": 4219.1
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9858",
+      "ceco_nombre": "Planta Lomas - Servicio",
+      "unidad_negocio": "Operaciones",
+      "ingresos_real": 0.0,
+      "ingresos_presupuesto": 0.0,
+      "costes_real": 101657.72,
+      "costes_presupuesto": 108036.3,
+      "resultado_real": -93022.87,
+      "resultado_presupuesto": -97698.67,
+      "desviacion": 4675.8
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1933",
+      "ceco_nombre": "Planta Yungas - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 169253.48,
+      "ingresos_presupuesto": 164199.51,
+      "costes_real": 111581.0,
+      "costes_presupuesto": 115040.52,
+      "resultado_real": 57672.48,
+      "resultado_presupuesto": 49158.99,
+      "desviacion": 8513.49
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1449",
+      "ceco_nombre": "Planta Encinas - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 3564753.23,
+      "ingresos_presupuesto": 3505428.48,
+      "costes_real": 1487612.68,
+      "costes_presupuesto": 1440565.36,
+      "resultado_real": 2077140.55,
+      "resultado_presupuesto": 2064863.12,
+      "desviacion": 12277.43
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3773",
+      "ceco_nombre": "Sede Monteverde - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 439555.95,
+      "ingresos_presupuesto": 426557.31,
+      "costes_real": 116777.82,
+      "costes_presupuesto": 116994.37,
+      "resultado_real": 328420.59,
+      "resultado_presupuesto": 315945.49,
+      "desviacion": 12475.1
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6187",
+      "ceco_nombre": "Sede Arrecife - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 700152.58,
+      "ingresos_presupuesto": 698045.39,
+      "costes_real": 256212.88,
+      "costes_presupuesto": 267351.47,
+      "resultado_real": 443939.7,
+      "resultado_presupuesto": 430693.92,
+      "desviacion": 13245.78
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6070",
+      "ceco_nombre": "Sede Valle Alto - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 778938.75,
+      "ingresos_presupuesto": 772404.62,
+      "costes_real": 455709.62,
+      "costes_presupuesto": 462818.87,
+      "resultado_real": 323229.13,
+      "resultado_presupuesto": 309585.75,
+      "desviacion": 13643.38
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1427",
+      "ceco_nombre": "Centro Yungas - Operaciones",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1008086.15,
+      "ingresos_presupuesto": 930957.0,
+      "costes_real": 1321720.71,
+      "costes_presupuesto": 1260505.83,
+      "resultado_real": -298289.47,
+      "resultado_presupuesto": -313396.03,
+      "desviacion": 15106.56
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2999",
+      "ceco_nombre": "Oficina Riscos - Servicio",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 673442.08,
+      "ingresos_presupuesto": 665936.12,
+      "costes_real": 548894.56,
+      "costes_presupuesto": 556652.86,
+      "resultado_real": 136874.37,
+      "resultado_presupuesto": 121551.73,
+      "desviacion": 15322.64
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1340",
+      "ceco_nombre": "Planta Riscos - Almacen",
+      "unidad_negocio": null,
+      "ingresos_real": 1672569.01,
+      "ingresos_presupuesto": 1721707.92,
+      "costes_real": 1002466.7,
+      "costes_presupuesto": 1079257.58,
+      "resultado_real": 693131.42,
+      "resultado_presupuesto": 672442.52,
+      "desviacion": 20688.9
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9616",
+      "ceco_nombre": "Planta Delta - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 658575.15,
+      "ingresos_presupuesto": 645912.24,
+      "costes_real": 971442.16,
+      "costes_presupuesto": 979797.23,
+      "resultado_real": -302540.67,
+      "resultado_presupuesto": -323755.51,
+      "desviacion": 21214.84
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1626",
+      "ceco_nombre": "Planta Canteras - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1213637.38,
+      "ingresos_presupuesto": 1206197.71,
+      "costes_real": 389157.78,
+      "costes_presupuesto": 406450.59,
+      "resultado_real": 824479.6,
+      "resultado_presupuesto": 799747.12,
+      "desviacion": 24732.48
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7866",
+      "ceco_nombre": "Centro Dos Rios - Distribucion",
+      "unidad_negocio": "Segmento 01",
+      "ingresos_real": 614654.39,
+      "ingresos_presupuesto": 602853.94,
+      "costes_real": 1115212.4,
+      "costes_presupuesto": 1137363.11,
+      "resultado_real": -500558.01,
+      "resultado_presupuesto": -534509.17,
+      "desviacion": 33951.16
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5097",
+      "ceco_nombre": "Planta Horizonte - Comercial",
+      "unidad_negocio": null,
+      "ingresos_real": 420282.41,
+      "ingresos_presupuesto": 439156.25,
+      "costes_real": 812392.69,
+      "costes_presupuesto": 875146.88,
+      "resultado_real": -392110.28,
+      "resultado_presupuesto": -435990.63,
+      "desviacion": 43880.35
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5769",
+      "ceco_nombre": "Sede Quebrada - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 497398.08,
+      "ingresos_presupuesto": 471229.39,
+      "costes_real": 375332.87,
+      "costes_presupuesto": 396604.3,
+      "resultado_real": 129771.21,
+      "resultado_presupuesto": 82120.6,
+      "desviacion": 47650.61
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1465",
+      "ceco_nombre": "Sede Encinas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 491396.35,
+      "ingresos_presupuesto": 475934.34,
+      "costes_real": 372080.13,
+      "costes_presupuesto": 406886.47,
+      "resultado_real": 119316.22,
+      "resultado_presupuesto": 69047.87,
+      "desviacion": 50268.35
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-2533",
+      "ceco_nombre": "Oficina Quebrada - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 299292.66,
+      "ingresos_presupuesto": 297795.87,
+      "costes_real": 404753.9,
+      "costes_presupuesto": 456341.15,
+      "resultado_real": -100541.48,
+      "resultado_presupuesto": -153381.76,
+      "desviacion": 52840.28
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-3471",
+      "ceco_nombre": "Sede Encinas - Administracion",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 326292.24,
+      "ingresos_presupuesto": 341224.2,
+      "costes_real": 466620.84,
+      "costes_presupuesto": 537173.01,
+      "resultado_real": -140328.6,
+      "resultado_presupuesto": -195948.81,
+      "desviacion": 55620.21
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7281",
+      "ceco_nombre": "Sede Naranjal - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1372677.99,
+      "ingresos_presupuesto": 1315028.67,
+      "costes_real": 757071.64,
+      "costes_presupuesto": 764566.55,
+      "resultado_real": 615606.35,
+      "resultado_presupuesto": 550462.12,
+      "desviacion": 65144.23
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7309",
+      "ceco_nombre": "Sede Dos Rios - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 639346.6,
+      "ingresos_presupuesto": 576029.68,
+      "costes_real": 309876.46,
+      "costes_presupuesto": 315269.94,
+      "resultado_real": 329470.14,
+      "resultado_presupuesto": 260759.74,
+      "desviacion": 68710.4
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-7782",
+      "ceco_nombre": "Sede Altamira - Almacen",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1039037.2,
+      "ingresos_presupuesto": 1008261.2,
+      "costes_real": 879617.36,
+      "costes_presupuesto": 928071.32,
+      "resultado_real": 176025.17,
+      "resultado_presupuesto": 96502.13,
+      "desviacion": 79523.04
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-9874",
+      "ceco_nombre": "Base La Rambla - Comercial",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 1540649.98,
+      "ingresos_presupuesto": 1454395.0,
+      "costes_real": 754649.56,
+      "costes_presupuesto": 754358.09,
+      "resultado_real": 813476.91,
+      "resultado_presupuesto": 725769.02,
+      "desviacion": 87707.89
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-6470",
+      "ceco_nombre": "Sede Granada - Soporte",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 2287447.78,
+      "ingresos_presupuesto": 2231474.72,
+      "costes_real": 4531733.07,
+      "costes_presupuesto": 4564296.38,
+      "resultado_real": -2244285.29,
+      "resultado_presupuesto": -2332821.66,
+      "desviacion": 88536.37
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-1870",
+      "ceco_nombre": "Base Terrazas - Administracion",
+      "unidad_negocio": "Comercial - Dedicado",
+      "ingresos_real": 2023521.34,
+      "ingresos_presupuesto": 2126925.78,
+      "costes_real": 2982774.42,
+      "costes_presupuesto": 3234676.92,
+      "resultado_real": -959253.08,
+      "resultado_presupuesto": -1107751.14,
+      "desviacion": 148498.06
+    },
+    {
+      "ejercicio": 2026,
+      "ceco_codigo": "CC-5225",
+      "ceco_nombre": "Base Terrazas - Mantenimiento",
+      "unidad_negocio": "Red de Sucursales",
+      "ingresos_real": 2297296.71,
+      "ingresos_presupuesto": 2061792.65,
+      "costes_real": 3413362.34,
+      "costes_presupuesto": 3395091.91,
+      "resultado_real": -1116065.63,
+      "resultado_presupuesto": -1333299.26,
+      "desviacion": 217233.63
+    }
+  ]
+}
