@@ -1,0 +1,36 @@
+relationship 145986ba-c22b-4783-abff-6faf3e5be7ce
+	fromColumn: Tarea.IniciativaKey
+	toColumn: Iniciativa.IniciativaKey
+
+relationship fb04fa20-4388-4c77-be67-d0636b4194d8
+	fromColumn: 'Seguimiento Tareas'.TareaKey
+	toColumn: Tarea.TareaKey
+
+relationship ed9b7dbe-9503-4ab7-8c50-b0e2e60ebd29
+	fromColumn: 'Avance Iniciativa'.IniciativaKey
+	toColumn: Iniciativa.IniciativaKey
+
+relationship fa117861-7267-4911-afbc-43900244a298
+	fromColumn: Indicador.IniciativaKey
+	toColumn: Iniciativa.IniciativaKey
+
+relationship 19fb73c4-56d3-4b1b-9adb-1be66366537d
+	fromColumn: 'Indicador Mensual'.IndicadorKey
+	toColumn: Indicador.IndicadorKey
+
+relationship cd1ce0cb-53c6-42fb-ab17-88bc54e244b0
+	fromColumn: 'Indicador Anual'.IndicadorKey
+	toColumn: Indicador.IndicadorKey
+
+relationship 37cdd68c-76e5-4f84-8fff-29a04e060307
+	fromColumn: 'Seguimiento Tareas'.'Fecha Corte'
+	toColumn: 'Fecha Corte'.'Fecha Corte'
+
+relationship f6015978-28da-45ed-b444-0ea9cf4555c6
+	fromColumn: 'Avance Iniciativa'.'Fecha Corte'
+	toColumn: 'Fecha Corte'.'Fecha Corte'
+
+relationship 5dcedd5c-9d4a-4d6f-95cb-a6e9e0b74205
+	fromColumn: 'Indicador Mensual'.Fecha
+	toColumn: Fecha.Fecha
+

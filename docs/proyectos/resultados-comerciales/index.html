@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venta real frente a presupuesto y cierre proyectado · Moisés Retuerto</title>
+  <meta name="description" content="Réplica interactiva del informe de resultados comerciales: venta contable, producción y presupuesto conciliados por canal, con controles que cuadran.">
+  <meta name="author" content="Moisés Retuerto">
+  <link rel="canonical" href="https://moisesre.github.io/control-gestion-sap-powerbi/proyectos/resultados-comerciales/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Venta real frente a presupuesto y cierre proyectado">
+  <meta property="og:description" content="Venta contable, producción y presupuesto conciliados; desvío por canal y concentración de clientes.">
+  <meta property="og:url" content="https://moisesre.github.io/control-gestion-sap-powerbi/proyectos/resultados-comerciales/">
+  <meta property="og:image" content="https://moisesre.github.io/control-gestion-sap-powerbi/media/resultados-comerciales/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/archivo-latin-wght-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/componentes.css">
+  <link rel="stylesheet" href="../../assets/css/tablero.css">
+  <link rel="stylesheet" href="../../assets/css/caso.css">
+  <script src="../../assets/js/tablero/modelo.js" defer></script>
+  <script src="../../assets/js/tablero/visuales.js" defer></script>
+  <script src="../../assets/js/tablero/tablero.js" defer></script>
+  <script src="../../assets/js/caso.js" defer></script>
+</head>
+<body data-slug="resultados-comerciales">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.6 20.4l1.2-3.9A8.6 8.6 0 1 1 8 19.3z"/>
+        <path d="M9.1 8.6c.2-.6.6-.9 1-.9h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.3.8-.9 1-.9.3-2.6.2-4.5-1.7S8.8 9.5 9.1 8.6z"/>
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/>
+        <path d="M7.8 10.4v6.2M7.8 7.4v.1M11.4 16.6v-6.2M11.4 13.2c0-1.6 1-2.9 2.5-2.9s2.4 1 2.4 2.8v3.5"/>
+      </symbol>
+      <symbol id="i-descarga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.8v11.4M7.6 10.8l4.4 4.4 4.4-4.4M4.8 19.6h14.4"/>
+      </symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.6"/>
+        <path d="M3.8 6.4l8.2 6.4 8.2-6.4"/>
+      </symbol>
+      <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.7 3.6h2.5l1.4 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.4v2.5a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="../../">Moisés Retuerto</a>
+      <nav class="nav" aria-label="Secciones del caso" data-abierto="false">
+        <button class="boton boton--compacto nav__menu" type="button" aria-expanded="false" aria-controls="nav-lista">Menú</button>
+        <ul class="nav__lista" id="nav-lista">
+          <li><a href="#resumen">Resumen</a></li>
+          <li><a href="#tablero">Tablero</a></li>
+          <li><a href="#hallazgos">Hallazgos</a></li>
+          <li><a href="#como-esta-hecho">Cómo está hecho</a></li>
+          <li><a href="#descargas">Descargas</a></li>
+          <li><a href="../../#proyectos">Otros proyectos</a></li>
+        </ul>
+        <a class="boton boton--compacto nav__cv" href="../../cv/CV_Moises_Retuerto.pdf" download>
+          <svg aria-hidden="true"><use href="#i-descarga"/></svg>CV
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Cabecera: título de negocio, chips y animación en bucle -->
+    <section class="caso-portada" aria-labelledby="titulo-caso">
+      <div class="contenedor caso-portada__rejilla">
+        <div>
+          <p class="caso-portada__volver"><a href="../../#proyectos">Todos los proyectos</a></p>
+          <h1 class="caso-portada__titulo" id="titulo-caso">Venta real frente a presupuesto y cierre proyectado</h1>
+          <p class="caso-portada__pregunta">¿Con cuánto cerramos el mes y el año, qué canales están por debajo del presupuesto y si la variación viene de precio, volumen o mix?</p>
+          <ul class="chips" aria-label="Sector, rol y herramientas">
+            <li class="chip chip--sector">Distribución comercial multicanal</li>
+            <li class="chip">Control de gestión</li>
+            <li class="chip">SQL Server</li>
+            <li class="chip">Power BI</li>
+            <li class="chip">DAX</li>
+            <li class="chip">Python</li>
+          </ul>
+          <p class="caso-portada__empresa">Grupo Comercial Andes S.A.C., distribución comercial multicanal. Datos anonimizados; corte al 14 nov 2026.</p>
+          <div class="acciones">
+            <a class="boton boton--principal" href="#tablero">Probar el tablero</a>
+            <a class="boton" href="#descargas"><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar la plantilla</a>
+          </div>
+        </div>
+        <!-- Animación de herramientas/animar.py: venta, cumplimiento, precio y desvío por canal. -->
+        <figure class="caso-medio" data-video-mp4="../../media/resultados-comerciales/animacion.mp4" data-video-webm="../../media/resultados-comerciales/animacion.webm" data-poster="../../media/resultados-comerciales/poster.webp" aria-label="Animación del tablero: venta, cumplimiento, precio y desvío por canal"></figure>
+      </div>
+    </section>
+
+    <!-- 2. Resumen en 30 segundos: problema, qué construí, resultado y 3 KPI -->
+    <section class="seccion" id="resumen" aria-labelledby="titulo-resumen">
+      <div class="contenedor seccion__rejilla">
+        <header class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="titulo-resumen">Resumen</h2>
+          <p class="seccion__entrada">El caso en treinta segundos.</p>
+        </header>
+        <div>
+          <dl class="resumen-caso">
+            <div>
+              <dt>El problema</dt>
+              <dd>El comité comercial veía tres cifras de venta (producción, contable y presupuesto) en reportes separados, sin una fecha de corte común. Nadie podía decir a mitad de mes con cuánto íbamos a cerrar ni qué canal explicaba el desvío.</dd>
+            </div>
+            <div>
+              <dt>Lo que construí</dt>
+              <dd>Un modelo en SQL Server y Power BI que concilia la venta de producción con la contable, prorratea el presupuesto por días laborables hasta la fecha de corte y proyecta el cierre del mes y del año. Son seis páginas con semáforos y esta réplica web.</dd>
+            </div>
+            <div>
+              <dt>El resultado</dt>
+              <dd>Al 14 de noviembre la venta contable suma S/ 16,66 M, el 98,7 % del presupuesto a la fecha, y las 8 cifras de control cuadran al sol con SQL. En la revisión, un control detectó que el presupuesto YTD de Power BI salía más de 18 veces mayor: un filtro de fecha anulaba el del mes. Se corrigió antes de publicar.</dd>
+            </div>
+          </dl>
+          <dl class="caso-kpi">
+            <div><dt>venta contable acumulada al 14 de noviembre de 2026</dt><dd><span class="cifra">S/ 16,66 M</span></dd></div>
+            <div><dt>de cumplimiento frente al presupuesto a la fecha</dt><dd><span class="cifra">98,7 %</span></dd></div>
+            <div><dt>cifras de control que el tablero vuelve a calcular y cuadran</dt><dd><span class="cifra">8</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tablero interactivo -->
+    <section class="seccion seccion--banda seccion--tablero" id="tablero" aria-labelledby="titulo-tablero">
+      <div class="contenedor">
+        <header class="tablero-intro">
+          <h2 class="seccion__titulo" id="titulo-tablero">Pruébalo</h2>
+          <p>Es una réplica del informe de Power BI con las mismas cifras del modelo. Usa los segmentadores, toca o haz clic en una barra o en un mes para filtrar el resto y cambia de página con las pestañas. «Ver datos» muestra las cifras de cada gráfico.</p>
+        </header>
+        <div class="tablero" data-tablero="tablero.json" data-controles="#controles"></div>
+        <noscript><p class="aviso">El tablero interactivo necesita JavaScript. Las cifras principales están en el resumen y en los hallazgos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 4. Hallazgos y recomendación (lectura de controller) -->
+    <section class="seccion" id="hallazgos" aria-labelledby="titulo-hallazgos">
+      <div class="contenedor seccion__rejilla">
+        <header class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="titulo-hallazgos">Hallazgos</h2>
+          <p class="seccion__entrada">Lo que le diría al comité con estas cifras.</p>
+        </header>
+        <div>
+          <ul class="hallazgos">
+            <li class="hallazgo">
+              <p class="hallazgo__cifra cifra">−S/ 0,22 M</p>
+              <p class="hallazgo__texto">El año va casi en línea con el presupuesto a la fecha (98,7 %). El desvío neto es pequeño, pero esconde dos brechas grandes de signo contrario.</p>
+            </li>
+            <li class="hallazgo">
+              <p class="hallazgo__cifra cifra">+S/ 2,07 M</p>
+              <p class="hallazgo__texto">Transporte y Distribución, el 64 % de la venta, supera su presupuesto en 24 % y compensa a Agencias (−S/ 0,91 M; 81,9 %) y Televentas (−S/ 0,64 M; 72,9 %). Sin ese canal, el resto cumple solo el 72 %.</p>
+            </li>
+            <li class="hallazgo">
+              <p class="hallazgo__cifra cifra">48,6 %</p>
+              <p class="hallazgo__texto">Es la venta que hacen los tres primeros clientes; los veinte primeros llegan al 75,2 %. El precio medio subió de 0,3031 a 0,3159 S/kg (+4,2 % frente al promedio de 2025).</p>
+            </li>
+          </ul>
+          <div class="recomendacion">
+            <h3>Recomendación</h3>
+            <ul>
+              <li>Rehacer con Agencias y Televentas el presupuesto de diciembre: juntas suman −S/ 1,55 M y el año no debería depender de que Transporte siga 24 % arriba.</li>
+              <li>Dar seguimiento mensual de volumen y precio a los tres clientes que hacen casi la mitad de la venta.</li>
+              <li>Contabilizar antes del cierre los S/ 75 mil de producción pendiente, para que la venta contable y la de producción lleguen juntas al comité.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Cómo está hecho: arquitectura, modelo, DAX destacado y controles -->
+    <section class="seccion seccion--banda" id="como-esta-hecho" aria-labelledby="titulo-como">
+      <div class="contenedor seccion__rejilla">
+        <header class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="titulo-como">Cómo está hecho</h2>
+          <p class="seccion__entrada">Del dato al tablero, con controles que cuadran en cada paso.</p>
+        </header>
+        <div>
+          <div class="bloque">
+            <h3 class="bloque__titulo">Arquitectura</h3>
+            <ol class="pasos">
+              <li class="paso">
+                <span class="paso__numero" aria-hidden="true">1</span>
+                <div><h4 class="paso__titulo">Fuente</h4><p class="paso__texto">CSV anonimizados del ERP: venta contable, venta de producción y presupuesto.</p><p class="paso__control"><b>Control:</b> filas y totales por archivo.</p></div>
+              </li>
+              <li class="paso">
+                <span class="paso__numero" aria-hidden="true">2</span>
+                <div><h4 class="paso__titulo">SQL Server</h4><p class="paso__texto">Base <code>RutaAndina_DW</code>: staging, modelo estrella (<code>dw</code>) y vistas <code>rpt</code> para Power BI.</p><p class="paso__control"><b>Control:</b> 7 pruebas de integridad en SQL.</p></div>
+              </li>
+              <li class="paso">
+                <span class="paso__numero" aria-hidden="true">3</span>
+                <div><h4 class="paso__titulo">Modelo</h4><p class="paso__texto">Estrella con hechos de venta, producción y presupuesto, y dimensiones de fecha, cliente, canal, agencia y ejecutivo; 94 medidas DAX.</p><p class="paso__control"><b>Control:</b> medidas contra las vistas <code>rpt</code>.</p></div>
+              </li>
+              <li class="paso">
+                <span class="paso__numero" aria-hidden="true">4</span>
+                <div><h4 class="paso__titulo">Power BI</h4><p class="paso__texto">Seis páginas: resumen ejecutivo, real vs presupuesto, cierre del mes, conciliación, precio y PVM, clientes y pipeline.</p><p class="paso__control"><b>Control:</b> cifras de control en tarjetas.</p></div>
+              </li>
+              <li class="paso">
+                <span class="paso__numero" aria-hidden="true">5</span>
+                <div><h4 class="paso__titulo">Esta réplica</h4><p class="paso__texto">Un script agrega las vistas <code>rpt</code> a JSON y el navegador recalcula las medidas.</p><p class="paso__control"><b>Control:</b> 8 cifras que deben cuadrar.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bloque">
+            <h3 class="bloque__titulo">Modelo de datos</h3>
+            <div class="grupos grupos--2">
+              <div>
+                <h4 class="grupo__titulo">Hechos</h4>
+                <ul class="grupo__lista">
+                  <li>Venta contable<small>Mensual por canal, con año anterior y volumen (kg)</small></li>
+                  <li>Venta de producción<small>Mensual por canal (documentos emitidos)</small></li>
+                  <li>Presupuesto<small>Mensual por canal, completo y prorrateado a la fecha</small></li>
+                  <li>Clientes<small>Top 20 por venta YTD y «Otros»</small></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="grupo__titulo">Dimensiones</h4>
+                <ul class="grupo__lista">
+                  <li>Año y mes</li>
+                  <li>Canal</li>
+                  <li>Cliente</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bloque">
+            <h3 class="bloque__titulo">DAX destacado</h3>
+            <p class="bloque__texto">El presupuesto YTD se prorratea por días laborables: compara la venta acumulada contra el presupuesto que «corresponde» hasta la fecha de corte, no contra el mes completo.</p>
+            <figure class="codigo">
+              <figcaption>Medida «Presupuesto YTD»</figcaption>
+<pre><code>Presupuesto YTD =
+<span class="c">-- El mes de corte se prorratea por días laborables transcurridos</span>
+VAR _corte = [Fecha Corte]
+VAR _fin = MIN ( MAX ( Fecha[fecha] ), _corte )
+VAR _ini = DATE ( YEAR ( _fin ), 1, 1 )
+RETURN
+    CALCULATE (
+        SUMX ( VALUES ( Fecha[id_mes] ), [Presupuesto a la Fecha] ),
+        DATESBETWEEN ( Fecha[fecha], _ini, EOMONTH ( _fin, 0 ) )
+    )</code></pre>
+            </figure>
+          </div>
+
+          <div class="bloque" id="controles">
+            <h3 class="bloque__titulo">Controles</h3>
+            <p class="bloque__texto">El archivo de datos trae las cifras que deben cuadrar con el modelo de origen. Al cargar la página, el navegador las vuelve a calcular con los datos publicados.</p>
+            <p class="controles-estado" data-controles-resumen aria-live="polite">Las cifras se calculan cuando el tablero carga.</p>
+            <div class="tabla-datos__marco" tabindex="0" role="region" aria-label="Cifras de control">
+              <table class="tabla-datos" data-controles-tabla>
+                <caption class="solo-lectores">Cifras de control: esperadas frente a las del tablero</caption>
+                <thead>
+                  <tr><th scope="col">Cifra</th><th scope="col" class="num">Esperada</th><th scope="col" class="num">En el tablero</th><th scope="col">Estado</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Descargas (GitHub Releases + código en el repo) -->
+    <section class="seccion" id="descargas" aria-labelledby="titulo-descargas">
+      <div class="contenedor seccion__rejilla">
+        <header class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="titulo-descargas">Descargas</h2>
+          <p class="seccion__entrada">Para abrirlo en tu Power BI Desktop.</p>
+        </header>
+        <div>
+          <ul class="descargas">
+            <li class="descarga">
+              <div>
+                <p class="descarga__nombre">Plantilla de Power BI (.pbit)</p>
+                <p class="descarga__texto">El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.</p>
+                <p class="descarga__meta">Power BI Desktop, 173 KB</p>
+              </div>
+              <a class="boton" href="https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/ResultadosComerciales_Plantilla.pbit"><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar .pbit</a>
+            </li>
+            <li class="descarga">
+              <div>
+                <p class="descarga__nombre">Demo con datos (.pbix)</p>
+                <p class="descarga__texto">El informe completo con datos anonimizados, listo para explorar.</p>
+                <p class="descarga__meta">Power BI Desktop, 98 MB</p>
+              </div>
+              <a class="boton" href="https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/ResultadosComerciales_Demo.pbix"><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar .pbix</a>
+            </li>
+            <li class="descarga">
+              <div>
+                <p class="descarga__nombre">Datos (CSV)</p>
+                <p class="descarga__texto">Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.</p>
+                <p class="descarga__meta">ZIP con CSV, 44 MB</p>
+              </div>
+              <a class="boton" href="https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/resultados-comerciales-datos.zip"><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar ZIP</a>
+            </li>
+            <li class="descarga">
+              <div>
+                <p class="descarga__nombre">Código del proyecto</p>
+                <p class="descarga__texto">SQL, el proyecto PBIP en texto y los scripts de exportación y control.</p>
+                <p class="descarga__meta">Repositorio en GitHub</p>
+              </div>
+              <a class="boton" href="https://github.com/MoisesRE/control-gestion-sap-powerbi/tree/main/proyectos/resultados-comerciales" target="_blank" rel="noopener">Ver el código</a>
+            </li>
+          </ul>
+          <p class="aviso descargas__nota">Todos los datos son ficticios. Los archivos se publican en GitHub Releases del repositorio del portafolio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Siguiente caso y contacto -->
+    <section class="caso-cierre sobre-marino" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor caso-cierre__rejilla">
+        <div class="caso-siguiente" data-siguiente>
+          <p class="caso-siguiente__etiqueta">Más casos</p>
+          <a class="caso-siguiente__enlace" href="../../#proyectos">Ver todos los proyectos</a>
+        </div>
+        <div>
+          <h2 id="titulo-contacto">¿Lo vemos juntos?</h2>
+          <p class="caso-cierre__entrada">Si buscas a alguien para control de gestión, FP&amp;A o costos, te cuento cómo armé este caso y cómo lo adaptaría a tu empresa.</p>
+          <div class="acciones">
+            <a class="boton boton--principal" href="https://wa.me/51955833558?text=Hola%20Mois%C3%A9s%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp
+            </a>
+            <a class="boton" href="https://www.linkedin.com/in/moises-retuerto-b5882747/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn
+            </a>
+            <a class="boton" href="../../cv/CV_Moises_Retuerto.pdf" download>
+              <svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar CV
+            </a>
+          </div>
+          <p class="caso-cierre__datos">
+            <a href="mailto:moisesunmsm@gmail.com"><svg aria-hidden="true"><use href="#i-correo"/></svg>moisesunmsm@gmail.com</a>
+            <a href="tel:+51955833558"><svg aria-hidden="true"><use href="#i-telefono"/></svg>+51 955 833 558</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>© 2026 Moisés Retuerto</p>
+      <p>Los casos usan empresas ficticias y datos simulados o anonimizados.</p>
+    </div>
+  </footer>
+</body>
+</html>

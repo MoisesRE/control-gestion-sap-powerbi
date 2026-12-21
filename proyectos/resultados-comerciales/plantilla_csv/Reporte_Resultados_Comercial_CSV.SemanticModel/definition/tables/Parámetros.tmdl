@@ -1,0 +1,23 @@
+table Parámetros
+	lineageTag: parametros-0001
+
+	column fecha_corte
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 358f9b55-9cc4-4832-b6b5-c0ade9f8de6d
+		summarizeBy: none
+		sourceColumn: fecha_corte
+		annotation SummarizationSetBy = Automatic
+
+	partition Parámetros = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Parámetros.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha_corte", type date}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

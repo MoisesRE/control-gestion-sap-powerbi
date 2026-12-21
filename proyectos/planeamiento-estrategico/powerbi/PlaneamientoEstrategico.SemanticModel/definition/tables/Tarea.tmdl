@@ -1,0 +1,141 @@
+/// Tareas del Gantt con su plan vigente (1 fila por tarea, 1 196). Columnas para el diagrama de Gantt y la vista por actividad.
+table Tarea
+	lineageTag: f7416e22-6701-41d6-b55c-c298e8c47cec
+
+	column TareaKey
+		dataType: int64
+		isHidden
+		lineageTag: c78a1a39-d337-4053-927a-a573c9325cee
+		summarizeBy: none
+		sourceColumn: TareaKey
+
+	column IniciativaKey
+		dataType: int64
+		isHidden
+		lineageTag: b77a46cb-560a-4683-b7dc-d5811865ac8a
+		summarizeBy: none
+		sourceColumn: IniciativaKey
+
+	column 'Número Actividad'
+		dataType: int64
+		lineageTag: 96a50121-822e-4dff-9387-0082191d7558
+		summarizeBy: none
+		sourceColumn: NumeroActividad
+
+	/// Texto «NN. Nombre» de la actividad (fase).
+	column Actividad
+		dataType: string
+		lineageTag: f0db1300-1d1d-46fe-b3c8-f039e6a6dd24
+		summarizeBy: none
+		sourceColumn: Actividad
+
+	column 'Nombre Actividad'
+		dataType: string
+		lineageTag: ac4f0407-993a-4b51-9f31-f4ef7dfba44a
+		summarizeBy: none
+		sourceColumn: NombreActividad
+
+	column 'Número Tarea'
+		dataType: string
+		lineageTag: 321637ac-9229-4c32-ae3e-3f8437ef4845
+		summarizeBy: none
+		sourceColumn: NumeroTarea
+
+	/// Texto «N.M. Texto» de la tarea.
+	column Tarea
+		dataType: string
+		lineageTag: a455f0a5-95f3-46ba-a124-2b757f01cb62
+		summarizeBy: none
+		sourceColumn: Tarea
+
+	column 'Nombre Tarea'
+		dataType: string
+		lineageTag: 8c252aa8-1cef-465f-bb26-0ec1b34886f2
+		summarizeBy: none
+		sourceColumn: NombreTarea
+
+	/// Actividad × 1000 + subíndice: orden del Gantt.
+	column 'Orden Tarea'
+		dataType: int64
+		lineageTag: c544b102-a144-48bc-8490-f3ac3baad7cf
+		summarizeBy: none
+		sourceColumn: OrdenTarea
+
+	column Responsable
+		dataType: string
+		lineageTag: 30e6445f-2d2d-472c-91e4-295160c62d20
+		summarizeBy: none
+		sourceColumn: Responsable
+
+	column 'Inicio Proyectado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e26de0f5-add3-4002-a6ad-3f3864bca6ee
+		summarizeBy: none
+		sourceColumn: InicioProyectado
+
+	column 'Fin Proyectado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4e90c8a2-7705-4c4f-bc79-32791eb27dfe
+		summarizeBy: none
+		sourceColumn: FinProyectado
+
+	/// Días hábiles del plan vigente; 0 si las fechas están invertidas. Es el peso de la tarea en el avance ponderado.
+	column 'Duración Hábil'
+		dataType: int64
+		lineageTag: 28b21022-03f9-4b7e-a32d-af18dac22b5d
+		summarizeBy: none
+		sourceColumn: DuracionHabil
+
+	/// Fin plan anterior al inicio en el origen (3 tareas).
+	column 'Fechas Invertidas'
+		dataType: boolean
+		lineageTag: f175f2b3-326d-475d-b076-cdc9edddc110
+		summarizeBy: none
+		sourceColumn: FechasInvertidas
+
+	/// % de avance en la foto más reciente.
+	column '% Avance Actual'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6fab7888-4ca8-497c-aa94-6f699630e90b
+		summarizeBy: none
+		sourceColumn: PctAvanceActual
+
+	column 'Estado Cumplimiento Actual'
+		dataType: string
+		lineageTag: 2830c152-90d8-434a-ab73-a018c629e1cb
+		summarizeBy: none
+		sourceColumn: EstadoCumplimientoActual
+
+	column 'Inicio Real'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a54b3b3c-edaf-465c-bc80-f51995a284b0
+		summarizeBy: none
+		sourceColumn: InicioReal
+
+	column 'Fin Real'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cf86897b-f718-40a1-b067-b730af1910e0
+		summarizeBy: none
+		sourceColumn: FinReal
+
+	column 'Días Fuera Plazo Actual'
+		dataType: int64
+		lineageTag: 10e3602a-27b3-4b8c-bb33-8cb9345ac5a6
+		summarizeBy: none
+		sourceColumn: DiasFueraPlazoActual
+
+	partition Tarea = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, #"Base de Datos"),
+				    Vista = Origen{[Schema = "rpt", Item = "Tarea"]}[Data],
+				    Columnas = Table.SelectColumns(Vista, {"TareaKey", "IniciativaKey", "NumeroActividad", "Actividad", "NombreActividad", "NumeroTarea", "Tarea", "NombreTarea", "OrdenTarea", "Responsable", "InicioProyectado", "FinProyectado", "DuracionHabil", "FechasInvertidas", "PctAvanceActual", "EstadoCumplimientoActual", "InicioReal", "FinReal", "DiasFueraPlazoActual"})
+				in
+				    Columnas
+

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "con_agencia",
+  "position": {
+    "x": 704.0,
+    "y": 464,
+    "z": 35000,
+    "height": 240,
+    "width": 680.0,
+    "tabOrder": 35000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agencia"
+                    }
+                  },
+                  "Property": "agencia"
+                }
+              },
+              "queryRef": "Agencia.agencia",
+              "nativeQueryRef": "agencia",
+              "displayName": "Sucursal",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Venta Producción"
+                }
+              },
+              "queryRef": "_Medidas.Venta Producción",
+              "nativeQueryRef": "Venta Producción",
+              "displayName": "Producción"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Venta Contable"
+                }
+              },
+              "queryRef": "_Medidas.Venta Contable",
+              "nativeQueryRef": "Venta Contable",
+              "displayName": "Contable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Producción por Contabilizar"
+                }
+              },
+              "queryRef": "_Medidas.Producción por Contabilizar",
+              "nativeQueryRef": "Producción por Contabilizar",
+              "displayName": "Diferencia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Backlog por Contabilizar"
+                }
+              },
+              "queryRef": "_Medidas.Backlog por Contabilizar",
+              "nativeQueryRef": "Backlog por Contabilizar",
+              "displayName": "Backlog"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Días Promedio para Contabilizar"
+                }
+              },
+              "queryRef": "_Medidas.Días Promedio para Contabilizar",
+              "nativeQueryRef": "Días Promedio para Contabilizar",
+              "displayName": "Días prom."
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Conciliación por sucursal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

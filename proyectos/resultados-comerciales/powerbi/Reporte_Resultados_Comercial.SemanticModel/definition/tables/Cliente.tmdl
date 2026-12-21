@@ -1,0 +1,58 @@
+table Cliente
+	lineageTag: cliente-0001
+
+	column cliente_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1396a574-77a5-4dce-91f5-2aa69de830d5
+		summarizeBy: none
+		sourceColumn: cliente_key
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 93b6294f-d903-429f-9c75-0a34e690f3e4
+		summarizeBy: none
+		sourceColumn: cliente_id
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_codigo
+		dataType: string
+		lineageTag: 767c0bc5-02d5-454c-bad1-9c75eea7ffe3
+		summarizeBy: none
+		sourceColumn: cliente_codigo
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_nombre
+		dataType: string
+		lineageTag: d90e0ef0-6cff-45eb-b4ec-673c47977829
+		summarizeBy: none
+		sourceColumn: cliente_nombre
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: 58009e69-4691-4541-a6f3-a4f9900a5276
+		summarizeBy: none
+		sourceColumn: segmento
+		annotation SummarizationSetBy = Automatic
+
+	column rubro
+		dataType: string
+		lineageTag: d2ee16cb-1655-4011-baf8-0f2dacd8b85d
+		summarizeBy: none
+		sourceColumn: rubro
+		annotation SummarizationSetBy = Automatic
+
+	partition Cliente = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_cliente"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

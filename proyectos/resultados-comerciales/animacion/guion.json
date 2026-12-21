@@ -1,0 +1,130 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "resultados-comerciales",
+  "lienzo": {
+    "ancho": 1600,
+    "alto": 1000,
+    "fps": 30,
+    "fondo": "#FAFBFC"
+  },
+  "salida": {
+    "max_mb": 4,
+    "crf_mp4": 28,
+    "crf_webm": 36
+  },
+  "poster": {
+    "toma": 0,
+    "segundo": 0.8
+  },
+  "tomas": [
+    {
+      "id": "informe-completo",
+      "imagen": "capturas/resumen-ejecutivo.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "fijo"
+      },
+      "rotulo": {
+        "texto": "Venta contable YTD ene-nov 2026: S/ 16,7 M",
+        "posicion": "abajo-izquierda",
+        "aparece": 0.8,
+        "desaparece": 5.2
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "cumplimiento",
+      "imagen": "capturas/resumen-ejecutivo.png",
+      "duracion": 7,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.5,
+          "y": 0.42,
+          "escala": 1.5
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "98,7 % de cumplimiento frente al presupuesto a la fecha",
+        "posicion": "abajo-izquierda",
+        "aparece": 2.6,
+        "desaparece": 6.2
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "precio-pvm",
+      "imagen": "capturas/precio-y-pvm.png",
+      "duracion": 7,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "paneo",
+        "desde": {
+          "x": 0.42,
+          "y": 0.5,
+          "escala": 1.4
+        },
+        "hasta": {
+          "x": 0.58,
+          "y": 0.5,
+          "escala": 1.4
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Precio medio YTD 0,32 S/kg; el efecto precio suma +S/ 135 mil",
+        "posicion": "abajo-izquierda",
+        "aparece": 1.0,
+        "desaparece": 6.0
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "real-vs-ppto",
+      "imagen": "capturas/real-vs-ppto.png",
+      "duracion": 8,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.7,
+          "y": 0.3,
+          "escala": 1.7
+        },
+        "curva": "salida"
+      },
+      "rotulo": {
+        "texto": "Cascada del desvío YTD: Transporte compensa a Agencias y Televentas",
+        "posicion": "abajo-izquierda",
+        "aparece": 1.5,
+        "desaparece": 6.8
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    }
+  ]
+}

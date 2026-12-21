@@ -1,0 +1,351 @@
+/* =========================================================================
+   Tablero interactivo (réplica de un informe de Power BI)
+   Requiere tokens.css y componentes.css. Motor: assets/js/tablero/ (LEEME.md)
+   ========================================================================= */
+
+.tablero {
+  /* Paleta de datos validada con la skill dataviz (fondo #FFFFFF):
+     franja de luminosidad, croma, separación con daltonismo y contraste ≥ 3:1 */
+  --serie-1: #2B5C94;            /* azul marino de datos (real) */
+  --serie-2: #B8862A;            /* latón de datos (plan, presupuesto) */
+  --serie-3: #13968E;            /* turquesa */
+  --serie-4: #8A62C0;            /* violeta */
+  --serie-contexto: #A3ACB8;     /* gris de contexto: «Otros», año anterior, tendencias */
+  --color-alerta: #A86A12;       /* ámbar del semáforo: siempre con icono y texto */
+  --viz-rejilla: #E6EAF0;
+  --viz-eje: #AEB8C6;
+}
+
+.tablero__aviso {
+  display: grid;
+  place-items: center;
+  min-height: 22rem;
+  padding: var(--e-6);
+  border: 1px dashed var(--color-linea-fuerte);
+  border-radius: var(--radio-medio);
+  background: var(--color-hoja);
+  color: var(--color-grafito);
+  text-align: center;
+}
+.tablero__aviso--error { color: var(--color-tinta); border-style: solid; }
+
+/* --- Marco: el «lienzo» del informe --- */
+.tablero__marco {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-banda);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-medio);
+}
+
+.tablero__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-3) var(--e-5);
+  padding: var(--e-4) var(--e-5);
+  background: var(--color-hoja);
+  border-bottom: 1px solid var(--color-linea);
+  border-radius: var(--radio-medio) var(--radio-medio) 0 0;
+}
+.tablero__informe { color: var(--color-grafito); font-size: var(--t-14); font-weight: 500; }
+.tablero__pagina { margin-top: 0.125rem; font-size: var(--t-24); }
+.tablero__pregunta { max-width: 46rem; margin-top: var(--e-1); color: var(--color-tinta); font-size: var(--t-14); line-height: 1.45; }
+.tablero__estado { display: flex; align-items: center; gap: var(--e-4); margin-left: auto; }
+.tablero__corte {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-grafito);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: right;
+}
+.tablero__corte span:first-child { color: var(--color-tinta); font-weight: 600; }
+.tablero__quitar:disabled { opacity: 0.45; cursor: default; background: var(--color-hoja); }
+
+/* --- Segmentadores: una fila, arriba de todo lo que filtran --- */
+.tablero__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--e-3) var(--e-6);
+  padding: var(--e-4) var(--e-5) 0;
+}
+.segmentador { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.segmentador__etiqueta { color: var(--color-grafito); font-size: 0.8125rem; font-weight: 600; }
+.segmentador__botones { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.segmentador__boton {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-chip);
+  background: var(--color-hoja);
+  color: var(--color-tinta);
+  font: 500 var(--t-14)/1.2 var(--fuente-texto);
+  cursor: pointer;
+  transition: background-color var(--duracion-corta) ease, color var(--duracion-corta) ease;
+}
+.segmentador__boton:hover { background: var(--color-marino-suave); }
+.segmentador__boton[aria-pressed="true"] { border-color: var(--color-marino); background: var(--color-marino); color: #fff; }
+.segmentador__lista {
+  min-height: 2.25rem;
+  min-width: 11rem;
+  padding: 0.3rem 2rem 0.3rem 0.7rem;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-boton);
+  background: var(--color-hoja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231F3A5F' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.7rem center;
+  color: var(--color-tinta);
+  font: 500 var(--t-14)/1.2 var(--fuente-texto);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* --- Filtro cruzado activo --- */
+.tablero__activos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-3);
+  padding: var(--e-3) var(--e-5) 0;
+  font-size: 0.8125rem;
+}
+.tablero__activos[hidden] { display: none; }
+.tablero__activos-etiqueta { color: var(--color-grafito); }
+.tablero__activo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 2rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-marino);
+  border-radius: var(--radio-chip);
+  background: var(--color-hoja);
+  color: var(--color-marino);
+  font: 600 0.8125rem/1.2 var(--fuente-texto);
+  cursor: pointer;
+}
+.tablero__activo:hover { background: var(--color-marino-suave); }
+.tablero__activo-x { font-size: 1.1em; line-height: 1; }
+
+/* --- Rejilla de visuales: 12 columnas como el lienzo de Power BI --- */
+.tablero__lienzo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-5) var(--e-5);
+}
+.visual {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  background: var(--color-hoja);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-medio);
+}
+.visual--kpi { grid-column: span 6; }
+@media (min-width: 64rem) {
+  .visual { grid-column: span var(--ancho, 6); }
+}
+
+.visual__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-3); }
+.visual__titulo {
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.visual__subtitulo { margin-top: 0.125rem; color: var(--color-grafito); font-size: 0.8125rem; line-height: 1.4; }
+.visual__accion {
+  flex: none;
+  min-height: 2rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-chip);
+  background: transparent;
+  color: var(--color-marino);
+  font: 600 0.8125rem/1.2 var(--fuente-texto);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.visual__accion:hover { border-color: var(--color-linea-fuerte); }
+.visual__accion[aria-pressed="true"] { border-color: var(--color-marino); background: var(--color-marino-suave); }
+
+.visual__leyenda { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin-top: var(--e-2); color: var(--color-grafito); font-size: 0.8125rem; }
+.visual__leyenda[hidden] { display: none; }
+.visual__leyenda li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.leyenda__marca--linea { width: 1rem; height: 0; border-top: 2px solid var(--color); }
+.leyenda__marca--discontinua { border-top-style: dashed; }
+.leyenda__marca--barra { width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--color); }
+
+.visual__cuerpo { position: relative; margin-top: var(--e-3); }
+.visual__grafico { width: 100%; height: 100%; }
+.visual--filtra .visual__grafico { cursor: pointer; }
+.visual__nota { margin-top: var(--e-2); color: var(--color-tinta); font-size: 0.8125rem; }
+.visual__vacio { padding: var(--e-6) 0; color: var(--color-grafito); font-size: var(--t-14); }
+
+/* --- Tarjeta KPI: la cifra manda (proporcional, no tabular) --- */
+.visual--kpi { gap: 0.125rem; padding: var(--e-4); }
+.kpi__etiqueta { color: var(--color-grafito); font-size: var(--t-14); font-weight: 500; line-height: 1.35; }
+.kpi__valor {
+  margin-top: var(--e-1);
+  color: var(--color-marino);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-stretch: var(--ancho-cifras);
+  font-weight: 600;
+  font-variant-numeric: lining-nums proportional-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.kpi__delta { margin-top: var(--e-2); color: var(--color-grafito); font-size: 0.8125rem; line-height: 1.4; }
+.kpi__delta b { font-weight: 600; white-space: nowrap; }
+.kpi__flecha { margin-right: 0.25rem; font-size: 0.625rem; vertical-align: 0.1em; }
+.kpi__delta--positivo b, .kpi__delta--positivo .kpi__flecha { color: var(--color-positivo); }
+.kpi__delta--negativo b, .kpi__delta--negativo .kpi__flecha { color: var(--color-negativo); }
+.kpi__comparacion { color: var(--color-grafito); font-size: 0.8125rem; line-height: 1.4; }
+.kpi__tendencia { width: 100%; height: 1.75rem; margin-top: auto; padding-top: var(--e-2); overflow: visible; box-sizing: content-box; }
+.kpi__tendencia-linea { fill: none; stroke: var(--serie-contexto); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.kpi__tendencia-ultimo { fill: none; stroke: var(--serie-1); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* --- Tabla (visual «tabla» y vista «Ver datos») --- */
+.tabla-datos__marco { overflow-x: auto; }
+.tabla-datos__marco:focus-visible { outline-offset: 0; }
+.tabla-datos { width: 100%; border-collapse: collapse; font-size: var(--t-14); }
+.tabla-datos th, .tabla-datos td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--color-linea);
+  text-align: left;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.tabla-datos th:first-child, .tabla-datos td:first-child { padding-left: 0; }
+.tabla-datos th:last-child, .tabla-datos td:last-child { padding-right: 0; }
+.tabla-datos thead th {
+  border-bottom-color: var(--color-linea-fuerte);
+  color: var(--color-grafito);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.tabla-datos tbody th { color: var(--color-tinta); font-weight: 400; }
+.tabla-datos .num { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.tabla-datos tfoot th, .tabla-datos tfoot td {
+  border-bottom: 3px double var(--color-laton);
+  color: var(--color-tinta);
+  font-weight: 600;
+}
+.tabla-datos__orden {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.tabla-datos__orden:hover { color: var(--color-marino); text-decoration: underline; }
+th[aria-sort="ascending"] .tabla-datos__orden::after { content: " ▴"; }
+th[aria-sort="descending"] .tabla-datos__orden::after { content: " ▾"; }
+.tabla-datos__filtro {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-marino);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.tabla-datos__filtro:hover { text-decoration-style: solid; }
+/* La primera columna queda fija al desplazar la tabla en pantallas angostas */
+.tabla-datos tbody th, .tabla-datos thead th:first-child, .tabla-datos tfoot th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-hoja);
+}
+.tabla-datos tr.es-elegida, .tabla-datos tr.es-elegida th { background: var(--color-marino-suave); }
+.tabla-datos tr.es-elegida th { box-shadow: inset 3px 0 0 var(--color-laton); padding-left: var(--e-3); }
+.tabla-datos tr.es-atenuada > * { color: var(--color-grafito); }
+
+.semaforo { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--color-tinta); }
+.tabla-datos td.tabla-datos__semaforo { vertical-align: middle; }
+.semaforo__icono { flex: none; }
+.semaforo--bueno .semaforo__icono { fill: var(--color-positivo); }
+.semaforo--alerta .semaforo__icono { fill: var(--color-alerta); }
+.semaforo--malo .semaforo__icono { fill: var(--color-negativo); }
+
+/* --- Pestañas de página: abajo, como en Power BI --- */
+.tablero__pestanas {
+  display: flex;
+  padding: 0 var(--e-5);
+  overflow-x: auto;
+  background: var(--color-hoja);
+  border-top: 1px solid var(--color-linea);
+  border-radius: 0 0 var(--radio-medio) var(--radio-medio);
+}
+.tablero__pestana {
+  min-height: 2.75rem;
+  margin-top: -1px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
+  color: var(--color-grafito);
+  font: 500 var(--t-14)/1.2 var(--fuente-texto);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tablero__pestana:hover { color: var(--color-marino); }
+.tablero__pestana[aria-selected="true"] { border-top-color: var(--color-laton); color: var(--color-tinta); font-weight: 600; }
+
+/* --- Línea de control debajo del marco --- */
+.tablero__control { margin-top: var(--e-3); }
+.tablero__control-linea { display: flex; align-items: flex-start; gap: var(--e-2); color: var(--color-tinta); font-size: var(--t-14); }
+.tablero__control-linea .semaforo__icono { margin-top: 0.15em; }
+.tablero__control-linea .semaforo__icono { fill: var(--color-positivo); }
+.tablero__control-linea--mal .semaforo__icono { fill: var(--color-negativo); }
+
+/* --- Un solo momento de entrada: los visuales aparecen al llegar al tablero --- */
+@media (prefers-reduced-motion: no-preference) {
+  .tablero__lienzo--entrada .visual { animation: visual-entra 520ms var(--curva) both; animation-delay: calc(var(--i, 0) * 60ms); }
+}
+@keyframes visual-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* --- Pantallas angostas --- */
+@media (max-width: 40rem) {
+  .tablero__barra { padding: var(--e-3) var(--e-4); }
+  .tablero__estado { width: 100%; justify-content: space-between; }
+  .tablero__corte { text-align: left; }
+  .tablero__filtros { gap: var(--e-3) var(--e-4); padding: var(--e-3) var(--e-3) 0; }
+  .segmentador { width: 100%; }
+  .segmentador__lista { width: 100%; }
+  .tablero__activos { padding: var(--e-3) var(--e-3) 0; }
+  .tablero__lienzo { gap: var(--e-2); padding: var(--e-3); }
+  .visual { padding: var(--e-3); }
+  .visual--kpi { padding: var(--e-3); }
+  .kpi__valor { font-size: 1.375rem; }
+  /* Pestañas arriba: en el móvil el final del informe queda lejos */
+  .tablero__marco--paginas .tablero__pestanas {
+    order: 1;
+    padding: 0 var(--e-3);
+    border-top: 0;
+    border-bottom: 1px solid var(--color-linea);
+    border-radius: 0;
+  }
+  .tablero__marco--paginas .tablero__pestana { margin: 0 0 -1px; border-top: 0; border-bottom: 2px solid transparent; }
+  .tablero__marco--paginas .tablero__pestana[aria-selected="true"] { border-bottom-color: var(--color-laton); }
+  .tablero__marco--paginas .tablero__filtros,
+  .tablero__marco--paginas .tablero__activos,
+  .tablero__marco--paginas .tablero__lienzo { order: 2; }
+}
+
+@media (forced-colors: active) {
+  .segmentador__boton[aria-pressed="true"], .tablero__pestana[aria-selected="true"] { outline: 2px solid CanvasText; }
+}

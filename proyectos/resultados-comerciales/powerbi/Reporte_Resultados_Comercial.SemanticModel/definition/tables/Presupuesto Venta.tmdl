@@ -1,0 +1,73 @@
+table 'Presupuesto Venta'
+	lineageTag: factpresupuesto-0001
+
+	column presupuesto_venta_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ce706389-974e-40d9-b4f6-4b5ea3ccd3bb
+		summarizeBy: none
+		sourceColumn: presupuesto_venta_id
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7f13a219-f57e-41c3-8738-684ac4e1d2ce
+		summarizeBy: none
+		sourceColumn: fecha_key
+		annotation SummarizationSetBy = Automatic
+
+	column canal_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ab85d481-2809-4d65-8861-2ba2376c6081
+		summarizeBy: none
+		sourceColumn: canal_key
+		annotation SummarizationSetBy = Automatic
+
+	column agencia_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e0836754-36f3-4fc1-89d1-df7563d2f4b9
+		summarizeBy: none
+		sourceColumn: agencia_key
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 61c85d5e-c928-45ac-a6c9-55558fdf9f0f
+		summarizeBy: none
+		sourceColumn: cliente_key
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_presupuesto
+		dataType: string
+		lineageTag: adcf6ecf-f782-4a5c-9ccf-7ec047dbccf0
+		summarizeBy: none
+		sourceColumn: tipo_presupuesto
+		annotation SummarizationSetBy = Automatic
+
+	column monto_presupuesto
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c11c43ee-631c-4c84-94a3-56d22a08bf19
+		summarizeBy: sum
+		sourceColumn: monto_presupuesto
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Presupuesto Venta' = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="fact_presupuesto_venta"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

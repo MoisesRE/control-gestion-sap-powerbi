@@ -1,0 +1,44 @@
+{
+  "_guia": "Guion de ejemplo (animacion-guion/1). Copiar a proyectos/<slug>/animacion/guion.json, con las capturas en capturas/. 4 tomas, 25,6 s: (6 + 7 + 7 + 8) − 3 fundidos internos de 0,6 − el fundido de cierre del bucle de 0,6. Especificación: herramientas/animar.especificacion.md. Borrar esta clave.",
+  "contrato": "animacion-guion/1",
+  "slug": "<slug>",
+  "lienzo": { "ancho": 1600, "alto": 1000, "fps": 30, "fondo": "#FAFBFC" },
+  "salida": { "max_mb": 4, "crf_mp4": 28, "crf_webm": 36 },
+  "poster": { "toma": 0, "segundo": 0.8 },
+  "tomas": [
+    {
+      "id": "informe-completo",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "fijo" },
+      "rotulo": { "texto": "<La pregunta del caso, en una línea>", "posicion": "abajo-izquierda", "aparece": 0.8, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "kpi-principal",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 7,
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.25, "y": 0.22, "escala": 2.2 }, "curva": "suave" },
+      "rotulo": { "texto": "<Cifra del titular y contra qué se compara>", "aparece": 2.6, "desaparece": 6.2 },
+      "resaltes": [ { "x": 0.12, "y": 0.14, "ancho": 0.26, "alto": 0.16, "aparece": 2.2, "desaparece": 6.4 } ],
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "detalle",
+      "imagen": "capturas/02_detalle.png",
+      "duracion": 7,
+      "movimiento": { "tipo": "paneo", "desde": { "x": 0.36, "y": 0.55, "escala": 1.5 }, "hasta": { "x": 0.64, "y": 0.55, "escala": 1.5 }, "curva": "suave" },
+      "rotulo": { "texto": "<Qué explica la diferencia>", "aparece": 1.0, "desaparece": 6.0 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "control",
+      "imagen": "capturas/03_control.png",
+      "duracion": 8,
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.5, "y": 0.42, "escala": 1.4 }, "curva": "salida" },
+      "rotulo": { "texto": "<N> cifras de control cuadran con la fuente", "aparece": 1.5, "desaparece": 6.8 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    }
+  ]
+}

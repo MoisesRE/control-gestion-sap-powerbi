@@ -1,0 +1,169 @@
+table 'Venta Producción'
+	lineageTag: factproduccion-0001
+
+	column venta_produccion_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d858e00f-7596-4be8-9519-b88f18174e56
+		summarizeBy: none
+		sourceColumn: venta_produccion_id
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_emision_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1eb332fa-afbc-4a86-a925-7b91691bd4d0
+		summarizeBy: none
+		sourceColumn: fecha_emision_key
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_contabilizacion_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a5c2969e-2fd4-4669-b854-dc65d9978d47
+		summarizeBy: none
+		sourceColumn: fecha_contabilizacion_key
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 70480de4-9c9c-40c6-b959-b945b7a0d2a5
+		summarizeBy: none
+		sourceColumn: cliente_key
+		annotation SummarizationSetBy = Automatic
+
+	column canal_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: de8803fe-d9bb-4b61-81a0-89da2b720e67
+		summarizeBy: none
+		sourceColumn: canal_key
+		annotation SummarizationSetBy = Automatic
+
+	column agencia_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d7801b31-4415-4188-92b0-d68ef0f07d84
+		summarizeBy: none
+		sourceColumn: agencia_key
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: db1dfa48-b26f-4bc4-a7ed-3804154153be
+		summarizeBy: none
+		sourceColumn: ejecutivo_key
+		annotation SummarizationSetBy = Automatic
+
+	column serie
+		dataType: string
+		lineageTag: 69f84190-f590-4925-9af9-71a9b14bb664
+		summarizeBy: none
+		sourceColumn: serie
+		annotation SummarizationSetBy = Automatic
+
+	column numero_documento
+		dataType: int64
+		formatString: 0
+		lineageTag: b6776008-67fd-444b-9de4-070cc6e3a2dd
+		summarizeBy: none
+		sourceColumn: numero_documento
+		annotation SummarizationSetBy = Automatic
+
+	column documento_texto
+		dataType: string
+		lineageTag: 5da28c03-84f6-4e7b-8939-97e12b8ec058
+		summarizeBy: none
+		sourceColumn: documento_texto
+		annotation SummarizationSetBy = Automatic
+
+	column fuente
+		dataType: string
+		lineageTag: 8edc489d-7a09-4e63-acb4-7086c3650f19
+		summarizeBy: none
+		sourceColumn: fuente
+		annotation SummarizationSetBy = Automatic
+
+	column venta_produccion
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 183ef8da-b5ee-48d3-b4aa-3d2f99d9154a
+		summarizeBy: sum
+		sourceColumn: venta_produccion
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7c3bbcf1-d5e9-41c2-a5eb-5b2a4e6ef2fa
+		summarizeBy: sum
+		sourceColumn: peso_kg
+		annotation SummarizationSetBy = Automatic
+
+	column esta_contabilizado
+		dataType: boolean
+		lineageTag: aead3193-b231-4920-9df5-fc878d7c34cf
+		summarizeBy: none
+		sourceColumn: esta_contabilizado
+		annotation SummarizationSetBy = Automatic
+
+	column dias_para_contabilizar
+		dataType: int64
+		formatString: 0
+		lineageTag: 8824caed-4474-4828-8991-f7ff41cf9eac
+		summarizeBy: none
+		sourceColumn: dias_para_contabilizar
+		annotation SummarizationSetBy = Automatic
+
+	/// Contabilizado: días entre emisión y contabilización. Pendiente: días desde la emisión hasta la fecha de corte.
+	column dias_antiguedad = ```
+			VAR _k = 'Venta Producción'[fecha_emision_key]
+			VAR _emision = DATE(INT(_k / 10000), MOD(INT(_k / 100), 100), MOD(_k, 100))
+			RETURN IF('Venta Producción'[esta_contabilizado], COALESCE('Venta Producción'[dias_para_contabilizar], 0), MAX(0, DATEDIFF(_emision, MAX('Parámetros'[fecha_corte]), DAY)))
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 0002e8b5-e208-439b-bfc5-2004181a7a52
+		summarizeBy: none
+
+	/// Orden del tramo de antigüedad.
+	column orden_tramo = ```
+			VAR _d = 'Venta Producción'[dias_antiguedad]
+			RETURN SWITCH(TRUE(), _d <= 7, 1, _d <= 15, 2, _d <= 30, 3, _d <= 60, 4, 5)
+			```
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 300d39c1-be0a-44ac-94ae-7cc0565baacf
+		summarizeBy: none
+
+	/// Tramo de antigüedad en días (0-7, 8-15, 16-30, 31-60, más de 60).
+	column tramo_antiguedad = ```
+			SWITCH('Venta Producción'[orden_tramo], 1, "0-7 días", 2, "8-15 días", 3, "16-30 días", 4, "31-60 días", "Más de 60 días")
+			```
+		dataType: string
+		lineageTag: 926d0f34-35f4-448a-ae5c-71322e90b8a0
+		summarizeBy: none
+		sortByColumn: orden_tramo
+
+	partition 'Venta Producción' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(Binary.Decompress(File.Contents(Carpeta & "Venta Producción.csv.gz"), Compression.GZip), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"venta_produccion_id", Int64.Type}, {"fecha_emision_key", Int64.Type}, {"fecha_contabilizacion_key", Int64.Type}, {"cliente_key", Int64.Type}, {"canal_key", Int64.Type}, {"agencia_key", Int64.Type}, {"ejecutivo_key", Int64.Type}, {"serie", type text}, {"numero_documento", Int64.Type}, {"documento_texto", type text}, {"fuente", type text}, {"venta_produccion", Currency.Type}, {"peso_kg", type number}, {"esta_contabilizado", type logical}, {"dias_para_contabilizar", Int64.Type}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

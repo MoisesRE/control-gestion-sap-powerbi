@@ -1,0 +1,825 @@
+table _Medidas
+	lineageTag: medidas-0001
+
+	/// Venta registrada en el registro contable (S/).
+	measure 'Venta Contable' = ```
+		COALESCE(SUM('Venta Contable'[venta_contable]), 0)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Ventas
+		lineageTag: m-venta-contable
+
+	/// Venta registrada por operaciones al emitir el documento (S/).
+	measure 'Venta Producción' = ```
+		COALESCE(SUM('Venta Producción'[venta_produccion]), 0)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Ventas
+		lineageTag: m-venta-produccion
+
+	/// Presupuesto de venta del periodo (S/).
+	measure 'Venta Presupuesto' = ```
+		COALESCE(SUM('Presupuesto Venta'[monto_presupuesto]), 0)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Presupuesto
+		lineageTag: m-venta-presupuesto
+
+	/// Venta contable menos presupuesto.
+	measure 'Desvío Contable vs Presupuesto' = [Venta Contable] - [Venta Presupuesto]
+		formatString: \S\/\ #,0
+		displayFolder: Presupuesto
+		lineageTag: m-desvio-contable
+
+	/// Venta de producción aún no reflejada en el registro contable (producción − contable).
+	measure 'Producción por Contabilizar' = [Venta Producción] - [Venta Contable]
+		formatString: \S\/\ #,0
+		displayFolder: Ventas
+		lineageTag: m-prod-por-contabilizar
+
+	/// Venta contable / presupuesto. En blanco si no hay presupuesto.
+	measure '% Cumplimiento Contable' = ```
+		VAR _pres = [Venta Presupuesto]
+		RETURN IF(_pres = 0, BLANK(), DIVIDE([Venta Contable], _pres))
+		```
+		formatString: 0.0 %
+		displayFolder: Presupuesto
+		lineageTag: m-cumplimiento-contable
+
+	/// Venta de producción / presupuesto. En blanco si no hay presupuesto.
+	measure '% Cumplimiento Producción' = ```
+		VAR _pres = [Venta Presupuesto]
+		RETURN IF(_pres = 0, BLANK(), DIVIDE([Venta Producción], _pres))
+		```
+		formatString: 0.0 %
+		displayFolder: Presupuesto
+		lineageTag: m-cumplimiento-produccion
+
+	/// Venta contable por día laborable transcurrido hasta la fecha de corte.
+	measure 'Venta Diaria Promedio' = ```
+		VAR _inicio = MIN(Fecha[fecha])
+		VAR _fin = MIN(MAX(Fecha[fecha]), [Fecha Corte])
+		VAR _dias = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), Fecha[fecha] >= _inicio, Fecha[fecha] <= _fin)
+		RETURN DIVIDE([Venta Contable], _dias)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Proyección
+		lineageTag: m-venta-diaria
+
+	/// Presupuesto por día laborable del periodo.
+	measure 'Presupuesto Diario' = ```
+		VAR _dias = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE())
+		RETURN DIVIDE([Venta Presupuesto], _dias)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Presupuesto
+		lineageTag: m-presupuesto-diario
+
+	/// Venta contable real más el ritmo diario por los días laborables restantes del mes.
+	measure 'Proyección Cierre Contable' = ```
+		VAR _inicio = MIN(Fecha[fecha])
+		VAR _fin = MIN(MAX(Fecha[fecha]), [Fecha Corte])
+		VAR _dias_trans = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), Fecha[fecha] >= _inicio, Fecha[fecha] <= _fin)
+		VAR _ultimo = EOMONTH(_fin, 0)
+		VAR _dias_rest = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), Fecha[fecha] > _fin, Fecha[fecha] <= _ultimo)
+		VAR _real = [Venta Contable]
+		VAR _ritmo = DIVIDE(_real, _dias_trans)
+		RETURN COALESCE(_real + _ritmo * _dias_rest, 0)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Proyección
+		lineageTag: m-proyeccion-contable
+
+	/// Venta de producción real más el ritmo diario por los días laborables restantes del mes.
+	measure 'Proyección Cierre Producción' = ```
+		VAR _inicio = MIN(Fecha[fecha])
+		VAR _fin = MIN(MAX(Fecha[fecha]), [Fecha Corte])
+		VAR _dias_trans = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), Fecha[fecha] >= _inicio, Fecha[fecha] <= _fin)
+		VAR _ultimo = EOMONTH(_fin, 0)
+		VAR _dias_rest = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), Fecha[fecha] > _fin, Fecha[fecha] <= _ultimo)
+		VAR _real = [Venta Producción]
+		VAR _ritmo = DIVIDE(_real, _dias_trans)
+		RETURN COALESCE(_real + _ritmo * _dias_rest, 0)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Proyección
+		lineageTag: m-proyeccion-produccion
+
+	/// Proyección de cierre contable / presupuesto.
+	measure '% Cierre Proyectado Contable' = ```
+		VAR _pres = [Venta Presupuesto]
+		RETURN IF(_pres = 0, BLANK(), DIVIDE([Proyección Cierre Contable], _pres))
+		```
+		formatString: 0.0 %
+		displayFolder: Proyección
+		lineageTag: m-cierre-proyectado
+
+	/// Presupuesto prorrateado por los días laborables transcurridos hasta la fecha de corte.
+	measure 'Presupuesto a la Fecha' = ```
+		VAR _corte = MIN(MAX(Fecha[fecha]), [Fecha Corte])
+		VAR _dias_trans = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), KEEPFILTERS(Fecha[fecha] <= _corte))
+		VAR _dias_mes = CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE())
+		RETURN DIVIDE([Venta Presupuesto], _dias_mes) * _dias_trans
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Presupuesto
+		lineageTag: m-presupuesto-a-fecha
+
+	/// Peso de la venta de producción sobre el total seleccionado.
+	measure '% Participación Producción' = ```
+		DIVIDE([Venta Producción], CALCULATE([Venta Producción], ALLSELECTED('Venta Producción')))
+		```
+		formatString: 0.0 %
+		displayFolder: Ventas
+		lineageTag: m-participacion-produccion
+
+	/// Peso de la venta contable sobre el total seleccionado.
+	measure '% Participación Contable' = ```
+		DIVIDE([Venta Contable], CALCULATE([Venta Contable], ALLSELECTED('Venta Contable')))
+		```
+		formatString: 0.0 %
+		displayFolder: Ventas
+		lineageTag: m-participacion-contable
+
+	/// Kilos facturados en la venta contable.
+	measure 'Peso Facturado (kg)' = ```
+		COALESCE(SUM('Venta Contable'[peso_kg]), 0)
+		```
+		formatString: #,0
+		displayFolder: Tarifas
+		lineageTag: m-peso-facturado
+
+	/// Venta contable por kilo facturado.
+	measure 'Tarifa Promedio (S/kg)' = ```
+		VAR _peso = [Peso Facturado (kg)]
+		RETURN IF(_peso = 0, BLANK(), DIVIDE([Venta Contable], _peso))
+		```
+		formatString: 0.00
+		displayFolder: Tarifas
+		lineageTag: m-tarifa-promedio
+
+	/// Fecha de corte de los datos (rpt.vw_parametros).
+	measure 'Fecha Corte' = COALESCE(MAX('Parámetros'[fecha_corte]), DATE(2026, 11, 14))
+		formatString: Short Date
+		displayFolder: Apoyo
+		lineageTag: m-fecha-corte
+
+	/// Texto "Datos al dd/mm/aaaa" para títulos.
+	measure 'Texto Fecha Corte' = "Datos al " & FORMAT([Fecha Corte], "dd/mm/yyyy")
+		displayFolder: Apoyo
+		lineageTag: m-texto-fecha-corte
+
+	/// Días laborables hasta la fecha de corte en el periodo.
+	measure 'Días Laborables Transcurridos' = ```
+		VAR _corte = [Fecha Corte]
+		RETURN CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE(), KEEPFILTERS(Fecha[fecha] <= _corte))
+		```
+		formatString: 0
+		displayFolder: Apoyo
+		lineageTag: m-dias-transcurridos
+
+	/// Días laborables del periodo seleccionado.
+	measure 'Días Laborables Mes' = ```
+		CALCULATE(COUNTROWS(Fecha), Fecha[es_laborable] = TRUE())
+		```
+		formatString: 0
+		displayFolder: Apoyo
+		lineageTag: m-dias-mes
+
+	/// Días laborables transcurridos / días laborables del periodo.
+	measure '% Avance del Mes' = ```
+		DIVIDE([Días Laborables Transcurridos], [Días Laborables Mes])
+		```
+		formatString: 0.0 %
+		displayFolder: Apoyo
+		lineageTag: m-avance-mes
+
+	/// Venta contable acumulada del 1 de enero hasta el fin del periodo filtrado, con tope en la fecha de corte.
+	measure 'Venta Contable YTD' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		VAR _ini = DATE(YEAR(_fin), 1, 1)
+		RETURN IF(MIN(Fecha[fecha]) > _corte, BLANK(), CALCULATE([Venta Contable], DATESBETWEEN(Fecha[fecha], _ini, _fin)))
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Inteligencia de tiempo
+		lineageTag: 9359b2a7-ce02-4c28-9042-80617391cbd8
+
+	/// Venta contable acumulada del mismo periodo del año anterior (misma fecha de tope).
+	measure 'Venta Contable YTD AA' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		VAR _ini = DATE(YEAR(_fin), 1, 1)
+		RETURN IF(MIN(Fecha[fecha]) > _corte, BLANK(), CALCULATE([Venta Contable], DATESBETWEEN(Fecha[fecha], EDATE(_ini, -12), EDATE(_fin, -12))))
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Inteligencia de tiempo
+		lineageTag: 677d3eb7-b680-45b1-a8fe-e9bf9787e137
+
+	/// Venta contable del mismo periodo del año anterior, con tope en la fecha de corte.
+	measure 'Venta Contable AA' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _ini = MIN(Fecha[fecha])
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		RETURN IF(_ini > _corte, BLANK(), CALCULATE([Venta Contable], DATESBETWEEN(Fecha[fecha], EDATE(_ini, -12), EDATE(_fin, -12))))
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Inteligencia de tiempo
+		lineageTag: 9e3b7710-cea3-4430-b05c-ac112138bbd7
+
+	/// Presupuesto acumulado al cierre del periodo; el mes de corte se prorratea por días laborables transcurridos.
+	measure 'Presupuesto YTD' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		VAR _ini = DATE(YEAR(_fin), 1, 1)
+		RETURN IF(MIN(Fecha[fecha]) > _corte, BLANK(),
+		    CALCULATE(SUMX(VALUES(Fecha[id_mes]), [Presupuesto a la Fecha]), DATESBETWEEN(Fecha[fecha], _ini, EOMONTH(_fin, 0))))
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Inteligencia de tiempo
+		lineageTag: 72f6b3e9-0d23-4176-9edf-3495329ff49f
+
+	/// Venta contable YTD menos presupuesto YTD.
+	measure 'Desvío YTD vs Presupuesto' = ```
+		[Venta Contable YTD] - [Presupuesto YTD]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: ddd1122d-f290-4d1f-a15d-991e89aab55c
+
+	/// Venta contable YTD / presupuesto YTD.
+	measure '% Cumplimiento YTD' = ```
+		DIVIDE([Venta Contable YTD], [Presupuesto YTD])
+		```
+		formatString: 0.0 %
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: a92ee778-6088-45d3-a758-63483cfa2712
+
+	/// Desvío YTD como porcentaje del presupuesto YTD.
+	measure '% Desvío YTD vs Presupuesto' = ```
+		DIVIDE([Desvío YTD vs Presupuesto], [Presupuesto YTD])
+		```
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: 80d29740-aa4a-4984-990e-52c0f643b453
+
+	/// Venta contable YTD menos la del año anterior.
+	measure 'Var YTD vs AA' = ```
+		[Venta Contable YTD] - [Venta Contable YTD AA]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: 291462d9-997e-4a5a-909b-4730464a5079
+
+	/// Crecimiento de la venta contable YTD frente al año anterior.
+	measure '% Var YTD vs AA' = ```
+		DIVIDE([Var YTD vs AA], [Venta Contable YTD AA])
+		```
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: f892435c-eaa6-447e-80ca-fe3fa356a2ed
+
+	/// Venta contable / presupuesto prorrateado a la fecha de corte.
+	measure '% Cumplimiento a la Fecha' = ```
+		DIVIDE([Venta Contable], [Presupuesto a la Fecha])
+		```
+		formatString: 0.0 %
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: 904e08b0-4440-4ee3-bb1c-0b719817f048
+
+	/// Presupuesto del año de la fecha de corte (12 meses).
+	measure 'Presupuesto Anual' = ```
+		VAR _anio = YEAR([Fecha Corte])
+		RETURN CALCULATE([Venta Presupuesto], REMOVEFILTERS(Fecha), Fecha[anio] = _anio)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Desempeño vs presupuesto
+		lineageTag: da553282-297f-4321-adc3-e3b43880303a
+
+	/// Venta contable del mes de la fecha de corte.
+	measure 'Venta Contable Mes Corte' = ```
+		CALCULATE([Venta Contable], REMOVEFILTERS(Fecha), Fecha[es_mes_corte] = TRUE())
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Cierre del mes
+		lineageTag: 848f763f-c57d-4dac-a69b-8468c651d601
+
+	/// Presupuesto completo del mes de la fecha de corte.
+	measure 'Presupuesto Mes Corte' = ```
+		CALCULATE([Venta Presupuesto], REMOVEFILTERS(Fecha), Fecha[es_mes_corte] = TRUE())
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Cierre del mes
+		lineageTag: 8e42235c-9c8c-4b02-a60d-20b689c6014b
+
+	/// Proyección de cierre contable del mes de la fecha de corte.
+	measure 'Proyección Cierre Mes Corte' = ```
+		CALCULATE([Proyección Cierre Contable], REMOVEFILTERS(Fecha), Fecha[es_mes_corte] = TRUE())
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Cierre del mes
+		lineageTag: a61ec2d7-9969-4c2f-b7a2-a0a477835db7
+
+	/// Proyección de cierre del mes de corte / presupuesto del mes.
+	measure '% Cierre Proyectado Mes Corte' = ```
+		DIVIDE([Proyección Cierre Mes Corte], [Presupuesto Mes Corte])
+		```
+		formatString: 0.0 %
+		displayFolder: Cierre del mes
+		lineageTag: 574aeb3a-aeee-46fb-a8ec-394527f98214
+
+	/// Proyección de cierre contable menos presupuesto del periodo.
+	measure 'Desvío Proyectado Cierre' = ```
+		[Proyección Cierre Contable] - [Venta Presupuesto]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Cierre del mes
+		lineageTag: 4187b89c-ba9b-4222-a70c-d90ce88cea02
+
+	/// Real YTD a la fecha de corte + lo que falta proyectar del mes de corte + presupuesto de los meses restantes del año.
+	measure 'Forecast Cierre Año' = ```
+		VAR _c = [Fecha Corte]
+		VAR _anio = YEAR(_c)
+		VAR _real = CALCULATE([Venta Contable], DATESBETWEEN(Fecha[fecha], DATE(_anio, 1, 1), _c))
+		VAR _resto_mes = [Proyección Cierre Mes Corte] - [Venta Contable Mes Corte]
+		VAR _ppto_resto = CALCULATE([Venta Presupuesto], REMOVEFILTERS(Fecha), Fecha[anio] = _anio, Fecha[fecha] > EOMONTH(_c, 0))
+		RETURN _real + _resto_mes + _ppto_resto
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Cierre del mes
+		lineageTag: 5195a34c-ebe8-4372-aa7a-a55335ed2b79
+
+	/// Forecast de cierre de año / presupuesto anual.
+	measure '% Forecast vs Presupuesto Anual' = ```
+		DIVIDE([Forecast Cierre Año], [Presupuesto Anual])
+		```
+		formatString: 0.0 %
+		displayFolder: Cierre del mes
+		lineageTag: 38499758-522b-40e0-9f3e-a905f0c6a9eb
+
+	/// Venta de producción emitida que aún no está contabilizada.
+	measure 'Backlog por Contabilizar' = ```
+		CALCULATE(SUM('Venta Producción'[venta_produccion]), 'Venta Producción'[esta_contabilizado] = FALSE())
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Conciliación
+		lineageTag: 36c8832f-80c6-4e88-aeeb-e35ccfd88d66
+
+	/// Número de documentos de producción pendientes de contabilizar.
+	measure 'Documentos por Contabilizar' = ```
+		CALCULATE(COUNTROWS('Venta Producción'), 'Venta Producción'[esta_contabilizado] = FALSE())
+		```
+		formatString: #,0
+		displayFolder: Conciliación
+		lineageTag: 7bd6db26-1c51-4470-8616-300e43f8b7ec
+
+	/// Venta de producción que ya fue contabilizada.
+	measure 'Venta Producción Contabilizada' = ```
+		CALCULATE(SUM('Venta Producción'[venta_produccion]), 'Venta Producción'[esta_contabilizado] = TRUE())
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Conciliación
+		lineageTag: 492dd4c2-f2d9-4059-83b2-dc2c2ad97503
+
+	/// Promedio de días entre la emisión y la contabilización (documentos contabilizados).
+	measure 'Días Promedio para Contabilizar' = ```
+		CALCULATE(AVERAGE('Venta Producción'[dias_para_contabilizar]), 'Venta Producción'[esta_contabilizado] = TRUE())
+		```
+		formatString: 0.0
+		displayFolder: Conciliación
+		lineageTag: b439e676-ced7-4187-9661-4fd945994a85
+
+	/// Parte de la venta contabilizada que se registró en 7 días o menos.
+	measure '% Contabilizado en 7 Días' = ```
+		DIVIDE(CALCULATE([Venta Producción Contabilizada], 'Venta Producción'[dias_para_contabilizar] <= 7), [Venta Producción Contabilizada])
+		```
+		formatString: 0.0 %
+		displayFolder: Conciliación
+		lineageTag: fd26a5f0-ad9d-460b-8fac-63d08da505b2
+
+	/// Kilos facturados acumulados del año, con tope en la fecha de corte.
+	measure 'Peso YTD' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		VAR _ini = DATE(YEAR(_fin), 1, 1)
+		RETURN IF(MIN(Fecha[fecha]) > _corte, BLANK(), CALCULATE([Peso Facturado (kg)], DATESBETWEEN(Fecha[fecha], _ini, _fin)))
+		```
+		formatString: #,0
+		displayFolder: Precio-volumen-mix
+		lineageTag: 1db23d1d-dae1-4b61-88fb-76e40ffe5f3f
+
+	/// Kilos facturados acumulados del mismo periodo del año anterior.
+	measure 'Peso YTD AA' = ```
+		VAR _corte = [Fecha Corte]
+		VAR _fin = MIN(MAX(Fecha[fecha]), _corte)
+		VAR _ini = DATE(YEAR(_fin), 1, 1)
+		RETURN IF(MIN(Fecha[fecha]) > _corte, BLANK(), CALCULATE([Peso Facturado (kg)], DATESBETWEEN(Fecha[fecha], EDATE(_ini, -12), EDATE(_fin, -12))))
+		```
+		formatString: #,0
+		displayFolder: Precio-volumen-mix
+		lineageTag: fd7ba739-2042-4dfd-af67-aab1e222746f
+
+	/// Venta contable YTD / kilos YTD (S/ por kg).
+	measure 'Tarifa YTD' = ```
+		DIVIDE([Venta Contable YTD], [Peso YTD])
+		```
+		formatString: 0.00
+		displayFolder: Precio-volumen-mix
+		lineageTag: 3f1b7443-95c5-4488-b9fa-199af7042963
+
+	/// Tarifa del mismo periodo del año anterior (S/ por kg).
+	measure 'Tarifa YTD AA' = ```
+		DIVIDE([Venta Contable YTD AA], [Peso YTD AA])
+		```
+		formatString: 0.00
+		displayFolder: Precio-volumen-mix
+		lineageTag: d80d8ffc-d0c0-4943-913a-670d1f7b51d1
+
+	/// Variación de la tarifa promedio frente al año anterior.
+	measure '% Var Tarifa vs AA' = ```
+		DIVIDE([Tarifa YTD], [Tarifa YTD AA]) - 1
+		```
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Precio-volumen-mix
+		lineageTag: e6182a82-c6c4-4578-8160-cd47309cec38
+
+	/// Variación de los kilos facturados frente al año anterior.
+	measure '% Var Peso vs AA' = ```
+		DIVIDE([Peso YTD], [Peso YTD AA]) - 1
+		```
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Precio-volumen-mix
+		lineageTag: b7662fa3-cd02-4263-a4d9-b43b6d208f03
+
+	/// Kilos actuales de cada cliente valorizados a su tarifa del año anterior (tarifa media si el cliente es nuevo). Base para separar mix y precio.
+	measure 'PVM Venta a Tarifa AA' = ```
+		VAR _t0 = [Tarifa YTD AA]
+		RETURN SUMX(VALUES(Cliente[cliente_key]), [Peso YTD] * COALESCE([Tarifa YTD AA], _t0))
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Precio-volumen-mix
+		lineageTag: fce1ed4e-e24f-4ddc-9c40-a050a5ebe249
+
+	/// (Kilos actuales - kilos año anterior) x tarifa media del año anterior.
+	measure 'PVM Efecto Volumen' = ```
+		([Peso YTD] - [Peso YTD AA]) * [Tarifa YTD AA]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Precio-volumen-mix
+		lineageTag: cdec8da9-60e0-4b54-9926-c118339298ba
+
+	/// Efecto de la composición de clientes: kilos actuales a tarifa propia del AA menos kilos actuales a tarifa media del AA.
+	measure 'PVM Efecto Mix' = ```
+		[PVM Venta a Tarifa AA] - [Peso YTD] * [Tarifa YTD AA]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Precio-volumen-mix
+		lineageTag: 8b816265-989c-4170-9fdf-93237379979f
+
+	/// Efecto de la variación de tarifas por cliente: venta actual menos kilos actuales a tarifa del AA.
+	measure 'PVM Efecto Precio' = ```
+		[Venta Contable YTD] - [PVM Venta a Tarifa AA]
+		```
+		formatString: +\S\/\ #,0;-\S\/\ #,0;\S\/\ 0
+		displayFolder: Precio-volumen-mix
+		lineageTag: dca08993-032f-415e-b822-f0354e80d7eb
+
+	/// Valor de cada barra de la cascada PVM según la tabla Componente PVM. Venta AA + volumen + mix + precio = venta YTD.
+	measure 'PVM Valor' = ```
+		SWITCH(SELECTEDVALUE('Componente PVM'[orden]),
+		    1, [Venta Contable YTD AA],
+		    2, [PVM Efecto Volumen],
+		    3, [PVM Efecto Mix],
+		    4, [PVM Efecto Precio])
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Precio-volumen-mix
+		lineageTag: 9aaed218-2ab7-4646-b052-ce825d3f2d97
+
+	/// Participación acumulada de la venta YTD ordenando los clientes de mayor a menor.
+	measure '% Acumulado Pareto' = ```
+		VAR _v = [Venta Contable YTD]
+		VAR _t = ADDCOLUMNS(ALLSELECTED(Cliente[cliente_nombre]), "@v", [Venta Contable YTD])
+		VAR _tot = SUMX(_t, [@v])
+		VAR _acum = SUMX(FILTER(_t, [@v] >= _v), [@v])
+		RETURN IF(ISBLANK(_v) || _v <= 0, BLANK(), DIVIDE(_acum, _tot))
+		```
+		formatString: 0.0 %
+		displayFolder: Pareto
+		lineageTag: c5996d88-5aa9-4e9a-b944-63ff2ecc1898
+
+	/// A: clientes hasta el 80 % acumulado; B: hasta el 95 %; C: resto.
+	measure 'Clase ABC' = ```
+		VAR _p = [% Acumulado Pareto]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p <= 0.8, "A", _p <= 0.95, "B", "C")
+		```
+		displayFolder: Pareto
+		lineageTag: c6bf84f1-b7d8-4374-b255-d72df6469dbd
+
+	/// Clientes con venta contable YTD positiva.
+	measure 'Clientes con Venta YTD' = ```
+		COUNTROWS(FILTER(ADDCOLUMNS(ALLSELECTED(Cliente[cliente_nombre]), "@v", [Venta Contable YTD]), [@v] > 0))
+		```
+		formatString: #,0
+		displayFolder: Pareto
+		lineageTag: 00ca4471-c51e-49b8-961f-1e49781bbd1c
+
+	/// Número de clientes que explican el 80 % de la venta YTD.
+	measure 'Clientes Clase A' = ```
+		VAR _t = FILTER(ADDCOLUMNS(ALLSELECTED(Cliente[cliente_nombre]), "@v", [Venta Contable YTD]), [@v] > 0)
+		VAR _tot = SUMX(_t, [@v])
+		VAR _t2 = ADDCOLUMNS(_t, "@acum", VAR _x = [@v] RETURN SUMX(FILTER(_t, [@v] >= _x), [@v]))
+		RETURN COUNTROWS(FILTER(_t2, DIVIDE([@acum], _tot) <= 0.8))
+		```
+		formatString: #,0
+		displayFolder: Pareto
+		lineageTag: 6c9baa5f-ef0d-4e99-a248-11fa0b435eef
+
+	/// Clientes clase A / clientes con venta YTD.
+	measure '% Clientes Clase A' = ```
+		DIVIDE([Clientes Clase A], [Clientes con Venta YTD])
+		```
+		formatString: 0.0 %
+		displayFolder: Pareto
+		lineageTag: ad036d69-3476-4cfe-b8e9-0847520ecd8a
+
+	/// Monto mensual proyectado de los leads (sin ponderar).
+	measure 'Pipeline Bruto' = ```
+		SUM('Pipeline Comercial'[monto_mensual_proyectado])
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Pipeline
+		lineageTag: f4679899-2ae6-4fdc-8f22-5067e9900dc5
+
+	/// Monto mensual proyectado x probabilidad de avance del lead.
+	measure 'Pipeline Ponderado' = ```
+		SUMX('Pipeline Comercial', 'Pipeline Comercial'[monto_mensual_proyectado] * 'Pipeline Comercial'[porcentaje_avance] / 100)
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Pipeline
+		lineageTag: 7849f53c-dbc4-4c4b-86ce-09d05a58b473
+
+	/// Pipeline ponderado sin leads ganados ni perdidos.
+	measure 'Pipeline Abierto Ponderado' = ```
+		CALCULATE([Pipeline Ponderado], NOT 'Pipeline Comercial'[estatus] IN {"Ganado", "Perdido"})
+		```
+		formatString: \S\/\ #,0
+		displayFolder: Pipeline
+		lineageTag: b0dfd397-e183-4a55-9441-93e703cb03fc
+
+	/// Leads que no están ganados ni perdidos.
+	measure 'Leads Abiertos' = ```
+		CALCULATE(COUNTROWS('Pipeline Comercial'), NOT 'Pipeline Comercial'[estatus] IN {"Ganado", "Perdido"})
+		```
+		formatString: #,0
+		displayFolder: Pipeline
+		lineageTag: 2d7c498c-6939-43d0-b842-9049340b0b82
+
+	/// Leads ganados / (ganados + perdidos).
+	measure '% Tasa de Cierre' = ```
+		VAR _g = CALCULATE(COUNTROWS('Pipeline Comercial'), 'Pipeline Comercial'[estatus] = "Ganado")
+		VAR _p = CALCULATE(COUNTROWS('Pipeline Comercial'), 'Pipeline Comercial'[estatus] = "Perdido")
+		RETURN DIVIDE(_g, _g + _p)
+		```
+		formatString: 0.0 %
+		displayFolder: Pipeline
+		lineageTag: 2b33e952-743f-4499-ba33-09fc511a6ac9
+
+	/// Color del semáforo: verde >= 100 %, ámbar 95-100 %, rojo < 95 %.
+	measure 'Color % Cumplimiento YTD' = ```
+		VAR _p = [% Cumplimiento YTD]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p >= 1, "#2E9466", _p >= 0.95, "#B98A2E", "#CC4B45")
+		```
+		displayFolder: Formato
+		lineageTag: fe8efebb-474b-48b5-ab9f-a0c03d1dbc25
+
+	/// Semáforo de la proyección de cierre vs presupuesto del mes.
+	measure 'Color % Cierre Proyectado' = ```
+		VAR _p = [% Cierre Proyectado Contable]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p >= 1, "#2E9466", _p >= 0.95, "#B98A2E", "#CC4B45")
+		```
+		displayFolder: Formato
+		lineageTag: c34fd4c9-99ba-48b9-bfa0-269ae4026539
+
+	/// Semáforo de la proyección del mes de corte.
+	measure 'Color % Cierre Proyectado Mes Corte' = ```
+		VAR _p = [% Cierre Proyectado Mes Corte]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p >= 1, "#2E9466", _p >= 0.95, "#B98A2E", "#CC4B45")
+		```
+		displayFolder: Formato
+		lineageTag: 576d294b-6404-4a34-bfef-66b4b3821ad0
+
+	/// Semáforo del cumplimiento contra el presupuesto prorrateado.
+	measure 'Color % Cumplimiento a la Fecha' = ```
+		VAR _p = [% Cumplimiento a la Fecha]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p >= 1, "#2E9466", _p >= 0.95, "#B98A2E", "#CC4B45")
+		```
+		displayFolder: Formato
+		lineageTag: 49f65bd2-a76c-4a34-9eea-2714b157cf3b
+
+	/// Semáforo del forecast de cierre de año.
+	measure 'Color % Forecast Anual' = ```
+		VAR _p = [% Forecast vs Presupuesto Anual]
+		RETURN SWITCH(TRUE(), ISBLANK(_p), BLANK(), _p >= 1, "#2E9466", _p >= 0.95, "#B98A2E", "#CC4B45")
+		```
+		displayFolder: Formato
+		lineageTag: 7c7c2830-2afe-4a44-bf6e-a1d329b7bf48
+
+	/// Verde si la variación es positiva, rojo si es negativa.
+	measure 'Color Desvío YTD' = ```
+		VAR _v = [Desvío YTD vs Presupuesto]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: 1c930eee-85cf-4414-859e-c4e35186b0be
+
+	/// Verde si la variación es positiva, rojo si es negativa.
+	measure 'Color Var YTD vs AA' = ```
+		VAR _v = [Var YTD vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: 403fc8ad-a52a-4baa-a954-38322cab435b
+
+	/// Verde si la variación es positiva, rojo si es negativa.
+	measure 'Color Var Tarifa' = ```
+		VAR _v = [% Var Tarifa vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: 139d7126-4fd3-4f79-89bd-504ae32a74e9
+
+	/// Verde si la variación es positiva, rojo si es negativa.
+	measure 'Color Var Peso' = ```
+		VAR _v = [% Var Peso vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: 1afbd173-f090-4cd1-bb64-0c9888420602
+
+	/// Verde si la variación es positiva, rojo si es negativa.
+	measure 'Color Desvío Proyectado' = ```
+		VAR _v = [Desvío Proyectado Cierre]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: ebb8c048-5609-414e-a420-49d95ff860c8
+
+	/// Texto de variación YTD frente al presupuesto.
+	measure 'Texto Var vs Ppto YTD' = ```
+		VAR _v = [% Desvío YTD vs Presupuesto]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs presupuesto")
+		```
+		displayFolder: Formato
+		lineageTag: f47ca96c-8704-4dca-8b3e-9902e62f6ae6
+
+	/// Texto de variación YTD frente al año anterior.
+	measure 'Texto Var vs AA YTD' = ```
+		VAR _v = [% Var YTD vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs año anterior")
+		```
+		displayFolder: Formato
+		lineageTag: d580964e-9c07-4b1d-b356-67775ff48572
+
+	/// Texto de variación de tarifa.
+	measure 'Texto Var Tarifa vs AA' = ```
+		VAR _v = [% Var Tarifa vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs año anterior")
+		```
+		displayFolder: Formato
+		lineageTag: ed3a7aee-3a17-4f1b-8bab-fac2665ef7a6
+
+	/// Texto de variación de kilos.
+	measure 'Texto Var Peso vs AA' = ```
+		VAR _v = [% Var Peso vs AA]
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs año anterior")
+		```
+		displayFolder: Formato
+		lineageTag: d743a2a9-b5ce-4e06-9b36-81223d5cfaf9
+
+	/// Texto de la proyección del mes de corte frente a su presupuesto.
+	measure 'Texto Proyección vs Ppto Mes' = ```
+		VAR _v = [% Cierre Proyectado Mes Corte] - 1
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs presupuesto del mes")
+		```
+		displayFolder: Formato
+		lineageTag: fc6c9fd5-9894-497d-9a41-748420f15d48
+
+	/// Texto del forecast anual frente al presupuesto.
+	measure 'Texto Forecast vs Ppto Anual' = ```
+		VAR _v = [% Forecast vs Presupuesto Anual] - 1
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs presupuesto anual")
+		```
+		displayFolder: Formato
+		lineageTag: d5f441b0-5369-445b-bc99-9777569041d4
+
+	/// Texto de la proyección de cierre frente al presupuesto del periodo.
+	measure 'Texto Proyección vs Ppto' = ```
+		VAR _v = [% Cierre Proyectado Contable] - 1
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 0, "▲ ", "▼ ") & FORMAT(ABS(_v), "0.0%") & " vs presupuesto")
+		```
+		displayFolder: Formato
+		lineageTag: f807e05a-e35f-470b-8c6e-1348d2cd2f8f
+
+	/// Desvío YTD en millones de soles, con signo.
+	measure 'Texto Desvío YTD' = ```
+		VAR _v = [Desvío YTD vs Presupuesto]
+		RETURN IF(ISBLANK(_v), BLANK(), "Desvío " & FORMAT(_v / 1000000, "+0.00;-0.00") & " M")
+		```
+		displayFolder: Formato
+		lineageTag: 97f013bb-ee4a-415f-b94a-c1db0325050b
+
+	/// Texto del cumplimiento contra el presupuesto prorrateado.
+	measure 'Texto Cumplimiento a la Fecha' = ```
+		VAR _v = [% Cumplimiento a la Fecha]
+		RETURN IF(ISBLANK(_v), BLANK(), FORMAT(_v, "0.0%") & " de cumplimiento a la fecha")
+		```
+		displayFolder: Formato
+		lineageTag: 8f158319-2b8b-4a84-8563-4f549ce0ad69
+
+	/// Compara la venta diaria con el presupuesto diario.
+	measure 'Texto Ritmo Diario' = ```
+		VAR _v = DIVIDE([Venta Diaria Promedio], [Presupuesto Diario]) - 1
+		RETURN IF(ISBLANK(_v), BLANK(), "Presupuesto diario " & FORMAT([Presupuesto Diario], "#,0") & " (" & FORMAT(_v, "+0.0%;-0.0%") & ")")
+		```
+		displayFolder: Formato
+		lineageTag: 00722d03-6a8f-43e6-8063-385350c08219
+
+	/// Verde si el ritmo diario supera el presupuesto diario.
+	measure 'Color Ritmo Diario' = ```
+		VAR _v = DIVIDE([Venta Diaria Promedio], [Presupuesto Diario])
+		RETURN IF(ISBLANK(_v), BLANK(), IF(_v >= 1, "#2E9466", "#CC4B45"))
+		```
+		displayFolder: Formato
+		lineageTag: 61fc31e6-859d-41c2-ba98-54e3e2ae2721
+
+	/// "x de y días laborables" del periodo.
+	measure 'Texto Días Laborables' = ```
+		FORMAT([Días Laborables Transcurridos], "0") & " de " & FORMAT([Días Laborables Mes], "0") & " días laborables"
+		```
+		displayFolder: Formato
+		lineageTag: 4f2bc43c-754c-42cc-b2cf-d08c9b0899f0
+
+	/// Texto del porcentaje contabilizado en 7 días.
+	measure 'Texto Contabilizado 7 Días' = ```
+		VAR _v = [% Contabilizado en 7 Días]
+		RETURN IF(ISBLANK(_v), BLANK(), FORMAT(_v, "0.0%") & " contabilizado en 7 días o menos")
+		```
+		displayFolder: Formato
+		lineageTag: 0552fc14-c003-4c05-9bf2-9068dc7c0a93
+
+	/// Número de documentos pendientes.
+	measure 'Texto Backlog Documentos' = ```
+		FORMAT([Documentos por Contabilizar], "#,0") & " documentos pendientes"
+		```
+		displayFolder: Formato
+		lineageTag: aecebc40-b447-4932-a553-464ff5c1df7f
+
+	/// Porcentaje de la cartera que representan los clientes clase A.
+	measure 'Texto Clientes Clase A' = ```
+		FORMAT([% Clientes Clase A], "0.0%") & " de los clientes explican el 80 %"
+		```
+		displayFolder: Formato
+		lineageTag: 62da6127-2129-4162-8105-b307038eda39
+
+	/// Texto de la tasa de cierre.
+	measure 'Texto Tasa de Cierre' = ```
+		FORMAT([% Tasa de Cierre], "0.0%") & " tasa de cierre (ganados / cerrados)"
+		```
+		displayFolder: Formato
+		lineageTag: 7da87c86-37f0-4726-b897-2c70f971a4e1
+
+	/// Peso del pipeline ponderado sobre el bruto.
+	measure 'Texto Pipeline Ponderado' = ```
+		FORMAT(DIVIDE([Pipeline Ponderado], [Pipeline Bruto]), "0.0%") & " del pipeline bruto"
+		```
+		displayFolder: Formato
+		lineageTag: aadf680a-7e97-4540-936f-205e24f9f2f4
+
+	/// Texto de cabecera con la fecha de corte.
+	measure 'Texto Título Fecha' = ```
+		[Texto Fecha Corte] & " · cifras en S/ · datos ficticios"
+		```
+		displayFolder: Formato
+		lineageTag: cd608f6a-fd52-47e7-a4ae-3ae51be67466
+
+	column Columna1
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8e66067-04a2-4a42-93d3-84376340eb92
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+			let
+			    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+			    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", Int64.Type}})
+			in
+			    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table

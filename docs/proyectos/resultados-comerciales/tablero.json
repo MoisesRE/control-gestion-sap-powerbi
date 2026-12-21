@@ -1,0 +1,151 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/resultados-comerciales/modelo.json",
+  "titulo": "Resultados comerciales",
+  "aviso_datos": "Cifras ficticias de una empresa anonimizada",
+  "paginas": [
+    {
+      "id": "resumen",
+      "titulo": "Resumen ejecutivo",
+      "pregunta": "¿Con cuánto cerramos el año, qué canales están por debajo del presupuesto y a cuánto sale el precio medio?",
+      "segmentadores": [
+        { "dimension": "anio", "tipo": "botones", "inicial": ["2026"] },
+        { "dimension": "mes", "tipo": "desplegable", "modo": "hasta", "inicial": "ultimo", "etiqueta": "Acumulado a" }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-venta",
+          "tipo": "kpi",
+          "medida": "venta_real",
+          "comparar": "presupuesto_ytd",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto a la fecha",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-cumplimiento",
+          "tipo": "kpi",
+          "medida": "cumplimiento",
+          "etiqueta": "% Cumplimiento YTD",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-desvio",
+          "tipo": "kpi",
+          "medida": "desvio_ytd",
+          "etiqueta": "Desvío YTD",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-tarifa",
+          "tipo": "kpi",
+          "medida": "tarifa",
+          "etiqueta": "Precio medio (S/kg)",
+          "comparar": "tarifa_aa",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al año anterior",
+          "comparar_nombre": "Año anterior",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "venta-mensual",
+          "tipo": "lineas",
+          "titulo": "Venta mensual: real, presupuesto y año anterior",
+          "subtitulo": "Soles. Elige un mes para filtrar el resto.",
+          "eje": "mes",
+          "series": [
+            { "medida": "venta_real", "nombre": "Real", "color": "serie-1" },
+            { "medida": "venta_presupuesto", "nombre": "Presupuesto", "color": "serie-2", "estilo": "discontinua" },
+            { "medida": "venta_aa", "nombre": "Año anterior", "color": "contexto" }
+          ],
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "canal-tabla",
+          "tipo": "tabla",
+          "titulo": "Cumplimiento y desvío por canal",
+          "subtitulo": "Semáforo: en meta ≥ 100 %, en riesgo 95–100 %, bajo meta < 95 %.",
+          "filas": "canal",
+          "columnas": [
+            { "medida": "venta_real", "titulo": "Real YTD" },
+            { "medida": "presupuesto_ytd", "titulo": "Ppto a la fecha" },
+            { "medida": "desvio_ytd", "titulo": "Desvío" },
+            { "medida": "cumplimiento", "titulo": "% Cumpl." }
+          ],
+          "semaforo": {
+            "medida": "cumplimiento",
+            "umbrales": [0.95, 1.0],
+            "sentido": "mayor_mejor",
+            "titulo": "Estado",
+            "etiquetas": { "bueno": "En meta", "alerta": "En riesgo", "malo": "Bajo meta" }
+          },
+          "orden": { "medida": "venta_real", "sentido": "desc" },
+          "total": true,
+          "total_etiqueta": "Total",
+          "ancho": 5,
+          "alto": "m"
+        }
+      ]
+    },
+    {
+      "id": "real-vs-ppto",
+      "titulo": "Real vs ppto",
+      "pregunta": "¿Dónde se origina el desvío frente al presupuesto y cómo se compara con el año anterior?",
+      "segmentadores": [
+        { "dimension": "anio", "tipo": "botones", "inicial": ["2026"] },
+        { "dimension": "mes", "tipo": "desplegable", "modo": "hasta", "inicial": "ultimo", "etiqueta": "Acumulado a" },
+        { "dimension": "canal", "tipo": "botones", "multiple": true, "todos_texto": "Todos" }
+      ],
+      "visuales": [
+        {
+          "id": "acumulado",
+          "tipo": "lineas",
+          "titulo": "Acumulado del año (YTD)",
+          "subtitulo": "Real, presupuesto a la fecha y año anterior, acumulados mes a mes.",
+          "eje": "mes",
+          "acumulado": true,
+          "series": [
+            { "medida": "venta_real", "nombre": "Real", "color": "serie-1" },
+            { "medida": "presupuesto_ytd", "nombre": "Ppto a la fecha", "color": "serie-2", "estilo": "discontinua" },
+            { "medida": "venta_aa", "nombre": "Año anterior", "color": "contexto" }
+          ],
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "cascada-canal",
+          "tipo": "cascada",
+          "titulo": "Del presupuesto al real, por canal",
+          "subtitulo": "Impacto de cada canal en el desvío YTD.",
+          "inicio": { "medida": "presupuesto_ytd", "etiqueta": "Presupuesto a la fecha", "corto": "Ppto." },
+          "pasos": { "dimension": "canal", "medida": "desvio_ytd", "orden": "impacto" },
+          "fin": { "medida": "venta_real", "etiqueta": "Venta real", "corto": "Real" },
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "pareto-clientes",
+          "tipo": "pareto",
+          "titulo": "Concentración de la venta por cliente (YTD 2026)",
+          "subtitulo": "Participación acumulada: cuántos clientes concentran el 80 % de la venta.",
+          "eje": "cliente",
+          "medida": "venta_cliente",
+          "top": 15,
+          "umbral": 0.8,
+          "unidad_plural": "clientes",
+          "filtra": false,
+          "ancho": 12,
+          "alto": "m"
+        }
+      ]
+    }
+  ]
+}

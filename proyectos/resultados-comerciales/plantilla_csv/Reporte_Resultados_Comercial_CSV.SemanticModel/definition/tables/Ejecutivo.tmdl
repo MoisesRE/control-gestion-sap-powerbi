@@ -1,0 +1,39 @@
+table Ejecutivo
+	lineageTag: ejecutivo-0001
+
+	column ejecutivo_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8768b61c-6d89-40a6-876d-fc1fead4a370
+		summarizeBy: none
+		sourceColumn: ejecutivo_key
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ab78fec5-8207-4f2a-a53b-dddc8747a759
+		summarizeBy: none
+		sourceColumn: ejecutivo_id
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_nombre
+		dataType: string
+		lineageTag: c77a9dbb-55fc-44e8-a8f0-26f17e0fe858
+		summarizeBy: none
+		sourceColumn: ejecutivo_nombre
+		annotation SummarizationSetBy = Automatic
+
+	partition Ejecutivo = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Ejecutivo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"ejecutivo_key", Int64.Type}, {"ejecutivo_id", Int64.Type}, {"ejecutivo_nombre", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

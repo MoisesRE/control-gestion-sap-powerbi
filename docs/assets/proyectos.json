@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-20",
+  "nota": "Registro de casos. El hub pinta una fila por proyecto, en el orden de 'orden'. Agregar un caso = una entrada aquí + su página en proyectos/<slug>/. 'estado': 'publicado' enlaza a la página; 'en_preparacion' muestra el aviso. 'provisional': true marca textos y cifras que se revisan en S3-S5.",
+  "proyectos": [
+    {
+      "slug": "planeamiento-estrategico",
+      "orden": 1,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "Seguimiento del plan estratégico de un holding",
+      "sector": "Holding de servicios",
+      "empresa_ficticia": "Grupo Andesur",
+      "pregunta": "¿Qué iniciativas estratégicas van atrasadas, en qué unidad se concentra el atraso y qué KPI no llegan a su meta?",
+      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
+      "cifras": [
+        { "valor": "42", "etiqueta": "iniciativas estratégicas en seguimiento semanal" },
+        { "valor": "0,68", "etiqueta": "SPI: el plan avanza al 53,8 % frente a 79,4 % comprometido" }
+      ],
+      "media": { "poster": "media/planeamiento-estrategico/poster.webp", "video_mp4": "media/planeamiento-estrategico/animacion.mp4", "video_webm": "media/planeamiento-estrategico/animacion.webm" }
+    },
+    {
+      "slug": "pl-centros-de-coste",
+      "orden": 2,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "P&L por centros de coste y ejecución presupuestaria",
+      "sector": "Servicios",
+      "empresa_ficticia": "Grupo Servicios Andinos S.A.C.",
+      "pregunta": "¿Por qué el resultado se aparta del presupuesto y qué centros de coste y cuentas explican la diferencia?",
+      "stack": ["Excel", "SQL Server", "Python", "Power BI", "DAX"],
+      "cifras": [
+        { "valor": "−S/ 5,1 M", "etiqueta": "de desviación del resultado 2025 frente al presupuesto, explicada línea a línea" },
+        { "valor": "88", "etiqueta": "centros de coste en el P&L, con 18 cifras de control que cuadran" }
+      ],
+      "media": { "poster": "media/pl-centros-de-coste/poster.webp", "video_mp4": "media/pl-centros-de-coste/animacion.mp4", "video_webm": "media/pl-centros-de-coste/animacion.webm" }
+    },
+    {
+      "slug": "resultados-comerciales",
+      "orden": 3,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "Venta real frente a presupuesto y cierre proyectado",
+      "sector": "Distribución comercial multicanal",
+      "empresa_ficticia": "Grupo Comercial Andes",
+      "pregunta": "¿Con cuánto cerramos el mes y el año, qué canales están por debajo del presupuesto y si la variación viene de precio, volumen o mix?",
+      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
+      "cifras": [
+        { "valor": "98,7 %", "etiqueta": "de cumplimiento del presupuesto a la fecha, con corte al 14 nov" },
+        { "valor": "3", "etiqueta": "fuentes conciliadas: contable, producción y presupuesto" }
+      ],
+      "media": { "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion.mp4", "video_webm": "media/resultados-comerciales/animacion.webm" }
+    }
+  ]
+}

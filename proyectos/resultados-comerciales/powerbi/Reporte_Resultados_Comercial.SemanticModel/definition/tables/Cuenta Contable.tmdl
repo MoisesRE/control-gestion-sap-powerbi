@@ -1,0 +1,36 @@
+table 'Cuenta Contable'
+	lineageTag: cuenta-0001
+
+	column cuenta_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6899f911-8070-4de3-9662-75f82306da18
+		summarizeBy: none
+		sourceColumn: cuenta_key
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_codigo
+		dataType: string
+		lineageTag: cdc8bfb8-f117-4b2d-9a70-57979b52e75e
+		summarizeBy: none
+		sourceColumn: cuenta_codigo
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_descripcion
+		dataType: string
+		lineageTag: cc7da3af-ec9c-466b-92e3-c55c77d9fcc2
+		summarizeBy: none
+		sourceColumn: cuenta_descripcion
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cuenta Contable' = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_cuenta_contable"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

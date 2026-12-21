@@ -1,0 +1,41 @@
+{
+  "_guia": "Esqueleto de vista (tablero-vista/1). Copiar a docs/proyectos/<slug>/tablero.json, reemplazar ids por los del modelo y borrar esta clave. Opciones de cada visual: docs/assets/js/tablero/CONTRATO.md. Ejemplo completo: docs/proyectos/_ejemplo/tablero.json.",
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/<slug>/modelo.json",
+  "titulo": "<Nombre del informe, como en Power BI>",
+  "aviso_datos": "Cifras ficticias",
+  "paginas": [
+    {
+      "id": "resumen",
+      "titulo": "<Nombre de la página del informe>",
+      "pregunta": "<La pregunta de negocio que responde>",
+      "segmentadores": [
+        { "dimension": "<dimension_tiempo>", "tipo": "desplegable", "modo": "hasta", "inicial": "ultimo", "etiqueta": "Acumulado a" },
+        { "dimension": "<dimension_categoria>", "tipo": "botones", "multiple": true, "todos_texto": "Todas" }
+      ],
+      "visuales": [
+        { "id": "kpi-1", "tipo": "kpi", "medida": "<medida_real>", "comparar": "<medida_plan>", "delta": "porcentaje", "sentido": "mayor_mejor", "comparar_texto": "frente al presupuesto", "comparar_nombre": "Presupuesto", "tendencia": "<dimension_tiempo>", "ancho": 3 },
+        { "id": "kpi-2", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
+        { "id": "kpi-3", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
+        { "id": "kpi-4", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
+        {
+          "id": "evolucion", "tipo": "lineas", "titulo": "<Conclusión o pregunta del gráfico>", "subtitulo": "<Unidad. Qué hacer con el clic>",
+          "eje": "<dimension_tiempo>",
+          "series": [
+            { "medida": "<medida_real>", "nombre": "Real", "color": "serie-1" },
+            { "medida": "<medida_plan>", "nombre": "Presupuesto", "color": "serie-2", "estilo": "discontinua" }
+          ],
+          "ancho": 7, "alto": "m"
+        },
+        {
+          "id": "por-categoria", "tipo": "barras", "titulo": "<Título>", "eje": "<dimension_categoria>",
+          "series": [
+            { "medida": "<medida_real>", "nombre": "Real", "color": "serie-1" },
+            { "medida": "<medida_plan>", "nombre": "Presupuesto", "color": "serie-2" }
+          ],
+          "ancho": 5, "alto": "m"
+        }
+      ]
+    }
+  ]
+}

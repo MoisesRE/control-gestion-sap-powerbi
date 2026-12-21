@@ -1,0 +1,63 @@
+/// Viernes de corte semanal con datos (52 cortes, jun-2025 a ago-2026). Úsala como segmentador: las medidas de avance, SPI y tareas se evalúan en un solo corte (el seleccionado o, si no hay selección, el último).
+table 'Fecha Corte'
+	lineageTag: 581c51a6-26b3-4a51-8272-9b64d56a664a
+
+	/// Viernes de corte (clave).
+	column 'Fecha Corte'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e1427613-acb2-4edb-b0d8-64c0e75095ee
+		summarizeBy: none
+		sourceColumn: FechaCorte
+
+	/// Texto «Vie dd/mm/aaaa» para el segmentador.
+	column 'Etiqueta Corte'
+		dataType: string
+		lineageTag: cfe9e8a4-c717-4e17-b6af-a4658015976a
+		summarizeBy: none
+		sourceColumn: EtiquetaCorte
+		sortByColumn: 'Fecha Corte'
+
+	column Año
+		dataType: int64
+		lineageTag: 8d1cfee0-aa83-403e-8d2b-8d1187def03d
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column 'Semana ISO'
+		dataType: int64
+		lineageTag: 20854d2f-a3fa-4120-9402-bcefe21d0ca3
+		summarizeBy: none
+		sourceColumn: SemanaIso
+
+	/// Hubo reporte de estado de iniciativas ese viernes.
+	column 'Tiene Avance'
+		dataType: boolean
+		lineageTag: 719dd0b6-ea50-4719-9f34-7ae14ddc25a4
+		summarizeBy: none
+		sourceColumn: TieneAvance
+
+	/// Hubo revisiones de tareas esa semana.
+	column 'Tiene Gantt'
+		dataType: boolean
+		lineageTag: af20029e-9f34-43d5-8490-8041ec219b95
+		summarizeBy: none
+		sourceColumn: TieneGantt
+
+	/// Verdadero solo en el último viernes disponible.
+	column 'Es Último Corte'
+		dataType: boolean
+		lineageTag: c48889fc-43dd-4133-89e3-a5e879733cde
+		summarizeBy: none
+		sourceColumn: EsUltimoCorte
+
+	partition 'Fecha Corte' = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, #"Base de Datos"),
+				    Vista = Origen{[Schema = "rpt", Item = "FechaCorte"]}[Data],
+				    Columnas = Table.SelectColumns(Vista, {"FechaCorte", "EtiquetaCorte", "Anio", "SemanaIso", "TieneAvance", "TieneGantt", "EsUltimoCorte"})
+				in
+				    Columnas
+

@@ -1,0 +1,127 @@
+/// Catálogo de KPI (1 fila por indicador, 99), ligado a su iniciativa.
+table Indicador
+	lineageTag: 54485b33-eefa-4de1-9d5c-f1865fbdcb08
+
+	column IndicadorKey
+		dataType: int64
+		isHidden
+		lineageTag: 2fd00a8b-d93c-4a6f-b866-cb2aae3ca810
+		summarizeBy: none
+		sourceColumn: IndicadorKey
+
+	column IniciativaKey
+		dataType: int64
+		isHidden
+		lineageTag: 7c7aac08-4784-4412-9be2-7d5a2a37b755
+		summarizeBy: none
+		sourceColumn: IniciativaKey
+
+	/// Código del KPI, p. ej. PC.01.SV.01.01-1.
+	column 'Id Indicador'
+		dataType: string
+		lineageTag: 2f8b4b30-bc9b-472d-aef5-c95fda4fd3d2
+		summarizeBy: none
+		sourceColumn: IdIndicador
+
+	column 'Número Indicador'
+		dataType: int64
+		lineageTag: 1659d6a8-0711-4976-a800-bb07f65186cc
+		summarizeBy: none
+		sourceColumn: NumeroIndicador
+
+	column Indicador
+		dataType: string
+		lineageTag: d9401e27-d966-41c4-9e4e-60fa4010b1d7
+		summarizeBy: none
+		sourceColumn: Indicador
+
+	column Fórmula
+		dataType: string
+		lineageTag: 6320233f-0b8d-418b-b709-ecb7210cf0ee
+		summarizeBy: none
+		sourceColumn: Formula
+
+	/// Conforme / Incompleto / Finalizado.
+	column 'Estado Indicador'
+		dataType: string
+		lineageTag: 27d4f5fe-7191-4ea7-ac9d-822bf04c8380
+		summarizeBy: none
+		sourceColumn: EstadoIndicador
+
+	column Frecuencia
+		dataType: string
+		lineageTag: fa5f0076-2fa0-47ae-9541-929d7f9d7129
+		summarizeBy: none
+		sourceColumn: Frecuencia
+
+	column Área
+		dataType: string
+		lineageTag: 42380357-cc0d-4d5f-aa49-e0a843c3c545
+		summarizeBy: none
+		sourceColumn: Area
+
+	/// %, Numero, S/. o «Sin definir»; define el formato del valor.
+	column 'Unidad Medida'
+		dataType: string
+		lineageTag: a7ef1bfd-2529-4d4f-bfed-443717cba3db
+		summarizeBy: none
+		sourceColumn: UnidadMedida
+
+	/// Meta anual del KPI según el catálogo.
+	column 'Meta Anual'
+		dataType: double
+		formatString: #,##0.##
+		lineageTag: b5633ea3-1bb2-4ad5-a2b6-bf8e0ed927fe
+		summarizeBy: none
+		sourceColumn: MetaAnual
+
+	/// Directo (más es mejor) o Inverso (menos es mejor).
+	column Proporcionalidad
+		dataType: string
+		lineageTag: ddb29055-7730-41ab-b0af-d0e71213cfc7
+		summarizeBy: none
+		sourceColumn: Proporcionalidad
+
+	/// Suma / Promedio / Maximo: cómo se agrega el año.
+	column Totalizador
+		dataType: string
+		lineageTag: 36c6ecb8-d6a2-42e7-a4a4-733722577afb
+		summarizeBy: none
+		sourceColumn: Totalizador
+
+	column 'Perspectiva Indicador'
+		dataType: string
+		lineageTag: 46882d5a-d614-492a-a8dd-407583dd271a
+		summarizeBy: none
+		sourceColumn: PerspectivaIndicador
+
+	column 'Objetivo Indicador'
+		dataType: string
+		lineageTag: 8963cccc-ec93-4ae5-abc3-1137f00a8439
+		summarizeBy: none
+		sourceColumn: ObjetivoIndicador
+
+	column 'Pilar Estratégico'
+		dataType: string
+		lineageTag: 003113d2-2d0e-4b9e-8ef0-3c2f61a4ad8e
+		summarizeBy: none
+		sourceColumn: PilarEstrategico
+
+	/// El KPI tiene metas mes a mes (5 KPI); si no, la meta del mes es la anual.
+	column 'Tiene Meta Mensual'
+		dataType: boolean
+		lineageTag: e92fd894-f54d-482e-9290-23d2210b9eab
+		summarizeBy: none
+		sourceColumn: TieneMetaMensual
+
+	partition Indicador = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Indicador.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"IndicadorKey", Int64.Type}, {"IniciativaKey", Int64.Type}, {"IdIndicador", type text}, {"NumeroIndicador", Int64.Type}, {"Indicador", type text}, {"Formula", type text}, {"EstadoIndicador", type text}, {"Frecuencia", type text}, {"Area", type text}, {"UnidadMedida", type text}, {"MetaAnual", type number}, {"Proporcionalidad", type text}, {"Totalizador", type text}, {"PerspectivaIndicador", type text}, {"ObjetivoIndicador", type text}, {"PilarEstrategico", type text}, {"TieneMetaMensual", type logical}}, "en-US")
+			in
+			    Tipos
+

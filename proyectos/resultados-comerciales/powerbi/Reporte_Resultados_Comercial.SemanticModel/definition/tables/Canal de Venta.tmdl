@@ -1,0 +1,44 @@
+table 'Canal de Venta'
+	lineageTag: canal-0001
+
+	column canal_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 92366ad8-f2d3-46b6-a691-74de8c3e7d53
+		summarizeBy: none
+		sourceColumn: canal_key
+		annotation SummarizationSetBy = Automatic
+
+	column canal_venta
+		dataType: string
+		lineageTag: 9f1c9bb3-df09-4cbc-bdd5-a21f291cdd0b
+		summarizeBy: none
+		sourceColumn: canal_venta
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 4c2865a5-98e5-4b34-a6d1-0c9906eaf671
+		summarizeBy: none
+		sourceColumn: tipo
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 82f6f882-8bb9-4b3e-8f89-006e1f970cb9
+		summarizeBy: none
+		sourceColumn: orden
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Canal de Venta' = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_canal_venta"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

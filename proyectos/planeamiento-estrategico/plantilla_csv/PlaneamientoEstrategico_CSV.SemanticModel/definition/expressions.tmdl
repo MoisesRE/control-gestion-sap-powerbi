@@ -1,0 +1,3 @@
+/// Carpeta local donde están los CSV de datos (los que vienen en el ZIP de datos). Cámbiala por la ruta donde extrajiste el ZIP.
+expression CarpetaDatos = "C:\Datos\planeamiento-estrategico\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 12bdcb45-1a73-4fbe-8716-906ae74bfb4a

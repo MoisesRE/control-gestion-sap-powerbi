@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "pip_leads",
+  "position": {
+    "x": 784,
+    "y": 466.0,
+    "z": 35000,
+    "height": 238.0,
+    "width": 600,
+    "tabOrder": 35000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Comercial"
+                    }
+                  },
+                  "Property": "cliente"
+                }
+              },
+              "queryRef": "Pipeline Comercial.cliente",
+              "nativeQueryRef": "cliente",
+              "displayName": "Lead",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Comercial"
+                    }
+                  },
+                  "Property": "estatus"
+                }
+              },
+              "queryRef": "Pipeline Comercial.estatus",
+              "nativeQueryRef": "estatus",
+              "displayName": "Etapa",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Comercial"
+                    }
+                  },
+                  "Property": "porcentaje_avance"
+                }
+              },
+              "queryRef": "Pipeline Comercial.porcentaje_avance",
+              "nativeQueryRef": "porcentaje_avance",
+              "displayName": "% avance",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Comercial"
+                    }
+                  },
+                  "Property": "mes_ingreso"
+                }
+              },
+              "queryRef": "Pipeline Comercial.mes_ingreso",
+              "nativeQueryRef": "mes_ingreso",
+              "displayName": "Mes ingreso",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pipeline Bruto"
+                }
+              },
+              "queryRef": "_Medidas.Pipeline Bruto",
+              "nativeQueryRef": "Pipeline Bruto",
+              "displayName": "Monto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pipeline Ponderado"
+                }
+              },
+              "queryRef": "_Medidas.Pipeline Ponderado",
+              "nativeQueryRef": "Pipeline Ponderado",
+              "displayName": "Ponderado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Pipeline Ponderado"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Leads del pipeline'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

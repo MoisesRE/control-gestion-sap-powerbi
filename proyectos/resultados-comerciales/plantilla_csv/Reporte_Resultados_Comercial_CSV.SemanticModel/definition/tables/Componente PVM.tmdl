@@ -1,0 +1,36 @@
+/// Componentes de la cascada precio-volumen-mix (tabla desconectada).
+table 'Componente PVM'
+	lineageTag: f4fe1dde-6db1-4779-9688-c226b98a5e81
+
+	column componente
+		dataType: string
+		lineageTag: 50fa4c16-003e-424d-95ea-74b86e9f9a85
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [componente]
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 776bc6bb-879b-49ce-94f7-d7eacde9e15c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Componente PVM' = calculated
+		mode: import
+		source = ```
+				DATATABLE(
+				    "componente", STRING,
+				    "orden", INTEGER,
+				    { {"Venta año anterior", 1}, {"Efecto volumen", 2}, {"Efecto mix", 3}, {"Efecto precio", 4} }
+				)
+				```
+
+	annotation PBI_Id = 51146ba288e34a81b088236680b05c7b

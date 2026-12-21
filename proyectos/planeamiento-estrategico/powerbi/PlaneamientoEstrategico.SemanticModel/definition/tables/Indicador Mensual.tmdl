@@ -1,0 +1,57 @@
+/// Valor real y meta de cada KPI por mes (KPI × mes, 2 376 filas, ene-2025 a dic-2026).
+table 'Indicador Mensual'
+	lineageTag: 3f2d030d-4681-4f40-a7d8-4fc3ed007987
+
+	column IndicadorKey
+		dataType: int64
+		isHidden
+		lineageTag: f79943dd-db70-470d-b575-d76f4130a1cd
+		summarizeBy: none
+		sourceColumn: IndicadorKey
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 932b7291-9500-4b7d-93f6-005f4134c419
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column 'Valor Mensual'
+		dataType: double
+		isHidden
+		lineageTag: 763d706f-30d9-4bf4-9f0b-ea5767e2e614
+		summarizeBy: sum
+		sourceColumn: Valor
+
+	column 'Meta Mensual'
+		dataType: double
+		isHidden
+		lineageTag: f75a94c6-4a2e-4f14-ac29-03202a227fc1
+		summarizeBy: sum
+		sourceColumn: MetaMes
+
+	/// Mensual o Anual: de dónde sale la meta del mes.
+	column 'Origen Meta'
+		dataType: string
+		lineageTag: 3a759465-6ace-43d1-93cf-f2fc856ea0db
+		summarizeBy: none
+		sourceColumn: OrigenMeta
+
+	column '% Cumplimiento Mensual'
+		dataType: double
+		isHidden
+		lineageTag: 0893bd34-f76b-47ce-9fc9-d6bce517b0c3
+		summarizeBy: sum
+		sourceColumn: PctCumplimiento
+
+	partition 'Indicador Mensual' = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, #"Base de Datos"),
+				    Vista = Origen{[Schema = "rpt", Item = "IndicadorMensual"]}[Data],
+				    Columnas = Table.SelectColumns(Vista, {"IndicadorKey", "Fecha", "Valor", "MetaMes", "OrigenMeta", "PctCumplimiento"})
+				in
+				    Columnas
+

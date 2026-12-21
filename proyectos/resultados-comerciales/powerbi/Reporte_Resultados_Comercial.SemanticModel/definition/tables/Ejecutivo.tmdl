@@ -1,0 +1,37 @@
+table Ejecutivo
+	lineageTag: ejecutivo-0001
+
+	column ejecutivo_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8768b61c-6d89-40a6-876d-fc1fead4a370
+		summarizeBy: none
+		sourceColumn: ejecutivo_key
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ab78fec5-8207-4f2a-a53b-dddc8747a759
+		summarizeBy: none
+		sourceColumn: ejecutivo_id
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_nombre
+		dataType: string
+		lineageTag: c77a9dbb-55fc-44e8-a8f0-26f17e0fe858
+		summarizeBy: none
+		sourceColumn: ejecutivo_nombre
+		annotation SummarizationSetBy = Automatic
+
+	partition Ejecutivo = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_ejecutivo"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

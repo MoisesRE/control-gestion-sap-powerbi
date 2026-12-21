@@ -1,0 +1,8 @@
+/// Servidor de SQL Server donde vive la base PlaneamientoEstrategico (instancia por defecto, autenticación Windows).
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9827f8dc-e56e-422a-b048-66de592b4561
+
+/// Base de datos con las vistas rpt.* que consume el modelo.
+expression 'Base de Datos' = "PlaneamientoEstrategico" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 36f810ed-159d-4b1f-8453-ad110180dbcb
+

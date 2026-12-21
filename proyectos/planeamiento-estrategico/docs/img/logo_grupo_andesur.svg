@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Logo ficticio "Grupo Andesur": dos cumbres abstractas y una línea ascendente -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#14294B"/>
+  <polygon points="40,196 116,72 192,196" fill="#00897B"/>
+  <polygon points="100,196 160,104 220,196" fill="#3F9FD1"/>
+  <polygon points="100,196 116,170 132,196" fill="#14294B" opacity="0.35"/>
+  <rect x="40" y="204" width="180" height="10" rx="5" fill="#FFFFFF"/>
+</svg>

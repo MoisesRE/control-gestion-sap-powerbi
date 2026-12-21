@@ -1,0 +1,43 @@
+table Agencia
+	lineageTag: agencia-0001
+
+	column agencia_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 76461477-2106-42c3-ab74-dc69ce0538e4
+		summarizeBy: none
+		sourceColumn: agencia_key
+		annotation SummarizationSetBy = Automatic
+
+	column serie
+		dataType: string
+		lineageTag: a62dbffe-30ae-43c5-8b13-b29301d22b37
+		summarizeBy: none
+		sourceColumn: serie
+		annotation SummarizationSetBy = Automatic
+
+	column agencia
+		dataType: string
+		lineageTag: 9164c387-6996-4bea-83fa-e8e648d44847
+		summarizeBy: none
+		sourceColumn: agencia
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: 32b57929-5932-4033-8c9c-178f84cd9bd0
+		summarizeBy: none
+		sourceColumn: zona
+		annotation SummarizationSetBy = Automatic
+
+	partition Agencia = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_agencia"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

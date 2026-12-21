@@ -1,0 +1,230 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/pl-centros-de-coste/modelo.json",
+  "titulo": "P&L por centros de coste y ejecución presupuestaria",
+  "aviso_datos": "Cifras ficticias de un P&L por centros de coste",
+  "paginas": [
+    {
+      "id": "estado-de-resultados",
+      "titulo": "Estado de resultados",
+      "pregunta": "¿Cuál es el resultado por línea del P&L y cómo se compara con el presupuesto?",
+      "segmentadores": [
+        {
+          "dimension": "ejercicio",
+          "tipo": "desplegable",
+          "inicial": "2026",
+          "etiqueta": "Ejercicio"
+        },
+        {
+          "dimension": "mes",
+          "tipo": "desplegable",
+          "modo": "hasta",
+          "inicial": "ultimo",
+          "etiqueta": "Acumulado a"
+        },
+        {
+          "dimension": "area",
+          "tipo": "desplegable",
+          "todos_texto": "Todas las áreas",
+          "etiqueta": "Área"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-ingresos",
+          "tipo": "kpi",
+          "medida": "ingresos_real",
+          "comparar": "ingresos_ppto",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-resultado",
+          "tipo": "kpi",
+          "medida": "resultado_real",
+          "comparar": "resultado_ppto",
+          "delta": "absoluto",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-margen",
+          "tipo": "kpi",
+          "medida": "margen_real",
+          "comparar": "margen_ppto",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-ejecucion",
+          "tipo": "kpi",
+          "etiqueta": "Ejecución del resultado",
+          "medida": "ejecucion",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "resultado-mensual",
+          "tipo": "lineas",
+          "titulo": "Resultado mensual: real frente a presupuesto",
+          "subtitulo": "Soles. Elige un mes para filtrar el resto.",
+          "eje": "mes",
+          "series": [
+            { "medida": "resultado_real", "nombre": "Real", "color": "serie-1" },
+            { "medida": "resultado_ppto", "nombre": "Presupuesto", "color": "serie-2", "estilo": "discontinua" }
+          ],
+          "ancho": 6,
+          "alto": "m"
+        },
+        {
+          "id": "pl-linea",
+          "tipo": "tabla",
+          "titulo": "Estado de resultados por línea del P&L",
+          "subtitulo": "El resultado es la suma de las ocho líneas (costes con signo negativo).",
+          "filas": "linea",
+          "columnas": [
+            { "medida": "resultado_real", "titulo": "Real" },
+            { "medida": "resultado_ppto", "titulo": "Presupuesto" },
+            { "medida": "desviacion", "titulo": "Desviación" }
+          ],
+          "total": true,
+          "total_etiqueta": "Resultado",
+          "ancho": 6,
+          "alto": "m"
+        }
+      ]
+    },
+    {
+      "id": "ejecucion-presupuestaria",
+      "titulo": "Ejecución presupuestaria",
+      "pregunta": "¿Qué líneas y qué centros explican la diferencia entre el resultado real y el presupuesto?",
+      "segmentadores": [
+        {
+          "dimension": "ejercicio",
+          "tipo": "desplegable",
+          "inicial": "2026",
+          "etiqueta": "Ejercicio"
+        },
+        {
+          "dimension": "mes",
+          "tipo": "desplegable",
+          "modo": "hasta",
+          "inicial": "ultimo",
+          "etiqueta": "Acumulado a"
+        },
+        {
+          "dimension": "area",
+          "tipo": "desplegable",
+          "todos_texto": "Todas las áreas",
+          "etiqueta": "Área"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-ejecucion-ingresos",
+          "tipo": "kpi",
+          "etiqueta": "Ejecución de ingresos",
+          "medida": "ejecucion_ingresos",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-desviacion",
+          "tipo": "kpi",
+          "etiqueta": "Desviación del resultado",
+          "medida": "desviacion",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-ingresos-ejec",
+          "tipo": "kpi",
+          "medida": "ingresos_real",
+          "comparar": "ingresos_ppto",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-resultado-ejec",
+          "tipo": "kpi",
+          "medida": "resultado_real",
+          "comparar": "resultado_ppto",
+          "delta": "absoluto",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "tendencia": "mes",
+          "ancho": 3
+        },
+        {
+          "id": "puente",
+          "tipo": "cascada",
+          "titulo": "Del resultado presupuestado al real",
+          "subtitulo": "Impacto de cada línea del P&L en el resultado (desviación).",
+          "inicio": {
+            "medida": "resultado_ppto",
+            "etiqueta": "Resultado presupuestado",
+            "corto": "Ppto."
+          },
+          "pasos": {
+            "dimension": "linea",
+            "medida": "desviacion",
+            "orden": "impacto",
+            "maximo": 8
+          },
+          "fin": {
+            "medida": "resultado_real",
+            "etiqueta": "Resultado real",
+            "corto": "Real"
+          },
+          "ancho": 12,
+          "alto": "m"
+        },
+        {
+          "id": "ejecucion-centro",
+          "tipo": "tabla",
+          "titulo": "Ejecución presupuestaria por centro de coste",
+          "subtitulo": "Ingreso real frente al presupuesto; el semáforo marca la ejecución de ingresos.",
+          "filas": "centro",
+          "columnas": [
+            { "medida": "ingreso_centro_real", "titulo": "Ingreso real" },
+            { "medida": "ingreso_centro_ppto", "titulo": "Ingreso ppto." },
+            { "medida": "coste_centro_real", "titulo": "Coste real" },
+            { "medida": "resultado_centro_real", "titulo": "Resultado real" },
+            { "medida": "desviacion_centro", "titulo": "Desviación" }
+          ],
+          "semaforo": {
+            "medida": "ejecucion_ingresos_centro",
+            "umbrales": [0.8, 1.0],
+            "sentido": "mayor_mejor",
+            "titulo": "Ejecución",
+            "etiquetas": {
+              "bueno": "Sobre el presupuesto",
+              "alerta": "Cerca del presupuesto",
+              "malo": "Bajo el presupuesto"
+            }
+          },
+          "orden": { "medida": "desviacion_centro", "sentido": "asc" },
+          "total": true,
+          "total_etiqueta": "Total",
+          "ancho": 12
+        }
+      ]
+    }
+  ]
+}

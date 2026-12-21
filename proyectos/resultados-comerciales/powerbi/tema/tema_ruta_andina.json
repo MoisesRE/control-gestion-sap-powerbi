@@ -1,0 +1,45 @@
+{
+  "name": "Ruta Andina",
+  "dataColors": [
+    "#0B3C5D",
+    "#1CA7A6",
+    "#F2A541",
+    "#D64545",
+    "#2E9E5B",
+    "#5B6770",
+    "#7A9E7E",
+    "#B0413E",
+    "#3E6B89",
+    "#8A6BBE"
+  ],
+  "good": "#2E9E5B",
+  "neutral": "#F2A541",
+  "bad": "#D64545",
+  "maximum": "#0B3C5D",
+  "center": "#1CA7A6",
+  "minimum": "#D64545",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F8",
+  "foreground": "#0B3C5D",
+  "foregroundNeutralSecondary": "#5B6770",
+  "tableAccent": "#0B3C5D",
+  "textClasses": {
+    "callout": { "fontSize": 32, "fontFace": "Segoe UI" },
+    "title": { "fontSize": 16, "fontFace": "Segoe UI", "bold": true },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI", "bold": true }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": {} }, "transparency": 0 }],
+        "border": [{ "color": { "solid": { "color": "#E5EAEE" } }, "radius": 5 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#5B6770" } } }]
+      }
+    }
+  }
+}

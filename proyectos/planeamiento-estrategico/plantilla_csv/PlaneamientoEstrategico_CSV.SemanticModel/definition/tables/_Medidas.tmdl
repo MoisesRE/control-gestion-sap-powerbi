@@ -1,0 +1,519 @@
+/// Tabla contenedora de todas las medidas del reporte, organizadas en carpetas: Portafolio, Avance y SPI, Tareas, Indicadores y Formato y UX.
+table _Medidas
+	lineageTag: 7b878cec-9623-4e01-8293-54b86fe2df4a
+
+	/// Viernes de corte en el que se evalúan las medidas de avance, SPI, estado y tareas: el seleccionado en Fecha Corte o, si no hay selección, el último disponible. Reemplaza al antiguo NOW() del reporte original.
+	measure 'Fecha de Corte Seleccionada' = MAX ( 'Fecha Corte'[Fecha Corte] )
+		formatString: dd/mm/yyyy
+		displayFolder: Formato y UX
+		lineageTag: 92867610-213c-4e4e-96fa-a5c547045938
+
+	/// Cantidad de iniciativas del portafolio en el contexto actual (unidad, gerencia, pilar, etc.).
+	measure 'Total Iniciativas' = COUNTROWS ( Iniciativa ) + 0
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: 1c735d40-f953-4c03-878f-59e48762e800
+
+	/// Estado interno de una iniciativa en el viernes de corte seleccionado: el del último reporte semanal con fecha de corte menor o igual a ese viernes. Solo devuelve valor cuando hay una única iniciativa en contexto (filas de una tabla).
+	measure 'Estado a la Fecha de Corte' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			VAR _ultimoReporte =
+			    CALCULATE (
+			        MAX ( 'Avance Iniciativa'[Fecha Corte] ),
+			        REMOVEFILTERS ( 'Fecha Corte' ),
+			        'Avance Iniciativa'[Fecha Corte] <= _corte
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Iniciativa[IniciativaKey] ),
+			        CALCULATE (
+			            MAX ( 'Avance Iniciativa'[Estado Interno] ),
+			            REMOVEFILTERS ( 'Fecha Corte' ),
+			            'Avance Iniciativa'[Fecha Corte] = _ultimoReporte
+			        )
+			    )
+		displayFolder: Portafolio
+		lineageTag: 84d03e17-c9cf-4af1-b6f0-a7ce3d6b8748
+
+	/// Iniciativas cuyo estado en el corte seleccionado es «En proceso».
+	measure 'Iniciativas En Proceso' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Iniciativa[IniciativaKey] ), [Estado a la Fecha de Corte] = "En proceso" )
+			) + 0
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: cd793737-6cd5-49d9-9075-e8e6849e37e3
+
+	/// Iniciativas cuyo estado en el corte seleccionado es «En espera» (pausadas).
+	measure 'Iniciativas En Espera' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Iniciativa[IniciativaKey] ), [Estado a la Fecha de Corte] = "En espera" )
+			) + 0
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: 08a50aba-89bf-4d5b-92cb-20a18c0cd3bf
+
+	/// Iniciativas cuyo estado en el corte seleccionado es «Ejecutado» (cerradas con entrega).
+	measure 'Iniciativas Ejecutadas' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Iniciativa[IniciativaKey] ), [Estado a la Fecha de Corte] = "Ejecutado" )
+			) + 0
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: 6f4dad4d-56b7-41e5-a143-701c868ffeea
+
+	/// Iniciativas cuyo estado en el corte seleccionado es «Cancelado».
+	measure 'Iniciativas Canceladas' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Iniciativa[IniciativaKey] ), [Estado a la Fecha de Corte] = "Cancelado" )
+			) + 0
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: 07485e91-7658-475f-95fd-f39063771474
+
+	/// Iniciativas abiertas en el corte seleccionado: En proceso + En espera (excluye ejecutadas y canceladas).
+	measure 'Iniciativas Activas' = [Iniciativas En Proceso] + [Iniciativas En Espera]
+		formatString: #,##0
+		displayFolder: Portafolio
+		lineageTag: b3d89c57-7f59-4785-9260-616c0f641dd4
+
+	/// Avance real del conjunto de tareas en contexto, ponderado por la duración hábil de cada tarea (Σ avance × duración / Σ duración), en el corte seleccionado. En una fila de iniciativa es su avance; en el total es el avance global del portafolio. Úsala con Fecha Corte en el eje para la curva S.
+	measure '% Avance Real Global' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			RETURN
+			    CALCULATE (
+			        DIVIDE (
+			            SUM ( 'Seguimiento Tareas'[Avance Ponderado] ),
+			            SUM ( 'Seguimiento Tareas'[Duración Hábil] )
+			        ),
+			        REMOVEFILTERS ( 'Fecha Corte' ),
+			        'Fecha Corte'[Fecha Corte] = _corte
+			    )
+		formatString: 0.0%
+		displayFolder: Avance y SPI
+		lineageTag: d7abff15-8e3e-48ec-a01c-25627584fab1
+
+	/// Avance planificado a la fecha de corte, ponderado por la duración hábil de cada tarea (Σ plan × duración / Σ duración). Pareja de % Avance Real Global para la curva S.
+	measure '% Avance Plan Global' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			RETURN
+			    CALCULATE (
+			        DIVIDE (
+			            SUM ( 'Seguimiento Tareas'[Plan Ponderado] ),
+			            SUM ( 'Seguimiento Tareas'[Duración Hábil] )
+			        ),
+			        REMOVEFILTERS ( 'Fecha Corte' ),
+			        'Fecha Corte'[Fecha Corte] = _corte
+			    )
+		formatString: 0.0%
+		displayFolder: Avance y SPI
+		lineageTag: 98a2fcf6-e5b4-4c46-ac75-1982ae894137
+
+	/// Índice de desempeño del cronograma ponderado por duración (avance real ÷ avance plan) en el corte seleccionado. 1 = según plan; menos de 1 = atraso.
+	measure 'SPI Global' = DIVIDE ( [% Avance Real Global], [% Avance Plan Global] )
+		formatString: 0.00
+		displayFolder: Avance y SPI
+		lineageTag: 713e5a90-80e5-4b60-b14d-e18d00410fa3
+
+	/// Avance real por iniciativa para tablas: devuelve valor solo cuando hay una única iniciativa en contexto (en los totales queda en blanco).
+	measure '% Avance Real Iniciativa' = IF ( HASONEVALUE ( Iniciativa[IniciativaKey] ), [% Avance Real Global] )
+		formatString: 0.0%
+		displayFolder: Avance y SPI\Por iniciativa
+		lineageTag: d8080728-ad49-42d9-84cf-03b1a6f8c77d
+
+	/// Avance planificado por iniciativa para tablas: solo con una única iniciativa en contexto.
+	measure '% Avance Plan Iniciativa' = IF ( HASONEVALUE ( Iniciativa[IniciativaKey] ), [% Avance Plan Global] )
+		formatString: 0.0%
+		displayFolder: Avance y SPI\Por iniciativa
+		lineageTag: 4670d400-c7e2-47a8-8a95-d62e775d43d5
+
+	/// SPI por iniciativa para tablas: solo con una única iniciativa en contexto.
+	measure 'SPI Iniciativa' = IF ( HASONEVALUE ( Iniciativa[IniciativaKey] ), [SPI Global] )
+		formatString: 0.00
+		displayFolder: Avance y SPI\Por iniciativa
+		lineageTag: 59738255-a8a7-4f36-90ed-44ebe0327665
+
+	/// Brecha de avance de la iniciativa (real − plan) en puntos porcentuales; negativa = atraso.
+	measure 'Brecha Avance Iniciativa' = IF ( HASONEVALUE ( Iniciativa[IniciativaKey] ), [% Avance Real Global] - [% Avance Plan Global] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Avance y SPI\Por iniciativa
+		lineageTag: da59fd46-ea46-4ff9-9263-8ec494b2a90f
+
+	/// Avance real como lo agrega el reporte de gestión: promedio por unidad de negocio de los promedios por gerencia de los avances ponderados de cada iniciativa (promedio de promedios), en el corte seleccionado. Cada iniciativa pesa igual dentro de su gerencia, y cada gerencia igual dentro de su unidad.
+	measure '% Avance Real Ponderado' =
+			AVERAGEX (
+			    VALUES ( Iniciativa[Unidad de Negocio] ),
+			    CALCULATE (
+			        AVERAGEX (
+			            VALUES ( Iniciativa[Gerencia] ),
+			            CALCULATE ( AVERAGEX ( VALUES ( Iniciativa[IniciativaKey] ), [% Avance Real Global] ) )
+			        )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Avance y SPI
+		lineageTag: d089120a-187a-4586-8bd6-9c7814e05965
+
+	/// Avance planificado con la misma agregación unidad → gerencia → iniciativa (promedio de promedios) que % Avance Real Ponderado.
+	measure '% Avance Plan Ponderado' =
+			AVERAGEX (
+			    VALUES ( Iniciativa[Unidad de Negocio] ),
+			    CALCULATE (
+			        AVERAGEX (
+			            VALUES ( Iniciativa[Gerencia] ),
+			            CALCULATE ( AVERAGEX ( VALUES ( Iniciativa[IniciativaKey] ), [% Avance Plan Global] ) )
+			        )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Avance y SPI
+		lineageTag: 7ce6d219-784a-4c8e-bc43-806f7b38111c
+
+	/// SPI como lo agrega el reporte de gestión: promedio por unidad de negocio de los promedios por gerencia del SPI de cada iniciativa, en el corte seleccionado. Es el SPI de las tarjetas y del semáforo; con Fecha Corte en el eje da la tendencia semanal.
+	measure SPI =
+			AVERAGEX (
+			    VALUES ( Iniciativa[Unidad de Negocio] ),
+			    CALCULATE (
+			        AVERAGEX (
+			            VALUES ( Iniciativa[Gerencia] ),
+			            CALCULATE ( AVERAGEX ( VALUES ( Iniciativa[IniciativaKey] ), [SPI Global] ) )
+			        )
+			    )
+			)
+		formatString: 0.00
+		displayFolder: Avance y SPI
+		lineageTag: fe404a38-13d7-481f-8188-487bf6b08a3b
+
+	/// Diferencia entre avance real y planificado (promedio de promedios), en puntos porcentuales; negativa = atraso frente al plan.
+	measure 'Brecha Avance' = [% Avance Real Ponderado] - [% Avance Plan Ponderado]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Avance y SPI
+		lineageTag: f4f78f08-851d-42d1-a4e0-7c0b165951ff
+
+	/// SPI del viernes de corte anterior al seleccionado, para medir la tendencia semanal.
+	measure 'SPI Semana Anterior' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			VAR _anterior =
+			    CALCULATE ( MAX ( 'Fecha Corte'[Fecha Corte] ), REMOVEFILTERS ( 'Fecha Corte' ), 'Fecha Corte'[Fecha Corte] < _corte )
+			RETURN
+			    IF ( NOT ISBLANK ( _anterior ), CALCULATE ( [SPI], REMOVEFILTERS ( 'Fecha Corte' ), 'Fecha Corte'[Fecha Corte] = _anterior ) )
+		formatString: 0.00
+		displayFolder: Avance y SPI
+		lineageTag: b7984aec-ad92-4e35-9332-4110b110d379
+
+	/// Cambio del SPI frente al corte anterior (positivo = mejora).
+	measure 'Variación SPI Semanal' =
+			VAR _anterior = [SPI Semana Anterior]
+			RETURN IF ( NOT ISBLANK ( _anterior ), [SPI] - _anterior )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Avance y SPI
+		lineageTag: e02b80b6-841c-4f69-9e09-8badea6869e1
+
+	/// Semáforo del SPI: En plazo (≥ 1), En riesgo (0,90 a < 1) o Atrasado (< 0,90).
+	measure 'Estado SPI' =
+			VAR _spi = [SPI]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _spi ), BLANK (),
+			        _spi >= 1, "En plazo",
+			        _spi >= 0.9, "En riesgo",
+			        "Atrasado"
+			    )
+		displayFolder: Avance y SPI
+		lineageTag: 63f8aa30-4daa-41c4-84ef-e831f94451a7
+
+	/// Color hexadecimal del semáforo del SPI para formato condicional (verde, ámbar o rojo).
+	measure 'Color SPI' =
+			SWITCH (
+			    [Estado SPI],
+			    "En plazo", "#1B7F5A",
+			    "En riesgo", "#D99A00",
+			    "Atrasado", "#C0392B",
+			    "#8A94A6"
+			)
+		displayFolder: Avance y SPI
+		lineageTag: dc8c0874-b4d2-4b5b-b957-ba870baca046
+
+	/// Tareas con foto en el corte seleccionado (respeta filtros de iniciativa, actividad y estado).
+	measure 'Total Tareas' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( 'Seguimiento Tareas' ),
+			        REMOVEFILTERS ( 'Fecha Corte' ),
+			        'Fecha Corte'[Fecha Corte] = _corte
+			    ) + 0
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 42f533ed-d20e-4692-890c-25f2ae6162ee
+
+	/// Tareas con estado de cumplimiento «Ejecutado» en el corte seleccionado.
+	measure 'Tareas Ejecutadas' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Estado Cumplimiento] = "Ejecutado" )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 0b20970f-70d3-453d-99cf-92e98e6d7c8e
+
+	/// Tareas con estado de cumplimiento «En proceso» en el corte seleccionado.
+	measure 'Tareas En Proceso' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Estado Cumplimiento] = "En proceso" )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 839010c8-3722-45c2-8eb5-b0ad2fac22f2
+
+	/// Tareas con estado de cumplimiento «No iniciado» en el corte seleccionado.
+	measure 'Tareas No Iniciadas' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Estado Cumplimiento] = "No iniciado" )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 804d3649-5570-4b28-8e58-48b2e63dcfd0
+
+	/// Tareas con estado de cumplimiento «Atrasado» (según el origen) en el corte seleccionado.
+	measure 'Tareas Estado Atrasado' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Estado Cumplimiento] = "Atrasado" )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 5b848482-1562-4c73-9443-7f24f94c4a6d
+
+	/// Tareas con estado de cumplimiento «Desfasado» en el corte seleccionado.
+	measure 'Tareas Desfasadas' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Estado Cumplimiento] = "Desfasado" )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: 8213f4f7-4fb7-4092-9ca0-0cbb9836f9e5
+
+	/// Proporción de tareas ejecutadas sobre el total de tareas con foto en el corte seleccionado.
+	measure '% Tareas Ejecutadas' = DIVIDE ( [Tareas Ejecutadas], [Total Tareas] )
+		formatString: 0.0%
+		displayFolder: Tareas
+		lineageTag: 86699cd1-09b3-4ca9-88f9-b2c9c18985cc
+
+	/// Tareas no ejecutadas con días fuera de plazo mayores a cero en el corte seleccionado (base del promedio de días de atraso).
+	measure 'Tareas Atrasadas' = CALCULATE ( [Total Tareas], 'Seguimiento Tareas'[Es Atrasada] = TRUE () )
+		formatString: #,##0
+		displayFolder: Tareas
+		lineageTag: bf36fd7c-a4fc-4af7-a77a-cf96a76b96dd
+
+	/// Promedio de días fuera de plazo de las tareas atrasadas (estado distinto de Ejecutado y días > 0) en el corte seleccionado.
+	measure 'Días de Atraso Promedio' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( 'Seguimiento Tareas'[Días Fuera Plazo] ),
+			        REMOVEFILTERS ( 'Fecha Corte' ),
+			        'Fecha Corte'[Fecha Corte] = _corte,
+			        'Seguimiento Tareas'[Es Atrasada] = TRUE ()
+			    )
+		formatString: #,##0.0
+		displayFolder: Tareas
+		lineageTag: d938dff2-033b-4741-ad59-c538c26ba053
+
+	/// Cantidad de KPI en el contexto actual.
+	measure 'Total Indicadores' = COUNTROWS ( Indicador ) + 0
+		formatString: #,##0
+		displayFolder: Indicadores
+		lineageTag: 79a05bb4-b0a4-4366-9887-7f6ab487b2bd
+
+	/// Valor real de un KPI: el del mes si hay un solo mes en contexto; si hay diversos, se agregan según su totalizador (Suma, Promedio o Máximo). Solo con un KPI en contexto, porque sumar KPI de distinta unidad no tiene sentido.
+	measure Valor =
+			VAR _meses = DISTINCTCOUNT ( 'Indicador Mensual'[Fecha] )
+			VAR _totalizador = SELECTEDVALUE ( Indicador[Totalizador] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Indicador[IndicadorKey] ),
+			        SWITCH (
+			            TRUE (),
+			            _meses = 1, SUM ( 'Indicador Mensual'[Valor Mensual] ),
+			            _totalizador = "Suma", SUM ( 'Indicador Mensual'[Valor Mensual] ),
+			            _totalizador = "Promedio", AVERAGE ( 'Indicador Mensual'[Valor Mensual] ),
+			            _totalizador = "Maximo", MAX ( 'Indicador Mensual'[Valor Mensual] )
+			        )
+			    )
+		formatString: #,##0.00
+		displayFolder: Indicadores
+		lineageTag: d92312a6-bda9-402c-8bba-a8e98811a2fd
+
+	/// Meta de un KPI: la del mes si hay un solo mes; si hay diversos, las metas mensuales se agregan con el totalizador del KPI y, si el KPI no tiene metas mensuales, se usa su meta anual. Solo con un KPI en contexto.
+	measure 'Meta del Mes' =
+			VAR _meses = DISTINCTCOUNT ( 'Indicador Mensual'[Fecha] )
+			VAR _totalizador = SELECTEDVALUE ( Indicador[Totalizador] )
+			VAR _tieneMetaMensual = SELECTEDVALUE ( Indicador[Tiene Meta Mensual] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Indicador[IndicadorKey] ),
+			        SWITCH (
+			            TRUE (),
+			            _meses = 1, SUM ( 'Indicador Mensual'[Meta Mensual] ),
+			            NOT _tieneMetaMensual, MAX ( 'Indicador Mensual'[Meta Mensual] ),
+			            _totalizador = "Suma", SUM ( 'Indicador Mensual'[Meta Mensual] ),
+			            _totalizador = "Promedio", AVERAGE ( 'Indicador Mensual'[Meta Mensual] ),
+			            _totalizador = "Maximo", MAX ( 'Indicador Mensual'[Meta Mensual] )
+			        )
+			    )
+		formatString: #,##0.00
+		displayFolder: Indicadores
+		lineageTag: deaab3a4-2f12-49e9-929a-824efc469f0a
+
+	/// Cumplimiento del KPI frente a su meta. Directo (más es mejor): Valor ÷ Meta. Inverso (menos es mejor): Meta ÷ Valor, y 100 % si el valor es 0. En blanco si falta valor, meta o proporcionalidad, o si la meta de un KPI directo es 0.
+	measure '% Cumplimiento' =
+			VAR _valor = [Valor]
+			VAR _meta = [Meta del Mes]
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Indicador[Proporcionalidad] ),
+			        "Directo", IF ( _meta <> 0, DIVIDE ( _valor, _meta ) ),
+			        "Inverso",
+			            IF (
+			                NOT ISBLANK ( _valor ) && NOT ISBLANK ( _meta ),
+			                IF ( _valor = 0, 1, DIVIDE ( _meta, _valor ) )
+			            )
+			    )
+		formatString: 0.0%
+		displayFolder: Indicadores
+		lineageTag: 00af3bec-3e61-4b5b-8319-54d8c9ed586b
+
+	/// Semáforo del cumplimiento del KPI: Cumple (≥ 100 %), En riesgo (90 % a < 100 %) o No cumple (< 90 %).
+	measure 'Estado Cumplimiento KPI' =
+			VAR _cumplimiento = [% Cumplimiento]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _cumplimiento ), BLANK (),
+			        _cumplimiento >= 1, "Cumple",
+			        _cumplimiento >= 0.9, "En riesgo",
+			        "No cumple"
+			    )
+		displayFolder: Indicadores
+		lineageTag: bd01ec37-73b7-4e74-8b36-c9379bf03348
+
+	/// Color hexadecimal del semáforo de cumplimiento del KPI para formato condicional.
+	measure 'Color Cumplimiento KPI' =
+			SWITCH (
+			    [Estado Cumplimiento KPI],
+			    "Cumple", "#1B7F5A",
+			    "En riesgo", "#D99A00",
+			    "No cumple", "#C0392B",
+			    "#8A94A6"
+			)
+		displayFolder: Indicadores
+		lineageTag: c847a0ba-1063-44b6-8590-9b1a3051ec6f
+
+	/// Valor del KPI como texto con el formato de su unidad de medida: % con un decimal, S/. con separador de miles o número.
+	measure 'Valor Formateado' =
+			VAR _valor = [Valor]
+			VAR _unidad = SELECTEDVALUE ( Indicador[Unidad Medida] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _valor ),
+			        SWITCH (
+			            _unidad,
+			            "%", FORMAT ( _valor, "0.0%" ),
+			            "S/.", "S/. " & FORMAT ( _valor, "#,##0" ),
+			            FORMAT ( _valor, IF ( _valor = INT ( _valor ), "#,##0", "#,##0.00" ) )
+			        )
+			    )
+		displayFolder: Indicadores
+		lineageTag: 6861dc39-59b1-41a6-be42-1ad59054c049
+
+	/// Meta del KPI como texto con el formato de su unidad de medida.
+	measure 'Meta Formateada' =
+			VAR _meta = [Meta del Mes]
+			VAR _unidad = SELECTEDVALUE ( Indicador[Unidad Medida] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _meta ),
+			        SWITCH (
+			            _unidad,
+			            "%", FORMAT ( _meta, "0.0%" ),
+			            "S/.", "S/. " & FORMAT ( _meta, "#,##0" ),
+			            FORMAT ( _meta, IF ( _meta = INT ( _meta ), "#,##0", "#,##0.00" ) )
+			        )
+			    )
+		displayFolder: Indicadores
+		lineageTag: bcad8e54-ff10-4a73-8704-97e154251558
+
+	/// Valor anual 2025 del KPI, agregado según su totalizador (Suma, Promedio o Máximo de los meses con dato). Solo con un KPI en contexto.
+	measure 'Real 2025' =
+			IF (
+			    HASONEVALUE ( Indicador[IndicadorKey] ),
+			    CALCULATE ( SUM ( 'Indicador Anual'[Valor Anual] ), 'Indicador Anual'[Año] = 2025 )
+			)
+		formatString: #,##0.00
+		displayFolder: Indicadores
+		lineageTag: 118284c5-7f25-409f-bdf4-a3a4d255bdb1
+
+	/// Valor anual 2026 del KPI, agregado según su totalizador. Solo con un KPI en contexto.
+	measure 'Real 2026' =
+			IF (
+			    HASONEVALUE ( Indicador[IndicadorKey] ),
+			    CALCULATE ( SUM ( 'Indicador Anual'[Valor Anual] ), 'Indicador Anual'[Año] = 2026 )
+			)
+		formatString: #,##0.00
+		displayFolder: Indicadores
+		lineageTag: c774475c-1b01-4729-a891-ae938b704e3e
+
+	/// Cumplimiento anual 2025 del KPI frente a su meta del año (misma regla directo / inverso que el mensual).
+	measure '% Cumplimiento 2025' =
+			IF (
+			    HASONEVALUE ( Indicador[IndicadorKey] ),
+			    CALCULATE ( SUM ( 'Indicador Anual'[% Cumplimiento Anual] ), 'Indicador Anual'[Año] = 2025 )
+			)
+		formatString: 0.0%
+		displayFolder: Indicadores
+		lineageTag: 90caea2c-c953-42cb-802f-496da53cc375
+
+	/// Cumplimiento anual 2026 del KPI frente a su meta del año (misma regla directo / inverso que el mensual).
+	measure '% Cumplimiento 2026' =
+			IF (
+			    HASONEVALUE ( Indicador[IndicadorKey] ),
+			    CALCULATE ( SUM ( 'Indicador Anual'[% Cumplimiento Anual] ), 'Indicador Anual'[Año] = 2026 )
+			)
+		formatString: 0.0%
+		displayFolder: Indicadores
+		lineageTag: 0431ecee-af64-43f6-b001-c85b5c0ce060
+
+	/// Título dinámico de la vista principal, p. ej. «Avance al 07/08/2026 · 42 iniciativas».
+	measure 'Título Avance' =
+			"Avance al " & FORMAT ( [Fecha de Corte Seleccionada], "dd/mm/yyyy" ) & " · "
+			    & FORMAT ( [Total Iniciativas], "#,##0" ) & " iniciativas"
+		displayFolder: Formato y UX
+		lineageTag: af5ce841-5c95-429c-a201-00e728dab80b
+
+	/// Título dinámico de la vista por actividad, p. ej. «Tareas al 07/08/2026 · 1 196 tareas · 217 atrasadas».
+	measure 'Título Tareas' =
+			"Tareas al " & FORMAT ( [Fecha de Corte Seleccionada], "dd/mm/yyyy" ) & " · "
+			    & FORMAT ( [Total Tareas], "#,##0" ) & " tareas · "
+			    & FORMAT ( [Tareas Atrasadas], "#,##0" ) & " atrasadas"
+		displayFolder: Formato y UX
+		lineageTag: cb961fb3-9989-41fe-9a11-7351f38becad
+
+	/// Título dinámico de la vista de indicadores con el periodo filtrado, p. ej. «Indicadores · ene-2025 a dic-2026 · 99 KPI».
+	measure 'Título Indicadores' =
+			VAR _desde = CALCULATE ( MIN ( 'Indicador Mensual'[Fecha] ), REMOVEFILTERS ( Indicador ) )
+			VAR _hasta = CALCULATE ( MAX ( 'Indicador Mensual'[Fecha] ), REMOVEFILTERS ( Indicador ) )
+			RETURN
+			    "Indicadores · " & FORMAT ( _desde, "mmm-yyyy" ) & " a " & FORMAT ( _hasta, "mmm-yyyy" )
+			        & " · " & FORMAT ( [Total Indicadores], "#,##0" ) & " KPI"
+		displayFolder: Formato y UX
+		lineageTag: e7bfac4a-d4fb-4ec7-95da-43e7fb1f83f6
+
+	/// Texto para el pie o la cabecera: viernes de corte en uso, p. ej. «Corte: Vie 07/08/2026».
+	measure 'Texto Corte' =
+			VAR _corte = [Fecha de Corte Seleccionada]
+			RETURN
+			    "Corte: "
+			        & CALCULATE (
+			            MAX ( 'Fecha Corte'[Etiqueta Corte] ),
+			            REMOVEFILTERS ( 'Fecha Corte' ),
+			            'Fecha Corte'[Fecha Corte] = _corte
+			        )
+		displayFolder: Formato y UX
+		lineageTag: 83b519e5-381e-4157-9b78-d06f464f2526
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 7606f572-2337-4fea-964e-186a311f0149
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition _Medidas = m
+		mode: import
+		source = #table(type table [Columna = text], {})
+

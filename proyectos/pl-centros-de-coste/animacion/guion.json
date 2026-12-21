@@ -1,0 +1,54 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "pl-centros-de-coste",
+  "lienzo": { "ancho": 1600, "alto": 1000, "fps": 30, "fondo": "#FAFBFC" },
+  "salida": { "max_mb": 4, "crf_mp4": 28, "crf_webm": 36 },
+  "poster": { "toma": 0, "segundo": 1.2 },
+  "tomas": [
+    {
+      "id": "estado-de-resultados",
+      "imagen": "capturas/estado-de-resultados.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "fijo" },
+      "rotulo": { "texto": "El estado de resultados, del ingreso al resultado neto", "posicion": "abajo-izquierda", "aparece": 0.8, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "resultado-margen",
+      "imagen": "capturas/estado-de-resultados.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.5, "y": 0.45, "escala": 1.4 }, "curva": "suave" },
+      "rotulo": { "texto": "Resultado y margen: la lectura del P&L", "aparece": 1.6, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "ejecucion-presupuestaria",
+      "imagen": "capturas/ejecucion-presupuestaria.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "fijo" },
+      "rotulo": { "texto": "Ejecución presupuestaria: real frente a presupuesto", "posicion": "abajo-izquierda", "aparece": 0.8, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "puente",
+      "imagen": "capturas/ejecucion-presupuestaria.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.45, "y": 0.6, "escala": 1.5 }, "curva": "suave" },
+      "rotulo": { "texto": "El puente: qué línea explica la desviación", "aparece": 1.6, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "control",
+      "imagen": "capturas/control-y-reconciliacion.png",
+      "duracion": 6,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "fijo" },
+      "rotulo": { "texto": "48 de 48 periodos reconciliados a 0,00", "posicion": "abajo-izquierda", "aparece": 0.8, "desaparece": 5.2 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    }
+  ]
+}

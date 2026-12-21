@@ -1,0 +1,35 @@
+{
+  "capturado_utc": "2026-12-20T23:32:13+00:00",
+  "paginas": [
+    {
+      "fichero": "resumen-ejecutivo.png",
+      "nombre": "Resumen ejecutivo",
+      "oculta": false
+    },
+    {
+      "fichero": "real-vs-ppto.png",
+      "nombre": "Real vs ppto",
+      "oculta": false
+    },
+    {
+      "fichero": "cierre-del-mes.png",
+      "nombre": "Cierre del mes",
+      "oculta": false
+    },
+    {
+      "fichero": "conciliacion.png",
+      "nombre": "Conciliación",
+      "oculta": false
+    },
+    {
+      "fichero": "precio-y-pvm.png",
+      "nombre": "Precio y PVM",
+      "oculta": false
+    },
+    {
+      "fichero": "clientes-y-pipeline.png",
+      "nombre": "Clientes y pipeline",
+      "oculta": false
+    }
+  ]
+}

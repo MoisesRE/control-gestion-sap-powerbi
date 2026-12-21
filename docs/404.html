@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Moisés Retuerto</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F3A5F">
+  <!-- GitHub Pages sirve este archivo en cualquier ruta: por eso las rutas son absolutas -->
+  <link rel="icon" href="https://moisesre.github.io/control-gestion-sap-powerbi/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://moisesre.github.io/control-gestion-sap-powerbi/assets/css/tokens.css">
+  <link rel="stylesheet" href="https://moisesre.github.io/control-gestion-sap-powerbi/assets/css/componentes.css">
+  <script>
+    // Enlaces de la web anterior (caso.html, artículos, etc.): al inicio sin esperar.
+    // Cualquier otra ruta: al inicio en 5 s (D1).
+    (function () {
+      var inicio = "https://moisesre.github.io/control-gestion-sap-powerbi/";
+      var viejo = /\.html?$|\/(caso|casos|articulos?|blog|posts?)(\/|$)/i.test(location.pathname);
+      if (viejo) { location.replace(inicio); return; }
+      setTimeout(function () { location.replace(inicio); }, 5000);
+    })();
+  </script>
+  <style>
+    .p404 { min-height: 100vh; display: grid; place-items: center; padding: var(--e-6); text-align: center; }
+    .p404 h1 { font-family: var(--fuente-titulares); color: var(--color-marino, #1F3A5F); margin-bottom: var(--e-4); }
+    .p404 p { color: var(--color-grafito, #4B5563); margin-bottom: var(--e-6); }
+  </style>
+</head>
+<body>
+  <main class="p404">
+    <div>
+      <h1>Esta página ya no existe</h1>
+      <p>El portafolio se renovó. Te llevamos al inicio en unos segundos.</p>
+      <a class="boton boton--principal" href="https://moisesre.github.io/control-gestion-sap-powerbi/">Ir al inicio</a>
+    </div>
+  </main>
+</body>
+</html>

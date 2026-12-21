@@ -1,0 +1,56 @@
+/// Valor y meta anual de cada KPI agregados según su totalizador (KPI × año, 198 filas).
+table 'Indicador Anual'
+	lineageTag: ffc8b912-166a-40ab-9798-1ad4ce5de7cd
+
+	column IndicadorKey
+		dataType: int64
+		isHidden
+		lineageTag: 8722c7c7-2900-479d-bca6-2f84c0d996d6
+		summarizeBy: none
+		sourceColumn: IndicadorKey
+
+	column Año
+		dataType: int64
+		lineageTag: 5bb684a7-1b55-42f0-b35e-be38519c3349
+		summarizeBy: none
+		sourceColumn: Anio
+
+	/// Meses con valor reportado en el año.
+	column 'Meses con Valor'
+		dataType: int64
+		lineageTag: 0f517d24-2f9e-4072-8a80-dbed153f4bd0
+		summarizeBy: none
+		sourceColumn: MesesConValor
+
+	column 'Valor Anual'
+		dataType: double
+		isHidden
+		lineageTag: 795140ad-da4a-49a8-9bfc-b31f22b3fb94
+		summarizeBy: sum
+		sourceColumn: ValorAnual
+
+	column 'Meta Anual Agregada'
+		dataType: double
+		isHidden
+		lineageTag: 535d4f87-5c0e-47a3-afc2-ef370fb14d30
+		summarizeBy: sum
+		sourceColumn: MetaAnual
+
+	column '% Cumplimiento Anual'
+		dataType: double
+		isHidden
+		lineageTag: 28163c8d-6eb3-4311-818d-efbfd90ace40
+		summarizeBy: sum
+		sourceColumn: PctCumplimientoAnual
+
+	partition 'Indicador Anual' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Indicador Anual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"IndicadorKey", Int64.Type}, {"Anio", Int64.Type}, {"MesesConValor", Int64.Type}, {"ValorAnual", type number}, {"MetaAnual", type number}, {"PctCumplimientoAnual", type number}}, "en-US")
+			in
+			    Tipos
+

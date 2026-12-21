@@ -1,0 +1,55 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "planeamiento-estrategico",
+  "lienzo": { "ancho": 1600, "alto": 1000, "fps": 30, "fondo": "#FAFBFC" },
+  "salida": { "max_mb": 4, "crf_mp4": 28, "crf_webm": 36 },
+  "poster": { "toma": 1, "segundo": 0.5 },
+  "tomas": [
+    {
+      "id": "portada",
+      "imagen": "capturas/00_portada.png",
+      "duracion": 5.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "fijo" },
+      "rotulo": { "texto": "Seguimiento del portafolio de iniciativas estratégicas", "posicion": "abajo-izquierda", "aparece": 0.8, "desaparece": 4.4 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "kpi-avance",
+      "imagen": "capturas/01_vista_principal.png",
+      "duracion": 6.5,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.70, "y": 0.24, "escala": 2.2 }, "curva": "suave" },
+      "rotulo": { "texto": "Avance real 53,8 % frente a 79,4 % del plan", "aparece": 2.2, "desaparece": 6.0 },
+      "resaltes": [ { "x": 0.524, "y": 0.089, "ancho": 0.35, "alto": 0.116, "aparece": 2.0, "desaparece": 6.0 } ],
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "curva-s",
+      "imagen": "capturas/01_vista_principal.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.33, "y": 0.40, "escala": 1.7 }, "curva": "suave" },
+      "rotulo": { "texto": "La curva S separa el avance real del plan", "aparece": 1.2, "desaparece": 5.0 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "actividad",
+      "imagen": "capturas/02_vista_actividad.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "paneo", "desde": { "x": 0.40, "y": 0.55, "escala": 1.3 }, "hasta": { "x": 0.60, "y": 0.55, "escala": 1.3 }, "curva": "suave" },
+      "rotulo": { "texto": "Por iniciativa: 12 de 56 tareas atrasadas", "aparece": 1.0, "desaparece": 5.4 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "indicadores",
+      "imagen": "capturas/03_indicadores.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.57, "y": 0.36, "escala": 1.6 }, "curva": "salida" },
+      "rotulo": { "texto": "Costo por entrega: 88,7 % de la meta, en rojo", "aparece": 1.2, "desaparece": 5.5 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    }
+  ]
+}

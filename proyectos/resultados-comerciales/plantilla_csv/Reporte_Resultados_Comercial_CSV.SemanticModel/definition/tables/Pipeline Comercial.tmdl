@@ -1,0 +1,106 @@
+table 'Pipeline Comercial'
+	lineageTag: factpipeline-0001
+
+	column pipeline_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 112d8cec-d48f-499c-8b6b-d9aefa2eebe7
+		summarizeBy: none
+		sourceColumn: pipeline_id
+		annotation SummarizationSetBy = Automatic
+
+	column lead_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a356324-e998-4968-94f6-50ca22941fec
+		summarizeBy: none
+		sourceColumn: lead_id
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		lineageTag: a0fd5175-cad5-45a9-ac11-c8bd6da5deb3
+		summarizeBy: none
+		sourceColumn: cliente
+		annotation SummarizationSetBy = Automatic
+
+	column rubro
+		dataType: string
+		lineageTag: 22142282-d241-4425-b374-e3a2c4392f16
+		summarizeBy: none
+		sourceColumn: rubro
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_servicio
+		dataType: string
+		lineageTag: d739079c-42fc-45c6-830c-f6bebab90900
+		summarizeBy: none
+		sourceColumn: tipo_servicio
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d5ad9d41-9cf0-4d62-bfbd-16bba8622dbd
+		summarizeBy: none
+		sourceColumn: ejecutivo_key
+		annotation SummarizationSetBy = Automatic
+
+	column estatus
+		dataType: string
+		lineageTag: efed8fbf-03a7-4e08-96b3-29b9728c129e
+		summarizeBy: none
+		sourceColumn: estatus
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_avance
+		dataType: int64
+		formatString: 0
+		lineageTag: 60114a68-d343-47e9-9804-75dfb952c856
+		summarizeBy: none
+		sourceColumn: porcentaje_avance
+		annotation SummarizationSetBy = Automatic
+
+	column mes_prospectado
+		dataType: string
+		lineageTag: d3a68a8d-3bef-41ec-89f6-c9c15f083369
+		summarizeBy: none
+		sourceColumn: mes_prospectado
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ingreso
+		dataType: string
+		lineageTag: ed7a73a3-b64d-42fe-9c91-41f7f70d876c
+		summarizeBy: none
+		sourceColumn: mes_ingreso
+		annotation SummarizationSetBy = Automatic
+
+	column monto_mensual_proyectado
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 67836341-837b-45f2-a9a8-aa6b39c2f03d
+		summarizeBy: sum
+		sourceColumn: monto_mensual_proyectado
+		annotation SummarizationSetBy = Automatic
+
+	column observaciones
+		dataType: string
+		lineageTag: 8517265c-5f04-4a87-b9e3-273e58fc5010
+		summarizeBy: none
+		sourceColumn: observaciones
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pipeline Comercial' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Pipeline Comercial.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"pipeline_id", Int64.Type}, {"lead_id", Int64.Type}, {"cliente", type text}, {"rubro", type text}, {"tipo_servicio", type text}, {"ejecutivo_key", Int64.Type}, {"estatus", type text}, {"porcentaje_avance", Int64.Type}, {"mes_prospectado", type text}, {"mes_ingreso", type text}, {"monto_mensual_proyectado", Currency.Type}, {"observaciones", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

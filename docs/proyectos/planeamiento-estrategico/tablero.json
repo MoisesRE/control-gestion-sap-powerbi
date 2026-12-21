@@ -1,0 +1,198 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/planeamiento-estrategico/modelo.json",
+  "titulo": "Seguimiento del plan estratégico · Grupo Andesur",
+  "aviso_datos": "Cifras ficticias",
+  "paginas": [
+    {
+      "id": "vista-principal",
+      "titulo": "Vista principal",
+      "pregunta": "¿Cuántas iniciativas están atrasadas, en qué unidad o pilar se concentra el atraso y a qué ritmo avanza el portafolio frente al plan?",
+      "segmentadores": [
+        { "dimension": "corte", "tipo": "desplegable", "modo": "hasta", "inicial": "ultimo", "etiqueta": "Corte (foto al)" },
+        { "dimension": "unidad", "tipo": "botones", "multiple": true, "todos_texto": "Todas las unidades" },
+        { "dimension": "gerencia", "tipo": "desplegable", "todos_texto": "Todas las gerencias" },
+        { "dimension": "pilar", "tipo": "desplegable", "todos_texto": "Todos los pilares" },
+        { "dimension": "iniciativa", "tipo": "desplegable", "todos_texto": "Todas las iniciativas" }
+      ],
+      "visuales": [
+        { "id": "kpi-iniciativas", "tipo": "kpi", "etiqueta": "Iniciativas al corte", "medida": "total_iniciativas", "ancho": 3 },
+        { "id": "kpi-avance", "tipo": "kpi", "medida": "avance_real", "comparar": "avance_plan", "delta": "puntos", "sentido": "mayor_mejor", "comparar_texto": "frente al plan", "comparar_nombre": "Plan", "tendencia": "corte", "ancho": 3 },
+        { "id": "kpi-spi", "tipo": "kpi", "etiqueta": "Índice SPI", "medida": "spi", "tendencia": "corte", "ancho": 3 },
+        { "id": "kpi-atrasadas", "tipo": "kpi", "etiqueta": "Tareas atrasadas", "medida": "tareas_atrasadas", "tendencia": "corte", "ancho": 3 },
+        {
+          "id": "curva-s",
+          "tipo": "lineas",
+          "titulo": "Curva S · avance real frente a plan (ponderado por duración)",
+          "subtitulo": "Escalón final: en los cortes del 31/07 y 07/08/2026 entran al seguimiento 332 tareas de iniciativas ya en curso, con menor avance. El SPI es la lectura comparable.",
+          "eje": "corte",
+          "area": true,
+          "series": [
+            { "medida": "avance_real_global", "nombre": "Real", "color": "serie-1" },
+            { "medida": "avance_plan_global", "nombre": "Plan", "color": "serie-2", "estilo": "discontinua" }
+          ],
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "tendencia-spi",
+          "tipo": "lineas",
+          "titulo": "Tendencia semanal del SPI (meta ≥ 1,00)",
+          "subtitulo": "SPI de gestión por viernes de corte. Elige un corte para filtrar.",
+          "eje": "corte",
+          "series": [
+            { "medida": "spi", "nombre": "SPI", "color": "serie-3" }
+          ],
+          "referencia": { "valor": 1, "etiqueta": "Meta" },
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "avance-unidad",
+          "tipo": "barras",
+          "titulo": "Avance real frente a plan por unidad de negocio",
+          "subtitulo": "Lectura de gestión. Elige una unidad para filtrar el resto.",
+          "eje": "unidad",
+          "orientacion": "vertical",
+          "series": [
+            { "medida": "avance_real", "nombre": "Real", "color": "serie-1" },
+            { "medida": "avance_plan", "nombre": "Plan", "color": "serie-2" }
+          ],
+          "ancho": 6,
+          "alto": "m"
+        },
+        {
+          "id": "estado-unidad",
+          "tipo": "barras",
+          "titulo": "Estado de las iniciativas al corte, por unidad de negocio",
+          "subtitulo": "En proceso, en espera, ejecutadas y canceladas.",
+          "eje": "unidad",
+          "orientacion": "vertical",
+          "series": [
+            { "medida": "iniciativas_en_proceso", "nombre": "En proceso", "color": "serie-1" },
+            { "medida": "iniciativas_en_espera", "nombre": "En espera", "color": "serie-4" },
+            { "medida": "iniciativas_ejecutadas", "nombre": "Ejecutadas", "color": "serie-3" },
+            { "medida": "iniciativas_canceladas", "nombre": "Canceladas", "color": "contexto" }
+          ],
+          "ancho": 6,
+          "alto": "m"
+        },
+        {
+          "id": "spi-pilar",
+          "tipo": "barras",
+          "titulo": "SPI por pilar estratégico (semáforo)",
+          "subtitulo": "Menos de 1,00 significa atraso. Ningún pilar llega a la meta.",
+          "eje": "pilar",
+          "orientacion": "horizontal",
+          "orden": "asc",
+          "series": [
+            { "medida": "spi_pilar", "nombre": "SPI", "color": "serie-1" }
+          ],
+          "referencia": { "valor": 1, "etiqueta": "Meta" },
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "spi-iniciativa",
+          "tipo": "barras",
+          "titulo": "SPI por iniciativa (ponderado por duración)",
+          "subtitulo": "Menos de 1,00 significa atraso. Elige una para filtrar.",
+          "eje": "iniciativa",
+          "orientacion": "horizontal",
+          "orden": "asc",
+          "series": [
+            { "medida": "spi_global", "nombre": "SPI", "color": "serie-1" }
+          ],
+          "referencia": { "valor": 1, "etiqueta": "Meta" },
+          "ancho": 7,
+          "alto": "l"
+        },
+        {
+          "id": "detalle",
+          "tipo": "tabla",
+          "titulo": "Iniciativas al corte · SPI con semáforo",
+          "subtitulo": "Avance y plan ponderados por duración. Ordenada por SPI.",
+          "filas": "iniciativa",
+          "columnas": [
+            { "medida": "avance_real_global", "titulo": "% Real" },
+            { "medida": "avance_plan_global", "titulo": "% Plan" },
+            { "medida": "brecha_iniciativa", "titulo": "Brecha" },
+            { "medida": "spi_global", "titulo": "SPI" },
+            { "medida": "tareas_atrasadas", "titulo": "Atrasadas" }
+          ],
+          "semaforo": {
+            "medida": "spi_global",
+            "umbrales": [0.8, 0.95],
+            "sentido": "mayor_mejor",
+            "titulo": "Estado",
+            "etiquetas": { "bueno": "En línea", "alerta": "En riesgo", "malo": "Atrasada" }
+          },
+          "orden": { "medida": "spi_global", "sentido": "asc" },
+          "ancho": 12
+        }
+      ]
+    },
+    {
+      "id": "indicadores",
+      "titulo": "Indicadores",
+      "pregunta": "¿Qué KPI cumplen su meta y cómo viene el «Costo por entrega» frente a su meta mensual?",
+      "segmentadores": [
+        { "dimension": "unidad", "tipo": "botones", "multiple": true, "todos_texto": "Todas las unidades" },
+        { "dimension": "mes", "tipo": "desplegable", "todos_texto": "Todos los meses" }
+      ],
+      "visuales": [
+        { "id": "kpi-total", "tipo": "kpi", "etiqueta": "KPI en el catálogo", "medida": "total_indicadores", "ancho": 3 },
+        { "id": "kpi-costo", "tipo": "kpi", "etiqueta": "Costo por entrega · cumplimiento", "medida": "cumplimiento_costo_entrega", "ancho": 3 },
+        { "id": "kpi-cumpl-unidad", "tipo": "kpi", "etiqueta": "Cumplimiento 2026 promedio", "medida": "cumplimiento_2026_prom", "ancho": 3 },
+        {
+          "id": "tabla-kpi",
+          "tipo": "tabla",
+          "titulo": "Tablero de KPI (semáforo: ≥ 100 % cumple · 90–100 % en riesgo · < 90 % no cumple)",
+          "subtitulo": "Cierre 2026 frente a la meta anual. Elige un KPI para filtrar.",
+          "filas": "indicador",
+          "columnas": [
+            { "medida": "meta_anual", "titulo": "Meta anual" },
+            { "medida": "valor_2026", "titulo": "Real 2026" },
+            { "medida": "cumplimiento_2026", "titulo": "% Cumpl. 2026" }
+          ],
+          "semaforo": {
+            "medida": "cumplimiento_2026",
+            "umbrales": [0.9, 1.0],
+            "sentido": "mayor_mejor",
+            "titulo": "Estado",
+            "etiquetas": { "bueno": "Cumple", "alerta": "En riesgo", "malo": "No cumple" }
+          },
+          "orden": { "medida": "cumplimiento_2026", "sentido": "asc" },
+          "ancho": 7
+        },
+        {
+          "id": "real-vs-meta",
+          "tipo": "lineas",
+          "titulo": "Costo por entrega · real frente a meta mensual",
+          "subtitulo": "KPI inverso: menos es mejor. El 88,7 % de cumplimiento sale de meta ÷ promedio mensual.",
+          "eje": "mes",
+          "series": [
+            { "medida": "valor_mensual_costo_entrega", "nombre": "Real", "color": "serie-1" },
+            { "medida": "meta_mensual_costo_entrega", "nombre": "Meta", "color": "serie-2", "estilo": "discontinua" }
+          ],
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "cumplimiento-unidad",
+          "tipo": "barras",
+          "titulo": "Cumplimiento 2026 promedio por unidad de negocio",
+          "subtitulo": "Promedio del % de cumplimiento de los KPI de cada unidad.",
+          "eje": "unidad",
+          "orientacion": "vertical",
+          "series": [
+            { "medida": "cumplimiento_2026_prom", "nombre": "% Cumpl. 2026", "color": "serie-1" }
+          ],
+          "referencia": { "valor": 1, "etiqueta": "Meta" },
+          "ancho": 6,
+          "alto": "m"
+        }
+      ]
+    }
+  ]
+}

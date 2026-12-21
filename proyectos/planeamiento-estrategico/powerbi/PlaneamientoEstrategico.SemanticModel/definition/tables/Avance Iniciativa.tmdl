@@ -1,0 +1,90 @@
+/// Reporte semanal de estado de cada iniciativa (iniciativa × viernes de corte, 1 533 filas). Define el estado de la iniciativa en cada corte.
+table 'Avance Iniciativa'
+	lineageTag: 853e7340-1821-4d07-81f4-f0d28017a909
+
+	column IniciativaKey
+		dataType: int64
+		isHidden
+		lineageTag: fdbea887-e5a2-4fac-928e-82d5fe536107
+		summarizeBy: none
+		sourceColumn: IniciativaKey
+
+	column 'Fecha Corte'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 3289524f-daa3-417a-97ab-3be1f28ad963
+		summarizeBy: none
+		sourceColumn: FechaCorte
+
+	column 'Fecha Revisión'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cf6254e2-e4d4-471b-be14-f771b9bd39be
+		summarizeBy: none
+		sourceColumn: FechaRevision
+
+	/// En proceso / En espera / Cancelado / Ejecutado.
+	column 'Estado Interno'
+		dataType: string
+		lineageTag: 51099fea-f44a-4cf7-acf9-19e6425a75b1
+		summarizeBy: none
+		sourceColumn: EstadoInterno
+
+	/// % de avance declarado en el reporte.
+	column '% Avance General'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d0925476-c28a-4cbc-aabb-d47ef7c6327a
+		summarizeBy: none
+		sourceColumn: PctAvanceGeneral
+
+	column '% Avance Plan'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 774f780f-25b1-423d-8bcb-a80b76c085d1
+		summarizeBy: none
+		sourceColumn: PctAvancePlan
+
+	column 'SPI Reportado'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 45296cdc-03cd-4242-9d29-827542f3708f
+		summarizeBy: none
+		sourceColumn: SpiReportado
+
+	column '% Real Ponderado Reportado'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 5f45bb4e-8c97-4e09-b1a8-54a496793ee4
+		summarizeBy: none
+		sourceColumn: PctRealPonderadoReportado
+
+	column '% Plan Ponderado Reportado'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 691a3033-c3b8-40b6-97cc-93e63b1098df
+		summarizeBy: none
+		sourceColumn: PctPlanPonderadoReportado
+
+	column 'Es Última Revisión'
+		dataType: boolean
+		isHidden
+		lineageTag: 1db4f813-dd27-440a-8cc4-55bdf008d9ff
+		summarizeBy: none
+		sourceColumn: EsUltimaRevision
+
+	partition 'Avance Iniciativa' = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, #"Base de Datos"),
+				    Vista = Origen{[Schema = "rpt", Item = "AvanceIniciativa"]}[Data],
+				    Columnas = Table.SelectColumns(Vista, {"IniciativaKey", "FechaCorte", "FechaRevision", "EstadoInterno", "PctAvanceGeneral", "PctAvancePlan", "SpiReportado", "PctRealPonderadoReportado", "PctPlanPonderadoReportado", "EsUltimaRevision"})
+				in
+				    Columnas
+

@@ -1,0 +1,131 @@
+/// Foto semanal de cada tarea (tarea × viernes de corte, 39 371 filas), con arrastre de la última foto en semanas sin revisión. No se suma entre cortes: las medidas la evalúan en un solo viernes.
+table 'Seguimiento Tareas'
+	lineageTag: 0889c6d2-b605-4365-91a4-0bcbc8ef4098
+
+	column TareaKey
+		dataType: int64
+		isHidden
+		lineageTag: 5f81e129-6192-44e8-89d9-268851181f83
+		summarizeBy: none
+		sourceColumn: TareaKey
+
+	column 'Fecha Corte'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 329b100f-95c2-4d4f-97c7-30f9241f6911
+		summarizeBy: none
+		sourceColumn: FechaCorte
+
+	/// Fecha real de la foto usada (puede ser de una semana anterior).
+	column 'Fecha Revisión'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ac0cba02-3636-4582-8044-aec6a342d3a8
+		summarizeBy: none
+		sourceColumn: FechaRevision
+
+	/// Verdadero si la tarea se revisó esa semana; falso si el valor se arrastra.
+	column 'Es Revisión Semana'
+		dataType: boolean
+		lineageTag: 3a1f398e-24f6-46c7-b28d-3bfa0dc493ed
+		summarizeBy: none
+		sourceColumn: EsRevisionSemana
+
+	/// % de avance real de la tarea en ese corte.
+	column '% Avance'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5676ec8f-ccfa-4bcd-82d8-b8daee69a7fd
+		summarizeBy: none
+		sourceColumn: PctAvance
+
+	/// % planificado al viernes de corte (proporción de días hábiles transcurridos).
+	column '% Plan'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dfd78e6d-42dc-4cdb-aa05-f94855303aa4
+		summarizeBy: none
+		sourceColumn: PctPlan
+
+	column 'Duración Hábil'
+		dataType: int64
+		isHidden
+		lineageTag: 9ddaae9f-2540-4812-ab74-761942939210
+		summarizeBy: none
+		sourceColumn: DuracionHabil
+
+	column 'Avance Ponderado'
+		dataType: double
+		isHidden
+		lineageTag: a0a35688-6913-4f0f-a1b2-aad49573c3d0
+		summarizeBy: sum
+		sourceColumn: AvancePonderado
+
+	column 'Plan Ponderado'
+		dataType: double
+		isHidden
+		lineageTag: 5f1b0b71-7ae7-43c5-a83b-5609698017c2
+		summarizeBy: sum
+		sourceColumn: PlanPonderado
+
+	/// Recalculado desde % Avance: No iniciado / En proceso / Ejecutado.
+	column 'Estado Avance'
+		dataType: string
+		lineageTag: 36a40484-9304-4c8c-9b98-e84979a1708e
+		summarizeBy: none
+		sourceColumn: EstadoAvance
+
+	/// Ejecutado / En proceso / No iniciado / Atrasado / Desfasado.
+	column 'Estado Cumplimiento'
+		dataType: string
+		lineageTag: be7377d5-2342-4b67-8bc1-ff9f9054aff7
+		summarizeBy: none
+		sourceColumn: EstadoCumplimiento
+
+	column 'Inicio Real'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5346be8a-3c06-462c-b802-1c989e1347d7
+		summarizeBy: none
+		sourceColumn: InicioReal
+
+	column 'Fin Real'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3e169bf5-5d85-44b4-84e8-b0998af09dd7
+		summarizeBy: none
+		sourceColumn: FinReal
+
+	column 'Días Fuera Plazo'
+		dataType: int64
+		isHidden
+		lineageTag: 80cefb6d-fbc7-4ef5-a424-30a4f49f66f3
+		summarizeBy: none
+		sourceColumn: DiasFueraPlazo
+
+	/// No ejecutada y con días fuera de plazo > 0.
+	column 'Es Atrasada'
+		dataType: boolean
+		lineageTag: f2b8ae39-bac4-48cd-a59e-6b225cec0e55
+		summarizeBy: none
+		sourceColumn: EsAtrasada
+
+	column 'Es Último Corte'
+		dataType: boolean
+		isHidden
+		lineageTag: a8559680-954b-4c53-8195-b1f4870bdadd
+		summarizeBy: none
+		sourceColumn: EsUltimoCorte
+
+	partition 'Seguimiento Tareas' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Seguimiento Tareas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"TareaKey", Int64.Type}, {"FechaCorte", type date}, {"FechaRevision", type date}, {"EsRevisionSemana", type logical}, {"PctAvance", type number}, {"PctPlan", type number}, {"DuracionHabil", Int64.Type}, {"AvancePonderado", type number}, {"PlanPonderado", type number}, {"EstadoAvance", type text}, {"EstadoCumplimiento", type text}, {"InicioReal", type date}, {"FinReal", type date}, {"DiasFueraPlazo", Int64.Type}, {"EsAtrasada", type logical}, {"EsUltimoCorte", type logical}}, "en-US")
+			in
+			    Tipos
+

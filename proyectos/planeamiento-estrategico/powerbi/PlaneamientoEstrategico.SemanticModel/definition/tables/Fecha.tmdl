@@ -1,0 +1,124 @@
+/// Calendario diario 2024-2028 (1 fila por día). Tabla de fechas del modelo; filtra los indicadores mensuales.
+table Fecha
+	lineageTag: fe227197-fcc0-4fcc-bcaf-b02faedc1157
+	dataCategory: Time
+
+	/// Día calendario (clave de la tabla de fechas).
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: f2d603fd-cf9a-445b-8063-a96c13f91806
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Año
+		dataType: int64
+		lineageTag: 61e28c5b-b53c-46cc-8391-3a9663eb8fed
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: int64
+		lineageTag: 47017f50-903b-4513-a527-82bcb2df4a04
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	/// T1 a T4.
+	column 'Nombre Trimestre'
+		dataType: string
+		lineageTag: 5196454e-5ddc-4693-abc0-2596c38bc016
+		summarizeBy: none
+		sourceColumn: NombreTrimestre
+		sortByColumn: Trimestre
+
+	/// Número de mes (1-12).
+	column Mes
+		dataType: int64
+		lineageTag: 0c9bcf11-14e0-4535-8f24-3f809745fa5e
+		summarizeBy: none
+		sourceColumn: Mes
+
+	/// Enero a Diciembre (se usa «Setiembre», como en Perú).
+	column 'Nombre Mes'
+		dataType: string
+		lineageTag: b7938a0d-9c38-4d3d-b56f-6eae26a558b1
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: Mes
+
+	column 'Mes Abreviado'
+		dataType: string
+		lineageTag: 5c4748ae-4afc-4939-b897-a97cefaad135
+		summarizeBy: none
+		sourceColumn: MesAbreviado
+		sortByColumn: Mes
+
+	/// Periodo aaaa-mm.
+	column 'Año Mes'
+		dataType: string
+		lineageTag: 6a60ec91-b737-455c-9a32-dea5f10d1937
+		summarizeBy: none
+		sourceColumn: AnioMes
+		sortByColumn: 'Año Mes Orden'
+
+	column 'Año Mes Orden'
+		dataType: int64
+		isHidden
+		lineageTag: d1046f47-6dee-406c-bb53-60b708bd738e
+		summarizeBy: none
+		sourceColumn: AnioMesOrden
+
+	column 'Inicio Mes'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cae209bc-04cd-4270-88dd-b30d96968b23
+		summarizeBy: none
+		sourceColumn: InicioMes
+
+	/// Semana ISO 8601.
+	column 'Semana ISO'
+		dataType: int64
+		lineageTag: eea2485b-1b62-44fc-a821-b0dedb0f5517
+		summarizeBy: none
+		sourceColumn: SemanaIso
+
+	/// 1 = lunes … 7 = domingo.
+	column 'Día Semana'
+		dataType: int64
+		lineageTag: f8f9381a-f95b-4c2e-b337-6cdff7f07166
+		summarizeBy: none
+		sourceColumn: DiaSemana
+
+	column 'Nombre Día'
+		dataType: string
+		lineageTag: 14b74d81-e4ac-40b7-8a48-0be419160a22
+		summarizeBy: none
+		sourceColumn: NombreDia
+		sortByColumn: 'Día Semana'
+
+	/// Lunes a viernes (sin feriados).
+	column 'Es Hábil'
+		dataType: boolean
+		lineageTag: b48d8a15-0cb4-4650-93f9-e26d57297f6c
+		summarizeBy: none
+		sourceColumn: EsHabil
+
+	/// Viernes de corte de la semana a la que pertenece el día.
+	column 'Viernes Corte'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0def8adb-935d-4b52-9a2c-7dabe2122109
+		summarizeBy: none
+		sourceColumn: ViernesCorte
+
+	partition Fecha = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, #"Base de Datos"),
+				    Vista = Origen{[Schema = "rpt", Item = "Fecha"]}[Data],
+				    Columnas = Table.SelectColumns(Vista, {"Fecha", "Anio", "Trimestre", "NombreTrimestre", "Mes", "NombreMes", "MesAbreviado", "AnioMes", "AnioMesOrden", "InicioMes", "SemanaIso", "DiaSemana", "NombreDia", "EsHabil", "ViernesCorte"})
+				in
+				    Columnas
+

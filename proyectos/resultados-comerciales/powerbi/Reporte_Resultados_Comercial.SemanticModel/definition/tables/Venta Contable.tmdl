@@ -1,0 +1,152 @@
+table 'Venta Contable'
+	lineageTag: factcontable-0001
+
+	column venta_contable_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e8d7d5e7-aab6-4e33-b6d7-018735ff46ee
+		summarizeBy: none
+		sourceColumn: venta_contable_id
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_contabilizacion_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fa8153cf-45da-4c28-a338-3cdd28812c53
+		summarizeBy: none
+		sourceColumn: fecha_contabilizacion_key
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_documento_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 970c7fbb-91f3-4950-85b1-00f7b22b8f1c
+		summarizeBy: none
+		sourceColumn: fecha_documento_key
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c3ef91c8-eeea-4251-82cf-ba1c1439a234
+		summarizeBy: none
+		sourceColumn: cliente_key
+		annotation SummarizationSetBy = Automatic
+
+	column canal_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 156b9d4c-70d3-45e7-a313-de2ec881c1ac
+		summarizeBy: none
+		sourceColumn: canal_key
+		annotation SummarizationSetBy = Automatic
+
+	column agencia_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8248ab60-05ee-412c-82c6-09460d6395c2
+		summarizeBy: none
+		sourceColumn: agencia_key
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c45ff1de-0fcd-49ed-82a6-b41747e5a602
+		summarizeBy: none
+		sourceColumn: ejecutivo_key
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f2c6d537-b6a9-4827-8984-c5174ef41fd8
+		summarizeBy: none
+		sourceColumn: cuenta_key
+		annotation SummarizationSetBy = Automatic
+
+	column ejercicio
+		dataType: string
+		lineageTag: 044e85d6-9f5b-43e7-b011-02667f6efc52
+		summarizeBy: none
+		sourceColumn: ejercicio
+		annotation SummarizationSetBy = Automatic
+
+	column periodo_contable
+		dataType: string
+		lineageTag: 2082445c-3011-440f-ad36-0f98fb1e534e
+		summarizeBy: none
+		sourceColumn: periodo_contable
+		annotation SummarizationSetBy = Automatic
+
+	column serie
+		dataType: string
+		lineageTag: d97e7690-839a-41ce-8628-bb7ba63d3d30
+		summarizeBy: none
+		sourceColumn: serie
+		annotation SummarizationSetBy = Automatic
+
+	column numero_documento
+		dataType: int64
+		formatString: 0
+		lineageTag: d11ef76c-78cd-44f9-bbd1-f15ba7d93233
+		summarizeBy: none
+		sourceColumn: numero_documento
+		annotation SummarizationSetBy = Automatic
+
+	column documento_texto
+		dataType: string
+		lineageTag: 27b96801-405f-45ff-b373-09402a68a5a6
+		summarizeBy: none
+		sourceColumn: documento_texto
+		annotation SummarizationSetBy = Automatic
+
+	column usuario_registro
+		dataType: string
+		lineageTag: e19ee6a4-67d0-44fa-8e6a-a529d89571e3
+		summarizeBy: none
+		sourceColumn: usuario_registro
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_cambio
+		dataType: double
+		formatString: #,0.00000
+		lineageTag: 28046222-1a37-43a8-bf77-78af3524f170
+		summarizeBy: none
+		sourceColumn: tipo_cambio
+		annotation SummarizationSetBy = Automatic
+
+	column venta_contable
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 5cfc7420-8457-491c-b179-6246a5a5504f
+		summarizeBy: sum
+		sourceColumn: venta_contable
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5db6300-1a91-4963-b5a8-06f8c37839bc
+		summarizeBy: sum
+		sourceColumn: peso_kg
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Venta Contable' = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="fact_venta_contable"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table

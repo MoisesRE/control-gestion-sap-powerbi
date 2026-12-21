@@ -1,0 +1,31 @@
+# Nunca se publican (PLAN §3 y §6)
+*.pbix
+*.abf
+.env
+.env.*
+_privado*/
+_original/
+localSettings.json
+sesiones/
+.opencode/
+PLAN_TRABAJO_*.md
+GUIA_OPENCODE.md
+# Lleva un término real (resultados comerciales); auditar.py también lo bloquea
+**/verificar_confidencialidad.py
+
+# Sistema y herramientas
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos para GitHub Releases (.pbit, .pbix demo, ZIP de datos): se suben a mano, no al repo
+_releases/
+
+# Borradores de herramientas/animar.py --borrador
+docs/media/**/_borrador*
+
+# Caso de ejemplo del motor (datos inventados, noindex): solo para desarrollo local, no se publica (S6a)
+docs/proyectos/_ejemplo/
+docs/datos/_ejemplo/

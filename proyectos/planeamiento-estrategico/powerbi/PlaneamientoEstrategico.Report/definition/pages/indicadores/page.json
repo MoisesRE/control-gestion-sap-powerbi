@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "indicadores",
+  "displayName": "3. Indicadores",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F5F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F5F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "vi_slc_kpi_grafico",
+      "target": "vi_tabla_kpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "vi_slc_kpi_grafico",
+      "target": "vi_matriz",
+      "type": "NoFilter"
+    },
+    {
+      "source": "vi_slc_kpi_grafico",
+      "target": "vi_ficha",
+      "type": "NoFilter"
+    },
+    {
+      "source": "vi_slc_kpi_grafico",
+      "target": "vi_hdr_subtitulo",
+      "type": "NoFilter"
+    }
+  ]
+}

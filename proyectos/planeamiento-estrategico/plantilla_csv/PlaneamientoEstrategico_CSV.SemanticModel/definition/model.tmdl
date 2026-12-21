@@ -1,0 +1,26 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table 'Avance Iniciativa'
+ref table 'Fecha Corte'
+ref table Fecha
+ref table 'Indicador Anual'
+ref table 'Indicador Mensual'
+ref table Indicador
+ref table Iniciativa
+ref table 'Seguimiento Tareas'
+ref table Tarea
+ref table _Medidas
+
+ref cultureInfo es-ES
+

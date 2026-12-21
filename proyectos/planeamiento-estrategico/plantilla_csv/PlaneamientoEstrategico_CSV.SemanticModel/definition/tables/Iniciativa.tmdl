@@ -1,0 +1,192 @@
+/// Maestro de iniciativas estratégicas del Grupo Andesur (1 fila por iniciativa, 42). Dimensión principal: filtra tareas, seguimiento, avance e indicadores.
+table Iniciativa
+	lineageTag: 435b24bd-c3c6-48a2-b128-2a065cffe90f
+
+	column IniciativaKey
+		dataType: int64
+		isHidden
+		lineageTag: fbb47642-0ff3-47db-8b84-94e4a9a7ade6
+		summarizeBy: none
+		sourceColumn: IniciativaKey
+
+	/// Código de negocio perspectiva.n.unidad.n.n, p. ej. PP.04.RT.01.05.
+	column Código
+		dataType: string
+		lineageTag: 03f0bab8-e727-4376-964f-6be787e75b1c
+		summarizeBy: none
+		sourceColumn: Codigo
+
+	column Iniciativa
+		dataType: string
+		lineageTag: 34c9ccd4-e3b2-48df-a461-48feb65e0f55
+		summarizeBy: none
+		sourceColumn: Iniciativa
+
+	/// CP, RT, IN, SV.
+	column 'Código Unidad'
+		dataType: string
+		lineageTag: c10ba60e-d6b9-45e1-8657-711996766d0a
+		summarizeBy: none
+		sourceColumn: CodigoUnidad
+
+	/// Corporativo, Retail, Industrial o Servicios.
+	column 'Unidad de Negocio'
+		dataType: string
+		lineageTag: 2fd02fdd-6a73-4fb9-bbb9-218a7e36fb0f
+		summarizeBy: none
+		sourceColumn: UnidadNegocio
+		sortByColumn: 'Orden Unidad'
+
+	column 'Orden Unidad'
+		dataType: int64
+		isHidden
+		lineageTag: 3e8ffd1e-31ef-4fd5-b7b7-c9d8e56c936d
+		summarizeBy: none
+		sourceColumn: OrdenUnidad
+
+	column Gerencia
+		dataType: string
+		lineageTag: f491542e-bd76-425f-9df6-320d17c09db3
+		summarizeBy: none
+		sourceColumn: Gerencia
+
+	column Área
+		dataType: string
+		lineageTag: 2f7c7742-4a78-4a85-9715-f2a47d760561
+		summarizeBy: none
+		sourceColumn: Area
+
+	/// Perspectiva del Balanced Scorecard: PF, PC, PP, PA, PS.
+	column 'Código Perspectiva'
+		dataType: string
+		lineageTag: 373a7d42-a1af-4513-aee4-eac606bd2fae
+		summarizeBy: none
+		sourceColumn: PerspectivaCodigo
+
+	column Perspectiva
+		dataType: string
+		lineageTag: a4957433-02c9-454d-ba31-4b25200f7318
+		summarizeBy: none
+		sourceColumn: Perspectiva
+
+	column 'Código Pilar'
+		dataType: string
+		lineageTag: 08888450-4b7f-43b9-aa4a-b8662db08b31
+		summarizeBy: none
+		sourceColumn: PilarCodigo
+
+	column 'Pilar Estratégico'
+		dataType: string
+		lineageTag: ee2a4b6f-46cd-4d57-a9e2-ac62ed42061f
+		summarizeBy: none
+		sourceColumn: PilarEstrategico
+
+	column 'Objetivo Estratégico'
+		dataType: string
+		lineageTag: b81bc64a-f2b5-4d01-8300-41e24a5abbaf
+		summarizeBy: none
+		sourceColumn: ObjetivoEstrategico
+
+	/// Equipo o frente de trabajo.
+	column Squad
+		dataType: string
+		lineageTag: 48b7e0f8-1d10-408c-b874-c8fa08498695
+		summarizeBy: none
+		sourceColumn: Squad
+
+	/// 1 (alta) a 3.
+	column Prioridad
+		dataType: int64
+		lineageTag: c83fec2e-c5a4-43db-95b5-cbb68fa08fd4
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+	/// Líder de la iniciativa (ficticio).
+	column Responsable
+		dataType: string
+		lineageTag: 4528d26b-c856-4a1d-8833-19759a284861
+		summarizeBy: none
+		sourceColumn: Responsable
+
+	/// Sponsor ejecutivo (ficticio).
+	column Sponsor
+		dataType: string
+		lineageTag: ff6c9735-f357-4357-86e2-603664537cc8
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+	column 'Inicio Proyectado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 14eb751d-7efa-4826-b0f5-c860e06b949e
+		summarizeBy: none
+		sourceColumn: InicioProyectado
+
+	column 'Fin Proyectado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 11646529-0b9c-4e2b-9e01-2ff74811c08e
+		summarizeBy: none
+		sourceColumn: FinProyectado
+
+	/// Días de lunes a viernes entre inicio y fin plan.
+	column 'Duración Hábil'
+		dataType: int64
+		lineageTag: 2450b683-d661-43b7-a5a8-2a7d6bc9bbfe
+		summarizeBy: none
+		sourceColumn: DuracionHabil
+
+	column 'Fecha Registro'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c0154f3c-4f33-4e85-a13f-38b59d334e6c
+		summarizeBy: none
+		sourceColumn: FechaRegistro
+
+	/// Estado interno de la última revisión (En proceso, En espera, Cancelado, Ejecutado). Para el estado en otro corte usa la medida Estado a la Fecha de Corte.
+	column 'Estado Actual'
+		dataType: string
+		lineageTag: 4c8b4f28-f492-4843-a6b4-9bdded84287c
+		summarizeBy: none
+		sourceColumn: EstadoActual
+
+	column 'Fecha Última Revisión'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 188ef354-9786-4c1b-a128-cb651ba61497
+		summarizeBy: none
+		sourceColumn: FechaUltimaRevision
+
+	/// % de avance declarado por el líder en la última revisión (no ponderado por tareas).
+	column '% Avance Declarado Actual'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d9474b5e-2ca4-469c-baae-2102c9caae89
+		summarizeBy: none
+		sourceColumn: PctAvanceGeneralActual
+
+	/// Tareas en el Gantt (0 = sin Gantt).
+	column 'Cantidad Tareas'
+		dataType: int64
+		lineageTag: 8809d908-85af-4562-9d79-6150dc863a6f
+		summarizeBy: none
+		sourceColumn: CantidadTareas
+
+	/// La iniciativa tiene tareas en el Gantt (34 de 42).
+	column 'Tiene Gantt'
+		dataType: boolean
+		lineageTag: fd0b1ee4-f36e-4083-89fc-8442897eaf56
+		summarizeBy: none
+		sourceColumn: TieneGantt
+
+	partition Iniciativa = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Iniciativa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"IniciativaKey", Int64.Type}, {"Codigo", type text}, {"Iniciativa", type text}, {"CodigoUnidad", type text}, {"UnidadNegocio", type text}, {"OrdenUnidad", Int64.Type}, {"Gerencia", type text}, {"Area", type text}, {"PerspectivaCodigo", type text}, {"Perspectiva", type text}, {"PilarCodigo", type text}, {"PilarEstrategico", type text}, {"ObjetivoEstrategico", type text}, {"Squad", type text}, {"Prioridad", Int64.Type}, {"Responsable", type text}, {"Sponsor", type text}, {"InicioProyectado", type date}, {"FinProyectado", type date}, {"DuracionHabil", Int64.Type}, {"FechaRegistro", type date}, {"EstadoActual", type text}, {"FechaUltimaRevision", type date}, {"PctAvanceGeneralActual", type number}, {"CantidadTareas", Int64.Type}, {"TieneGantt", type logical}}, "en-US")
+			in
+			    Tipos
+

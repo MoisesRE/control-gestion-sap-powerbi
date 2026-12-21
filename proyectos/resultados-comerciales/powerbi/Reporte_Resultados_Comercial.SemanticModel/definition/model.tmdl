@@ -1,0 +1,22 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Fecha
+ref table Cliente
+ref table 'Canal de Venta'
+ref table Agencia
+ref table Ejecutivo
+ref table 'Cuenta Contable'
+ref table 'Venta Contable'
+ref table 'Venta Producción'
+ref table 'Presupuesto Venta'
+ref table 'Pipeline Comercial'
+ref table Parámetros
+ref table 'Componente PVM'
+ref table _Medidas
+
+ref cultureInfo es-ES

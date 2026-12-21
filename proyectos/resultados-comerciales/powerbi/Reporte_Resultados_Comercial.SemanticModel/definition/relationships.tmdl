@@ -1,0 +1,73 @@
+relationship r01-fecha-contable
+	fromColumn: 'Venta Contable'.fecha_contabilizacion_key
+	toColumn: Fecha.fecha_key
+
+relationship r02-fecha-contable-doc
+	isActive: false
+	fromColumn: 'Venta Contable'.fecha_documento_key
+	toColumn: Fecha.fecha_key
+
+relationship r03-fecha-produccion
+	fromColumn: 'Venta Producción'.fecha_emision_key
+	toColumn: Fecha.fecha_key
+
+relationship r04-fecha-produccion-cont
+	isActive: false
+	fromColumn: 'Venta Producción'.fecha_contabilizacion_key
+	toColumn: Fecha.fecha_key
+
+relationship r05-fecha-presupuesto
+	fromColumn: 'Presupuesto Venta'.fecha_key
+	toColumn: Fecha.fecha_key
+
+relationship r06-cliente-contable
+	fromColumn: 'Venta Contable'.cliente_key
+	toColumn: Cliente.cliente_key
+
+relationship r07-cliente-produccion
+	fromColumn: 'Venta Producción'.cliente_key
+	toColumn: Cliente.cliente_key
+
+relationship r08-cliente-presupuesto
+	fromColumn: 'Presupuesto Venta'.cliente_key
+	toColumn: Cliente.cliente_key
+
+relationship r09-canal-contable
+	fromColumn: 'Venta Contable'.canal_key
+	toColumn: 'Canal de Venta'.canal_key
+
+relationship r10-canal-produccion
+	fromColumn: 'Venta Producción'.canal_key
+	toColumn: 'Canal de Venta'.canal_key
+
+relationship r11-canal-presupuesto
+	fromColumn: 'Presupuesto Venta'.canal_key
+	toColumn: 'Canal de Venta'.canal_key
+
+relationship r12-agencia-contable
+	fromColumn: 'Venta Contable'.agencia_key
+	toColumn: Agencia.agencia_key
+
+relationship r13-agencia-produccion
+	fromColumn: 'Venta Producción'.agencia_key
+	toColumn: Agencia.agencia_key
+
+relationship r14-ejecutivo-contable
+	fromColumn: 'Venta Contable'.ejecutivo_key
+	toColumn: Ejecutivo.ejecutivo_key
+
+relationship r15-ejecutivo-produccion
+	fromColumn: 'Venta Producción'.ejecutivo_key
+	toColumn: Ejecutivo.ejecutivo_key
+
+relationship r16-ejecutivo-pipeline
+	fromColumn: 'Pipeline Comercial'.ejecutivo_key
+	toColumn: Ejecutivo.ejecutivo_key
+
+relationship r17-cuenta-contable
+	fromColumn: 'Venta Contable'.cuenta_key
+	toColumn: 'Cuenta Contable'.cuenta_key
+
+relationship r18-agencia-presupuesto
+	fromColumn: 'Presupuesto Venta'.agencia_key
+	toColumn: Agencia.agencia_key

@@ -1,0 +1,98 @@
+/* =========================================================================
+   Tokens del sistema de diseño (D7: estilo sobrio financiero)
+   Lo usan el hub y todas las páginas de caso. Documentación: sitio/DISENO.md
+   ========================================================================= */
+
+/* --- Fuentes alojadas en el repo (OFL, ver assets/fonts/licencias/) --- */
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-opsz.woff2") format("woff2-variations"),
+       url("../fonts/newsreader-latin-opsz.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+                 U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-wght-wdth.woff2") format("woff2-variations"),
+       url("../fonts/archivo-latin-wght-wdth.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+                 U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* --- Color --- */
+  --color-papel: #FAFBFC;        /* fondo de página: blanco frío, no crema */
+  --color-hoja: #FFFFFF;         /* superficies tipo hoja de informe */
+  --color-banda: #F1F4F8;        /* secciones alternas */
+  --color-linea: #D8DEE6;        /* filetes de tabla y separadores */
+  --color-linea-fuerte: #AEB8C6;
+  --color-marino: #1F3A5F;       /* titulares, cifras, botón principal */
+  --color-marino-oscuro: #152A45;/* banda de contacto */
+  --color-marino-suave: #E7EDF4;
+  --color-grafito: #4B5563;      /* texto corrido */
+  --color-tinta: #1C2633;        /* texto de máximo énfasis */
+  --color-laton: #C29B3E;        /* acento: solo rayas, marcas y foco sobre marino */
+  --color-laton-texto: #7D5F1A;  /* latón para texto sobre fondo claro (contraste 6,0:1 sobre blanco) */
+  --color-laton-suave: #F5EEDC;
+  --color-positivo: #2F7A4F;     /* verde y rojo: SOLO variaciones y semáforos */
+  --color-negativo: #B3402F;
+  --color-sobre-marino: #F4F6F9;
+  --color-sobre-marino-suave: #B9C5D6;
+
+  /* --- Tipografía --- */
+  --fuente-titulares: "Newsreader", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Archivo", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Escala clásica (Bringhurst): 12 · 14 · 16 · 18 · 21 · 24 · 36 · 48 · 60 · 72 */
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-21: 1.3125rem;
+  --t-24: 1.5rem;
+  --t-36: 2.25rem;
+  --t-48: 3rem;
+  --t-60: 3.75rem;
+  --t-72: 4.5rem;
+
+  --interlinea-texto: 1.6;
+  --interlinea-titular: 1.08;
+  --ancho-cifras: 87.5%;         /* Archivo semicondensada para cifras */
+
+  /* --- Espacio (base 4 px) --- */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+
+  /* --- Maqueta --- */
+  --ancho-max: 72rem;            /* 1152 px */
+  --medida: 40rem;               /* línea de texto corrido: < 80 caracteres */
+  --margen-lateral: clamp(1.25rem, 4vw, 2.5rem);
+  --alto-cabecera: 3.75rem;
+
+  /* --- Forma: el radio sigue la jerarquía, no es uno para todo --- */
+  --radio-chip: 3px;
+  --radio-boton: 6px;
+  --radio-medio: 4px;
+
+  /* --- Movimiento --- */
+  --duracion-corta: 160ms;
+  --duracion-media: 700ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

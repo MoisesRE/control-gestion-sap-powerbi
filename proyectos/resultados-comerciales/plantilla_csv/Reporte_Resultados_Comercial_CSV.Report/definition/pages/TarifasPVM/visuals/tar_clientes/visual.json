@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "tar_clientes",
+  "position": {
+    "x": 644,
+    "y": 466.0,
+    "z": 34000,
+    "height": 238.0,
+    "width": 740,
+    "tabOrder": 34000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cliente"
+                    }
+                  },
+                  "Property": "cliente_nombre"
+                }
+              },
+              "queryRef": "Cliente.cliente_nombre",
+              "nativeQueryRef": "cliente_nombre",
+              "displayName": "Cliente",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Venta Contable YTD"
+                }
+              },
+              "queryRef": "_Medidas.Venta Contable YTD",
+              "nativeQueryRef": "Venta Contable YTD",
+              "displayName": "Venta YTD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Peso YTD"
+                }
+              },
+              "queryRef": "_Medidas.Peso YTD",
+              "nativeQueryRef": "Peso YTD",
+              "displayName": "Volumen YTD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tarifa YTD"
+                }
+              },
+              "queryRef": "_Medidas.Tarifa YTD",
+              "nativeQueryRef": "Tarifa YTD",
+              "displayName": "Precio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tarifa YTD AA"
+                }
+              },
+              "queryRef": "_Medidas.Tarifa YTD AA",
+              "nativeQueryRef": "Tarifa YTD AA",
+              "displayName": "Precio AA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Var Tarifa vs AA"
+                }
+              },
+              "queryRef": "_Medidas.% Var Tarifa vs AA",
+              "nativeQueryRef": "% Var Tarifa vs AA",
+              "displayName": "Var. precio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Venta Contable YTD"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Color Var Tarifa"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.% Var Tarifa vs AA"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Precio medio por cliente'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

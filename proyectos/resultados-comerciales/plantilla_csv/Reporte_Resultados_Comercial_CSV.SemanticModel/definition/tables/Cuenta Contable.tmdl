@@ -1,0 +1,38 @@
+table 'Cuenta Contable'
+	lineageTag: cuenta-0001
+
+	column cuenta_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6899f911-8070-4de3-9662-75f82306da18
+		summarizeBy: none
+		sourceColumn: cuenta_key
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_codigo
+		dataType: string
+		lineageTag: cdc8bfb8-f117-4b2d-9a70-57979b52e75e
+		summarizeBy: none
+		sourceColumn: cuenta_codigo
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_descripcion
+		dataType: string
+		lineageTag: cc7da3af-ec9c-466b-92e3-c55c77d9fcc2
+		summarizeBy: none
+		sourceColumn: cuenta_descripcion
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cuenta Contable' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Cuenta Contable.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"cuenta_key", Int64.Type}, {"cuenta_codigo", type text}, {"cuenta_descripcion", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

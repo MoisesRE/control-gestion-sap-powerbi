@@ -1,0 +1,155 @@
+table Fecha
+	lineageTag: fecha-0001
+	dataCategory: Time
+
+	column fecha_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1257b57e-1b04-4de4-b8a4-851700865699
+		summarizeBy: none
+		sourceColumn: fecha_key
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: b454b21d-023b-4b79-9629-e6e4a2139140
+		summarizeBy: none
+		sourceColumn: fecha
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a3f8e3a-c084-4194-96e3-82086cde5dc7
+		summarizeBy: none
+		sourceColumn: anio
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b55ebc1-29ae-4311-af31-e88ddb32f3a7
+		summarizeBy: none
+		sourceColumn: trimestre
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 736f5889-08f5-4d98-93c9-b9891a86c49d
+		summarizeBy: none
+		sourceColumn: mes
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 5849ac1c-d43f-4be3-bf80-ed98b55d7d20
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+		annotation SummarizationSetBy = Automatic
+
+	column anio_mes
+		dataType: string
+		lineageTag: 4120be66-e6ca-4888-804d-e747a6190ced
+		summarizeBy: none
+		sourceColumn: anio_mes
+		annotation SummarizationSetBy = Automatic
+
+	column id_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 36a5644b-26b7-414c-bef8-e5b8c6d9e307
+		summarizeBy: none
+		sourceColumn: id_mes
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 30151b9d-a491-4bc9-991e-404e05edbaa2
+		summarizeBy: none
+		sourceColumn: dia_semana_num
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana_nombre
+		dataType: string
+		lineageTag: ed6e4649-ff1b-4587-b8b0-f554821cbdd8
+		summarizeBy: none
+		sourceColumn: dia_semana_nombre
+		sortByColumn: dia_semana_num
+		annotation SummarizationSetBy = Automatic
+
+	column es_domingo
+		dataType: boolean
+		lineageTag: 3bd5c9eb-10e6-4070-8789-ea8c70364e7c
+		summarizeBy: none
+		sourceColumn: es_domingo
+		annotation SummarizationSetBy = Automatic
+
+	column es_feriado
+		dataType: boolean
+		lineageTag: 1ff5df04-125c-4f5b-aee3-bc5fd3374ea0
+		summarizeBy: none
+		sourceColumn: es_feriado
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_feriado
+		dataType: string
+		lineageTag: cbf3ec25-2d9c-4696-9ac5-469b6e8723c5
+		summarizeBy: none
+		sourceColumn: nombre_feriado
+		annotation SummarizationSetBy = Automatic
+
+	column es_laborable
+		dataType: boolean
+		lineageTag: 01edba87-23f8-4ea8-962e-7f470129ad9f
+		summarizeBy: none
+		sourceColumn: es_laborable
+		annotation SummarizationSetBy = Automatic
+
+	column dia_laborable_del_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: a11c519e-bde9-4dea-b780-af1fe1fddc38
+		summarizeBy: none
+		sourceColumn: dia_laborable_del_mes
+		annotation SummarizationSetBy = Automatic
+
+	column dias_laborables_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d030cf6-6e24-4366-bc8a-4fb21ec9d804
+		summarizeBy: none
+		sourceColumn: dias_laborables_mes
+		annotation SummarizationSetBy = Automatic
+
+	column es_fecha_corte_o_anterior
+		dataType: boolean
+		lineageTag: 6002c7af-5653-4fee-830c-2958e7493028
+		summarizeBy: none
+		sourceColumn: es_fecha_corte_o_anterior
+		annotation SummarizationSetBy = Automatic
+
+	/// VERDADERO para los días del mes de la fecha de corte (filtro de la página Cierre del mes).
+	column es_mes_corte = ```
+			VAR _c = MAX('Parámetros'[fecha_corte])
+			RETURN YEAR(Fecha[fecha]) = YEAR(_c) && MONTH(Fecha[fecha]) = MONTH(_c)
+			```
+		dataType: boolean
+		lineageTag: c6924235-1145-43d1-b233-483a2b4c1f59
+		summarizeBy: none
+
+	partition Fecha = m
+		mode: import
+		source =
+			let
+			    Origen = Sql.Database("localhost", "RutaAndina_DW"),
+			    Datos = Origen{[Schema="rpt", Item="dim_fecha"]}[Data]
+			in
+			    Datos
+
+	annotation PBI_ResultType = Table
