@@ -87,7 +87,7 @@
     <!-- 1. Portada -->
     <section class="portada" id="inicio" aria-labelledby="titulo-nombre">
       <div class="contenedor portada__rejilla">
-        <div>
+        <div class="portada__texto">
           <div class="identidad">
             <figure class="retrato">
               <img src="assets/img/moises-retuerto.jpg" width="240" height="321" alt="Retrato de Moisés Retuerto, con traje gris">
@@ -119,36 +119,46 @@
           <p class="contacto-rapido">
             <a href="mailto:moisesunmsm@gmail.com"><svg aria-hidden="true"><use href="#i-correo"/></svg>moisesunmsm@gmail.com</a>
             <a href="tel:+51955833558"><svg aria-hidden="true"><use href="#i-telefono"/></svg>+51 955 833 558</a>
+            <span class="cv-fecha" data-cv-fecha></span>
           </p>
-          <p class="cv-fecha" data-cv-fecha></p>
         </div>
 
-        <div class="resumen">
-          <table class="estado">
-            <caption>Resumen en cifras</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Años de experiencia en control de gestión, costos y proyectos</th>
-                <td><span class="cifra">+7</span></td>
-              </tr>
-              <tr>
-                <th scope="row">P&amp;L y presupuesto a mi cargo, en USD al mes</th>
-                <td><span class="cifra">8 M</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Unidades de negocio consolidadas en un P&amp;L</th>
-                <td><span class="cifra">5</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Ahorro en la estructura de costos con costeo ABC</th>
-                <td><span class="cifra">7 %</span></td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr><td colspan="2"><span class="doble-raya" aria-hidden="true"></span></td></tr>
-            </tfoot>
-          </table>
-          <p class="estado__nota">Cifras de mi CV. El detalle por empresa está en <a href="#trayectoria">Trayectoria</a>.</p>
+        <figure class="cascada" aria-labelledby="cascada-titulo">
+          <figcaption class="cascada__cabecera">
+            <p class="cascada__titulo" id="cascada-titulo">Resultado 2025: del presupuesto al real</p>
+            <p class="cascada__sub">Efecto de cada línea del P&amp;L en el resultado, en miles de soles</p>
+          </figcaption>
+          <div class="cascada__lienzo" data-cascada aria-hidden="true"></div>
+          <details class="cascada__datos">
+            <summary>Ver datos</summary>
+            <table class="estado estado--compacto" data-cascada-datos>
+              <caption class="solo-lectores">Resultado 2025 del caso P&amp;L por centros de coste, en miles de soles</caption>
+              <thead>
+                <tr><th scope="col">Línea</th><th scope="col">Real</th><th scope="col">Presupuesto</th><th scope="col">Efecto</th></tr>
+              </thead>
+              <tbody>
+                <tr data-tipo="total"><th scope="row">Resultado presupuestado</th><td></td><td>6 807</td><td>6 807</td></tr>
+                <tr data-tipo="paso"><th scope="row">Ingresos</th><td>70 111</td><td>75 985</td><td>−5 875</td></tr>
+                <tr data-tipo="paso"><th scope="row">Costo de ventas</th><td>−55 170</td><td>−55 806</td><td>+636</td></tr>
+                <tr data-tipo="paso"><th scope="row">Gastos administrativos</th><td>−7 424</td><td>−7 497</td><td>+73</td></tr>
+                <tr data-tipo="paso"><th scope="row">Depreciación</th><td>−4 480</td><td>−4 557</td><td>+77</td></tr>
+                <tr data-tipo="paso"><th scope="row">Otros ingresos y gastos</th><td>−1 349</td><td>−1 318</td><td>−30</td></tr>
+                <tr data-tipo="total"><th scope="row">Resultado real</th><td>1 688</td><td></td><td>1 688</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p class="cascada__nota">Empresa y datos ficticios del caso <a href="proyectos/pl-centros-de-coste/">P&amp;L por centros de coste</a>: el ingreso explica casi toda la brecha y el costo apenas se movió.</p>
+        </figure>
+
+        <div class="cifras-cv">
+          <h2 class="solo-lectores">Resumen en cifras</h2>
+          <dl class="cifras-cv__lista">
+            <div><dt>años en control de gestión, costos y proyectos</dt><dd><span class="cifra">+7</span></dd></div>
+            <div><dt>de P&amp;L y presupuesto a mi cargo, en USD al mes</dt><dd><span class="cifra">8 M</span></dd></div>
+            <div><dt>unidades de negocio consolidadas en un P&amp;L</dt><dd><span class="cifra">5</span></dd></div>
+            <div><dt>de ahorro en la estructura de costos con costeo ABC</dt><dd><span class="cifra">7 %</span></dd></div>
+          </dl>
+          <p class="cifras-cv__nota">Cifras de mi CV. El detalle por empresa está en <a href="#trayectoria">Trayectoria</a>.</p>
         </div>
       </div>
     </section>
@@ -156,9 +166,12 @@
     <!-- 2. Proyectos (se pintan desde assets/proyectos.json) -->
     <section class="seccion seccion--banda" id="proyectos" aria-labelledby="titulo-proyectos">
       <div class="contenedor seccion__rejilla seccion__rejilla--ancha">
-        <header class="seccion__cabecera">
+        <header class="seccion__cabecera casos__cabecera">
           <h2 class="seccion__titulo" id="titulo-proyectos">Proyectos</h2>
-          <p class="seccion__entrada">Casos de control de gestión reconstruidos con empresas y datos ficticios. Cada uno tendrá su página con el tablero para probar, la lectura de controller y las descargas.</p>
+          <p class="seccion__entrada">Casos de control de gestión reconstruidos con empresas y datos ficticios. Cada uno tiene su página con el tablero para probar, la lectura de controller y las descargas.</p>
+          <nav class="casos__indice" aria-label="Casos publicados">
+            <ul data-indice-casos></ul>
+          </nav>
         </header>
         <div>
           <div class="casos" id="lista-casos" aria-live="polite">

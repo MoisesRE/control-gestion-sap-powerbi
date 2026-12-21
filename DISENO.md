@@ -8,8 +8,8 @@ Estilo sobrio financiero: la página se lee como un informe de gestión. Jerarqu
 |---|---|---|
 | `docs/assets/css/tokens.css` | `@font-face` y variables: color, escala tipográfica, espacio, radios, movimiento | todas las páginas |
 | `docs/assets/css/componentes.css` | base, cabecera, botones, chips, sección con título al margen, cifras, estado de cifras, pasos, línea de tiempo, grupos, pie | todas las páginas |
-| `docs/assets/css/hub.css` | portada, filas de proyectos, bloque de contacto | solo `index.html` |
-| `docs/assets/js/hub.js` | menú móvil, fecha del CV (`cv.json`), filas de proyectos (`proyectos.json`) | solo `index.html` |
+| `docs/assets/css/hub.css` | portada (texto, cascada del P&L, franja de cifras del CV), cabecera e índice de Proyectos, filas de proyectos, bloque de contacto; en el hub `--ancho-max` sube a 96rem | solo `index.html` |
+| `docs/assets/js/hub.js` | menú móvil, fecha del CV (`cv.json`), cascada de la portada (SVG dibujado desde su tabla «Ver datos»; horizontal en < 480 px), filas e índice de proyectos (`proyectos.json`) | solo `index.html` |
 | `docs/assets/fonts/` | Newsreader (opsz + wght) y Archivo (wght + wdth), subconjunto latino, OFL en `licencias/` | `tokens.css` |
 | `docs/assets/css/tablero.css` | tablero interactivo: barra del informe, segmentadores, rejilla de 12 columnas, KPI, tablas «Ver datos», semáforo, pestañas; **paleta de datos** (`--serie-1…4`, `--serie-contexto`, `--color-alerta`, validada para daltonismo) | páginas de caso |
 | `docs/assets/css/caso.css` | cabecera del caso con animación, resumen y 3 KPI, hallazgos, recomendación, código DAX, controles, descargas, cierre | páginas de caso |
@@ -58,7 +58,7 @@ Una página de caso carga `tokens.css` + `componentes.css` + `tablero.css` + `ca
 ## Reglas
 
 1. Lo protagonista son las animaciones de los casos (`animacion-ligera.mp4`, 1280 px, ≤ 1,6 MB): arrancan solas al verse y se pausan fuera de pantalla, con `preload="none"`; sin autoplay con movimiento reducido o ahorro de datos. Lo demás, sobrio. Tras `herramientas/animar.py`, la versión ligera se saca de su `animacion.mp4` (que git ignora) con `ffmpeg -i animacion.mp4 -vf "scale=1280:800:flags=lanczos,fps=24" -c:v libx264 -preset veryslow -tune animation -crf 30 -pix_fmt yuv420p -movflags +faststart -an animacion-ligera.mp4` (subir `-crf` si pasa de 1,6 MB).
-2. Movimiento no provocado: los vídeos, la doble raya del resumen y la cadena de «Método de trabajo y controles» (una sola vez). Todo lo demás responde a una acción. Se respeta `prefers-reduced-motion`.
+2. Movimiento no provocado: los vídeos, la cascada de la portada (se traza una vez al cargar) y la cadena de «Método de trabajo y controles» (una sola vez). Todo lo demás responde a una acción. Se respeta `prefers-reduced-motion`.
 3. Los números de paso solo van en secuencias reales.
 4. La sección Trayectoria lleva `data-auditoria="trayectoria"`: es la única con empleadores reales (D3) y `auditar.py` la exceptúa.
 5. Calidad mínima: 375 px sin desborde horizontal, foco visible, contraste ≥ 4,5:1 en texto.

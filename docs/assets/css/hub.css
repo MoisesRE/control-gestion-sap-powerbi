@@ -2,20 +2,32 @@
    Página principal (hub). Requiere tokens.css y componentes.css
    ========================================================================= */
 
-/* --- Portada --- */
-.portada { padding-block: var(--e-8) var(--e-9); }
+/* El hub usa más ancho que las páginas de caso: a 1920 px deja ~190 px de margen y no 300 */
+:root { --ancho-max: 96rem; }
+
+/* --- Portada ---
+   Texto a la izquierda, la cascada del P&L (lo memorable) a la derecha y, debajo,
+   la franja de cifras del CV a todo el ancho, cerrada con la doble raya contable. */
+.portada { padding-block: var(--e-7) var(--e-8); }
 .portada__rejilla {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e-7);
-  align-items: start;
 }
 @media (min-width: 64rem) {
-  .portada { padding-block: var(--e-9); }
-  .portada__rejilla { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--e-7); }
+  .portada { padding-block: var(--e-8); }
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    grid-template-areas: "texto cascada" "cifras cifras";
+    gap: var(--e-7);
+    align-items: center;
+  }
+  .portada__texto { grid-area: texto; }
+  .cascada { grid-area: cascada; }
+  .cifras-cv { grid-area: cifras; }
 }
-@media (min-width: 80rem) {
-  .portada__rejilla { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--e-8); }
+@media (min-width: 100rem) {
+  .portada__rejilla { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--e-8); }
 }
 
 .identidad {
@@ -33,7 +45,7 @@
 .retrato img { width: 100%; aspect-ratio: 240 / 321; object-fit: cover; }
 
 .nombre {
-  font-size: clamp(var(--t-48), 7.2vw, var(--t-72));
+  font-size: clamp(var(--t-48), 6vw, var(--t-72));
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.025em;
@@ -53,41 +65,42 @@
 .rol li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
 
 .propuesta {
-  max-width: 36rem;
+  max-width: 38rem;
   margin-top: var(--e-5);
   color: var(--color-tinta);
   font-family: var(--fuente-titulares);
-  font-size: var(--t-24);
+  font-size: var(--t-21);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.4;
 }
-.contexto { max-width: 36rem; margin-top: var(--e-4); }
+@media (min-width: 100rem) { .propuesta { font-size: var(--t-24); line-height: 1.35; } }
+.contexto { max-width: 38rem; margin-top: var(--e-4); }
 
 .acciones {
   display: flex;
   flex-wrap: wrap;
   gap: var(--e-3);
-  margin-top: var(--e-6);
+  margin-top: var(--e-5);
 }
 .acciones .boton { padding-inline: var(--e-4); }
 .contacto-rapido {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--e-2) var(--e-5);
   margin-top: var(--e-4);
   font-size: var(--t-14);
 }
 .contacto-rapido a { display: inline-flex; align-items: center; gap: var(--e-2); }
 .contacto-rapido svg { width: 1rem; height: 1rem; }
-.cv-fecha { margin-top: var(--e-3); color: var(--color-grafito); font-size: var(--t-14); }
+.cv-fecha { color: var(--color-grafito); }
 .cv-fecha:empty { display: none; }
 
 @media (max-width: 40rem) {
-  .portada { padding-block: var(--e-6) var(--e-8); }
+  .portada { padding-block: var(--e-6) var(--e-7); }
   .identidad { gap: var(--e-4); }
   .retrato { width: 5.75rem; }
   .nombre { font-size: var(--t-48); }
-  .propuesta { font-size: var(--t-21); }
   .rol { flex-direction: column; font-stretch: 100%; }
   .rol li { padding: 0 0 0 var(--e-3); margin: 0; border-right: 0; border-left: 1px solid var(--color-laton); }
   .acciones { display: grid; grid-template-columns: 1fr 1fr; }
@@ -98,25 +111,166 @@
   .nombre { font-size: var(--t-36); }
 }
 
-/* Hoja del resumen en cifras */
-.resumen {
-  padding: var(--e-5) var(--e-6) var(--e-6);
+/* --- Cascada del P&L: hoja de informe con el gráfico ---
+   Verde y rojo solo porque son variaciones (DISENO.md); los totales van en marino.
+   Los valores y rótulos usan tinta de texto, nunca el color de la barra. */
+.cascada {
+  position: relative;
+  padding: var(--e-5) var(--e-6) var(--e-5);
   background: var(--color-hoja);
   border: 1px solid var(--color-linea);
+  box-shadow: 0 18px 40px -28px rgba(21, 42, 69, 0.35);
+}
+.cascada__titulo {
+  color: var(--color-marino);
+  font-family: var(--fuente-titulares);
+  font-size: var(--t-24);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.cascada__sub { margin-top: var(--e-1); color: var(--color-grafito); font-size: var(--t-14); }
+.cascada__lienzo { position: relative; margin-top: var(--e-4); min-height: 16rem; }
+.cascada__lienzo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cascada__lienzo text { font-family: var(--fuente-texto); fill: var(--color-grafito); }
+.cascada__eje { font-size: 12px; }
+.cascada__rotulo { font-size: 13px; fill: var(--color-tinta) !important; }
+.cascada__valor { font-size: 14px; font-weight: 600; font-stretch: var(--ancho-cifras); fill: var(--color-tinta) !important; font-variant-numeric: tabular-nums; }
+.cascada__valor--total { fill: var(--color-marino) !important; font-size: 16px; }
+.cascada__rejilla line { stroke: var(--color-linea); stroke-width: 1; }
+.cascada__base { stroke: var(--color-linea-fuerte); stroke-width: 1; }
+.cascada__conector { stroke: var(--color-linea-fuerte); stroke-width: 1; stroke-dasharray: 3 3; }
+.cascada__barra--total { fill: var(--color-marino); }
+.cascada__barra--sube { fill: var(--color-positivo); }
+.cascada__barra--baja { fill: var(--color-negativo); }
+.cascada__columna { cursor: default; }
+.cascada__columna rect.cascada__zona { fill: transparent; }
+.cascada__columna:hover .cascada__zona { fill: var(--color-marino-suave); fill-opacity: 0.55; }
+
+.cascada__globo {
+  position: absolute;
+  z-index: 2;
+  min-width: 12rem;
+  padding: var(--e-2) var(--e-3);
+  background: var(--color-marino-oscuro);
+  color: var(--color-sobre-marino);
+  border-radius: var(--radio-medio);
+  font-size: var(--t-14);
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -12px rgba(21, 42, 69, 0.6);
+}
+.cascada__globo[hidden] { display: none; }
+.cascada__globo b { display: block; color: #fff; font-weight: 600; }
+.cascada__globo span { display: block; color: var(--color-sobre-marino-suave); font-variant-numeric: tabular-nums; }
+
+.cascada__datos { margin-top: var(--e-3); font-size: var(--t-14); }
+.cascada__datos summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  color: var(--color-marino);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cascada__datos summary:focus-visible { outline: 2px solid var(--color-marino); outline-offset: 3px; border-radius: 2px; }
+.cascada__datos table { margin-top: var(--e-3); }
+.estado--compacto th, .estado--compacto td { padding: var(--e-2) 0; font-size: var(--t-14); }
+.estado--compacto td, .estado--compacto thead th + th { padding-left: var(--e-3); text-align: right; white-space: nowrap; }
+.estado--compacto thead th { color: var(--color-tinta); font-weight: 600; }
+.estado--compacto tr[data-tipo="total"] th, .estado--compacto tr[data-tipo="total"] td { color: var(--color-marino); font-weight: 600; }
+.cascada__nota { margin-top: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--color-linea); color: var(--color-grafito); font-size: var(--t-14); line-height: 1.5; }
+
+@media (max-width: 40rem) {
+  .cascada { padding: var(--e-4); margin-inline: calc(-0.5 * var(--margen-lateral)); }
+  .cascada__titulo { font-size: var(--t-21); }
+  .cascada__lienzo { min-height: 15rem; }
+}
+
+/* Un solo momento de movimiento en la portada: la cascada se traza al cargar, barra a barra */
+@media (prefers-reduced-motion: no-preference) {
+  .cascada__lienzo[data-trazar] .cascada__barra {
+    transform-box: fill-box;
+    animation: crecer 520ms var(--curva) both;
+    animation-delay: calc(250ms + var(--i) * 140ms);
+  }
+  .cascada__lienzo[data-trazar] .cascada__barra--total,
+  .cascada__lienzo[data-trazar] .cascada__barra--sube { transform-origin: 50% 100%; }
+  .cascada__lienzo[data-trazar] .cascada__barra--baja { transform-origin: 50% 0%; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra { animation-name: crecer-h; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--total,
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--sube { transform-origin: 0% 50%; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--baja { transform-origin: 100% 50%; }
+  .cascada__lienzo[data-trazar] .cascada__valor,
+  .cascada__lienzo[data-trazar] .cascada__conector {
+    animation: aparecer 300ms ease-out both;
+    animation-delay: calc(560ms + var(--i) * 140ms);
+  }
+}
+@keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes crecer-h { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Franja de cifras del CV, a todo el ancho de la portada --- */
+.cifras-cv__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-linea-fuerte);
+  border-bottom: 3px double var(--color-marino);
+}
+.cifras-cv__lista div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--e-2);
+  padding: var(--e-4) var(--e-4) var(--e-5) 0;
+}
+.cifras-cv__lista div:nth-child(2n) { padding-left: var(--e-4); border-left: 1px solid var(--color-linea); }
+.cifras-cv__lista div:nth-child(n+3) { border-top: 1px solid var(--color-linea); }
+.cifras-cv__lista dd { margin: 0; }
+.cifras-cv__lista .cifra { font-size: var(--t-48); line-height: 1; }
+.cifras-cv__lista dt { max-width: 17rem; color: var(--color-grafito); font-size: var(--t-14); line-height: 1.4; }
+.cifras-cv__nota { margin-top: var(--e-3); color: var(--color-grafito); font-size: var(--t-14); }
+@media (min-width: 48rem) {
+  .cifras-cv__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cifras-cv__lista div { padding: var(--e-5) var(--e-5) var(--e-5) 0; }
+  .cifras-cv__lista div + div { padding-left: var(--e-5); border-left: 1px solid var(--color-linea); }
+  .cifras-cv__lista div:nth-child(n+3) { border-top: 0; }
+}
+@media (min-width: 80rem) {
+  .cifras-cv__lista .cifra { font-size: var(--t-60); }
+  .cifras-cv__lista dt { font-size: var(--t-16); }
 }
 @media (max-width: 40rem) {
-  .resumen { padding: var(--e-4) var(--e-4) var(--e-5); margin-inline: calc(-0.25 * var(--margen-lateral)); }
-  .estado th { font-size: var(--t-14); }
+  .cifras-cv__lista .cifra { font-size: var(--t-36); }
 }
 
-/* Un solo momento de movimiento: la doble raya se traza al cargar */
-@media (prefers-reduced-motion: no-preference) {
-  .resumen .doble-raya { animation: trazar var(--duracion-media) var(--curva) 450ms both; }
+/* --- Proyectos ---
+   La cabecera presenta los casos que siguen: título, entrada e índice con enlace a cada uno,
+   cerrada por un filete que la une a la lista. */
+.casos__cabecera { padding-bottom: var(--e-5); border-bottom: 1px solid var(--color-linea-fuerte); }
+.casos__indice { margin-top: var(--e-5); }
+.casos__indice ul { display: grid; gap: 0; }
+.casos__indice li + li { border-top: 1px solid var(--color-linea); }
+.casos__indice a {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-3) 0;
+  color: var(--color-marino);
+  text-decoration: none;
 }
-@keyframes trazar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.casos__indice a:hover .casos__indice-titulo { text-decoration: underline; }
+.casos__indice-titulo { font-family: var(--fuente-titulares); font-size: var(--t-18); font-weight: 500; line-height: 1.3; }
+.casos__indice-sector { color: var(--color-grafito); font-size: var(--t-14); }
+@media (min-width: 64rem) {
+  .seccion__rejilla--ancha .casos__cabecera { grid-template-columns: 15rem minmax(0, 1fr); }
+  .casos__indice { grid-column: 2; margin-top: var(--e-3); }
+  .casos__indice ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-5); }
+  .casos__indice li + li { border-top: 0; border-left: 1px solid var(--color-linea); padding-left: var(--e-5); }
+  .casos__indice a { padding-block: 0; }
+}
 
-/* --- Proyectos --- */
-.casos { display: grid; gap: var(--e-7); }
+.casos { display: grid; gap: var(--e-7); padding-top: var(--e-2); }
+.caso + .caso { padding-top: var(--e-7); border-top: 1px solid var(--color-linea); }
 .caso {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
