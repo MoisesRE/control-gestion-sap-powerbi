@@ -29,3 +29,7 @@ docs/media/**/_borrador*
 # Caso de ejemplo del motor (datos inventados, noindex): solo para desarrollo local, no se publica (S6a)
 docs/proyectos/_ejemplo/
 docs/datos/_ejemplo/
+
+# Salida de herramientas/animar.py: la web publica solo animacion-ligera.mp4 (ver DISENO.md)
+docs/media/*/animacion.mp4
+docs/media/*/animacion.webm

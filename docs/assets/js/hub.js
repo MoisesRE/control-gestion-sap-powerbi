@@ -64,6 +64,18 @@
     });
   }).catch(function () { /* sin cv.json el botón del CV sigue funcionando */ });
 
+  /* --- Método: la cadena de control se traza una sola vez al entrar en pantalla --- */
+  var cadena = document.querySelector('[data-cadena]');
+  if (cadena && !sinMovimiento && 'IntersectionObserver' in window) {
+    cadena.setAttribute('data-cadena', 'espera');
+    var vigiaCadena = new IntersectionObserver(function (entradas) {
+      if (!entradas.some(function (e) { return e.isIntersecting; })) return;
+      vigiaCadena.disconnect();
+      requestAnimationFrame(function () { cadena.setAttribute('data-cadena', 'visto'); });
+    }, { threshold: 0.45 });
+    vigiaCadena.observe(cadena);
+  }
+
   /* --- Proyectos --- */
   var lista = document.getElementById('lista-casos');
   if (!lista) return;
@@ -89,6 +101,22 @@
       el('strong', { texto: 'Animación del tablero' }),
       el('span', { texto: 'Se publica junto con la página del caso' })
     ]);
+  }
+
+  /* Las animaciones arrancan solas en cuanto se ven (y se pausan al salir de pantalla).
+     preload="none": un vídeo no se descarga hasta que entra en pantalla, así la carga inicial
+     no pasa de 3 MB. Sin animación si el sistema pide movimiento reducido o ahorro de datos. */
+  var ahorroDatos = !!(navigator.connection && navigator.connection.saveData);
+  var vigiaVideos = (!sinMovimiento && !ahorroDatos && 'IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) e.target.play().catch(function () {});
+          else e.target.pause();
+        });
+      }, { threshold: 0.3 })
+    : null;
+  function observarVideo(video) {
+    if (vigiaVideos) vigiaVideos.observe(video);
   }
 
   function fila(p) {
@@ -127,12 +155,8 @@
       el('div', {}, [meta, titulo, el('p', { class: 'caso__pregunta', texto: p.pregunta }), cifras, pie])
     ]);
 
-    /* La animación corre solo mientras el puntero está encima (y si el sistema lo permite) */
     var video = articulo.querySelector('video');
-    if (video && !sinMovimiento) {
-      articulo.addEventListener('pointerenter', function () { video.play().catch(function () {}); });
-      articulo.addEventListener('pointerleave', function () { video.pause(); });
-    }
+    if (video) observarVideo(video);
     return articulo;
   }
 

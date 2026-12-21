@@ -81,7 +81,8 @@
   --e-9: 6rem;
 
   /* --- Maqueta --- */
-  --ancho-max: 72rem;            /* 1152 px */
+  --ancho-max: 82rem;            /* 1312 px: deja ~64 px de margen a 1440 px */
+  --ancho-amplio: 100rem;        /* 1600 px: el tablero puede ocupar más que el texto */
   --medida: 40rem;               /* línea de texto corrido: < 80 caracteres */
   --margen-lateral: clamp(1.25rem, 4vw, 2.5rem);
   --alto-cabecera: 3.75rem;

@@ -36,6 +36,7 @@
      Corre sola, en silencio, solo mientras se ve. Con movimiento reducido muestra el póster y un botón. */
   var medio = document.querySelector('.caso-medio[data-video-mp4], .caso-medio[data-video-webm]');
   if (medio && (medio.dataset.videoMp4 || medio.dataset.videoWebm)) {
+    var ahorroDatos = !!(navigator.connection && navigator.connection.saveData);
     var video = el('video', { muted: true, loop: true, playsinline: true, preload: 'none', poster: medio.dataset.poster || null, 'aria-hidden': 'true' });
     video.muted = true;
     if (medio.dataset.videoWebm) video.appendChild(el('source', { src: medio.dataset.videoWebm, type: 'video/webm' }));
@@ -45,7 +46,7 @@
     medio.replaceChildren(video, boton);
     var reproducir = function () { video.play().catch(function () {}); };
     var actualizarBoton = function () {
-      boton.hidden = !sinMovimiento.matches;
+      boton.hidden = !sinMovimiento.matches && !ahorroDatos;
       boton.textContent = video.paused ? 'Reproducir la animación' : 'Pausar la animación';
     };
     boton.addEventListener('click', function () { if (video.paused) reproducir(); else video.pause(); });
@@ -55,11 +56,11 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
         entradas.forEach(function (e) {
-          if (e.isIntersecting && !sinMovimiento.matches) reproducir();
+          if (e.isIntersecting && !sinMovimiento.matches && !ahorroDatos) reproducir();
           else if (!e.isIntersecting) video.pause();
         });
       }, { threshold: 0.35 }).observe(medio);
-    } else if (!sinMovimiento.matches) {
+    } else if (!sinMovimiento.matches && !ahorroDatos) {
       reproducir();
     }
   }

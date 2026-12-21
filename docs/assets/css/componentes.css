@@ -213,6 +213,12 @@ strong { color: var(--color-tinta); font-weight: 600; }
   .seccion__titulo { font-size: var(--t-36); }
   .seccion__entrada { font-size: var(--t-16); }
 }
+/* Variante a todo el ancho: el título va encima (p. ej. Proyectos, donde manda la animación) */
+@media (min-width: 64rem) {
+  .seccion__rejilla--ancha { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
+  .seccion__rejilla--ancha .seccion__cabecera { position: static; display: grid; grid-template-columns: 15rem minmax(0, var(--medida)); gap: var(--e-7); align-items: baseline; }
+  .seccion__rejilla--ancha .seccion__entrada { margin-top: 0; }
+}
 @media (max-width: 40rem) {
   .seccion { padding-block: var(--e-8); }
 }
@@ -342,6 +348,62 @@ strong { color: var(--color-tinta); font-weight: 600; }
   .paso__titulo { padding-top: var(--e-2); font-size: var(--t-21); }
 }
 
+/* --- Cadena de control (hub, «Método de trabajo y controles») ---
+   Un solo momento de movimiento: al entrar en pantalla, el hilo de latón avanza paso a paso,
+   cada número se rellena y se traza el visto de su control. hub.js pone data-cadena="espera"
+   y luego "visto"; sin JS o con movimiento reducido se ve directamente el estado final. */
+.paso__glifo {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--e-2);
+  fill: none;
+  stroke: var(--color-marino);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pasos--cadena .paso__numero {
+  background: var(--color-marino);
+  border-color: var(--color-marino);
+  color: #fff;
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+.pasos--cadena .paso::before {
+  transform-origin: center top;
+  transition: transform 420ms var(--curva);
+}
+.pasos--cadena .paso__control { display: flex; gap: var(--e-2); align-items: flex-start; }
+.paso__visto {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.0625rem;
+  fill: none;
+  stroke: var(--color-laton-texto);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paso__visto path { stroke-dasharray: 24; stroke-dashoffset: 0; transition: stroke-dashoffset 380ms ease-out; }
+
+.pasos--cadena[data-cadena="espera"] .paso__numero { background: var(--color-hoja); border-color: var(--color-laton); color: var(--color-marino); }
+.pasos--cadena[data-cadena="espera"] .paso::before { transform: scaleY(0); }
+.pasos--cadena[data-cadena="espera"] .paso__visto path { stroke-dashoffset: 24; }
+
+.pasos--cadena .paso:nth-child(1) { --demora: 0ms; }
+.pasos--cadena .paso:nth-child(2) { --demora: 520ms; }
+.pasos--cadena .paso:nth-child(3) { --demora: 1040ms; }
+.pasos--cadena .paso:nth-child(4) { --demora: 1560ms; }
+.pasos--cadena .paso:nth-child(5) { --demora: 2080ms; }
+.pasos--cadena .paso__numero { transition-delay: var(--demora, 0ms); }
+.pasos--cadena .paso::before { transition-delay: calc(var(--demora, 0ms) + 120ms); }
+.pasos--cadena .paso__visto path { transition-delay: calc(var(--demora, 0ms) + 260ms); }
+
+@media (min-width: 64rem) {
+  .pasos--cadena .paso::before { transform-origin: left center; }
+  .pasos--cadena[data-cadena="espera"] .paso::before { transform: scaleX(0); }
+}
+
 /* --- Línea de tiempo --- */
 .trayectoria { display: grid; gap: 0; }
 .cargo {
@@ -381,6 +443,17 @@ strong { color: var(--color-tinta); font-weight: 600; }
   .cargo { grid-template-columns: 10rem minmax(0, 1fr); }
   .cargo__fechas { padding-top: 0.45rem; }
 }
+/* En pantallas anchas el logro pasa a la derecha de las tareas: aprovecha el ancho sin alargar líneas */
+@media (min-width: 80rem) {
+  .cargo > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--e-6);
+  }
+  .cargo > div > :not(.logro) { grid-column: 1; }
+  .cargo > div > .logro { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: 0.35rem; }
+}
 
 /* --- Listas de habilidades --- */
 .grupos { display: grid; gap: var(--e-6); }
@@ -391,6 +464,10 @@ strong { color: var(--color-tinta); font-weight: 600; }
 @media (min-width: 48rem) {
   .grupos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grupos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grupos--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 80rem) {
+  .grupos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* --- Avisos --- */

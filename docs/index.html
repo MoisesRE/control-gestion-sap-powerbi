@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moisés Retuerto · Control de Gestión y FP&amp;A · Portafolio</title>
-  <meta name="description" content="Analista Sr. de Control de Gestión y Planeamiento Financiero en Lima, Perú. P&amp;L, presupuesto, forecast, costeo ABC y tableros en Power BI sobre SQL. Casos con tablero interactivo y descargas.">
+  <meta name="description" content="Control de Gestión y Planeamiento Financiero en Lima, Perú: presupuesto, forecast, cierre mensual y análisis del P&amp;L y de desviaciones por centro de costo, con Excel, Power BI y SAP. Casos con tablero interactivo.">
   <meta name="author" content="Moisés Retuerto">
   <link rel="canonical" href="https://moisesre.github.io/control-gestion-sap-powerbi/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_PE">
   <meta property="og:title" content="Moisés Retuerto · Control de Gestión y FP&amp;A">
-  <meta property="og:description" content="P&amp;L, presupuesto, forecast y costeo ABC con tableros en Power BI. Casos con tablero interactivo y descargas.">
+  <meta property="og:description" content="Presupuesto, forecast, cierre mensual y análisis de desviaciones del P&amp;L por centro de costo. Casos con tablero interactivo y descargas.">
   <meta property="og:url" content="https://moisesre.github.io/control-gestion-sap-powerbi/">
   <meta property="og:image" content="https://moisesre.github.io/control-gestion-sap-powerbi/media/og.png">
   <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
         <button class="boton boton--compacto nav__menu" type="button" aria-expanded="false" aria-controls="nav-lista">Menú</button>
         <ul class="nav__lista" id="nav-lista">
           <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#como-trabajo">Cómo trabajo</a></li>
+          <li><a href="#metodo">Método</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
           <li><a href="#contacto">Contacto</a></li>
@@ -101,8 +101,8 @@
             <li>Análisis de Datos</li>
           </ul>
 
-          <p class="propuesta">Llevo el dato del ERP al comité de gerencia: P&amp;L, presupuesto y forecast con cifras que cuadran, y tableros que explican por qué el resultado se aparta del plan.</p>
-          <p class="contexto">Analista Sr. con más de 7 años en servicios, minería, logística, infraestructura y transporte. Trabajo con Power BI, SQL, Python y SAP. Vivo en Lima, Perú.</p>
+          <p class="propuesta">Elaboro el presupuesto Opex y Capex y el forecast, cierro el P&amp;L de gestión cada mes y mido la rentabilidad y el margen de contribución por unidad de negocio, canal y centro de costo, con costeo ABC, análisis de variaciones y KPI para el comité.</p>
+          <p class="contexto">Analista Sr. con más de 7 años en servicios, minería, logística, infraestructura y transporte. Construyo modelos de escenarios y evalúo proyectos con VAN, TIR y payback. Trabajo con Excel avanzado, Power BI, SQL, Python y SAP CO. Vivo en Lima, Perú.</p>
 
           <div class="acciones">
             <a class="boton boton--principal" href="#proyectos">Ver proyectos</a>
@@ -155,7 +155,7 @@
 
     <!-- 2. Proyectos (se pintan desde assets/proyectos.json) -->
     <section class="seccion seccion--banda" id="proyectos" aria-labelledby="titulo-proyectos">
-      <div class="contenedor seccion__rejilla">
+      <div class="contenedor seccion__rejilla seccion__rejilla--ancha">
         <header class="seccion__cabecera">
           <h2 class="seccion__titulo" id="titulo-proyectos">Proyectos</h2>
           <p class="seccion__entrada">Casos de control de gestión reconstruidos con empresas y datos ficticios. Cada uno tendrá su página con el tablero para probar, la lectura de controller y las descargas.</p>
@@ -169,52 +169,57 @@
       </div>
     </section>
 
-    <!-- 3. Cómo trabajo -->
-    <section class="seccion" id="como-trabajo" aria-labelledby="titulo-como">
-      <div class="contenedor seccion__rejilla">
+    <!-- 3. Método de trabajo y controles: la cadena se traza una vez al entrar en pantalla (hub.js) -->
+    <section class="seccion" id="metodo" aria-labelledby="titulo-metodo">
+      <div class="contenedor seccion__rejilla seccion__rejilla--ancha">
         <header class="seccion__cabecera">
-          <h2 class="seccion__titulo" id="titulo-como">Cómo trabajo</h2>
+          <h2 class="seccion__titulo" id="titulo-metodo">Método de trabajo y controles</h2>
           <p class="seccion__entrada">El mismo recorrido en cada proyecto, con un control en cada paso: la cifra que llega al comité es la misma que salió del sistema.</p>
         </header>
-        <ol class="pasos">
+        <ol class="pasos pasos--cadena" data-cadena>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">1</span>
             <div>
+              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="20" cy="9" rx="11" ry="4"/><path d="M9 9v22c0 2.2 4.9 4 11 4s11-1.8 11-4V9"/><path d="M9 20c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg>
               <h3 class="paso__titulo">Dato</h3>
               <p class="paso__texto">Extraigo de SAP, Exactus, Oracle o Excel y guardo el origen sin tocarlo, para poder volver a él.</p>
-              <p class="paso__control"><b>Control:</b> filas y totales del origen.</p>
+              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> filas y totales del origen.</span></p>
             </div>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">2</span>
             <div>
+              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 6 34 13 20 20 6 13z"/><path d="M6 20l14 7 14-7"/><path d="M6 27l14 7 14-7"/></svg>
               <h3 class="paso__titulo">SQL</h3>
               <p class="paso__texto">Limpio y ordeno en capas: carga, modelo estrella y vistas de reporte.</p>
-              <p class="paso__control"><b>Control:</b> cada capa cuadra con la anterior.</p>
+              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> cada capa cuadra con la anterior.</span></p>
             </div>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">3</span>
             <div>
+              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="15" y="15" width="10" height="10" rx="1"/><circle cx="7" cy="7" r="3"/><circle cx="33" cy="7" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="33" cy="33" r="3"/><path d="M9.2 9.2 15 15M30.8 9.2 25 15M9.2 30.8 15 25M30.8 30.8 25 25"/></svg>
               <h3 class="paso__titulo">Modelo</h3>
               <p class="paso__texto">Modelo semántico en Power BI con medidas DAX documentadas y una fecha de corte explícita.</p>
-              <p class="paso__control"><b>Control:</b> las medidas clave contra una consulta independiente.</p>
+              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> las medidas clave contra una consulta independiente.</span></p>
             </div>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">4</span>
             <div>
+              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 34h30"/><path d="M9 34V20M17 34V12M25 34V24M33 34V8"/></svg>
               <h3 class="paso__titulo">Tablero</h3>
               <p class="paso__texto">Cada página responde una pregunta: dónde está el desvío, de cuánto es y por qué.</p>
-              <p class="paso__control"><b>Control:</b> totales iguales al P&amp;L oficial o al mayor.</p>
+              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> totales iguales al P&amp;L oficial o al mayor.</span></p>
             </div>
           </li>
           <li class="paso">
             <span class="paso__numero" aria-hidden="true">5</span>
             <div>
+              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="7" y="5" width="26" height="30" rx="2"/><path d="M12 13h16M12 19h16M12 25h8"/><path d="m22 27 3 3 6-7"/></svg>
               <h3 class="paso__titulo">Decisión</h3>
               <p class="paso__texto">Lectura para el comité: hallazgo, impacto en el P&amp;L, responsable y fecha.</p>
-              <p class="paso__control"><b>Control:</b> seguimiento hasta ver el ahorro en el P&amp;L.</p>
+              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> seguimiento hasta ver el ahorro en el P&amp;L.</span></p>
             </div>
           </li>
         </ol>
@@ -305,13 +310,23 @@
           <h2 class="seccion__titulo" id="titulo-habilidades">Habilidades y formación</h2>
         </header>
         <div class="grupos">
-          <div class="grupos grupos--3">
+          <div class="grupos grupos--4">
+            <div>
+              <h3 class="grupo__titulo">Planeamiento financiero</h3>
+              <ul class="grupo__lista">
+                <li>Presupuesto anual Opex y Capex</li>
+                <li>Forecast y reproyecciones del año</li>
+                <li>Modelos de escenarios <small>base, optimista y pesimista</small></li>
+                <li>Análisis de sensibilidad de supuestos</li>
+                <li>Evaluación financiera de proyectos <small>VAN, TIR y payback</small></li>
+              </ul>
+            </div>
             <div>
               <h3 class="grupo__titulo">Control de gestión</h3>
               <ul class="grupo__lista">
                 <li>P&amp;L por unidad de negocio</li>
-                <li>Presupuesto Opex y Capex, forecast</li>
-                <li>Análisis de variaciones</li>
+                <li>Cierre de gestión mensual</li>
+                <li>Análisis de desviaciones real contra presupuesto</li>
                 <li>Costeo ABC y costos unitarios por centro de costo</li>
                 <li>Márgenes de contribución</li>
                 <li>KPI y Balanced Scorecard</li>

@@ -43,22 +43,22 @@ Una página de caso carga `tokens.css` + `componentes.css` + `tablero.css` + `ca
 
 | Clase | Para qué |
 |---|---|
-| `.contenedor` | ancho máximo 72rem con margen lateral fluido |
+| `.contenedor` | ancho máximo 82rem (`--ancho-max`) con margen lateral fluido; el tablero sale hasta 100rem (`--ancho-amplio`) en ≥ 80rem |
 | `.cabecera`, `.marca`, `.nav` (`data-abierto`), `.nav__menu` | barra fija; en < 52rem el menú se pliega |
 | `.boton`, `.boton--principal`, `.boton--compacto`; dentro de `.sobre-marino` cambian solos | acciones (el texto dice lo que pasa: «Descargar CV») |
 | `.chips`, `.chip`, `.chip--sector` | sector, rol y stack |
-| `.seccion`, `.seccion--banda`, `.seccion__rejilla`, `.seccion__cabecera`, `.seccion__titulo`, `.seccion__entrada` | sección con el título al margen izquierdo en ≥ 64rem |
+| `.seccion`, `.seccion--banda`, `.seccion__rejilla`, `.seccion__cabecera`, `.seccion__titulo`, `.seccion__entrada` | sección con el título al margen izquierdo en ≥ 64rem; `.seccion__rejilla--ancha` pone el título encima y da todo el ancho al contenido (Proyectos, Método) |
 | `.cifra` | cualquier número |
 | `.estado` (tabla) + `.doble-raya` en `tfoot` + `.estado__nota` | estado de cifras con la doble raya contable de cierre |
-| `.pasos` / `.paso` (`__numero`, `__titulo`, `__texto`, `__control`) | **solo** secuencias reales (p. ej. dato → decisión) |
+| `.pasos` / `.paso` (`__numero`, `__glifo`, `__titulo`, `__texto`, `__control`, `__visto`) | **solo** secuencias reales (p. ej. dato → decisión); `.pasos--cadena` + `data-cadena` traza el hilo y los vistos al entrar en pantalla |
 | `.trayectoria` / `.cargo` / `.logro` | línea de tiempo con fechas tabulares |
-| `.grupos--2`, `.grupos--3`, `.grupo__titulo`, `.grupo__lista` | listas agrupadas |
+| `.grupos--2`, `.grupos--3`, `.grupos--4`, `.grupo__titulo`, `.grupo__lista` | listas agrupadas (`--4`: 2 columnas en ≥ 48rem y 4 en ≥ 80rem) |
 | `.aviso`, `.solo-lectores`, `.saltar` | notas, texto para lectores de pantalla, salto al contenido |
 
 ## Reglas
 
-1. Un solo elemento memorable por página (en el hub, el resumen en cifras); lo demás, sobrio.
-2. Movimiento: un único momento al cargar (la doble raya se traza); todo lo demás responde a una acción. Se respeta `prefers-reduced-motion`.
+1. Lo protagonista son las animaciones de los casos (`animacion-ligera.mp4`, 1280 px, ≤ 1,6 MB): arrancan solas al verse y se pausan fuera de pantalla, con `preload="none"`; sin autoplay con movimiento reducido o ahorro de datos. Lo demás, sobrio. Tras `herramientas/animar.py`, la versión ligera se saca de su `animacion.mp4` (que git ignora) con `ffmpeg -i animacion.mp4 -vf "scale=1280:800:flags=lanczos,fps=24" -c:v libx264 -preset veryslow -tune animation -crf 30 -pix_fmt yuv420p -movflags +faststart -an animacion-ligera.mp4` (subir `-crf` si pasa de 1,6 MB).
+2. Movimiento no provocado: los vídeos, la doble raya del resumen y la cadena de «Método de trabajo y controles» (una sola vez). Todo lo demás responde a una acción. Se respeta `prefers-reduced-motion`.
 3. Los números de paso solo van en secuencias reales.
 4. La sección Trayectoria lleva `data-auditoria="trayectoria"`: es la única con empleadores reales (D3) y `auditar.py` la exceptúa.
 5. Calidad mínima: 375 px sin desborde horizontal, foco visible, contraste ≥ 4,5:1 en texto.

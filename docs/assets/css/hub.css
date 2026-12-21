@@ -123,7 +123,11 @@
   gap: var(--e-5);
 }
 @media (min-width: 48rem) {
-  .caso { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e-6); align-items: start; }
+  .caso { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); align-items: start; }
+}
+/* La animación es lo primero que se ve de cada caso: en pantallas anchas toma 7 de 12 columnas */
+@media (min-width: 80rem) {
+  .caso { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--e-7); }
 }
 
 .caso__medio {
@@ -134,6 +138,7 @@
   background: var(--color-marino);
 }
 .caso__medio img, .caso__medio video { width: 100%; height: 100%; object-fit: cover; }
+.caso__medio { box-shadow: 0 0 0 1px var(--color-linea), 0 18px 40px -24px rgba(21, 42, 69, 0.45); }
 .caso__medio--vacio {
   display: grid;
   align-content: end;

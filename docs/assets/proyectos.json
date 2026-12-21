@@ -17,7 +17,7 @@
         { "valor": "42", "etiqueta": "iniciativas estratégicas en seguimiento semanal" },
         { "valor": "0,68", "etiqueta": "SPI: el plan avanza al 53,8 % frente a 79,4 % comprometido" }
       ],
-      "media": { "poster": "media/planeamiento-estrategico/poster.webp", "video_mp4": "media/planeamiento-estrategico/animacion.mp4", "video_webm": "media/planeamiento-estrategico/animacion.webm" }
+      "media": { "poster": "media/planeamiento-estrategico/poster.webp", "video_mp4": "media/planeamiento-estrategico/animacion-ligera.mp4" }
     },
     {
       "slug": "pl-centros-de-coste",
@@ -33,7 +33,7 @@
         { "valor": "−S/ 5,1 M", "etiqueta": "de desviación del resultado 2025 frente al presupuesto, explicada línea a línea" },
         { "valor": "88", "etiqueta": "centros de coste en el P&L, con 18 cifras de control que cuadran" }
       ],
-      "media": { "poster": "media/pl-centros-de-coste/poster.webp", "video_mp4": "media/pl-centros-de-coste/animacion.mp4", "video_webm": "media/pl-centros-de-coste/animacion.webm" }
+      "media": { "poster": "media/pl-centros-de-coste/poster.webp", "video_mp4": "media/pl-centros-de-coste/animacion-ligera.mp4" }
     },
     {
       "slug": "resultados-comerciales",
@@ -49,7 +49,7 @@
         { "valor": "98,7 %", "etiqueta": "de cumplimiento del presupuesto a la fecha, con corte al 14 nov" },
         { "valor": "3", "etiqueta": "fuentes conciliadas: contable, producción y presupuesto" }
       ],
-      "media": { "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion.mp4", "video_webm": "media/resultados-comerciales/animacion.webm" }
+      "media": { "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion-ligera.mp4" }
     }
   ]
 }

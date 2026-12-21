@@ -259,7 +259,7 @@ la fila de totales. No admite `semaforo` ni `orden`; sin subtotales anidados.
 | Página | `docs/proyectos/<slug>/index.html` (desde `plantillas/caso/`) |
 | Vista | `docs/proyectos/<slug>/tablero.json` |
 | Modelo | `docs/datos/<slug>/modelo.json` |
-| Animación y póster | `docs/media/<slug>/animacion.mp4`, `animacion.webm`, `poster.webp` (`herramientas/animar.py`) |
+| Animación y póster | `docs/media/<slug>/animacion-ligera.mp4` y `poster.webp` (`herramientas/animar.py` + paso ligero de DISENO.md) |
 | Capturas | `docs/media/<slug>/capturas/*.webp` |
 | Guion de la animación | `proyectos/<slug>/animacion/guion.json` (no se publica) |
 | Descargas grandes | GitHub Releases, etiqueta `<slug>-v1`: `<Slug>_Plantilla.pbit`, `<Slug>_Demo.pbix` (solo datos anonimizados), `<slug>-datos.zip`. Mientras tanto, en `_releases/` (ignorado por git). |
