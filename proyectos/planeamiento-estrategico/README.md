@@ -90,6 +90,24 @@ En los dos últimos cortes, la curva S cae de 63,6 % a 51,8 % (real) y de 96,3 %
 
 ## Cómo reproducirlo
 
+### Abrir el informe (sin SQL Server)
+
+Solo necesitas Windows y Power BI Desktop (con conexión a internet la primera vez, para
+descargar el visual del Gantt).
+
+- **Con los datos ya cargados:** descarga y abre [`PlaneamientoEstrategico_Demo.pbix`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/planeamiento-estrategico-v1/PlaneamientoEstrategico_Demo.pbix).
+- **Cargando los datos tú:** descarga la plantilla [`PlaneamientoEstrategico_Plantilla.pbit`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/planeamiento-estrategico-v1/PlaneamientoEstrategico_Plantilla.pbit)
+  y [`planeamiento-estrategico-datos.zip`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/planeamiento-estrategico-v1/planeamiento-estrategico-datos.zip). Descomprime el ZIP, abre la
+  plantilla e indica en `CarpetaDatos` la ruta de su carpeta `datos`, por ejemplo
+  `C:\Datos\planeamiento-estrategico\datos\`. Más detalle en
+  [`plantilla_csv/COMO_USAR.md`](plantilla_csv/COMO_USAR.md).
+
+### Reconstruir la base en SQL Server
+
+Este camino necesita los 5 CSV de origen (`data/anonimizado/`), que no se publican en este
+repositorio. El ZIP de datos no los sustituye: trae las tablas del modelo, ya limpias. Los
+scripts quedan como referencia de la limpieza y del modelado.
+
 **Requisitos:** Windows, SQL Server 2022 o superior (Express sirve) con autenticación Windows, la utilidad `sqlcmd` y Power BI Desktop. Python con pandas es opcional, para el contraste independiente.
 
 1. Crear y cargar la base (unos 30 s, se puede repetir sin problemas):
@@ -98,7 +116,7 @@ En los dos últimos cortes, la curva S cae de 63,6 % a 51,8 % (real) y de 96,3 %
    .\scripts\cargar_bd.ps1
    ```
 
-   Opciones: `-Servidor "localhost\SQLEXPRESS"` si la instancia tiene nombre, `-SinContraste` para omitir la validación con pandas. Si `BULK INSERT` no puede leer los CSV, revisa la nota de permisos en [`sql/README.md`](sql/README.md).
+   Opciones: `-Servidor "localhost\SQLEXPRESS"` si la instancia tiene nombre, `-RutaDatos` si los CSV están en otra carpeta y `-SinContraste` para omitir la validación con pandas. Si `BULK INSERT` no puede leer los CSV, revisa la nota de permisos en [`sql/README.md`](sql/README.md).
 2. Abrir `powerbi/PlaneamientoEstrategico.pbip` en Power BI Desktop. Si el servidor no es `localhost`, cambiarlo en *Transformar datos → Editar parámetros* (`Servidor`, `Base de Datos`).
 3. Pulsar **Actualizar**. El modelo es Import y no se publica con datos en caché.
 4. El cronograma usa el visual *Gantt Chart by MAQ Software* de AppSource: Desktop lo descarga al abrir el reporte, así que necesita conexión a internet.
@@ -108,30 +126,32 @@ El diseño del reporte se genera por código: `node scripts/generar_reporte.js` 
 ## Estructura de carpetas
 
 ```
-planeamiento_estrategico/
-├── data/anonimizado/        5 CSV de entrada (datos ficticios)
+planeamiento-estrategico/
 ├── sql/                     00–07: base, esquemas, staging, limpieza, dimensiones, hechos, vistas rpt y validaciones
 │   └── README.md            arquitectura, reglas de limpieza y contrato de las vistas rpt.*
 ├── scripts/
 │   ├── cargar_bd.ps1        reconstruye la base y ejecuta las validaciones
 │   ├── validar_contra_csv.py  contraste independiente con pandas
-│   └── generar_reporte.js   genera el reporte PBIR (páginas, tema y logo)
+│   ├── generar_reporte.js   genera el reporte PBIR (páginas, tema y logo)
+│   ├── exportar_web.py      exporta los datos del tablero de la web
+│   └── crear_plantilla_csv.py  genera la versión que lee CSV
 ├── powerbi/
 │   ├── PlaneamientoEstrategico.pbip
 │   ├── PlaneamientoEstrategico.SemanticModel/   modelo en TMDL
 │   └── PlaneamientoEstrategico.Report/          reporte en PBIR
+├── plantilla_csv/           el mismo proyecto, leyendo CSV en vez de SQL Server
+├── animacion/               guion y capturas del vídeo de la web
 └── docs/
     ├── modelo_datos.md      diagramas entidad-relación y grano de cada tabla
     ├── diccionario_datos.md columnas y medidas en lenguaje de negocio
     ├── medidas.md           catálogo de medidas y relaciones del modelo
     ├── validacion_sql.md    pruebas, conciliaciones y cifras de control
-    ├── control_confidencialidad.md
     └── img/                 capturas y logo ficticio
 ```
 
 ## Confidencialidad
 
-Caso ficticio. El holding, las unidades, las gerencias, las personas, las iniciativas, las tareas y los KPI son inventados o se reescribieron a partir de un caso real. Los datos están anonimizados y los montos y conteos de los KPI, escalados. Se conservaron a propósito la estructura y los problemas de calidad del origen para resolverlos en SQL. Cualquier parecido con empresas o personas reales es coincidencia. Detalle del control en [`docs/control_confidencialidad.md`](docs/control_confidencialidad.md).
+Caso ficticio. El holding, las unidades, las gerencias, las personas, las iniciativas, las tareas y los KPI son inventados o se reescribieron a partir de un caso real. Los datos están anonimizados y los montos y conteos de los KPI, escalados. Se conservaron a propósito la estructura y los problemas de calidad del origen para resolverlos en SQL. Cualquier parecido con empresas o personas reales es coincidencia.
 
 ## Autor
 

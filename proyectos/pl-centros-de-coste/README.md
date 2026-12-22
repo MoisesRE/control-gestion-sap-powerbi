@@ -15,6 +15,9 @@ scripts/generar_excel.py                              docs/cifras.json + captura
 
 ## Qué contiene
 
+La carpeta `datos/` (catálogo y Excel) no se publica en este repositorio; aquí se describe
+para que se entienda el flujo completo.
+
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | Catálogo | `datos/catalogo/*.csv` | 88 centros, 152 cuentas con su línea del P&L, 4 escenarios y 24 meses. Es lo único que no se simula |
@@ -27,25 +30,44 @@ scripts/generar_excel.py                              docs/cifras.json + captura
 
 ## Cómo se ejecuta
 
+### Abrir el informe (sin SQL Server)
+
+Solo necesitas Windows y Power BI Desktop.
+
+- **Con los datos ya cargados:** descarga y abre [`PlCentrosDeCoste_Demo.pbix`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/pl-centros-de-coste-v1/PlCentrosDeCoste_Demo.pbix).
+- **Cargando los datos tú:** descarga la plantilla [`PlCentrosDeCoste_Plantilla.pbit`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/pl-centros-de-coste-v1/PlCentrosDeCoste_Plantilla.pbit)
+  y [`pl-centros-de-coste-datos.zip`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/pl-centros-de-coste-v1/pl-centros-de-coste-datos.zip). Descomprime el ZIP, abre la
+  plantilla e indica en `CarpetaDatos` la ruta de su carpeta `datos`, por ejemplo
+  `C:\Datos\pl-centros-de-coste\datos\`. Más detalle en
+  [`plantilla_csv/COMO_USAR.md`](plantilla_csv/COMO_USAR.md).
+
+### Cargar la base en SQL Server
+
+Estos pasos necesitan la carpeta `datos/`, que no se publica: sin ella no funcionan ni
+`generar_excel.py` ni la carga. El ZIP de datos no la sustituye, porque trae las tablas del
+modelo ya listas y no el Excel de origen.
+
 Requisitos: Python 3.11+, SQL Server (probado con 2025 Express, instancia por
 defecto, autenticación de Windows) y el *ODBC Driver 18 for SQL Server*. Para el
 informe, Power BI Desktop con PBIP, TMDL y PBIR activados.
 
 ```powershell
-pip install -e .[dev]                       # desde proyectos/pl-sap-costes
+pip install -e .[dev]                       # desde proyectos/pl-centros-de-coste
 python scripts/generar_excel.py             # opcional: regenera el Excel (≈1 min)
 cd src; python -m finanzas_etl.carga_sqlserver --recrear   # crea y carga finanzas_pl (≈30 s)
 cd ..; python scripts/generar_cifras_web.py                # cifras de la web
 start powerbi/ResultadoFinanciero.pbip      # refrescar en Power BI Desktop
-$env:PYTHONPATH = "src"; python -m pytest -o addopts="" -q # pruebas
+$env:PYTHONPATH = "src"; python -m pytest -o addopts="" -q tests/test_modelo_semantico.py
 ```
 
 `carga_sqlserver` acepta `--servidor` y `--base` (o `FINANZAS_SQLSERVER_SERVIDOR`
 y `FINANZAS_SQLSERVER_BASE`). El modelo de Power BI lee de los parámetros
 `Servidor` y `BaseDatos`, por defecto `localhost` y `finanzas_pl`.
 
-Las pruebas de la carga crean y borran una base `finanzas_pl_pruebas`; sin SQL
-Server esas pruebas se saltan.
+`tests/test_modelo_semantico.py` es la única prueba que se puede ejecutar completa solo con
+este repositorio. Las demás dependen de `datos/`, de SQL Server o de archivos que no se
+publican. Las pruebas de la carga crean y borran una base `finanzas_pl_pruebas`; sin SQL
+Server se saltan.
 
 ## El informe
 
@@ -105,14 +127,14 @@ Los márgenes simulados son 9,0 % (presupuesto 2025), 2,4 % (real 2025), 10,9 %
 ## Estructura
 
 ```
-datos/catalogo/        dimensiones versionadas (semilla del generador)
-datos/fuente_simulada.xlsx
+plantilla_csv/         el mismo informe, leyendo CSV en vez de SQL Server
 powerbi/               PBIP: modelo semántico (TMDL), informe (PBIR), validacion.dax
-scripts/               generar_excel, generar_cifras_web, capturar_informe, normalizar_pbip
+scripts/               generar_excel, generar_cifras_web, exportar_web, crear_plantilla_csv,
+                       capturar_informe, normalizar_pbip
 sql_server/            DDL: base, esquemas, tablas y vistas
 src/finanzas_etl/      carga_sqlserver, config, logging_setup
 tests/
 ```
 
-La web (`docs/`) y la publicación sin historial (`herramientas/`) viven en la
-raíz del repositorio; ver su README.
+La web (`docs/`) y las herramientas de publicación (`herramientas/`) viven en la
+raíz del repositorio; ver [su README](../../README.md).

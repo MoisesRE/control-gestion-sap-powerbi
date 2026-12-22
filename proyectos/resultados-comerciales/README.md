@@ -96,6 +96,26 @@ El detalle completo está en [`docs/medidas_dax.md`](docs/medidas_dax.md).
 
 ## Cómo reproducirlo
 
+### Abrir el informe (sin SQL Server)
+
+Solo necesitas Windows y Power BI Desktop.
+
+- **Con los datos ya cargados:** descarga y abre [`ResultadosComerciales_Demo.pbix`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/ResultadosComerciales_Demo.pbix).
+- **Cargando los datos tú:** descarga la plantilla [`ResultadosComerciales_Plantilla.pbit`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/ResultadosComerciales_Plantilla.pbit)
+  y [`resultados-comerciales-datos.zip`](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases/download/resultados-comerciales-v1/resultados-comerciales-datos.zip). Descomprime el ZIP, abre la
+  plantilla e indica en `CarpetaDatos` la ruta de su carpeta `datos`, por ejemplo
+  `C:\Datos\resultados-comerciales\datos\`. Más detalle en
+  [`plantilla_csv/COMO_USAR.md`](plantilla_csv/COMO_USAR.md).
+
+Los `.csv.gz` del ZIP se dejan comprimidos: el informe los lee así.
+
+### Reconstruir la base en SQL Server
+
+Este camino no se puede ejecutar solo con este repositorio: los CSV de origen
+(`data/anonimizado/`) no se publican, y `sql/run_all.ps1` y `etl/05_cargar_sql.py` usan las
+rutas de la carpeta de trabajo original (`portafolio_bi`). El ZIP de datos no los sustituye,
+porque trae las tablas del modelo ya procesadas. Los pasos quedan como referencia.
+
 Requisitos: SQL Server local (instancia por defecto, autenticación de Windows),
 `sqlcmd`, PowerShell y Power BI Desktop (con soporte de proyectos `.pbip`).
 
