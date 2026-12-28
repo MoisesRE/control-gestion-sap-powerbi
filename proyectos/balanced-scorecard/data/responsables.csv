@@ -1,0 +1,21 @@
+﻿codigo,nombre,cargo,gerencia,unidad
+R01,Mariela Cárcamo Rojas,Gerente Comercial,Comercial,COR
+R02,Julián Echevarne Soto,Gerente de Marketing,Marketing,COR
+R03,Paola Winder Ibáñez,Gerente de Exportaciones,Exportaciones,COR
+R04,Renzo Altuna Meza,Gerente de Operaciones,Operaciones,COR
+R05,Fiorella Quintanal Vera,Gerente de Cadena de Suministro,Cadena de Suministro,COR
+R06,Óscar Belmonte Arce,Gerente de Finanzas,Finanzas,COR
+R07,Lucía Saldívar Prado,Gerente de Control de Gestión,Control de Gestión,COR
+R08,Tomás Yábar Linares,Gerente de Gestión Humana,Gestión Humana,COR
+R09,Inés Cordero Palma,Gerente de Sostenibilidad y Seguridad,Sostenibilidad y Seguridad,COR
+R10,Héctor Lizarbe Campos,Gerente General,Gerencia General,COR
+R11,Nadia Urrutia Salas,Jefa de Ventas de Alimentos,Comercial,ALI
+R12,Gonzalo Perales Ruiz,Jefe de Planta de Bebidas,Operaciones,BEB
+R13,Carla Montellano Díaz,Jefa de Planta de Alimentos,Operaciones,ALI
+R14,Esteban Ocaña Flores,Jefe de Créditos y Cobranzas,Finanzas,COR
+R15,Daniela Rivasplata León,Jefa de Innovación,Marketing,COR
+R16,Martín Zegarra Luján,Jefe de Mejora Continua,Operaciones,COR
+R17,Verónica Palacín Tovar,Jefa de Capacitación,Gestión Humana,COR
+R18,Iván Cuadros Merino,Jefe de Logística,Cadena de Suministro,COR
+R19,Sofía Alarcón Téllez,Jefa de Planta de Cuidado del Hogar,Operaciones,HOG
+R20,Bruno Caballero Nieto,Jefe de Transformación Digital,Control de Gestión,COR

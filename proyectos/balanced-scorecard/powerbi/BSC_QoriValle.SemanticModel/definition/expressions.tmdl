@@ -1,0 +1,12 @@
+/// Servidor de SQL Server donde está la base.
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3d686a27-54e6-5543-ab02-542924e3a752
+
+	annotation PBI_ResultType = Text
+
+/// Base de datos con las vistas del esquema rpt.
+expression BaseDatos = "BSC_QoriValle" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 14fabc8c-9efd-50d3-984e-a637a5072083
+
+	annotation PBI_ResultType = Text
+

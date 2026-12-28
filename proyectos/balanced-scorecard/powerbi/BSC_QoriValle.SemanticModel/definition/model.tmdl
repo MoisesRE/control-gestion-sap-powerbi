@@ -1,0 +1,28 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Servidor", "BaseDatos", "Fecha", "Corte", "Unidad", "Estado", "Indicador", "Indicador mensual", "Iniciativa", "Iniciativa por indicador", "Avance de iniciativa", "_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fecha
+ref table Corte
+ref table Unidad
+ref table Estado
+ref table Indicador
+ref table 'Indicador mensual'
+ref table Iniciativa
+ref table 'Iniciativa por indicador'
+ref table 'Avance de iniciativa'
+ref table _Medidas
+
+ref cultureInfo es-ES
+

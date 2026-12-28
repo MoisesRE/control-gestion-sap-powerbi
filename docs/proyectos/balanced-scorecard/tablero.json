@@ -1,0 +1,383 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/balanced-scorecard/modelo.json",
+  "titulo": "Balanced Scorecard · Grupo Qori Valle",
+  "aviso_datos": "Cifras ficticias",
+  "paginas": [
+    {
+      "id": "resumen",
+      "titulo": "Resumen",
+      "pregunta": "¿La empresa cumple su estrategia, dónde se desvía y cuánto cuesta esa desviación?",
+      "segmentadores": [
+        {
+          "dimension": "corte",
+          "tipo": "desplegable",
+          "obligatorio": true,
+          "inicial": "ultimo",
+          "etiqueta": "Acumulado del año a"
+        },
+        {
+          "dimension": "unidad",
+          "tipo": "desplegable",
+          "obligatorio": true,
+          "inicial": "GRUPO"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-cumplimiento",
+          "tipo": "kpi",
+          "etiqueta": "Cumplimiento total",
+          "medida": "cumplimiento",
+          "comparar": "cumplimiento_ant",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al año anterior",
+          "comparar_nombre": "Año anterior",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-meta",
+          "tipo": "kpi",
+          "etiqueta": "KPI en meta (de 45 en el Grupo)",
+          "medida": "kpi_en_meta",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-ebitda",
+          "tipo": "kpi",
+          "medida": "ebitda_real",
+          "comparar": "ebitda_ppto",
+          "delta": "absoluto",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al presupuesto",
+          "comparar_nombre": "Presupuesto",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-capital",
+          "tipo": "kpi",
+          "etiqueta": "Capital de trabajo sobre la meta",
+          "medida": "capital_exceso",
+          "ancho": 3
+        },
+        {
+          "id": "tendencia",
+          "tipo": "lineas",
+          "titulo": "¿Vamos mejor que el año pasado?",
+          "subtitulo": "Cumplimiento acumulado a cada mes. No depende del mes elegido arriba.",
+          "eje": "mes",
+          "series": [
+            {
+              "medida": "tendencia_actual",
+              "nombre": "2026",
+              "color": "serie-1"
+            },
+            {
+              "medida": "tendencia_anterior",
+              "nombre": "2025",
+              "color": "contexto",
+              "estilo": "discontinua"
+            }
+          ],
+          "referencia": {
+            "valor": 1,
+            "etiqueta": "Meta"
+          },
+          "ignora": [
+            "corte"
+          ],
+          "filtra": false,
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "unidades",
+          "tipo": "barras",
+          "titulo": "¿Qué unidad se aleja de su meta?",
+          "subtitulo": "Cumplimiento de cada unidad; la meta es 100 %. Siempre compara todas.",
+          "eje": "unidad",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "cumplimiento",
+              "nombre": "Cumplimiento",
+              "color": "serie-1"
+            }
+          ],
+          "ignora": [
+            "unidad"
+          ],
+          "filtra": false,
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "objetivos",
+          "tipo": "barras",
+          "titulo": "¿Qué objetivos estratégicos quedan por debajo?",
+          "subtitulo": "De menor a mayor cumplimiento. La meta es 100 %. Elige uno para ver sus KPI.",
+          "eje": "objetivo",
+          "orientacion": "horizontal",
+          "orden": "asc",
+          "series": [
+            {
+              "medida": "cumplimiento",
+              "nombre": "Cumplimiento",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l"
+        },
+        {
+          "id": "brechas",
+          "tipo": "barras",
+          "titulo": "¿Qué KPI restan más al cumplimiento total?",
+          "subtitulo": "Puntos que resta cada KPI: su peso por lo que le falta para el 100 %.",
+          "eje": "indicador",
+          "orientacion": "horizontal",
+          "orden": "desc",
+          "top": 10,
+          "series": [
+            {
+              "medida": "resta",
+              "nombre": "Puntos que resta",
+              "color": "serie-2"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l"
+        },
+        {
+          "id": "puente",
+          "tipo": "cascada",
+          "titulo": "Del EBITDA presupuestado al real",
+          "subtitulo": "Acumulado del año, en soles.",
+          "inicio": {
+            "medida": "ebitda_ppto",
+            "etiqueta": "EBITDA presupuestado",
+            "corto": "Ppto."
+          },
+          "pasos": {
+            "dimension": "puente",
+            "medida": "impacto_ebitda"
+          },
+          "fin": {
+            "medida": "ebitda_real",
+            "etiqueta": "EBITDA real",
+            "corto": "Real"
+          },
+          "filtra": false,
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "capital",
+          "tipo": "barras",
+          "titulo": "¿Dónde está el capital de trabajo de más?",
+          "subtitulo": "Promedio del año sobre la meta. Corporativo no tiene cobros, inventario ni pagos propios.",
+          "eje": "caja",
+          "orientacion": "vertical",
+          "series": [
+            {
+              "medida": "capital_exceso",
+              "nombre": "Sobre la meta",
+              "color": "serie-3"
+            }
+          ],
+          "filtra": false,
+          "ancho": 5,
+          "alto": "m"
+        }
+      ]
+    },
+    {
+      "id": "bsc",
+      "titulo": "BSC",
+      "pregunta": "¿Qué indicadores explican el resultado y qué iniciativas los respaldan?",
+      "segmentadores": [
+        {
+          "dimension": "corte",
+          "tipo": "desplegable",
+          "obligatorio": true,
+          "inicial": "ultimo",
+          "etiqueta": "Acumulado del año a"
+        },
+        {
+          "dimension": "unidad",
+          "tipo": "desplegable",
+          "obligatorio": true,
+          "inicial": "GRUPO"
+        },
+        {
+          "dimension": "perspectiva",
+          "tipo": "botones",
+          "todos_texto": "Todas las perspectivas"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "perspectivas",
+          "tipo": "tabla",
+          "titulo": "Cumplimiento por perspectiva",
+          "subtitulo": "El peso es el que tiene cada perspectiva en el total.",
+          "filas": "perspectiva",
+          "columnas": [
+            {
+              "medida": "peso",
+              "titulo": "Peso"
+            },
+            {
+              "medida": "cumplimiento",
+              "titulo": "Cumplimiento"
+            },
+            {
+              "medida": "variacion_anual",
+              "titulo": "Contra el año anterior"
+            },
+            {
+              "medida": "kpi_en_meta",
+              "titulo": "KPI en meta"
+            },
+            {
+              "medida": "kpi_evaluados",
+              "titulo": "KPI"
+            }
+          ],
+          "semaforo": {
+            "medida": "cumplimiento",
+            "umbrales": [
+              0.8,
+              0.95
+            ],
+            "sentido": "mayor_mejor",
+            "titulo": "Estado",
+            "etiquetas": {
+              "bueno": "En meta",
+              "alerta": "En riesgo",
+              "malo": "Crítico"
+            }
+          },
+          "total": true,
+          "total_etiqueta": "Total",
+          "ancho": 12
+        },
+        {
+          "id": "matriz",
+          "tipo": "tabla",
+          "titulo": "Matriz de indicadores",
+          "subtitulo": "Real y meta acumulados del año, en la unidad que indica cada nombre. El cumplimiento tiene un tope de 120 %.",
+          "filas": "indicador",
+          "columnas": [
+            {
+              "medida": "real",
+              "titulo": "Real"
+            },
+            {
+              "medida": "meta",
+              "titulo": "Meta"
+            },
+            {
+              "medida": "cumplimiento",
+              "titulo": "Cumplimiento"
+            },
+            {
+              "medida": "variacion_anual",
+              "titulo": "Contra el año anterior"
+            },
+            {
+              "medida": "resta",
+              "titulo": "Resta al total"
+            }
+          ],
+          "semaforo": {
+            "medida": "cumplimiento",
+            "umbrales": [
+              0.8,
+              0.95
+            ],
+            "sentido": "mayor_mejor",
+            "titulo": "Estado",
+            "etiquetas": {
+              "bueno": "En meta",
+              "alerta": "En riesgo",
+              "malo": "Crítico"
+            }
+          },
+          "orden": {
+            "medida": "resta",
+            "sentido": "desc"
+          },
+          "ancho": 12
+        },
+        {
+          "id": "kpi-iniciativas",
+          "tipo": "kpi",
+          "medida": "iniciativas",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-atrasadas",
+          "tipo": "kpi",
+          "etiqueta": "Vencidas o con retraso",
+          "medida": "iniciativas_atrasadas",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-avance",
+          "tipo": "kpi",
+          "medida": "avance_real",
+          "comparar": "avance_plan",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al plan",
+          "comparar_nombre": "Plan",
+          "ancho": 3
+        },
+        {
+          "id": "kpi-ejecutado",
+          "tipo": "kpi",
+          "etiqueta": "Presupuesto ejecutado",
+          "medida": "ejecucion",
+          "ancho": 3
+        },
+        {
+          "id": "iniciativas",
+          "tipo": "tabla",
+          "titulo": "Iniciativas: avance contra el plan",
+          "subtitulo": "Solo las ya iniciadas en el mes elegido. No cambian con la perspectiva.",
+          "filas": "iniciativa",
+          "columnas": [
+            {
+              "medida": "avance_real",
+              "titulo": "Real"
+            },
+            {
+              "medida": "avance_plan",
+              "titulo": "Plan"
+            },
+            {
+              "medida": "avance_brecha",
+              "titulo": "Contra el plan"
+            },
+            {
+              "medida": "ejecutado",
+              "titulo": "Ejecutado"
+            },
+            {
+              "medida": "presupuesto",
+              "titulo": "Presupuesto"
+            }
+          ],
+          "orden": {
+            "medida": "avance_brecha",
+            "sentido": "asc"
+          },
+          "filtra": false,
+          "ancho": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "name": "GrupoQoriValle-1f3a5f01.json",
+  "dataColors": [
+    "#1F3A5F",
+    "#C29B3E",
+    "#6B87A8",
+    "#4B5563",
+    "#8E99A8",
+    "#8C6D23",
+    "#A9B9CC",
+    "#2F5D8C"
+  ],
+  "good": "#2E7D5B",
+  "neutral": "#C98A1B",
+  "bad": "#B42318",
+  "maximum": "#1F3A5F",
+  "center": "#A9B9CC",
+  "minimum": "#EEF1F5",
+  "null": "#9AA3AE",
+  "foreground": "#1F2937",
+  "foregroundNeutralSecondary": "#4B5563",
+  "foregroundNeutralTertiary": "#8E99A8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#EEF1F5",
+  "backgroundNeutral": "#D5DAE1",
+  "tableAccent": "#1F3A5F",
+  "hyperlink": "#1F3A5F",
+  "visitedHyperlink": "#4B5563",
+  "textClasses": {
+    "callout": {
+      "fontSize": 23,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F3A5F"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F3A5F"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F3A5F"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#4B5563"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D5DAE1"
+              }
+            },
+            "radius": 8,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            },
+            "alignment": "left"
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 12,
+            "right": 12
+          }
+        ],
+        "visualTooltip": [
+          {
+            "titleFontColor": {
+              "solid": {
+                "color": "#4B5563"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#1F2937"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 10
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

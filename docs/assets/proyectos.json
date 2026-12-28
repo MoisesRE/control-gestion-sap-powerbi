@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-27",
   "nota": "Registro de casos. El hub pinta una fila por proyecto, en el orden de 'orden'. Agregar un caso = una entrada aquí + su página en proyectos/<slug>/. 'estado': 'publicado' enlaza a la página; 'en_preparacion' muestra el aviso. 'provisional': true marca textos y cifras que se revisan en S3-S5.",
   "proyectos": [
     {
@@ -50,6 +50,22 @@
         { "valor": "3", "etiqueta": "fuentes conciliadas: contable, producción y presupuesto" }
       ],
       "media": { "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion-ligera.mp4" }
+    },
+    {
+      "slug": "balanced-scorecard",
+      "orden": 4,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "Balanced Scorecard de un grupo de consumo masivo",
+      "sector": "Consumo masivo",
+      "empresa_ficticia": "Grupo Qori Valle",
+      "pregunta": "¿La empresa está cumpliendo su estrategia, dónde se desvía y cuánto cuesta esa desviación?",
+      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
+      "cifras": [
+        { "valor": "97,1 %", "etiqueta": "de cumplimiento de la estrategia, con 32 de 45 KPI en meta" },
+        { "valor": "−S/ 6,4 M", "etiqueta": "de EBITDA frente al presupuesto, explicado por ventas, margen y gasto" }
+      ],
+      "media": { "poster": "media/balanced-scorecard/poster.webp", "video_mp4": "media/balanced-scorecard/animacion-ligera.mp4" }
     }
   ]
 }

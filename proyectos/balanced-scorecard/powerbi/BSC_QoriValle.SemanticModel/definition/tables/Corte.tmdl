@@ -1,0 +1,85 @@
+/// Meses que se pueden elegir como corte. Sin relaciones a propósito: así el corte no recorta la serie de tendencia. Sin selección se usa el último mes con datos.
+table Corte
+	lineageTag: 74118069-6621-5949-808a-554777114a79
+
+	/// Primer día del mes de corte.
+	column 'Fecha de corte'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: e5758a34-7b8f-5164-b4be-eec0568fb363
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Año que se analiza. Segmentador de año.
+	column 'Año de corte'
+		dataType: int64
+		formatString: 0
+		lineageTag: c299d96e-3334-5e7a-a90e-30877dd44758
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	/// Ordena el mes de corte.
+	column 'Número de mes de corte'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 022f699a-59e6-5b7e-bd25-463f02293270
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	/// Último mes del acumulado. Segmentador de mes.
+	column 'Mes de corte'
+		dataType: string
+		lineageTag: 1203cc78-6ee7-5f23-8686-01bf664e7f83
+		summarizeBy: none
+		sourceColumn: mes_nombre
+		sortByColumn: 'Número de mes de corte'
+
+		annotation SummarizationSetBy = User
+
+	/// Ordena la etiqueta de corte.
+	column 'Orden de corte'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df8ff8c2-0401-553d-9635-fe7ff9d0375a
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = User
+
+	/// Mes y año de corte en una sola etiqueta, como «Dic 2026».
+	column Corte
+		dataType: string
+		lineageTag: a923b6b9-ec97-5393-941d-8ef830f4168b
+		summarizeBy: none
+		sourceColumn: etiqueta
+		sortByColumn: 'Orden de corte'
+
+		annotation SummarizationSetBy = User
+
+	partition Corte = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Fecha"]}[Data],
+					UltimoMes = List.Max(Origen{[Schema = "rpt", Item = "IndicadorMensual"]}[Data][mes]),
+					Meses = Table.SelectRows(Vista, each [fecha] = [inicio_mes] and [fecha] <= UltimoMes),
+					Columnas = Table.SelectColumns(Meses, {"fecha", "anio", "mes", "mes_nombre", "mes_corto", "anio_mes"}),
+					Etiqueta = Table.AddColumn(Columnas, "etiqueta", each Text.Trim([mes_corto]) & " " & Text.From([anio]), type text),
+					SinCorto = Table.RemoveColumns(Etiqueta, {"mes_corto"})
+				in
+					SinCorto
+
+	annotation PBI_ResultType = Table
+

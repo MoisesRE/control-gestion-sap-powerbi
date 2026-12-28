@@ -1,0 +1,38 @@
+/// Tabla puente: qué iniciativas apoyan a cada KPI. Una iniciativa puede apoyar a más de un KPI.
+table 'Iniciativa por indicador'
+	isHidden
+	lineageTag: 18f7d11d-eb90-57e7-a599-a6e7e77b7b92
+
+	/// Clave hacia Iniciativa.
+	column 'Código de iniciativa'
+		dataType: string
+		isHidden
+		lineageTag: 71acaf37-22cd-5b53-9e08-eff56cc5d6f7
+		summarizeBy: none
+		sourceColumn: iniciativa
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Indicador.
+	column 'Código de KPI'
+		dataType: string
+		isHidden
+		lineageTag: 8c95a2e2-4305-53af-ac43-8d46d4201176
+		summarizeBy: none
+		sourceColumn: indicador
+
+		annotation SummarizationSetBy = User
+
+	partition 'Iniciativa por indicador' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Iniciativa por indicador.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"iniciativa", type text}, {"indicador", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
+

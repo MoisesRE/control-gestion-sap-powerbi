@@ -1,0 +1,299 @@
+/// Una fila por KPI, con su objetivo, perspectiva, pesos y reglas de cálculo.
+table Indicador
+	lineageTag: 75e7e566-1fd2-561b-80b2-91dc88cfed6b
+
+	/// Clave del KPI, como FIN-01.
+	column 'Código de KPI'
+		dataType: string
+		isHidden
+		lineageTag: 4372595e-0e2a-55ea-803b-7a928b5087ef
+		summarizeBy: none
+		sourceColumn: indicador
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del indicador.
+	column KPI
+		dataType: string
+		lineageTag: cbe93d67-744b-5432-9133-39387b8674c1
+		summarizeBy: none
+		sourceColumn: indicador_nombre
+		sortByColumn: 'Orden de KPI'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden del KPI en el mapa.
+	column 'Orden de KPI'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 73819379-6fc9-554c-b1f0-ad02b5cf70d9
+		summarizeBy: none
+		sourceColumn: indicador_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Peso dentro del objetivo.
+	column 'Peso del KPI'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 122ea16f-7b20-59c1-8cfc-6189f8ef204e
+		summarizeBy: none
+		sourceColumn: indicador_peso
+
+		annotation SummarizationSetBy = User
+
+	/// Clave del objetivo.
+	column 'Código de objetivo'
+		dataType: string
+		isHidden
+		lineageTag: dc3352d4-abdb-54e5-b96b-328eab64e275
+		summarizeBy: none
+		sourceColumn: objetivo
+
+		annotation SummarizationSetBy = User
+
+	/// Objetivo estratégico al que pertenece el KPI.
+	column Objetivo
+		dataType: string
+		lineageTag: 9601b30f-6ff3-5142-ba5a-15aa03187f98
+		summarizeBy: none
+		sourceColumn: objetivo_nombre
+		sortByColumn: 'Orden de objetivo'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden del objetivo en el mapa.
+	column 'Orden de objetivo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc1c059a-a342-5792-aac1-e2c1a3bb39ff
+		summarizeBy: none
+		sourceColumn: objetivo_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Peso dentro de la perspectiva.
+	column 'Peso del objetivo'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 3de8190b-0698-5a5e-8839-372c023c85fe
+		summarizeBy: none
+		sourceColumn: objetivo_peso
+
+		annotation SummarizationSetBy = User
+
+	/// Clave de la perspectiva.
+	column 'Código de perspectiva'
+		dataType: string
+		isHidden
+		lineageTag: 2fc148d4-bd45-5cdf-a525-da15e2528ac3
+		summarizeBy: none
+		sourceColumn: perspectiva
+
+		annotation SummarizationSetBy = User
+
+	/// Financiera, Cliente, Procesos o Aprendizaje.
+	column Perspectiva
+		dataType: string
+		lineageTag: 9d57864e-99fc-597f-befb-fc5da1fbe986
+		summarizeBy: none
+		sourceColumn: perspectiva_nombre
+		sortByColumn: 'Orden de perspectiva'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de la perspectiva en el mapa.
+	column 'Orden de perspectiva'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8547ceaf-98cf-5d8d-b516-bf393847ad87
+		summarizeBy: none
+		sourceColumn: perspectiva_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Peso dentro del total.
+	column 'Peso de la perspectiva'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 8046c5c7-0a1f-58be-ba63-60f1fd3f3b1f
+		summarizeBy: none
+		sourceColumn: perspectiva_peso
+
+		annotation SummarizationSetBy = User
+
+	/// Unidad en la que se lee el KPI: %, S/, días, puntos, etc.
+	column 'Unidad de medida'
+		dataType: string
+		lineageTag: d0dbbd53-c049-56e5-9097-81222ad861e9
+		summarizeBy: none
+		sourceColumn: unidad_medida
+
+		annotation SummarizationSetBy = User
+
+	/// Decimales con los que se muestra el KPI.
+	column Decimales
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ea8dca3-dc25-5179-9146-790da2f20ccb
+		summarizeBy: none
+		sourceColumn: decimales
+
+		annotation SummarizationSetBy = User
+
+	/// Directo: más es mejor. Inverso: menos es mejor.
+	column Sentido
+		dataType: string
+		lineageTag: 496a2bae-69f3-5555-9f5c-2ae262824635
+		summarizeBy: none
+		sourceColumn: sentido
+
+		annotation SummarizationSetBy = User
+
+	/// Regla del acumulado: Suma, Ratio, Último valor o Promedio.
+	column Acumulación
+		dataType: string
+		lineageTag: 9d3fcebe-f375-5157-b85d-5b451e031a0e
+		summarizeBy: none
+		sourceColumn: regla
+
+		annotation SummarizationSetBy = User
+
+	/// Cada cuánto se mide el KPI.
+	column Frecuencia
+		dataType: string
+		lineageTag: 1b422c46-9e44-5f27-8613-76afb0d7e7f6
+		summarizeBy: none
+		sourceColumn: frecuencia
+
+		annotation SummarizationSetBy = User
+
+	/// Gerencia responsable del KPI. Segmentador de gerencia.
+	column Gerencia
+		dataType: string
+		lineageTag: 5a21b01c-97d8-503e-b2d8-fadc9d7fbc14
+		summarizeBy: none
+		sourceColumn: gerencia
+
+		annotation SummarizationSetBy = User
+
+	/// Persona responsable del KPI (nombre ficticio).
+	column 'Responsable del KPI'
+		dataType: string
+		lineageTag: 0ca293bb-cd46-538b-abff-8f20120807bb
+		summarizeBy: none
+		sourceColumn: responsable
+
+		annotation SummarizationSetBy = User
+
+	/// Qué mide el numerador de la fórmula.
+	column Numerador
+		dataType: string
+		lineageTag: fc0c846b-32bf-5e56-9d21-79f00073720e
+		summarizeBy: none
+		sourceColumn: numerador
+
+		annotation SummarizationSetBy = User
+
+	/// Qué mide el denominador; vacío si el KPI no es una división.
+	column Denominador
+		dataType: string
+		lineageTag: 1b8170a5-e9f2-5784-8f07-8bbf8c845e93
+		summarizeBy: none
+		sourceColumn: denominador
+
+		annotation SummarizationSetBy = User
+
+	/// EBITDA o Caja (capital de trabajo). Vacío si no hay efecto económico calculable.
+	column 'Tipo de impacto'
+		dataType: string
+		lineageTag: 42680aea-179d-592b-af02-70cca9a86eb7
+		summarizeBy: none
+		sourceColumn: impacto_tipo
+
+		annotation SummarizationSetBy = User
+
+	/// SUMA o PROMEDIO de los meses del año.
+	column 'Regla de impacto'
+		dataType: string
+		isHidden
+		lineageTag: 112d9f3b-de08-5432-877e-52b2f11ca14a
+		summarizeBy: none
+		sourceColumn: impacto_regla
+
+		annotation SummarizationSetBy = User
+
+	/// Verdadero en los seis KPI que se suman al total sin doble conteo.
+	column 'Suma al impacto total'
+		dataType: boolean
+		isHidden
+		lineageTag: fdc007b0-c8e4-5ee3-9188-fd1115019ec9
+		summarizeBy: none
+		sourceColumn: impacto_en_total
+
+		annotation SummarizationSetBy = User
+
+	/// KPI que ya contiene este impacto; por eso no se suma al total.
+	column 'Impacto incluido en'
+		dataType: string
+		lineageTag: b3c0480d-458b-563f-9ae5-fd49f5a370b9
+		summarizeBy: none
+		sourceColumn: impacto_contenido_en
+
+		annotation SummarizationSetBy = User
+
+	/// Presupuesto o Meta (propia del KPI).
+	column 'Origen de la meta'
+		dataType: string
+		lineageTag: 5fb1e774-980b-5d9b-be79-a581e1af35ab
+		summarizeBy: none
+		sourceColumn: origen_meta
+
+		annotation SummarizationSetBy = User
+
+	/// Lugar del objetivo dentro de su perspectiva, de 1 a 4. Columnas del mapa estratégico.
+	column 'Posición en el mapa'
+		dataType: int64
+		formatString: 0
+		lineageTag: d8ca1ac5-60e3-51f9-9ddd-c7c8b0dc4d57
+		summarizeBy: none
+		sourceColumn: posicion_mapa
+
+		annotation SummarizationSetBy = User
+
+	/// Perspectiva, objetivo y KPI.
+	hierarchy 'Mapa estratégico'
+		lineageTag: e43bb4c4-ff4b-5cc7-8411-8faf1669126b
+
+		level Perspectiva
+			lineageTag: 227a362e-cfe6-5102-93dc-5aa4c869b1c2
+			column: Perspectiva
+
+		level Objetivo
+			lineageTag: 71eba583-e9b1-5a89-ad49-f96df7145f64
+			column: Objetivo
+
+		level KPI
+			lineageTag: ab91d572-9363-55d9-bafd-878c5b6ae872
+			column: KPI
+
+	partition Indicador = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Indicador"]}[Data],
+					Reglas = Table.TransformColumns(Vista, {{"regla", each if _ = "SUMA" then "Suma" else if _ = "RATIO" then "Ratio" else if _ = "ULTIMO" then "Último valor" else if _ = "PROMEDIO" then "Promedio" else error "Regla de acumulación desconocida: " & _, type text}}),
+					Posicion = Table.AddColumn(Reglas, "posicion_mapa", each List.PositionOf({"A", "B", "C", "D"}, Text.End([objetivo], 1)) + 1, Int64.Type)
+				in
+					Posicion
+
+	annotation PBI_ResultType = Table
+

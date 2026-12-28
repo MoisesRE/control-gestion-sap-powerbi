@@ -1,0 +1,27 @@
+﻿codigo,nombre,unidad,responsable,sponsor,fecha_inicio,fecha_fin,presupuesto
+INI-01,Lanzamiento de la línea de snacks andinos horneados,ALI,R15,R02,2025-03-03,2026-03-31,6200000.00
+INI-02,Rediseño de precios y promociones por canal,COR,R01,R10,2025-06-02,2026-06-30,1450000.00
+INI-03,Renegociación de insumos críticos y coberturas de precio,ALI,R05,R06,2025-09-01,2026-05-29,480000.00
+INI-04,Presupuesto base cero en gasto comercial,COR,R07,R06,2026-01-05,2026-10-30,620000.00
+INI-05,Comité de cobranzas y límites de crédito por cliente,HOG,R14,R06,2026-02-02,2026-11-30,390000.00
+INI-06,Depuración de portafolio y saldos de baja rotación,HOG,R18,R05,2026-04-01,2027-01-29,540000.00
+INI-07,Programa de pago a proveedores estratégicos,COR,R06,R10,2025-05-05,2026-02-27,350000.00
+INI-08,Voz del cliente: encuesta y cierre de casos,COR,R02,R01,2025-04-01,2026-04-30,780000.00
+INI-09,Plan de fidelización de distribuidores,HOG,R01,R10,2026-01-12,2026-12-18,1250000.00
+INI-10,Tienda en línea para bodegas,COR,R20,R01,2025-07-01,2026-08-31,2850000.00
+INI-11,Entrada a cuatro mercados de la región,COR,R03,R10,2025-08-04,2026-12-31,4300000.00
+INI-12,Certificaciones para exportar Cuidado del Hogar,HOG,R03,R04,2026-02-16,2027-03-31,960000.00
+INI-13,Expansión de rutas en el norte y el sur,ALI,R11,R01,2025-02-03,2026-07-31,3100000.00
+INI-14,Ejecución perfecta en punto de venta,BEB,R01,R10,2026-03-02,2027-02-26,1680000.00
+INI-15,Torre de control logística,COR,R18,R05,2025-10-01,2026-09-30,2400000.00
+INI-16,Reducción de merma en empaque,ALI,R13,R04,2025-03-17,2026-02-27,1150000.00
+INI-17,Nueva línea de envasado de Bebidas,BEB,R12,R04,2025-06-16,2026-06-30,18500000.00
+INI-18,Mantenimiento productivo total en Cuidado del Hogar,HOG,R19,R04,2025-09-15,2026-11-30,1350000.00
+INI-19,Cultura de seguridad basada en el comportamiento,COR,R09,R04,2025-01-13,2026-06-30,890000.00
+INI-20,Planeamiento integrado de ventas y operaciones,COR,R07,R05,2025-04-14,2026-05-29,720000.00
+INI-21,Cierre contable en cinco días,COR,R06,R10,2025-08-18,2026-08-31,460000.00
+INI-22,Escuela de líderes y plan de sucesión,COR,R17,R08,2025-05-19,2026-12-18,1100000.00
+INI-23,Plan de retención de personal operativo,BEB,R08,R10,2026-03-16,2027-03-31,870000.00
+INI-24,Automatización de procesos administrativos,COR,R20,R07,2025-07-14,2026-12-18,1380000.00
+INI-25,Eficiencia energética y retorno de agua en plantas,COR,R09,R04,2025-03-10,2026-10-30,5200000.00
+INI-26,Red de reciclaje posconsumo,BEB,R09,R02,2026-01-19,2027-06-30,940000.00

@@ -1,0 +1,78 @@
+/// Una fila por iniciativa estratégica, con su responsable, plazo y presupuesto.
+table Iniciativa
+	lineageTag: 8e324c2a-24cd-55a2-bf42-b63c2405cac7
+
+	/// Clave de la iniciativa.
+	column 'Código de iniciativa'
+		dataType: string
+		isHidden
+		lineageTag: 1d7ed640-5c3f-5c1a-a29b-4b0ccdafc1ea
+		summarizeBy: none
+		sourceColumn: iniciativa
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de la iniciativa.
+	column Iniciativa
+		dataType: string
+		lineageTag: 8f9b9029-a235-528d-af0b-e1f3976b8efb
+		summarizeBy: none
+		sourceColumn: iniciativa_nombre
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Unidad.
+	column 'Código de unidad'
+		dataType: string
+		isHidden
+		lineageTag: d87fdfd5-eb43-5b95-9a00-1e91a320efa4
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = User
+
+	/// Persona a cargo (nombre ficticio).
+	column 'Responsable de la iniciativa'
+		dataType: string
+		lineageTag: 1171b43c-2046-53c3-b055-84b58e4a1aff
+		summarizeBy: none
+		sourceColumn: responsable
+
+		annotation SummarizationSetBy = User
+
+	/// Fin planificado.
+	column 'Fecha de fin'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0a7234bc-e64f-579c-9927-6278a63a5e6f
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Presupuesto total en S/.
+	column 'Presupuesto aprobado'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: f99e0172-e515-5a88-8d9b-567acbc22071
+		summarizeBy: none
+		sourceColumn: presupuesto
+
+		annotation SummarizationSetBy = User
+
+	partition Iniciativa = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Iniciativa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"iniciativa", type text}, {"iniciativa_nombre", type text}, {"unidad", type text}, {"responsable", type text}, {"fecha_fin", type date}, {"presupuesto", type number}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
+

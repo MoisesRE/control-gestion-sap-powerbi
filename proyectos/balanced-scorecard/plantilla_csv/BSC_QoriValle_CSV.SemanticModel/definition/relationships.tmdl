@@ -1,0 +1,33 @@
+relationship 6b02973b-5b5d-5620-aef0-192703a4f480
+	fromColumn: 'Indicador mensual'.Mes
+	toColumn: Fecha.Fecha
+
+relationship ce2aa7d6-25be-5782-9212-97f2f1f56110
+	fromColumn: 'Indicador mensual'.'Código de KPI'
+	toColumn: Indicador.'Código de KPI'
+
+relationship 35c42899-26be-5150-8c37-986d5d2822a6
+	fromColumn: 'Indicador mensual'.'Código de unidad'
+	toColumn: Unidad.'Código de unidad'
+
+relationship 2cf28f8d-89fa-5bd4-a543-93970c12164a
+	fromColumn: 'Avance de iniciativa'.Mes
+	toColumn: Fecha.Fecha
+
+relationship 8466c4ce-4604-5956-85f5-330727e3ab70
+	fromColumn: 'Avance de iniciativa'.'Código de iniciativa'
+	toColumn: Iniciativa.'Código de iniciativa'
+
+relationship 14dac86b-99fc-56a5-9174-ddbb72a74f7e
+	fromColumn: Iniciativa.'Código de unidad'
+	toColumn: Unidad.'Código de unidad'
+
+relationship a4b9e54e-bfd5-5ef3-92cb-abe9700a3ba0
+	fromColumn: 'Iniciativa por indicador'.'Código de KPI'
+	toColumn: Indicador.'Código de KPI'
+
+relationship fa0f4102-d195-5625-bbef-9142c1e25f00
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Iniciativa por indicador'.'Código de iniciativa'
+	toColumn: Iniciativa.'Código de iniciativa'
+

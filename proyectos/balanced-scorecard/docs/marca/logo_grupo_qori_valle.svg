@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 160" width="460" height="160" role="img" aria-label="Grupo Qori Valle">
+  <title>Grupo Qori Valle</title>
+  <rect x="8" y="8" width="144" height="144" rx="26" fill="#1F3A5F"/>
+  <circle cx="80" cy="60" r="22" fill="#C29B3E"/>
+  <path d="M26 66 L80 126 L134 66" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="7" fill="#4B5563">GRUPO</text>
+  <text x="177" y="124" font-family="Segoe UI Semibold, Segoe UI, Arial, sans-serif" font-weight="600" font-size="62" fill="#1F3A5F">Qori Valle</text>
+</svg>

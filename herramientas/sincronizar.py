@@ -29,7 +29,7 @@ PORTAFOLIO = SITIO.parent
 SUSTITUCIONES = Path(os.environ.get("SUSTITUCIONES_CODIGO",
                                     PORTAFOLIO / "_plan_portafolio" / "sustituciones_codigo.json"))
 TEXTO = {".sql", ".py", ".ps1", ".js", ".md", ".txt", ".toml", ".json", ".tmdl", ".dax",
-         ".pbip", ".pbir", ".pbism", ".svg"}
+         ".pbip", ".pbir", ".pbism", ".svg", ".csv"}
 
 # Por proyecto: carpeta fuente y entradas de primer nivel que se copian (archivo o carpeta),
 # más exclusiones propias (patrones sobre la ruta relativa a la fuente).
@@ -61,6 +61,17 @@ PROYECTOS = {
         # Sin «datos_revisados»: sus CSV de origen no se publican (lo explica su README)
         # El ETL 01–04 lee el .pbix original y la clave de anonimización: no se publica
         "excluir": ["docs/INFORME_EJECUCION.md", "etl/01_*", "etl/02_*", "etl/03_*", "etl/04_*"],
+    },
+    "balanced-scorecard": {
+        "fuente": "balanced_scorecard",
+        "incluir": ["README.md", "sql", "scripts", "powerbi", "plantilla_csv", "docs"],
+        "excluir": ["docs/control_confidencialidad.md"],
+        # Datos 100 % sintéticos: los crea scripts/generar_datos.py
+        "datos_revisados": [f"data/{n}.csv" for n in (
+            "avance_iniciativas", "capital_trabajo", "estados", "indicador_unidad", "indicadores",
+            "indicadores_medidos", "iniciativa_indicador", "iniciativas", "metas", "objetivos",
+            "operacion", "perspectivas", "responsables", "resultados", "unidades",
+            "ventas_apertura", "ventas_historicas")],
     },
 }
 

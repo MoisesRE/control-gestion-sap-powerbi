@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "resumen",
+  "displayName": "Resumen",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "r_tendencia",
+      "target": "r_kpi_cumpl",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_kpi_var",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_kpi_kpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_kpi_ebitda",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_kpi_caja",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_mapa_persp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_mapa_obj",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_kpi_cumpl",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_kpi_var",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_kpi_kpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_kpi_ebitda",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_kpi_caja",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_mapa_persp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_mapa_obj",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_tendencia",
+      "target": "r_brechas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_brechas",
+      "target": "r_tendencia",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_mapa_obj",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_tendencia",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_brechas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_kpi_cumpl",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_kpi_var",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_kpi_kpi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_kpi_ebitda",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_persp",
+      "target": "r_kpi_caja",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_mapa_persp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_tendencia",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_brechas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_kpi_cumpl",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_kpi_var",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_kpi_kpi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_kpi_ebitda",
+      "type": "DataFilter"
+    },
+    {
+      "source": "r_mapa_obj",
+      "target": "r_kpi_caja",
+      "type": "DataFilter"
+    }
+  ]
+}

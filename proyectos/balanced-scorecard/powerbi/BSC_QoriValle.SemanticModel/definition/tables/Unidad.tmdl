@@ -1,0 +1,46 @@
+/// Unidades de negocio del Grupo Qori Valle. Sin filtro, las medidas muestran el Grupo.
+table Unidad
+	lineageTag: 1163442a-9af6-51c3-a241-4393297500f4
+
+	/// Clave de la unidad: ALI, BEB, HOG o COR.
+	column 'Código de unidad'
+		dataType: string
+		isHidden
+		lineageTag: d21fc37d-fa36-5509-be47-5f8243ed4aba
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de la unidad de negocio.
+	column 'Unidad de negocio'
+		dataType: string
+		lineageTag: c47b670e-b94c-5e2d-b4f6-dc85d226d630
+		summarizeBy: none
+		sourceColumn: unidad_nombre
+		sortByColumn: 'Orden de unidad'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de presentación.
+	column 'Orden de unidad'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92b9a7eb-902c-5ce8-b637-b081a54127c0
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	partition Unidad = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Unidad"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table
+

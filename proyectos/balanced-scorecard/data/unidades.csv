@@ -1,0 +1,5 @@
+﻿codigo,nombre,tipo,orden
+ALI,Alimentos,Negocio,1
+BEB,Bebidas,Negocio,2
+HOG,Cuidado del Hogar,Negocio,3
+COR,Corporativo,Soporte,4

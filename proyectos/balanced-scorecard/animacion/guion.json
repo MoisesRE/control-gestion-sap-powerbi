@@ -1,0 +1,57 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "balanced-scorecard",
+  "lienzo": { "ancho": 1600, "alto": 1000, "fps": 30, "fondo": "#FAFBFC" },
+  "salida": { "max_mb": 4, "crf_mp4": 28, "crf_webm": 36 },
+  "poster": { "toma": 0, "segundo": 0.3 },
+  "tomas": [
+    {
+      "id": "resumen",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.3125, "y": 0.32, "escala": 1.6 }, "curva": "suave" },
+      "rotulo": { "texto": "El Grupo cumple 97,1 % de sus metas", "aparece": 1.4, "desaparece": 5.4 },
+      "resaltes": [ { "x": 0.0155, "y": 0.204, "ancho": 0.187, "alto": 0.119, "aparece": 2.0, "desaparece": 5.4 } ],
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "impacto",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.72, "y": 0.30, "escala": 1.8 }, "curva": "suave" },
+      "rotulo": { "texto": "La desviación en soles: EBITDA y capital de trabajo", "aparece": 1.4, "desaparece": 5.0 },
+      "resaltes": [ { "x": 0.602, "y": 0.204, "ancho": 0.383, "alto": 0.119, "aparece": 1.8, "desaparece": 5.0 } ],
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "mapa",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.34, "y": 0.62, "escala": 1.5 }, "curva": "suave" },
+      "rotulo": { "texto": "Internacionalización, el objetivo más rezagado: 89,2 %", "aparece": 1.4, "desaparece": 5.4 },
+      "resaltes": [ { "x": 0.3875, "y": 0.527, "ancho": 0.1165, "alto": 0.137, "aparece": 2.0, "desaparece": 5.4 } ],
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "matriz",
+      "imagen": "capturas/02_bsc.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.34, "y": 0.52, "escala": 1.5 }, "curva": "suave" },
+      "rotulo": { "texto": "45 KPI, con su meta, estado y tendencia", "aparece": 1.2, "desaparece": 5.4 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    },
+    {
+      "id": "iniciativas",
+      "imagen": "capturas/02_bsc.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": { "tipo": "zoom", "desde": { "x": 0.5, "y": 0.5, "escala": 1.0 }, "hasta": { "x": 0.68, "y": 0.68, "escala": 1.6 }, "curva": "salida" },
+      "rotulo": { "texto": "26 iniciativas: 9 con retraso o vencidas", "aparece": 1.2, "desaparece": 5.0 },
+      "transicion": { "tipo": "fundido", "duracion": 0.6 }
+    }
+  ]
+}

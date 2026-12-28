@@ -1,0 +1,1884 @@
+/// Todas las medidas del modelo, por carpetas.
+table _Medidas
+	lineageTag: 9e804288-a033-5817-ab57-98cc50791deb
+
+	/// Último mes del acumulado. Es el corte elegido o, en un eje de Fecha, el mes del eje, sin pasar del corte. Con meses sin año, solo los del año del corte.
+	measure 'Mes evaluado' =
+			VAR _corte = MAX(Corte[Fecha de corte])
+			VAR _unSoloAnio = HASONEVALUE(Fecha[Año])
+			RETURN
+				MAXX(
+					FILTER(
+						VALUES(Fecha[Inicio de mes]),
+						Fecha[Inicio de mes] <= _corte
+							&& (_unSoloAnio || YEAR(Fecha[Inicio de mes]) = YEAR(_corte))
+					),
+					Fecha[Inicio de mes]
+				)
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 861f542b-486d-5b79-9d51-0bee5149e492
+
+	/// Real acumulado del año de un solo KPI, sin considerar el filtro de estado.
+	measure 'Real base' =
+			VAR _mes = [Mes evaluado]
+			VAR _inicio = DATE(YEAR(_mes), 1, 1)
+			VAR _regla = SELECTEDVALUE(Indicador[Acumulación])
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && HASONEVALUE(Indicador[Código de KPI]),
+					SWITCH(
+						_regla,
+						"Suma",
+							CALCULATE(SUM('Indicador mensual'[Numerador real]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha)),
+						"Ratio",
+							CALCULATE(
+								DIVIDE(SUM('Indicador mensual'[Numerador real]), SUM('Indicador mensual'[Denominador real])),
+								DATESBETWEEN(Fecha[Fecha], _inicio, _mes),
+								REMOVEFILTERS(Fecha)
+							),
+						"Último valor",
+							VAR _ultimo = CALCULATE(MAX('Indicador mensual'[Mes]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha))
+							RETURN
+								CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador real]), SUM('Indicador mensual'[Denominador real])), Fecha[Fecha] = _ultimo, REMOVEFILTERS(Fecha)),
+						"Promedio",
+							CALCULATE(
+								AVERAGEX(VALUES('Indicador mensual'[Mes]), CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador real]), SUM('Indicador mensual'[Denominador real])))),
+								DATESBETWEEN(Fecha[Fecha], _inicio, _mes),
+								REMOVEFILTERS(Fecha)
+							)
+					)
+				)
+		formatString: General
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 8b7c7baf-33e0-5a08-9814-41aeaf959cd7
+
+	/// Meta acumulada del año de un solo KPI, sin considerar el filtro de estado.
+	measure 'Meta base' =
+			VAR _mes = [Mes evaluado]
+			VAR _inicio = DATE(YEAR(_mes), 1, 1)
+			VAR _regla = SELECTEDVALUE(Indicador[Acumulación])
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && HASONEVALUE(Indicador[Código de KPI]),
+					SWITCH(
+						_regla,
+						"Suma",
+							CALCULATE(SUM('Indicador mensual'[Numerador meta]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha)),
+						"Ratio",
+							CALCULATE(
+								DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])),
+								DATESBETWEEN(Fecha[Fecha], _inicio, _mes),
+								REMOVEFILTERS(Fecha)
+							),
+						"Último valor",
+							VAR _ultimo = CALCULATE(MAX('Indicador mensual'[Mes]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha))
+							RETURN
+								CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])), Fecha[Fecha] = _ultimo, REMOVEFILTERS(Fecha)),
+						"Promedio",
+							CALCULATE(
+								AVERAGEX(VALUES('Indicador mensual'[Mes]), CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])))),
+								DATESBETWEEN(Fecha[Fecha], _inicio, _mes),
+								REMOVEFILTERS(Fecha)
+							)
+					)
+				)
+		formatString: General
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 4bb46650-16f3-5349-9d4f-d9681c56ef25
+
+	/// Cumplimiento de un solo KPI, de 0 % a 120 %, con la regla de meta 0 y redondeo a 6 decimales. No considera el filtro de estado.
+	measure 'Cumplimiento base' =
+			VAR _real = [Real base]
+			VAR _meta = [Meta base]
+			VAR _directo = SELECTEDVALUE(Indicador[Sentido]) = "Directo"
+			VAR _razon =
+				SWITCH(
+					TRUE(),
+					_meta = 0 && _directo, IF(_real > 0, 1.2, IF(_real = 0, 1, 0)),
+					_meta = 0, IF(_real <= 0, 1, 0),
+					_directo, DIVIDE(_real, _meta),
+					_real <= 0, 1.2,
+					DIVIDE(_meta, _real)
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(_real) && NOT ISBLANK(_meta),
+					ROUND(MAX(0, MIN(1.2, _razon)), 6)
+				)
+		formatString: 0.0%
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: fb33bd84-86a3-572f-ae47-774e7e7371ea
+
+	/// Vale 1 si el KPI pasa el filtro de estado. El estado se mide en el mes de corte, también dentro de una serie mensual.
+	measure 'KPI visible' =
+			IF(
+				NOT ISFILTERED(Estado),
+				1,
+				VAR _cumplimiento = CALCULATE([Cumplimiento base], REMOVEFILTERS(Fecha))
+				RETURN
+					IF(
+						NOT ISBLANK(_cumplimiento)
+							&& COUNTROWS(FILTER(Estado, _cumplimiento >= Estado[Desde] && _cumplimiento < Estado[Hasta])) > 0,
+						1
+					)
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 9c48ccf6-874f-56af-885c-f5582a79a4d6
+
+	/// Impacto acumulado de un solo KPI: suma del año en EBITDA y promedio de los meses en caja.
+	measure 'Impacto base' =
+			VAR _mes = [Mes evaluado]
+			VAR _inicio = DATE(YEAR(_mes), 1, 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && HASONEVALUE(Indicador[Código de KPI]),
+					SWITCH(
+						SELECTEDVALUE(Indicador[Regla de impacto]),
+						"SUMA",
+							CALCULATE(SUM('Indicador mensual'[Impacto mensual]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha)),
+						"PROMEDIO",
+							CALCULATE(
+								AVERAGEX(VALUES('Indicador mensual'[Mes]), CALCULATE(SUM('Indicador mensual'[Impacto mensual]))),
+								DATESBETWEEN(Fecha[Fecha], _inicio, _mes),
+								REMOVEFILTERS(Fecha)
+							)
+					)
+				)
+		formatString: """S/ ""+#,##0,,.00"" M"";""S/ ""-#,##0,,.00"" M"";""S/ 0"""
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 4d8149de-e3bd-5636-b7b0-5adea68fd39e
+
+	/// Primer mes de los hechos; indica si existe el año anterior.
+	measure 'Primer mes con datos' = CALCULATE(MIN('Indicador mensual'[Mes]), REMOVEFILTERS())
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 0cf363ba-0241-594b-bbc5-f21419ce0ffe
+
+	/// Valor real acumulado del año al corte, según la regla de cada KPI. Solo tiene sentido por KPI: en objetivos y totales queda vacío.
+	measure Real = IF([KPI visible] = 1, [Real base])
+		displayFolder: 1 Real y meta
+		lineageTag: 4929af57-8a06-5f7e-bba1-9a47048f6cb8
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Meta acumulada del año al corte, con la misma regla que el real. Solo por KPI.
+	measure Meta = IF([KPI visible] = 1, [Meta base])
+		displayFolder: 1 Real y meta
+		lineageTag: 2b1c4f82-b314-5070-bee1-93b4a15bf116
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Valor del KPI solo en el mes, sin acumular. Para el gráfico mensual de valor contra meta; vacío en meses sin medición.
+	measure 'Real del mes' =
+			VAR _mes = [Mes evaluado]
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && HASONEVALUE(Indicador[Código de KPI]) && [KPI visible] = 1,
+					CALCULATE(
+						IF(
+							SELECTEDVALUE(Indicador[Acumulación]) = "Suma",
+							SUM('Indicador mensual'[Numerador real]),
+							DIVIDE(SUM('Indicador mensual'[Numerador real]), SUM('Indicador mensual'[Denominador real]))
+						),
+						Fecha[Fecha] = _mes,
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		displayFolder: 1 Real y meta
+		lineageTag: 856c1e95-05dc-54fe-a4ab-f61bbdc6812f
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Meta del KPI solo en el mes, sin acumular.
+	measure 'Meta del mes' =
+			VAR _mes = [Mes evaluado]
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && HASONEVALUE(Indicador[Código de KPI]) && [KPI visible] = 1,
+					CALCULATE(
+						IF(
+							SELECTEDVALUE(Indicador[Acumulación]) = "Suma",
+							SUM('Indicador mensual'[Numerador meta]),
+							DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta]))
+						),
+						Fecha[Fecha] = _mes,
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		displayFolder: 1 Real y meta
+		lineageTag: f674c66c-2467-59ea-bae5-af3d6c43cb0e
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Cumplimiento del KPI solo en el mes. No es la cifra oficial, que es la acumulada.
+	measure 'Cumplimiento del mes' =
+			VAR _real = [Real del mes]
+			VAR _meta = [Meta del mes]
+			VAR _directo = SELECTEDVALUE(Indicador[Sentido]) = "Directo"
+			VAR _razon =
+				SWITCH(
+					TRUE(),
+					_meta = 0 && _directo, IF(_real > 0, 1.2, IF(_real = 0, 1, 0)),
+					_meta = 0, IF(_real <= 0, 1, 0),
+					_directo, DIVIDE(_real, _meta),
+					_real <= 0, 1.2,
+					DIVIDE(_meta, _real)
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(_real) && NOT ISBLANK(_meta),
+					ROUND(MAX(0, MIN(1.2, _razon)), 6)
+				)
+		formatString: 0.0%
+		displayFolder: 1 Real y meta
+		lineageTag: d87a3641-fba6-50ab-86bc-4e650c7d4abe
+
+	/// Ventas netas acumuladas del año al corte, en S/.
+	measure 'Ventas netas' =
+			VAR _mes = [Mes evaluado]
+			VAR _kpi = FILTER(CALCULATETABLE(VALUES(Indicador[Código de KPI]), KEEPFILTERS(Indicador[Código de KPI] = "FIN-01")), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes),
+					CALCULATE(
+						SUM('Indicador mensual'[Numerador real]),
+						_kpi,
+						DATESBETWEEN(Fecha[Fecha], DATE(YEAR(_mes), 1, 1), _mes),
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 1 Real y meta\Cifras en soles
+		lineageTag: 950c2d8a-ab16-5d9c-b843-9b519f2ca16a
+
+	/// Ventas netas del presupuesto, acumuladas al corte, en S/.
+	measure 'Ventas netas presupuestadas' =
+			VAR _mes = [Mes evaluado]
+			VAR _kpi = FILTER(CALCULATETABLE(VALUES(Indicador[Código de KPI]), KEEPFILTERS(Indicador[Código de KPI] = "FIN-01")), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes),
+					CALCULATE(
+						SUM('Indicador mensual'[Numerador meta]),
+						_kpi,
+						DATESBETWEEN(Fecha[Fecha], DATE(YEAR(_mes), 1, 1), _mes),
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 1 Real y meta\Cifras en soles
+		lineageTag: 1bcbee05-d763-5c6b-b866-6350a595c06d
+
+	/// Resultado antes de intereses, impuestos, depreciación y amortización, acumulado al corte, en S/.
+	measure EBITDA =
+			VAR _mes = [Mes evaluado]
+			VAR _kpi = FILTER(CALCULATETABLE(VALUES(Indicador[Código de KPI]), KEEPFILTERS(Indicador[Código de KPI] = "FIN-05")), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes),
+					CALCULATE(
+						SUM('Indicador mensual'[Numerador real]),
+						_kpi,
+						DATESBETWEEN(Fecha[Fecha], DATE(YEAR(_mes), 1, 1), _mes),
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 1 Real y meta\Cifras en soles
+		lineageTag: 20d18120-cadd-56a4-ba55-4ac59fb43a21
+
+	/// EBITDA del presupuesto, acumulado al corte, en S/.
+	measure 'EBITDA presupuestado' =
+			VAR _mes = [Mes evaluado]
+			VAR _kpi = FILTER(CALCULATETABLE(VALUES(Indicador[Código de KPI]), KEEPFILTERS(Indicador[Código de KPI] = "FIN-05")), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes),
+					CALCULATE(
+						SUM('Indicador mensual'[Numerador meta]),
+						_kpi,
+						DATESBETWEEN(Fecha[Fecha], DATE(YEAR(_mes), 1, 1), _mes),
+						REMOVEFILTERS(Fecha)
+					)
+				)
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 1 Real y meta\Cifras en soles
+		lineageTag: 87a6cbe2-95a9-53b6-a39c-eaf30c3dc27b
+
+	/// Cifra oficial de cumplimiento, acumulada del año al corte. Pondera KPI, objetivo, perspectiva y total, y reparte el peso de lo que no tiene dato. Sirve en cualquier nivel.
+	measure Cumplimiento =
+			VAR _kpi =
+				FILTER(
+					ADDCOLUMNS(
+						SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+						"@cumpl", IF([KPI visible] = 1, [Cumplimiento base])
+					),
+					NOT ISBLANK([@cumpl])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_kpi,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@suma", SUMX(CURRENTGROUP(), Indicador[Peso del KPI] * [@cumpl]),
+					"@peso", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@sumaP", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo] * [@suma] / [@peso]),
+					"@pesoP", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _suma = SUMX(_perspectivas, Indicador[Peso de la perspectiva] * [@sumaP] / [@pesoP])
+			VAR _peso = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			RETURN
+				IF(NOT ISEMPTY(_kpi), ROUND(DIVIDE(_suma, _peso), 6))
+		formatString: 0.0%
+		displayFolder: 2 Cumplimiento
+		lineageTag: 633a434d-3296-5d3c-8019-e1020506d004
+
+	/// Cumplimiento al mismo mes del año anterior. Vacío en 2025, porque no hay datos de 2024.
+	measure 'Cumplimiento del año anterior' =
+			VAR _mes = [Mes evaluado]
+			VAR _previo = EDATE(_mes, -12)
+			VAR _kpi = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && _previo >= [Primer mes con datos],
+					CALCULATE(
+						[Cumplimiento],
+						_kpi,
+						REMOVEFILTERS(Estado),
+						REMOVEFILTERS(Fecha),
+						REMOVEFILTERS(Corte),
+						Corte[Fecha de corte] = _previo
+					)
+				)
+		formatString: 0.0%
+		displayFolder: 2 Cumplimiento
+		lineageTag: ad341529-5d5b-54dc-b915-25695aa8d049
+
+	/// Diferencia de cumplimiento contra el mismo mes del año anterior, en puntos porcentuales.
+	measure 'Variación del cumplimiento' =
+			VAR _actual = [Cumplimiento]
+			VAR _anterior = [Cumplimiento del año anterior]
+			RETURN
+				IF(NOT ISBLANK(_actual) && NOT ISBLANK(_anterior), (_actual - _anterior) * 100)
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 2 Cumplimiento
+		lineageTag: c510e82d-d059-502f-a4ed-0463565f93d1
+
+	/// Diferencia del cumplimiento acumulado contra el del mes previo, en puntos porcentuales. Vacío en enero.
+	measure 'Variación frente al mes anterior' =
+			VAR _actual = [Cumplimiento]
+			VAR _anterior =	VAR _mes = [Mes evaluado]
+				VAR _previo = EDATE(_mes, -1)
+				VAR _kpi = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+				RETURN
+					IF(
+						NOT ISBLANK(_mes) && MONTH(_mes) > 1,
+						CALCULATE(
+							[Cumplimiento],
+							_kpi,
+							REMOVEFILTERS(Estado),
+							REMOVEFILTERS(Fecha),
+							REMOVEFILTERS(Corte),
+							Corte[Fecha de corte] = _previo
+						)
+					)
+			RETURN
+				IF(NOT ISBLANK(_actual) && NOT ISBLANK(_anterior), (_actual - _anterior) * 100)
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 2 Cumplimiento
+		lineageTag: 4f6bbb61-b077-5d66-9fae-26f8a8c4fb20
+
+	/// Estado según el cumplimiento al corte: Crítico, En riesgo, Cumplido o Sobresaliente. Vale para KPI, objetivo, perspectiva y total.
+	measure 'Estado del semáforo' =
+			VAR _valor = [Cumplimiento]
+			RETURN
+				IF(
+					NOT ISBLANK(_valor),
+					MAXX(FILTER(ALL(Estado), _valor >= Estado[Desde] && _valor < Estado[Hasta]), Estado[Estado])
+				)
+		displayFolder: 3 Semáforo
+		lineageTag: c3225ba0-e764-5954-bda1-ef6e14551ac9
+
+	/// Color hexadecimal del estado, para formato condicional por valor de campo.
+	measure 'Color del semáforo' =
+			VAR _valor = [Cumplimiento]
+			RETURN
+				IF(
+					NOT ISBLANK(_valor),
+					MAXX(FILTER(ALL(Estado), _valor >= Estado[Desde] && _valor < Estado[Hasta]), Estado[Color])
+				)
+		displayFolder: 3 Semáforo
+		lineageTag: 8480f036-979c-5a03-be21-9f80e30180d8
+
+	/// KPI con dato al corte. Con Estado en un eje, cuenta los KPI de cada estado.
+	measure 'KPI evaluados' = COUNTROWS(FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1 && NOT ISBLANK([Cumplimiento base])))
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 520eafb6-08b2-5c0c-a21f-88528a90e68f
+
+	/// KPI con cumplimiento de menos de 80 %.
+	measure 'KPI críticos' =
+			VAR _desde = CALCULATE(MIN(Estado[Desde]), REMOVEFILTERS(Estado), Estado[Código de estado] = "CRI")
+			VAR _hasta = CALCULATE(MAX(Estado[Hasta]), REMOVEFILTERS(Estado), Estado[Código de estado] = "CRI")
+			RETURN
+				IF(
+					[KPI evaluados] > 0,
+					COUNTROWS(
+						FILTER(
+							VALUES(Indicador[Código de KPI]),
+							VAR _cumplimiento = IF([KPI visible] = 1, [Cumplimiento base])
+							RETURN NOT ISBLANK(_cumplimiento) && _cumplimiento >= _desde && _cumplimiento < _hasta
+						)
+					) + 0
+				)
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 1b7e0343-824a-5319-a0d5-37b7a00d0d16
+
+	/// KPI con cumplimiento de 80 % a menos de 95 %.
+	measure 'KPI en riesgo' =
+			VAR _desde = CALCULATE(MIN(Estado[Desde]), REMOVEFILTERS(Estado), Estado[Código de estado] = "RIE")
+			VAR _hasta = CALCULATE(MAX(Estado[Hasta]), REMOVEFILTERS(Estado), Estado[Código de estado] = "RIE")
+			RETURN
+				IF(
+					[KPI evaluados] > 0,
+					COUNTROWS(
+						FILTER(
+							VALUES(Indicador[Código de KPI]),
+							VAR _cumplimiento = IF([KPI visible] = 1, [Cumplimiento base])
+							RETURN NOT ISBLANK(_cumplimiento) && _cumplimiento >= _desde && _cumplimiento < _hasta
+						)
+					) + 0
+				)
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 58eed124-8ebd-5c5a-ad82-4b79a8d39264
+
+	/// KPI con cumplimiento de 95 % a menos de 105 %.
+	measure 'KPI cumplidos' =
+			VAR _desde = CALCULATE(MIN(Estado[Desde]), REMOVEFILTERS(Estado), Estado[Código de estado] = "CUM")
+			VAR _hasta = CALCULATE(MAX(Estado[Hasta]), REMOVEFILTERS(Estado), Estado[Código de estado] = "CUM")
+			RETURN
+				IF(
+					[KPI evaluados] > 0,
+					COUNTROWS(
+						FILTER(
+							VALUES(Indicador[Código de KPI]),
+							VAR _cumplimiento = IF([KPI visible] = 1, [Cumplimiento base])
+							RETURN NOT ISBLANK(_cumplimiento) && _cumplimiento >= _desde && _cumplimiento < _hasta
+						)
+					) + 0
+				)
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 57384d4f-ae12-5306-86b4-e41a1fef047d
+
+	/// KPI con cumplimiento de 105 % o más.
+	measure 'KPI sobresalientes' =
+			VAR _desde = CALCULATE(MIN(Estado[Desde]), REMOVEFILTERS(Estado), Estado[Código de estado] = "SOB")
+			VAR _hasta = CALCULATE(MAX(Estado[Hasta]), REMOVEFILTERS(Estado), Estado[Código de estado] = "SOB")
+			RETURN
+				IF(
+					[KPI evaluados] > 0,
+					COUNTROWS(
+						FILTER(
+							VALUES(Indicador[Código de KPI]),
+							VAR _cumplimiento = IF([KPI visible] = 1, [Cumplimiento base])
+							RETURN NOT ISBLANK(_cumplimiento) && _cumplimiento >= _desde && _cumplimiento < _hasta
+						)
+					) + 0
+				)
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 9d5b11af-cfc0-5c27-85b1-ac7307c5eca9
+
+	/// KPI en Cumplido o Sobresaliente, es decir, que cumplen 95 % o más de su meta.
+	measure 'KPI en meta' = IF([KPI evaluados] > 0, [KPI cumplidos] + [KPI sobresalientes])
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 895691cb-a9cc-522b-ab7a-3d31734faea8
+
+	/// KPI que se miden en la unidad elegida, tengan o no dato al corte. No considera el filtro de estado.
+	measure 'KPI aplicables' =
+			COUNTROWS(
+				FILTER(
+					VALUES(Indicador[Código de KPI]),
+					CALCULATE(
+						NOT ISEMPTY('Indicador mensual')
+							&& (SELECTEDVALUE(Indicador[Acumulación]) = "Suma" || SUM('Indicador mensual'[Denominador real]) <> 0),
+						REMOVEFILTERS(Fecha)
+					)
+				)
+			)
+		formatString: #,##0
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: 88ca6030-45df-554d-a0ff-b9e219c57461
+
+	/// KPI con dato al corte entre los KPI aplicables. No considera el filtro de estado, porque un KPI sin dato no tiene estado.
+	measure 'Cobertura (%)' =
+			VAR _conDato = COUNTROWS(FILTER(VALUES(Indicador[Código de KPI]), NOT ISBLANK([Cumplimiento base])))
+			RETURN
+				DIVIDE(_conDato + 0, [KPI aplicables])
+		formatString: 0.0%
+		displayFolder: 4 Conteos y cobertura
+		lineageTag: b5ceb959-10a6-51c7-b36d-e08791c0d597
+
+	/// Impacto estimado del KPI frente a su meta; positivo es favorable. Solo por KPI: no se suma, porque unos KPI contienen a otros.
+	measure 'Impacto en S/' = IF(HASONEVALUE(Indicador[Código de KPI]) && [KPI visible] = 1, [Impacto base])
+		formatString: """S/ ""+#,##0,,.00"" M"";""S/ ""-#,##0,,.00"" M"";""S/ 0"""
+		displayFolder: 6 Impacto en soles
+		lineageTag: a3d05b25-1018-588a-ab5d-e5f5d449bb59
+
+	/// Impacto estimado en EBITDA frente al presupuesto: ventas, margen bruto y gasto operativo. Es la diferencia exacta de EBITDA, sin doble conteo.
+	measure 'Impacto en EBITDA' =
+			SUMX(
+				CALCULATETABLE(
+					VALUES(Indicador[Código de KPI]),
+					KEEPFILTERS(Indicador[Suma al impacto total] = TRUE()),
+					KEEPFILTERS(Indicador[Tipo de impacto] = "EBITDA")
+				),
+				IF([KPI visible] = 1, [Impacto base])
+			)
+		formatString: """S/ ""+#,##0,,.00"" M"";""S/ ""-#,##0,,.00"" M"";""S/ 0"""
+		displayFolder: 6 Impacto en soles
+		lineageTag: 866c9adb-55d4-5bf0-badc-99e30a3bd655
+
+	/// Capital de trabajo inmovilizado de menos (+) o de más (-) frente a la meta, en promedio del año: cobro, inventario y pago. No se suma al EBITDA.
+	measure 'Impacto en capital de trabajo' =
+			SUMX(
+				CALCULATETABLE(
+					VALUES(Indicador[Código de KPI]),
+					KEEPFILTERS(Indicador[Suma al impacto total] = TRUE()),
+					KEEPFILTERS(Indicador[Tipo de impacto] = "Caja")
+				),
+				IF([KPI visible] = 1, [Impacto base])
+			)
+		formatString: """S/ ""+#,##0,,.00"" M"";""S/ ""-#,##0,,.00"" M"";""S/ 0"""
+		displayFolder: 6 Impacto en soles
+		lineageTag: 0ae46d42-cd54-524d-8636-d30383e4851c
+
+	/// Indica si el impacto del KPI suma al EBITDA, al capital de trabajo o ya está incluido en otro KPI.
+	measure 'Nota del impacto' =
+			VAR _tipo = SELECTEDVALUE(Indicador[Tipo de impacto])
+			VAR _incluido = SELECTEDVALUE(Indicador[Impacto incluido en])
+			RETURN
+				IF(
+					HASONEVALUE(Indicador[Código de KPI]) && NOT ISBLANK([Impacto en S/]),
+					SWITCH(
+						TRUE(),
+						NOT ISBLANK(_incluido), "Ya incluido en " & _incluido,
+						_tipo = "Caja", "Suma al capital de trabajo",
+						"Suma al EBITDA"
+					)
+				)
+		displayFolder: 6 Impacto en soles
+		lineageTag: 123c1c01-2b85-562d-92cd-3eb30d4c48d9
+
+	/// Peso en el total después de repartir el de los KPI sin dato. Con filtro de gerencia, el total es el de esa gerencia.
+	measure 'Peso efectivo' =
+			VAR _todos =
+				CALCULATETABLE(
+					FILTER(
+						ADDCOLUMNS(
+							SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+							"@cumpl", [Cumplimiento base]
+						),
+						NOT ISBLANK([@cumpl])
+					),
+					ALLEXCEPT(Indicador, Indicador[Gerencia])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_todos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@pesoKPI", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@pesoObj", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _pesoTotal = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			VAR _pesos =
+				ADDCOLUMNS(
+					_todos,
+					"@w",
+						VAR _obj = Indicador[Código de objetivo]
+						VAR _per = Indicador[Código de perspectiva]
+						RETURN
+							Indicador[Peso del KPI] / MAXX(FILTER(_objetivos, Indicador[Código de objetivo] = _obj), [@pesoKPI])
+								* Indicador[Peso del objetivo] / MAXX(FILTER(_perspectivas, Indicador[Código de perspectiva] = _per), [@pesoObj])
+								* Indicador[Peso de la perspectiva] / _pesoTotal
+				)
+			VAR _visibles = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+			RETURN
+				SUMX(FILTER(_pesos, Indicador[Código de KPI] IN _visibles), [@w])
+		formatString: 0.0%
+		displayFolder: 7 Brechas
+		lineageTag: ca3a8037-9bba-5cdf-be37-41c963ccbd1e
+
+	/// Puntos porcentuales que el KPI le quita al cumplimiento total por no llegar a 100 %. No compensa con los KPI que superan su meta.
+	measure 'Puntos que resta al total' =
+			VAR _todos =
+				CALCULATETABLE(
+					FILTER(
+						ADDCOLUMNS(
+							SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+							"@cumpl", [Cumplimiento base]
+						),
+						NOT ISBLANK([@cumpl])
+					),
+					ALLEXCEPT(Indicador, Indicador[Gerencia])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_todos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@pesoKPI", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@pesoObj", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _pesoTotal = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			VAR _pesos =
+				ADDCOLUMNS(
+					_todos,
+					"@w",
+						VAR _obj = Indicador[Código de objetivo]
+						VAR _per = Indicador[Código de perspectiva]
+						RETURN
+							Indicador[Peso del KPI] / MAXX(FILTER(_objetivos, Indicador[Código de objetivo] = _obj), [@pesoKPI])
+								* Indicador[Peso del objetivo] / MAXX(FILTER(_perspectivas, Indicador[Código de perspectiva] = _per), [@pesoObj])
+								* Indicador[Peso de la perspectiva] / _pesoTotal
+				)
+			VAR _visibles = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+			RETURN
+				SUMX(FILTER(_pesos, Indicador[Código de KPI] IN _visibles), [@w] * MAX(0, 1 - [@cumpl])) * 100
+		formatString: 0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 7 Brechas
+		lineageTag: 4715c8ef-480d-5801-a3f1-d5477ca54ac4
+
+	/// Puntos que faltan para 100 %, descontando los KPI que superan su meta (negativos). Sin filtro de estado, la suma es 100 % menos el cumplimiento total.
+	measure 'Brecha neta' =
+			VAR _todos =
+				CALCULATETABLE(
+					FILTER(
+						ADDCOLUMNS(
+							SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+							"@cumpl", [Cumplimiento base]
+						),
+						NOT ISBLANK([@cumpl])
+					),
+					ALLEXCEPT(Indicador, Indicador[Gerencia])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_todos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@pesoKPI", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@pesoObj", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _pesoTotal = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			VAR _pesos =
+				ADDCOLUMNS(
+					_todos,
+					"@w",
+						VAR _obj = Indicador[Código de objetivo]
+						VAR _per = Indicador[Código de perspectiva]
+						RETURN
+							Indicador[Peso del KPI] / MAXX(FILTER(_objetivos, Indicador[Código de objetivo] = _obj), [@pesoKPI])
+								* Indicador[Peso del objetivo] / MAXX(FILTER(_perspectivas, Indicador[Código de perspectiva] = _per), [@pesoObj])
+								* Indicador[Peso de la perspectiva] / _pesoTotal
+				)
+			VAR _visibles = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+			RETURN
+				SUMX(FILTER(_pesos, Indicador[Código de KPI] IN _visibles), [@w] * (1 - [@cumpl])) * 100
+		formatString: 0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 7 Brechas
+		lineageTag: 1b333930-d2b7-5a0a-af33-7a637a662be2
+
+	/// Nombre del KPI que más puntos resta al cumplimiento total.
+	measure 'Mayor brecha' =
+			VAR _todos =
+				CALCULATETABLE(
+					FILTER(
+						ADDCOLUMNS(
+							SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+							"@cumpl", [Cumplimiento base]
+						),
+						NOT ISBLANK([@cumpl])
+					),
+					ALLEXCEPT(Indicador, Indicador[Gerencia])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_todos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@pesoKPI", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@pesoObj", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _pesoTotal = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			VAR _pesos =
+				ADDCOLUMNS(
+					_todos,
+					"@w",
+						VAR _obj = Indicador[Código de objetivo]
+						VAR _per = Indicador[Código de perspectiva]
+						RETURN
+							Indicador[Peso del KPI] / MAXX(FILTER(_objetivos, Indicador[Código de objetivo] = _obj), [@pesoKPI])
+								* Indicador[Peso del objetivo] / MAXX(FILTER(_perspectivas, Indicador[Código de perspectiva] = _per), [@pesoObj])
+								* Indicador[Peso de la perspectiva] / _pesoTotal
+				)
+			VAR _brechas =
+				FILTER(
+					_pesos,
+					VAR _c = [@cumpl]
+					RETURN
+						[@cumpl] < 1
+							&& (NOT ISFILTERED(Estado) || COUNTROWS(FILTER(Estado, _c >= Estado[Desde] && _c < Estado[Hasta])) > 0)
+				)
+			VAR _mayor = TOPN(1, _brechas, [@w] * (1 - [@cumpl]), DESC, Indicador[Código de KPI], ASC)
+			VAR _codigo = MAXX(_mayor, Indicador[Código de KPI])
+			RETURN
+				CALCULATE(SELECTEDVALUE(Indicador[KPI]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+		displayFolder: 7 Brechas
+		lineageTag: 3edce0cc-a566-52c8-b5f6-fe22b43bfcbe
+
+	/// Meta de diciembre de un solo KPI. Usa el plan, que se conoce de antemano, y pondera las unidades con datos hasta el corte. Vacío en 2025, igual que la proyección.
+	measure 'Meta de cierre base' =
+			VAR _mes = [Mes evaluado]
+			VAR _inicio = DATE(YEAR(_mes), 1, 1)
+			VAR _fin = DATE(YEAR(_mes), 12, 1)
+			VAR _regla = SELECTEDVALUE(Indicador[Acumulación])
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_mes) || NOT HASONEVALUE(Indicador[Código de KPI]), BLANK(),
+					DATE(YEAR(_mes) - 1, 1, 1) < [Primer mes con datos], BLANK(),
+					MONTH(_mes) = 12, [Meta base],
+					_regla = "Suma",
+						CALCULATE(SUM('Indicador mensual'[Numerador meta]), DATESBETWEEN(Fecha[Fecha], _inicio, _fin), REMOVEFILTERS(Fecha)),
+					_regla = "Ratio" && SELECTEDVALUE(Indicador[Origen de la meta]) = "Presupuesto",
+						CALCULATE(
+							DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])),
+							DATESBETWEEN(Fecha[Fecha], _inicio, _fin),
+							REMOVEFILTERS(Fecha)
+						),
+					_regla = "Ratio", [Meta base],
+					_regla = "Promedio",
+						CALCULATE(
+							AVERAGEX(VALUES('Indicador mensual'[Mes]), CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])))),
+							DATESBETWEEN(Fecha[Fecha], _inicio, _fin),
+							REMOVEFILTERS(Fecha)
+						),
+					_regla = "Último valor",
+						VAR _medido = CALCULATE(MAX('Indicador mensual'[Mes]), DATESBETWEEN(Fecha[Fecha], _inicio, _mes), REMOVEFILTERS(Fecha))
+						VAR _ultimo = CALCULATE(MAX('Indicador mensual'[Mes]), DATESBETWEEN(Fecha[Fecha], _inicio, _fin), REMOVEFILTERS(Fecha))
+						VAR _unidades =
+							ADDCOLUMNS(
+								CALCULATETABLE(VALUES('Indicador mensual'[Código de unidad]), Fecha[Fecha] = _medido, REMOVEFILTERS(Fecha)),
+								"@tasa", CALCULATE(DIVIDE(SUM('Indicador mensual'[Numerador meta]), SUM('Indicador mensual'[Denominador meta])), Fecha[Fecha] = _ultimo, REMOVEFILTERS(Fecha)),
+								"@base", CALCULATE(SUM('Indicador mensual'[Denominador meta]), Fecha[Fecha] = _medido, REMOVEFILTERS(Fecha))
+							)
+						RETURN
+							DIVIDE(SUMX(_unidades, [@tasa] * [@base]), SUMX(_unidades, [@base]))
+				)
+		formatString: General
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: a0219261-42af-59d1-b3f7-0b7fcf204646
+
+	/// Proyección de diciembre de un solo KPI con datos hasta el corte. Suma: ritmo a la fecha y estacionalidad del año anterior. Los demás: real a la fecha más el cambio que hubo hasta el cierre del año anterior. Vacío en 2025, porque no hay un año anterior completo.
+	measure 'Proyección base' =
+			VAR _mes = [Mes evaluado]
+			VAR _real = [Real base]
+			VAR _suma = SELECTEDVALUE(Indicador[Acumulación]) = "Suma"
+			VAR _mesPrevio = EDATE(_mes, -12)
+			VAR _cierrePrevio = DATE(YEAR(_mes) - 1, 12, 1)
+			VAR _hayPrevio = DATE(YEAR(_mes) - 1, 1, 1) >= [Primer mes con datos]
+			VAR _previoFecha = IF(_hayPrevio, CALCULATE([Real base], REMOVEFILTERS(Fecha), REMOVEFILTERS(Corte), Corte[Fecha de corte] = _mesPrevio))
+			VAR _previoCierre = IF(_hayPrevio, CALCULATE([Real base], REMOVEFILTERS(Fecha), REMOVEFILTERS(Corte), Corte[Fecha de corte] = _cierrePrevio))
+			VAR _metaFecha = [Meta base]
+			VAR _metaCierre = [Meta de cierre base]
+			VAR _proyeccion =
+				SWITCH(
+					TRUE(),
+					_suma && _previoFecha > 0, _real * DIVIDE(_previoCierre, _previoFecha),
+					_suma && _metaFecha > 0, _real * DIVIDE(_metaCierre, _metaFecha),
+					_suma, _real * 12 / MONTH(_mes),
+					NOT ISBLANK(_previoFecha) && NOT ISBLANK(_previoCierre), _real + _previoCierre - _previoFecha,
+					_real + _metaCierre - _metaFecha
+				)
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_mes) || NOT _hayPrevio || ISBLANK(_real) || ISBLANK(_metaFecha), BLANK(),
+					MONTH(_mes) = 12, _real,
+					SELECTEDVALUE(Indicador[Sentido]) = "Inverso", MAX(0, _proyeccion),
+					SELECTEDVALUE(Indicador[Unidad de medida]) = "%", MIN(1, _proyeccion),
+					_proyeccion
+				)
+		formatString: General
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 0094cbcf-3ff6-5886-a398-95dbddfe4543
+
+	/// Cumplimiento proyectado a diciembre de un solo KPI.
+	measure 'Cumplimiento proyectado base' =
+			VAR _real = [Proyección base]
+			VAR _meta = [Meta de cierre base]
+			VAR _directo = SELECTEDVALUE(Indicador[Sentido]) = "Directo"
+			VAR _razon =
+				SWITCH(
+					TRUE(),
+					_meta = 0 && _directo, IF(_real > 0, 1.2, IF(_real = 0, 1, 0)),
+					_meta = 0, IF(_real <= 0, 1, 0),
+					_directo, DIVIDE(_real, _meta),
+					_real <= 0, 1.2,
+					DIVIDE(_meta, _real)
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(_real) && NOT ISBLANK(_meta),
+					ROUND(MAX(0, MIN(1.2, _razon)), 6)
+				)
+		formatString: 0.0%
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: dc9faeaa-8abe-537a-be5d-23bb14f33499
+
+	/// Valor estimado del KPI a diciembre, solo con datos hasta el corte. En diciembre es igual al real. Solo por KPI; vacío en 2025.
+	measure 'Proyección de cierre' = IF([KPI visible] = 1, [Proyección base])
+		displayFolder: 8 Proyección de cierre
+		lineageTag: e90290de-de8f-5a94-8376-0c3875e38a84
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Meta del KPI a diciembre. En ratios con meta propia usa la mezcla de unidades a la fecha. Vacío en 2025.
+	measure 'Meta de cierre' = IF([KPI visible] = 1, [Meta de cierre base])
+		displayFolder: 8 Proyección de cierre
+		lineageTag: d5dda934-2c13-573a-aa90-e9d99ed48b1e
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Cumplimiento estimado a diciembre, con la misma ponderación que el cumplimiento oficial. Sirve en cualquier nivel; vacío en 2025.
+	measure 'Cumplimiento proyectado' =
+			VAR _kpi =
+				FILTER(
+					ADDCOLUMNS(
+						SUMMARIZE(
+							Indicador,
+							Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+							Indicador[Código de objetivo], Indicador[Peso del objetivo],
+							Indicador[Código de KPI], Indicador[Peso del KPI]
+						),
+						"@cumpl", IF([KPI visible] = 1, [Cumplimiento proyectado base])
+					),
+					NOT ISBLANK([@cumpl])
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_kpi,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@suma", SUMX(CURRENTGROUP(), Indicador[Peso del KPI] * [@cumpl]),
+					"@peso", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@sumaP", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo] * [@suma] / [@peso]),
+					"@pesoP", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _suma = SUMX(_perspectivas, Indicador[Peso de la perspectiva] * [@sumaP] / [@pesoP])
+			VAR _peso = SUMX(_perspectivas, Indicador[Peso de la perspectiva])
+			RETURN
+				IF(NOT ISEMPTY(_kpi), ROUND(DIVIDE(_suma, _peso), 6))
+		formatString: 0.0%
+		displayFolder: 8 Proyección de cierre
+		lineageTag: a0a9e0f5-bf27-5aab-a81f-7f5589974605
+
+	/// Valor real de diciembre del año elegido. Usa datos posteriores al corte: solo sirve para evaluar la proyección.
+	measure 'Cierre real' =
+			IF(HASONEVALUE(Indicador[Código de KPI]),	VAR _mes = [Mes evaluado]
+				VAR _previo = DATE(YEAR(_mes), 12, 1)
+				VAR _kpi = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+				RETURN
+					IF(
+						NOT ISBLANK(_mes) && DATE(YEAR(_mes) - 1, 1, 1) >= [Primer mes con datos] && _previo <= CALCULATE(MAX(Corte[Fecha de corte]), REMOVEFILTERS(Corte)),
+						CALCULATE(
+							[Real base],
+							_kpi,
+							REMOVEFILTERS(Estado),
+							REMOVEFILTERS(Fecha),
+							REMOVEFILTERS(Corte),
+							Corte[Fecha de corte] = _previo
+						)
+					)
+			)
+		displayFolder: 8 Proyección de cierre\Contraste con el cierre real
+		lineageTag: 8c9b8805-4fe9-5112-a2da-fb1db1fa1ab5
+
+		formatStringDefinition =
+				VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+				VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Cumplimiento real de diciembre del año elegido. Usa datos posteriores al corte: solo sirve para evaluar la proyección.
+	measure 'Cumplimiento de cierre real' =
+			VAR _mes = [Mes evaluado]
+			VAR _previo = DATE(YEAR(_mes), 12, 1)
+			VAR _kpi = FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1)
+			RETURN
+				IF(
+					NOT ISBLANK(_mes) && DATE(YEAR(_mes) - 1, 1, 1) >= [Primer mes con datos] && _previo <= CALCULATE(MAX(Corte[Fecha de corte]), REMOVEFILTERS(Corte)),
+					CALCULATE(
+						[Cumplimiento],
+						_kpi,
+						REMOVEFILTERS(Estado),
+						REMOVEFILTERS(Fecha),
+						REMOVEFILTERS(Corte),
+						Corte[Fecha de corte] = _previo
+					)
+				)
+		formatString: 0.0%
+		displayFolder: 8 Proyección de cierre\Contraste con el cierre real
+		lineageTag: ba1ef615-344e-50c7-8c11-285d4f8143b8
+
+	/// Vale 1 si la iniciativa apoya al menos a un KPI que pasa el filtro de estado.
+	measure 'Iniciativa visible' =
+			IF(
+				NOT ISFILTERED(Estado),
+				1,
+				VAR _vinculados = CALCULATETABLE(VALUES('Iniciativa por indicador'[Código de KPI]))
+				VAR _kpi = CALCULATETABLE(VALUES(Indicador[Código de KPI]), TREATAS(_vinculados, Indicador[Código de KPI]))
+				RETURN
+					IF(COUNTROWS(FILTER(_kpi, [KPI visible] = 1)) > 0, 1)
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 964b8c4c-37c9-5904-a3c1-7ad7ada2a170
+
+	/// Avance real de una iniciativa en el mes de corte; vacío si aún no empieza.
+	measure 'Avance real base' =
+			VAR _mes = [Mes evaluado]
+			RETURN
+				CALCULATE(SUM('Avance de iniciativa'[Avance real]), Fecha[Fecha] = _mes, REMOVEFILTERS(Fecha))
+		formatString: 0.0%
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: e30796d5-0969-5433-9aa4-c772c55c961e
+
+	/// Avance planificado de una iniciativa en el mes de corte.
+	measure 'Avance plan base' =
+			VAR _mes = [Mes evaluado]
+			RETURN
+				CALCULATE(SUM('Avance de iniciativa'[Avance plan]), Fecha[Fecha] = _mes, REMOVEFILTERS(Fecha))
+		formatString: 0.0%
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 71173bab-3c0a-5add-b33c-e8fbd61266e0
+
+	/// Iniciativas ya iniciadas al corte que apoyan a los KPI elegidos.
+	measure Iniciativas = COUNTROWS(FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && NOT ISBLANK([Avance real base])))
+		formatString: #,##0
+		displayFolder: 9 Iniciativas
+		lineageTag: ee1d3370-c8d7-5a4f-99bd-d7bf65770d48
+
+	/// Iniciativas cuyo inicio es posterior al corte. No entran en avance ni en presupuesto.
+	measure 'Iniciativas sin iniciar' = COUNTROWS(FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && ISBLANK([Avance real base]) && NOT ISBLANK([Mes evaluado])))
+		formatString: #,##0
+		displayFolder: 9 Iniciativas
+		lineageTag: fc7109db-1192-54a7-bc87-d0fb9e7a96d8
+
+	/// Presupuesto total de las iniciativas ya iniciadas, en S/.
+	measure 'Presupuesto de iniciativas' = SUMX(FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && NOT ISBLANK([Avance real base])), CALCULATE(SUM(Iniciativa[Presupuesto aprobado])))
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 9 Iniciativas
+		lineageTag: 14a0e79a-aa18-51f5-adb9-adc228ccecba
+
+	/// Gasto acumulado al corte de las iniciativas ya iniciadas, en S/.
+	measure 'Ejecutado de iniciativas' =
+			VAR _mes = [Mes evaluado]
+			RETURN
+				SUMX(
+					FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && NOT ISBLANK([Avance real base])),
+					CALCULATE(SUM('Avance de iniciativa'[Ejecutado acumulado]), Fecha[Fecha] = _mes, REMOVEFILTERS(Fecha))
+				)
+		formatString: """S/ ""#,##0,,.0"" M"";""S/ ""-#,##0,,.0"" M"";""S/ 0"""
+		displayFolder: 9 Iniciativas
+		lineageTag: f05c56ce-75fb-5842-9d02-6496bfb2fff6
+
+	/// Avance real al corte. En un grupo de iniciativas, ponderado por presupuesto.
+	measure 'Avance real' =
+			VAR _iniciativas = FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && NOT ISBLANK([Avance real base]))
+			RETURN
+				DIVIDE(
+					SUMX(_iniciativas, [Avance real base] * CALCULATE(SUM(Iniciativa[Presupuesto aprobado]))),
+					SUMX(_iniciativas, CALCULATE(SUM(Iniciativa[Presupuesto aprobado])))
+				)
+		formatString: 0.0%
+		displayFolder: 9 Iniciativas
+		lineageTag: 4a03bea2-f2ce-5826-b5dd-4aed6ec57ffb
+
+	/// Avance que debía haber al corte. En un grupo de iniciativas, ponderado por presupuesto.
+	measure 'Avance planificado' =
+			VAR _iniciativas = FILTER(VALUES(Iniciativa[Código de iniciativa]), [Iniciativa visible] = 1 && NOT ISBLANK([Avance real base]))
+			RETURN
+				DIVIDE(
+					SUMX(_iniciativas, [Avance plan base] * CALCULATE(SUM(Iniciativa[Presupuesto aprobado]))),
+					SUMX(_iniciativas, CALCULATE(SUM(Iniciativa[Presupuesto aprobado])))
+				)
+		formatString: 0.0%
+		displayFolder: 9 Iniciativas
+		lineageTag: 36e610ac-eb0c-5c73-af9a-5f529075e742
+
+	/// Situación de la iniciativa al corte (fin de mes). Vencida: el corte es posterior a su fecha de fin y no está terminada. Con retraso: más de 5 puntos por debajo del plan.
+	measure 'Estado de plazo' =
+			VAR _mes = [Mes evaluado]
+			VAR _real = [Avance real base]
+			VAR _plan = [Avance plan base]
+			VAR _fin = SELECTEDVALUE(Iniciativa[Fecha de fin])
+			VAR _tolerancia = 0.05
+			RETURN
+				IF(
+					HASONEVALUE(Iniciativa[Código de iniciativa]) && NOT ISBLANK(_mes) && [Iniciativa visible] = 1,
+					SWITCH(
+						TRUE(),
+						ISBLANK(_real), "Sin iniciar",
+						_real >= 0.99995, "Terminada",
+						_fin < EOMONTH(_mes, 0), "Vencida",
+						_real < _plan - _tolerancia, "Con retraso",
+						"En plazo"
+					)
+				)
+		displayFolder: 9 Iniciativas
+		lineageTag: 811d4130-6bfe-586b-b078-160558375ab2
+
+	/// Iniciativas con 100 % de avance al corte.
+	measure 'Iniciativas terminadas' = IF([Iniciativas] > 0, COUNTROWS(FILTER(VALUES(Iniciativa[Código de iniciativa]), [Estado de plazo] = "Terminada")) + 0)
+		formatString: #,##0
+		displayFolder: 9 Iniciativas
+		lineageTag: 4ea58bf2-2d57-512f-8eb4-152943bc2e68
+
+	/// Iniciativas vencidas o con más de 5 puntos de retraso al corte.
+	measure 'Iniciativas atrasadas' = IF([Iniciativas] > 0, COUNTROWS(FILTER(VALUES(Iniciativa[Código de iniciativa]), [Estado de plazo] IN {"Vencida", "Con retraso"})) + 0)
+		formatString: #,##0
+		displayFolder: 9 Iniciativas
+		lineageTag: bb1f86c7-11f4-507c-b2e4-b6bf4231d50b
+
+	/// Periodo que se muestra, como «Acumulado de enero a diciembre de 2026».
+	measure 'Texto del corte' =
+			VAR _mes = [Mes evaluado]
+			VAR _nombre = LOWER(CALCULATE(MAX(Fecha[Mes]), REMOVEFILTERS(Fecha), Fecha[Fecha] = _mes))
+			RETURN
+				IF(
+					NOT ISBLANK(_mes),
+					IF(MONTH(_mes) = 1, "Enero de ", "Acumulado de enero a " & _nombre & " de ") & YEAR(_mes)
+				)
+		displayFolder: Textos
+		lineageTag: d33c5eb6-6c2f-5e93-8c23-d42b296fcf91
+
+	/// Unidad o unidades elegidas; sin filtro, Grupo Qori Valle.
+	measure 'Texto del alcance' =
+			IF(
+				ISFILTERED(Unidad[Unidad de negocio]),
+				CONCATENATEX(VALUES(Unidad[Unidad de negocio]), Unidad[Unidad de negocio], ", ", CALCULATE(MIN(Unidad[Orden de unidad])), ASC),
+				"Grupo Qori Valle"
+			)
+		displayFolder: Textos
+		lineageTag: 8703bb42-a946-59bf-8536-2dd65a9b4480
+
+	/// Gerencias y estados elegidos, para el subtítulo de la página.
+	measure 'Texto de los filtros' =
+			VAR _gerencia =
+				IF(
+					ISFILTERED(Indicador[Gerencia]),
+					"Gerencia: " & CONCATENATEX(VALUES(Indicador[Gerencia]), Indicador[Gerencia], ", ", Indicador[Gerencia], ASC)
+				)
+			VAR _estado =
+				IF(
+					ISFILTERED(Estado[Estado]),
+					"Estado: " & CONCATENATEX(VALUES(Estado[Estado]), Estado[Estado], ", ", CALCULATE(MIN(Estado[Orden de estado])), ASC)
+				)
+			RETURN
+				SWITCH(
+					TRUE(),
+					NOT ISBLANK(_gerencia) && NOT ISBLANK(_estado), _gerencia & " · " & _estado,
+					NOT ISBLANK(_gerencia), _gerencia,
+					NOT ISBLANK(_estado), _estado,
+					"Todas las gerencias y estados"
+				)
+		displayFolder: Textos
+		lineageTag: 522205f2-10e4-5d33-8a5b-909113875d0c
+
+	/// Frase como «32 de 45 KPI en meta».
+	measure 'Texto de KPI en meta' = IF([KPI evaluados] > 0, [KPI en meta] & " de " & [KPI evaluados] & " KPI en meta")
+		displayFolder: Textos
+		lineageTag: 58d81bf7-5b2c-53ce-8586-fd8b0618d9b1
+
+	/// Frase con el cumplimiento proyectado; en diciembre indica que el año está cerrado.
+	measure 'Texto de la proyección' =
+			VAR _mes = [Mes evaluado]
+			VAR _proyectado = [Cumplimiento proyectado]
+			RETURN
+				IF(
+					NOT ISBLANK(_proyectado),
+					IF(
+						MONTH(_mes) = 12,
+						"Año cerrado: " & FORMAT(_proyectado, "0.0%", "es-PE"),
+						"Proyección a diciembre: " & FORMAT(_proyectado, "0.0%", "es-PE")
+					)
+				)
+		displayFolder: Textos
+		lineageTag: afbb7ee2-3c71-5b7f-97c8-6eb85765ca19
+
+	/// Estado del semáforo con un símbolo, para que no dependa solo del color.
+	measure 'Estado con icono' =
+			VAR _estado = [Estado del semáforo]
+			RETURN
+				SWITCH(_estado, "Crítico", "✕ Crítico", "En riesgo", "◆ En riesgo", "Cumplido", "✓ Cumplido", "Sobresaliente", "★ Sobresaliente")
+		displayFolder: 10 Presentación
+		lineageTag: 49b39d8d-65d2-5c07-a6ac-6bd84807aada
+
+	/// Color del estado oscurecido lo necesario para leerse como texto pequeño sobre blanco.
+	measure 'Color de texto del estado' = SWITCH([Estado del semáforo], "Crítico", "#B42318", "En riesgo", "#8A5A0B", "Cumplido", "#256B4D", "Sobresaliente", "#1F3A5F", "#4B5563")
+		displayFolder: 10 Presentación
+		lineageTag: f4324a1c-7414-55cf-a029-7ca1b6119c21
+
+	/// Verdadero si el corte tiene un año anterior con datos; falso en 2025.
+	measure 'Hay año anterior' = EDATE(CALCULATE([Mes evaluado], REMOVEFILTERS(Fecha)), -12) >= [Primer mes con datos]
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: 7eedaf7e-1363-5ae8-8563-a020b04e6398
+
+	/// Variación del cumplimiento con flecha. En 2025 dice «Sin año anterior» en vez de quedar vacía.
+	measure 'Variación mostrada' =
+			VAR _actual = [Cumplimiento]
+			VAR _hay = [Hay año anterior]
+			VAR _anterior = IF(_hay && NOT ISBLANK(_actual), [Cumplimiento del año anterior])
+			VAR _variacion = ROUND((_actual - _anterior) * 100, 1)
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_actual), BLANK(),
+					NOT _hay, "Sin año anterior",
+					ISBLANK(_anterior), "Sin dato previo",
+					_variacion = 0, "= " & FORMAT(0, "0.0", "es-PE") & " pp",
+					_variacion > 0, "▲ +" & FORMAT(_variacion, "0.0", "es-PE") & " pp",
+					"▼ −" & FORMAT(ABS(_variacion), "0.0", "es-PE") & " pp"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: f37a553e-0c92-529c-8780-1dbc62747671
+
+	/// Verde si el cumplimiento sube, rojo si baja y gris si no hay comparación.
+	measure 'Color de la variación mostrada' = SWITCH(LEFT([Variación mostrada], 1), "▲", "#256B4D", "▼", "#B42318", "#4B5563")
+		displayFolder: 10 Presentación
+		lineageTag: b33763a2-32a2-5243-9066-40820af5687c
+
+	/// Línea de apoyo de la tarjeta de cumplimiento total: estado y proyección.
+	measure 'Contexto del cumplimiento' =
+			IF(
+				ISBLANK([Cumplimiento]),
+				"Sin KPI con estos filtros",
+				[Estado con icono] & " · " & COALESCE([Texto de la proyección], "Proyección: no aplica en 2025")
+			)
+		displayFolder: 10 Presentación
+		lineageTag: e8a0d45d-ffb7-59be-87fe-1dc7b3a66636
+
+	/// Línea de apoyo de la tarjeta de variación: con qué se compara.
+	measure 'Contexto de la variación' =
+			VAR _anterior = [Cumplimiento del año anterior]
+			VAR _mes = [Mes evaluado]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK([Cumplimiento]), "Sin KPI con estos filtros",
+					NOT [Hay año anterior], "Los datos empiezan en enero de 2025",
+					ISBLANK(_anterior), "Estos KPI no tienen dato el año anterior",
+					"Al mismo mes de " & (YEAR(_mes) - 1) & ": " & FORMAT(_anterior, "0.0%", "es-PE")
+				)
+		displayFolder: 10 Presentación
+		lineageTag: a6f83026-dc5c-567d-b193-b25eeb5e3ddc
+
+	/// Conteo como «32 de 45».
+	measure 'KPI en meta mostrado' = IF([KPI evaluados] > 0, [KPI en meta] & " de " & [KPI evaluados], "–")
+		displayFolder: 10 Presentación
+		lineageTag: de9f39b3-a153-52ef-98a1-ee7db300c57b
+
+	/// Línea de apoyo de la tarjeta de KPI en meta: cuántos quedan fuera.
+	measure 'Contexto de KPI en meta' =
+			IF(
+				[KPI evaluados] > 0,
+				"Fuera de meta: " & [KPI en riesgo] & " en riesgo y " & [KPI críticos] & IF([KPI críticos] = 1, " crítico", " críticos"),
+				"Sin KPI con estos filtros"
+			)
+		displayFolder: 10 Presentación
+		lineageTag: bec67442-9134-5bb2-b6f8-469660483d82
+
+	/// Impacto en EBITDA en millones con un decimal; «No aplica» si los filtros excluyen sus KPI.
+	measure 'Impacto en EBITDA mostrado' =
+			VAR _impacto = [Impacto en EBITDA]
+			RETURN
+				IF(ISBLANK(_impacto), "No aplica", "S/ " & IF(_impacto < 0, "−", "+") & FORMAT(ABS(_impacto) / 1000000, "0.0", "es-PE") & " M")
+		displayFolder: 10 Presentación
+		lineageTag: f172e7f1-71d1-5449-a966-0cb0a2506c9b
+
+	/// Línea de apoyo: EBITDA real y presupuestado. Si los filtros dejan solo una parte del impacto, dice qué componentes incluye y el impacto total.
+	measure 'Contexto del impacto en EBITDA' =
+			VAR _impacto = [Impacto en EBITDA]
+			VAR _total = CALCULATE([Impacto en EBITDA], REMOVEFILTERS(Indicador), REMOVEFILTERS(Estado))
+			VAR _componentes =
+				FILTER(
+					{("FIN-01", "ventas", 1), ("FIN-04", "margen", 2), ("FIN-06", "gasto", 3)},
+					NOT ISBLANK(CALCULATE([Impacto en EBITDA], KEEPFILTERS(TREATAS({[Value1]}, Indicador[Código de KPI]))))
+				)
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_impacto), "Los KPI elegidos no mueven el EBITDA",
+					ABS(_impacto - _total) >= 1 || ISBLANK([EBITDA]) || ISBLANK([EBITDA presupuestado]),
+						"Solo " & CONCATENATEX(_componentes, [Value2], " y ", [Value3]) & "; total S/ " & FORMAT(_total / 1000000, "+0.0;−0.0;0.0", "es-PE") & " M",
+					"EBITDA S/ " & FORMAT([EBITDA] / 1000000, "0.0;−0.0", "es-PE") & " M; presupuesto S/ " & FORMAT([EBITDA presupuestado] / 1000000, "0.0;−0.0", "es-PE") & " M"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 5658429e-3189-5b9e-b419-b37869a31c6f
+
+	/// Capital de trabajo inmovilizado de más o de menos, en millones y sin signo; el sentido va en el contexto.
+	measure 'Capital de trabajo mostrado' =
+			VAR _impacto = [Impacto en capital de trabajo]
+			RETURN
+				IF(ISBLANK(_impacto), "No aplica", "S/ " & FORMAT(ABS(_impacto) / 1000000, "0.0", "es-PE") & " M")
+		displayFolder: 10 Presentación
+		lineageTag: fd1460b5-f3d7-5e57-838b-e12bfb34a888
+
+	/// Indica si el capital de trabajo está sobre la meta (▲, desfavorable) o por debajo (▼, favorable).
+	measure 'Contexto del capital de trabajo' =
+			VAR _impacto = [Impacto en capital de trabajo]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_impacto), "Los KPI elegidos no mueven la caja",
+					_impacto < 0, "▲ Sobre la meta: desfavorable · promedio del año",
+					"▼ Bajo la meta: favorable · promedio del año"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: d895e750-e725-5e4a-baee-c22994a6171e
+
+	/// Verde si es favorable, rojo si es desfavorable y gris si no aplica.
+	measure 'Color del impacto en EBITDA' = SWITCH(TRUE(), ISBLANK([Impacto en EBITDA]), "#4B5563", [Impacto en EBITDA] < 0, "#B42318", "#256B4D")
+		displayFolder: 10 Presentación
+		lineageTag: f04f3bf1-2bc0-5982-bac6-29dac8fdd49e
+
+	/// Verde si es favorable, rojo si es desfavorable y gris si no aplica.
+	measure 'Color del capital de trabajo' = SWITCH(TRUE(), ISBLANK([Impacto en capital de trabajo]), "#4B5563", [Impacto en capital de trabajo] < 0, "#B42318", "#256B4D")
+		displayFolder: 10 Presentación
+		lineageTag: 5301bb72-0501-51fd-9731-38a0167805a5
+
+	/// Periodo, alcance y filtros en una línea, bajo el título.
+	measure 'Subtítulo de página' = [Texto del corte] & " · " & [Texto del alcance] & " · " & [Texto de los filtros]
+		displayFolder: 10 Presentación
+		lineageTag: ae0a300c-0c9c-5324-984b-c8a457aa7ecd
+
+	/// Conclusión en una frase. Con todo el Grupo compara la mejor y la peor unidad; con una unidad elegida, señala su mayor brecha.
+	measure 'Titular del resumen' =
+			VAR _total = [Cumplimiento]
+			VAR _unidades = FILTER(ADDCOLUMNS(VALUES(Unidad[Unidad de negocio]), "@cumpl", CALCULATE([Cumplimiento])), NOT ISBLANK([@cumpl]))
+			VAR _mejor = TOPN(1, _unidades, [@cumpl], DESC, Unidad[Unidad de negocio], ASC)
+			VAR _peor = TOPN(1, _unidades, [@cumpl], ASC, Unidad[Unidad de negocio], ASC)
+			VAR _brecha = [Mayor brecha]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(_total), "Ningún KPI cumple los filtros elegidos.",
+					ISFILTERED(Estado),
+						"Los " & [KPI evaluados] & " KPI en el estado elegido cumplen " & FORMAT(_total, "0.0%", "es-PE") & " en conjunto."
+							& IF(NOT ISBLANK(_brecha), " Lo que más resta es «" & _brecha & "»."),
+					NOT ISFILTERED(Unidad[Unidad de negocio]) && COUNTROWS(_unidades) > 1,
+						"Cumplimiento de " & FORMAT(_total, "0.0%", "es-PE") & ": " & MAXX(_mejor, Unidad[Unidad de negocio]) & " va adelante con " & FORMAT(MAXX(_mejor, [@cumpl]), "0.0%", "es-PE")
+							& " y " & MAXX(_peor, Unidad[Unidad de negocio]) & " es la unidad más rezagada, con " & FORMAT(MAXX(_peor, [@cumpl]), "0.0%", "es-PE") & ".",
+					[Texto del alcance] & " cumple " & FORMAT(_total, "0.0%", "es-PE") & "."
+						& IF(NOT ISBLANK(_brecha), " Lo que más resta es «" & _brecha & "».")
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 1c5a2aae-ae4c-51b3-a689-49ec721258c6
+
+	/// Aclara qué se compara y avisa cuando no hay año anterior.
+	measure 'Subtítulo de la tendencia' =
+			IF(
+				[Hay año anterior],
+				"Acumulado del año a cada mes; línea punteada: umbral de «Cumplido» (95 %)",
+				"Sin año anterior: los datos empiezan en 2025. Línea punteada: umbral de «Cumplido» (95 %)"
+			)
+		displayFolder: 10 Presentación
+		lineageTag: 52f339b1-2b14-591f-8449-f57f238f9596
+
+	/// Explica las barras de mayores brechas y avisa cuando ningún KPI resta.
+	measure 'Subtítulo de brechas' =
+			IF(
+				COALESCE([Puntos que resta al total], 0) > 0,
+				"Puntos porcentuales que cada KPI quita al cumplimiento total; hasta 8 KPI",
+				"Ningún KPI de esta selección resta al cumplimiento total"
+			)
+		displayFolder: 10 Presentación
+		lineageTag: a12f2ad4-26e7-5a47-b117-7632e9ea0d77
+
+	/// Avisa si la proyección y el año anterior aplican al corte elegido.
+	measure 'Subtítulo de la matriz' =
+			SWITCH(
+				TRUE(),
+				NOT [Hay año anterior], "Acumulado al corte · Sin año anterior y sin proyección: no aplican en 2025 (n. a.)",
+				MONTH([Mes evaluado]) = 12, "Acumulado al corte · Año cerrado: la proyección es igual al real",
+				"Acumulado al corte · Proyección a diciembre según el ritmo a la fecha y la estacionalidad de 2025"
+			)
+		displayFolder: 10 Presentación
+		lineageTag: 79f65982-3692-58d5-99cd-9cf6253f8b5e
+
+	/// Cuántas iniciativas apoyan a los KPI elegidos y cuántas van atrasadas.
+	measure 'Subtítulo de iniciativas' =
+			VAR _total = [Iniciativas] + 0
+			VAR _sin = [Iniciativas sin iniciar] + 0
+			RETURN
+				IF(
+					_total + _sin = 0,
+					"Ninguna iniciativa apoya a los KPI elegidos",
+					_total & " en marcha o terminadas, " & ([Iniciativas atrasadas] + 0) & " con retraso o vencidas"
+						& IF(_sin > 0, " y " & _sin & " sin iniciar") & " · con retraso: más de 5 pp bajo el plan"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 65f94ab5-cb88-56d5-b262-c45b60f550d1
+
+	/// Variación del cumplimiento para la matriz; «n. a.» en 2025.
+	measure 'Variación en matriz' =
+			VAR _texto = [Variación mostrada]
+			RETURN
+				IF(_texto = "Sin año anterior", "n. a.", _texto)
+		displayFolder: 10 Presentación
+		lineageTag: f5019f66-339a-50d8-a83a-72bbce29c5ba
+
+	/// Proyección del KPI con su formato; «n. a.» en 2025. Vacía en objetivos y perspectivas, donde no se puede sumar.
+	measure 'Proyección en matriz' =
+			VAR _valor = [Proyección de cierre]
+			VAR _unidad = SELECTEDVALUE(Indicador[Unidad de medida])
+			VAR _decimales = SELECTEDVALUE(Indicador[Decimales])
+			VAR _numero = IF(_decimales = 0, "#,##0", IF(_decimales = 1, "#,##0.0", "#,##0.00"))
+			RETURN
+				IF(
+					HASONEVALUE(Indicador[Código de KPI]) && NOT ISBLANK([Real]),
+					SWITCH(
+						TRUE(),
+						NOT [Hay año anterior], "n. a.",
+						ISBLANK(_valor), BLANK(),
+						_unidad = "%", FORMAT(_valor, IF(_decimales = 2, "0.00%", "0.0%"), "es-PE"),
+						_unidad = "S/" && ABS(_valor) >= 1000000, "S/ " & FORMAT(_valor / 1000000, "#,##0.0", "es-PE") & " M",
+						_unidad = "S/", "S/ " & FORMAT(_valor, "#,##0", "es-PE"),
+						FORMAT(_valor, _numero, "es-PE")
+					)
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 5f444caf-8019-5ca3-9f2c-5a72932c9fc0
+
+	/// Cumplimiento estimado a diciembre, en cualquier nivel; «n. a.» en 2025. En diciembre es el cumplimiento real.
+	measure 'Cumplimiento proyectado en matriz' =
+			VAR _actual = [Cumplimiento]
+			RETURN
+				IF(
+					NOT ISBLANK(_actual),
+					IF(
+						[Hay año anterior],
+						FORMAT(IF(MONTH([Mes evaluado]) = 12, _actual, [Cumplimiento proyectado]), "0.0%", "es-PE"),
+						"n. a."
+					)
+				)
+		displayFolder: 10 Presentación
+		lineageTag: f96f512a-8167-5ef5-b957-852551d5655d
+
+	/// Estado de plazo de la iniciativa con un símbolo.
+	measure 'Estado de plazo con icono' =
+			VAR _estado = [Estado de plazo]
+			RETURN
+				SWITCH(_estado, "Vencida", "✕ Vencida", "Con retraso", "◆ Con retraso", "En plazo", "✓ En plazo", "Terminada", "★ Terminada", "Sin iniciar", "○ Sin iniciar")
+		displayFolder: 10 Presentación
+		lineageTag: 4db8d903-4720-5762-8047-31fba77e43b3
+
+	/// Color del estado de plazo, legible como texto.
+	measure 'Color de texto del plazo' = SWITCH([Estado de plazo], "Vencida", "#B42318", "Con retraso", "#8A5A0B", "En plazo", "#256B4D", "Terminada", "#1F3A5F", "#4B5563")
+		displayFolder: 10 Presentación
+		lineageTag: 7d8495e7-ed0f-522b-ad51-e03aa4e447c5
+
+	/// KPI que muestra el gráfico mensual: el elegido en la matriz o, si hay más de uno, el que más resta al total. Si ninguno resta, el de mayor peso.
+	measure 'Código del KPI del gráfico' =
+			VAR _todos =
+				CALCULATETABLE(
+					FILTER(
+						ADDCOLUMNS(
+							SUMMARIZE(
+								Indicador,
+								Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+								Indicador[Código de objetivo], Indicador[Peso del objetivo],
+								Indicador[Código de KPI], Indicador[Peso del KPI]
+							),
+							"@cumpl", [Cumplimiento base]
+						),
+						NOT ISBLANK([@cumpl])
+					),
+					ALLEXCEPT(Indicador, Indicador[Gerencia]),
+					REMOVEFILTERS(Fecha)
+				)
+			VAR _objetivos =
+				GROUPBY(
+					_todos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					Indicador[Código de objetivo], Indicador[Peso del objetivo],
+					"@pesoKPI", SUMX(CURRENTGROUP(), Indicador[Peso del KPI])
+				)
+			VAR _perspectivas =
+				GROUPBY(
+					_objetivos,
+					Indicador[Código de perspectiva], Indicador[Peso de la perspectiva],
+					"@pesoObj", SUMX(CURRENTGROUP(), Indicador[Peso del objetivo])
+				)
+			VAR _visibles = CALCULATETABLE(FILTER(VALUES(Indicador[Código de KPI]), [KPI visible] = 1), REMOVEFILTERS(Fecha))
+			VAR _pesos =
+				ADDCOLUMNS(
+					FILTER(_todos, Indicador[Código de KPI] IN _visibles),
+					"@w",
+						VAR _obj = Indicador[Código de objetivo]
+						VAR _per = Indicador[Código de perspectiva]
+						RETURN
+							Indicador[Peso del KPI] / MAXX(FILTER(_objetivos, Indicador[Código de objetivo] = _obj), [@pesoKPI])
+								* Indicador[Peso del objetivo] / MAXX(FILTER(_perspectivas, Indicador[Código de perspectiva] = _per), [@pesoObj])
+								* Indicador[Peso de la perspectiva]
+				)
+			RETURN
+				MAXX(TOPN(1, _pesos, [@w] * MAX(0, 1 - [@cumpl]), DESC, [@w], DESC, Indicador[Código de KPI], ASC), Indicador[Código de KPI])
+		isHidden
+		displayFolder: Técnicas
+		lineageTag: af474ddc-574b-54ef-bd30-99ff8d1fc678
+
+	/// Valor del mes, sin acumular, del KPI del gráfico.
+	measure 'Real del mes del KPI elegido' =
+			VAR _codigo = [Código del KPI del gráfico]
+			RETURN
+				IF(NOT ISBLANK(_codigo), CALCULATE([Real del mes], REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo))
+		displayFolder: 10 Presentación
+		lineageTag: 2c67c86c-bcfa-5106-a5ae-a3442080644b
+
+		formatStringDefinition =
+				VAR _codigo = [Código del KPI del gráfico]
+				VAR _unidad = CALCULATE(SELECTEDVALUE(Indicador[Unidad de medida]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+				VAR _decimales = CALCULATE(SELECTEDVALUE(Indicador[Decimales]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Meta del mes, sin acumular, del KPI del gráfico.
+	measure 'Meta del mes del KPI elegido' =
+			VAR _codigo = [Código del KPI del gráfico]
+			RETURN
+				IF(NOT ISBLANK(_codigo), CALCULATE([Meta del mes], REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo))
+		displayFolder: 10 Presentación
+		lineageTag: 6dd272c4-18c8-515e-ae16-67a16fdd4e4b
+
+		formatStringDefinition =
+				VAR _codigo = [Código del KPI del gráfico]
+				VAR _unidad = CALCULATE(SELECTEDVALUE(Indicador[Unidad de medida]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+				VAR _decimales = CALCULATE(SELECTEDVALUE(Indicador[Decimales]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+				RETURN
+					SWITCH(
+						TRUE(),
+						_unidad = "%", IF(_decimales = 2, "0.00%", "0.0%"),
+						_unidad = "S/" && ABS(SELECTEDMEASURE()) >= 1000000, """S/ ""#,##0,,.0"" M""",
+						_unidad = "S/", """S/ ""#,##0",
+						_decimales = 0, "#,##0",
+						_decimales = 1, "#,##0.0",
+						"#,##0.00"
+					)
+
+	/// Cumplimiento del mes, sin acumular, del KPI del gráfico.
+	measure 'Cumplimiento del mes del KPI elegido' =
+			VAR _codigo = [Código del KPI del gráfico]
+			RETURN
+				IF(NOT ISBLANK(_codigo), CALCULATE([Cumplimiento del mes], REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo))
+		formatString: 0.0%
+		displayFolder: 10 Presentación
+		lineageTag: bd66d23b-bd15-519f-a794-07e87fd2b3c6
+
+	/// Máximo del eje del gráfico mensual, para que la línea de meta nunca quede cortada.
+	measure 'Tope del eje del KPI elegido' =
+			VAR _meses = ADDCOLUMNS(ALLSELECTED(Fecha[Mes corto], Fecha[Número de mes]), "@r", [Real del mes del KPI elegido], "@m", [Meta del mes del KPI elegido])
+			VAR _tope = MAX(MAXX(_meses, [@r]), MAXX(_meses, [@m]))
+			RETURN
+				IF(_tope > 0, _tope * 1.08)
+		displayFolder: 10 Presentación
+		lineageTag: c20da2e6-4cc8-5bad-adaf-9595bce34c12
+
+	/// Nombre y unidad del KPI del gráfico mensual.
+	measure 'Título del KPI elegido' =
+			VAR _codigo = [Código del KPI del gráfico]
+			RETURN
+				IF(
+					ISBLANK(_codigo),
+					"Ningún KPI cumple los filtros elegidos",
+					CALCULATE(
+						SELECTEDVALUE(Indicador[KPI]) & IF(NOT CONTAINSSTRING(SELECTEDVALUE(Indicador[KPI]), SELECTEDVALUE(Indicador[Unidad de medida])), " (" & SELECTEDVALUE(Indicador[Unidad de medida]) & ")") & ": real contra meta",
+						REMOVEFILTERS(Indicador),
+						Indicador[Código de KPI] = _codigo
+					)
+				)
+		displayFolder: 10 Presentación
+		lineageTag: b2bc5575-0e61-5669-92a3-5d4f1655e8c6
+
+	/// Explica por qué se muestra ese KPI, su sentido y cómo cambiarlo.
+	measure 'Subtítulo del KPI elegido' =
+			VAR _codigo = [Código del KPI del gráfico]
+			VAR _sentido = CALCULATE(SELECTEDVALUE(Indicador[Sentido]), REMOVEFILTERS(Indicador), Indicador[Código de KPI] = _codigo)
+			RETURN
+				IF(
+					NOT ISBLANK(_codigo),
+					"Valor de cada mes, sin acumular · " & IF(_sentido = "Directo", "más es mejor", "menos es mejor") & " · "
+						& IF(HASONEVALUE(Indicador[Código de KPI]), "KPI elegido", "Mayor brecha; elige otro KPI en la matriz")
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 752f0d11-d24c-54e0-8a35-b16176912ec7
+
+	/// Fórmula del KPI, para la ficha emergente.
+	measure 'Ficha: fórmula' =
+			VAR _num = SUBSTITUTE(SUBSTITUTE(SELECTEDVALUE(Indicador[Numerador]), "1.000.000", "1,000,000"), "1.000", "1,000")
+			VAR _den = SELECTEDVALUE(Indicador[Denominador])
+			VAR _numero = IF(CONTAINSSTRING(_num, " + ") || CONTAINSSTRING(_num, " − ") || CONTAINSSTRING(_num, " - "), "(" & _num & ")", _num)
+			VAR _denominador = IF(CONTAINSSTRING(_den, " + ") || CONTAINSSTRING(_den, " − ") || CONTAINSSTRING(_den, " - "), "(" & _den & ")", _den)
+			RETURN
+				IF(
+				HASONEVALUE(Indicador[Código de KPI]),
+				IF(ISBLANK(_den), _num, _numero & " ÷ " & _denominador),
+				"Promedio ponderado de " & [KPI evaluados] & " KPI"
+			)
+		displayFolder: 10 Presentación
+		lineageTag: 6e6792ae-aeef-5c64-a3df-aa69335561b3
+
+	/// Sentido, acumulación y frecuencia del KPI.
+	measure 'Ficha: medición' =
+			IF(
+				HASONEVALUE(Indicador[Código de KPI]),
+				IF(SELECTEDVALUE(Indicador[Sentido]) = "Directo", "Más es mejor", "Menos es mejor") & " · " & SELECTEDVALUE(Indicador[Acumulación]) & " · " & SELECTEDVALUE(Indicador[Frecuencia]),
+				[Texto de KPI en meta]
+			)
+		displayFolder: 10 Presentación
+		lineageTag: 08039254-63f8-5b64-b225-9a50fc2890d8
+
+	/// Persona y gerencia a cargo del KPI (nombres ficticios).
+	measure 'Ficha: responsable' =
+			IF(
+				HASONEVALUE(Indicador[Código de KPI]),
+				SELECTEDVALUE(Indicador[Responsable del KPI]) & " · " & SELECTEDVALUE(Indicador[Gerencia]),
+				DISTINCTCOUNT(Indicador[Gerencia]) & IF(DISTINCTCOUNT(Indicador[Gerencia]) = 1, " gerencia", " gerencias")
+			)
+		displayFolder: 10 Presentación
+		lineageTag: bd5a0775-5405-5aa8-a3fe-66412758a20b
+
+	/// Impacto estimado del KPI y si suma al total.
+	measure 'Ficha: impacto' =
+			VAR _impacto = [Impacto en S/]
+			RETURN
+				SWITCH(
+					TRUE(),
+					NOT HASONEVALUE(Indicador[Código de KPI]), "Se mide por KPI",
+					ISBLANK(_impacto), "Sin efecto en soles calculable",
+					"S/ " & IF(_impacto < 0, "−", "+") & FORMAT(ABS(_impacto) / 1000000, "0.00", "es-PE") & " M (estimado). " & [Nota del impacto]
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 2fe100d6-8eda-5ba4-900a-2fb3b651030c
+
+	/// Peso en el total y puntos que resta.
+	measure 'Ficha: peso' = FORMAT([Peso efectivo], "0.0%", "es-PE") & " del total · resta " & FORMAT([Puntos que resta al total], "0.00", "es-PE") & " pp"
+		displayFolder: 10 Presentación
+		lineageTag: b458ef10-d971-5fed-8c1d-b624feef2585
+
+	/// Tarjeta del objetivo para el mapa estratégico (imagen SVG): nombre, cumplimiento, variación, estado y KPI en meta.
+	measure 'Mapa: objetivo' =
+			VAR _nombre = SELECTEDVALUE(Indicador[Objetivo])
+			VAR _valor = [Cumplimiento]
+			VAR _color = SUBSTITUTE(COALESCE([Color del semáforo], "#9AA3AE"), "#", "%23")
+			VAR _texto = SUBSTITUTE(COALESCE([Color de texto del estado], "#9AA3AE"), "#", "%23")
+			VAR _colorVar = SUBSTITUTE(COALESCE([Color de la variación mostrada], "#9AA3AE"), "#", "%23")
+			VAR _corte = IF(LEN(_nombre) > 24, MAXX(FILTER(GENERATESERIES(1, 25), MID(_nombre, [Value], 1) = " "), [Value]), LEN(_nombre) + 1)
+			VAR _barra = INT(MIN(1.2, _valor) / 1.2 * 162)
+			RETURN
+				IF(
+					NOT ISBLANK(_nombre),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 126' width='190' height='126' font-family='Segoe UI'>"
+						& "<rect x='1' y='1' width='188' height='124' rx='7' fill='" & IF(ISBLANK(_valor), "%23F4F5F7", "white") & "' stroke='%23D5DAE1'/>"
+						& "<rect x='1' y='8' width='5' height='110' fill='" & _color & "'/>"
+						& "<text x='15' y='20' font-size='12.5' font-weight='600' fill='%231F3A5F'>" & LEFT(_nombre, _corte - 1) & "</text>"
+						& "<text x='15' y='35' font-size='12.5' font-weight='600' fill='%231F3A5F'>" & MID(_nombre, _corte + 1, 40) & "</text>"
+						& IF(
+							ISBLANK(_valor),
+							"<text x='15' y='76' font-size='12' fill='%234B5563'>" & IF(ISFILTERED(Estado), "Sin KPI en este estado", "Sin KPI en esta unidad") & "</text>",
+							"<text x='14' y='66' font-size='25' font-weight='600' fill='%231F2937'>" & FORMAT(_valor * 100, "0.0", "es-PE") & "%25" & "</text>"
+								& "<text x='180' y='64' font-size='11.5' text-anchor='end' fill='" & _colorVar & "'>" & IF([Hay año anterior], [Variación mostrada]) & "</text>"
+								& "<rect x='15' y='76' width='162' height='5' rx='2.5' fill='%23E5E8EC'/><rect x='15' y='76' width='" & _barra & "' height='5' rx='2.5' fill='" & _color & "'/>"
+								& "<rect x='149' y='73' width='2' height='11' fill='%231F2937'/>"
+								& "<text x='15' y='99' font-size='12' font-weight='600' fill='" & _texto & "'>" & [Estado con icono] & "</text>"
+								& "<text x='15' y='116' font-size='11' fill='%234B5563'>" & [KPI en meta] & " de " & [KPI evaluados] & " KPI en meta</text>"
+						)
+						& "</svg>"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: a3627f07-e849-5d50-b27a-b161e3371fc1
+		dataCategory: ImageUrl
+
+	/// Encabezado de la perspectiva para el mapa estratégico (imagen SVG): peso, cumplimiento y estado.
+	measure 'Mapa: perspectiva' =
+			VAR _nombre = SELECTEDVALUE(Indicador[Perspectiva])
+			VAR _valor = [Cumplimiento]
+			VAR _color = SUBSTITUTE(COALESCE([Color del semáforo], "#9AA3AE"), "#", "%23")
+			RETURN
+				IF(
+					NOT ISBLANK(_nombre),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 126' width='190' height='126' font-family='Segoe UI'>"
+						& "<rect x='1' y='1' width='188' height='124' rx='7' fill='%231F3A5F'/>"
+						& "<text x='14' y='24' font-size='16' font-weight='600' fill='white'>" & _nombre & "</text>"
+						& "<text x='14' y='42' font-size='11' fill='%23D5DAE1'>Peso " & FORMAT(MAX(Indicador[Peso de la perspectiva]) * 100, "0", "es-PE") & "%25" & "</text>"
+						& IF(
+							ISBLANK(_valor),
+							"<text x='14' y='78' font-size='12' fill='white'>" & IF(ISFILTERED(Estado), "Sin KPI en este estado", "Sin KPI en esta unidad") & "</text>",
+							"<text x='13' y='76' font-size='28' font-weight='600' fill='white'>" & FORMAT(_valor * 100, "0.0", "es-PE") & "%25" & "</text>"
+								& "<rect x='14' y='88' width='122' height='22' rx='11' fill='white'/>"
+								& "<text x='75' y='103' font-size='12' font-weight='600' text-anchor='middle' fill='" & SUBSTITUTE(COALESCE([Color de texto del estado], "#9AA3AE"), "#", "%23") & "'>" & [Estado con icono] & "</text>"
+						)
+						& IF(MAX(Indicador[Orden de perspectiva]) > 1, "<path d='M150 108 L163 92 L176 108' fill='none' stroke='%23C29B3E' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>")
+						& "</svg>"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 6d5fc95f-5efd-5e1f-8b3f-c941242e1a5e
+		dataCategory: ImageUrl
+
+	/// Tarjeta de la perspectiva para la página BSC (imagen SVG).
+	measure 'Tarjeta de perspectiva' =
+			VAR _nombre = SELECTEDVALUE(Indicador[Perspectiva])
+			VAR _valor = [Cumplimiento]
+			VAR _color = SUBSTITUTE(COALESCE([Color del semáforo], "#9AA3AE"), "#", "%23")
+			VAR _barra = INT(MIN(1.2, _valor) / 1.2 * 345)
+			RETURN
+				IF(
+					NOT ISBLANK(_nombre),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 381 88' width='381' height='88' font-family='Segoe UI'>"
+						& "<rect x='1' y='1' width='379' height='86' rx='7' fill='" & IF(ISBLANK(_valor), "%23F4F5F7", "white") & "' stroke='%23D5DAE1'/>"
+						& "<rect x='1' y='8' width='5' height='72' fill='" & _color & "'/>"
+						& "<text x='18' y='23' font-size='14' font-weight='600' fill='%231F3A5F'>" & _nombre & "</text>"
+						& "<text x='363' y='23' font-size='11.5' text-anchor='end' fill='%234B5563'>Peso " & FORMAT(MAX(Indicador[Peso de la perspectiva]) * 100, "0", "es-PE") & "%25" & "</text>"
+						& IF(
+							ISBLANK(_valor),
+							"<text x='18' y='56' font-size='13' fill='%234B5563'>" & IF(ISFILTERED(Estado), "Sin KPI en este estado", "Sin KPI en esta unidad") & "</text>",
+							"<text x='17' y='57' font-size='28' font-weight='600' fill='%231F2937'>" & FORMAT(_valor * 100, "0.0", "es-PE") & "%25" & "</text>"
+								& "<text x='126' y='43' font-size='12.5' font-weight='600' fill='" & SUBSTITUTE(COALESCE([Color de texto del estado], "#9AA3AE"), "#", "%23") & "'>" & [Estado con icono] & "</text>"
+								& "<text x='126' y='59' font-size='11.5' fill='%234B5563'>" & [KPI en meta] & " de " & [KPI evaluados] & " KPI en meta</text>"
+								& "<text x='363' y='43' font-size='12' text-anchor='end' fill='" & SUBSTITUTE(COALESCE([Color de la variación mostrada], "#9AA3AE"), "#", "%23") & "'>" & [Variación mostrada] & "</text>"
+								& IF([Hay año anterior], "<text x='363' y='59' font-size='11.5' text-anchor='end' fill='%234B5563'>contra el año anterior</text>")
+								& "<rect x='18' y='71' width='345' height='5' rx='2.5' fill='%23E5E8EC'/><rect x='18' y='71' width='" & _barra & "' height='5' rx='2.5' fill='" & _color & "'/>"
+								& "<rect x='304' y='68' width='2' height='11' fill='%231F2937'/>"
+						)
+						& "</svg>"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: 75f25722-df20-5e6a-992a-ab8cf1b35ad7
+		dataCategory: ImageUrl
+
+	/// Minigráfico SVG del cumplimiento acumulado de enero al corte. Cada fila usa su propia escala, con un rango mínimo de 6 puntos.
+	measure 'Tendencia en matriz' =
+			VAR _corte = MAX(Corte[Fecha de corte])
+			VAR _serie =
+				FILTER(
+					ADDCOLUMNS(
+						GENERATESERIES(1, MONTH(_corte)),
+						"@cumpl",
+							VAR _mes = DATE(YEAR(_corte), [Value], 1)
+							RETURN CALCULATE([Cumplimiento], REMOVEFILTERS(Fecha), Fecha[Inicio de mes] = _mes)
+					),
+					NOT ISBLANK([@cumpl])
+				)
+			VAR _min = MINX(_serie, [@cumpl])
+			VAR _max = MAXX(_serie, [@cumpl])
+			VAR _rango = MAX(0.06, _max - _min)
+			VAR _base = (_max + _min - _rango) / 2
+			VAR _puntos = CONCATENATEX(_serie, INT(4 + ([Value] - 1) * 8) & "," & INT(20 - ([@cumpl] - _base) / _rango * 16), " ", [Value], ASC)
+			VAR _ultimo = TOPN(1, _serie, [Value], DESC)
+			RETURN
+				IF(
+					NOT ISEMPTY(_serie),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' width='100' height='24' font-family='Segoe UI'>"
+						& "<polyline points='" & _puntos & "' fill='none' stroke='%234B5563' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/>"
+						& "<circle cx='" & INT(4 + (MAXX(_ultimo, [Value]) - 1) * 8) & "' cy='" & INT(20 - (MAXX(_ultimo, [@cumpl]) - _base) / _rango * 16) & "' r='3' fill='" & SUBSTITUTE(COALESCE([Color del semáforo], "#9AA3AE"), "#", "%23") & "'/></svg>"
+				)
+		displayFolder: 10 Presentación
+		lineageTag: f8c424ec-14a1-52d7-b593-04c08891acf7
+		dataCategory: ImageUrl
+
+	/// Columna técnica sin uso; permite que la tabla exista.
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 877a03fe-4855-5243-ab52-c6423829bc06
+		summarizeBy: none
+		sourceColumn: Columna
+
+		annotation SummarizationSetBy = User
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+					Tabla = #table(type table [Columna = text], {{""}})
+				in
+					Tabla
+
+	annotation PBI_ResultType = Table
+

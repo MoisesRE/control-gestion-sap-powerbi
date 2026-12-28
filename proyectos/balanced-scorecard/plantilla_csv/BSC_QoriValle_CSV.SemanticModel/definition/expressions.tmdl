@@ -1,0 +1,3 @@
+/// Carpeta local donde están los CSV de datos (los que vienen en el ZIP de datos). Cámbiala por la ruta donde extrajiste el ZIP.
+expression CarpetaDatos = "C:\Datos\balanced-scorecard\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 035a54ea-90c8-4049-b507-6a3bdf562bc8

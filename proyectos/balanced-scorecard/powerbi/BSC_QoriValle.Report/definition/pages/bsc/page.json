@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "bsc",
+  "displayName": "BSC",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b_tarjetas",
+      "target": "b_matriz",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b_tarjetas",
+      "target": "b_grafico",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b_tarjetas",
+      "target": "b_iniciativas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b_tarjetas",
+      "target": "b_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_matriz",
+      "target": "b_tarjetas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_matriz",
+      "target": "b_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_matriz",
+      "target": "b_grafico",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b_matriz",
+      "target": "b_iniciativas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b_grafico",
+      "target": "b_tarjetas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_grafico",
+      "target": "b_matriz",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_grafico",
+      "target": "b_iniciativas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_grafico",
+      "target": "b_hdr_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_iniciativas",
+      "target": "b_tarjetas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_iniciativas",
+      "target": "b_matriz",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_iniciativas",
+      "target": "b_grafico",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b_iniciativas",
+      "target": "b_hdr_sub",
+      "type": "NoFilter"
+    }
+  ]
+}

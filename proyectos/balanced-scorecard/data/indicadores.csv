@@ -1,0 +1,46 @@
+﻿codigo,objetivo,nombre,numerador,denominador,unidad_medida,decimales,sentido,regla,frecuencia,peso,responsable,origen_valor,origen_meta,impacto_tipo,impacto_regla,impacto_en_total,impacto_contenido_en,orden
+FIN-01,FIN-A,Ventas netas,Ventas netas,,S/,0,Directo,SUMA,Mensual,0.5,R01,Calculado,Presupuesto,EBITDA,SUMA,1,,1
+FIN-02,FIN-A,Crecimiento frente al año anterior,Ventas netas − ventas del mismo mes del año anterior,Ventas del mismo mes del año anterior,%,1,Directo,RATIO,Mensual,0.25,R01,Calculado,Presupuesto,,,0,,2
+FIN-03,FIN-A,Ventas de productos nuevos,Ventas de productos con menos de 24 meses en el mercado,,S/,0,Directo,SUMA,Mensual,0.25,R15,Calculado,Meta,EBITDA,SUMA,0,FIN-01,3
+FIN-04,FIN-B,Margen bruto %,Ventas netas − costo de ventas,Ventas netas,%,1,Directo,RATIO,Mensual,0.3,R06,Calculado,Presupuesto,EBITDA,SUMA,1,,4
+FIN-05,FIN-B,Margen EBITDA %,Ventas netas − costo de ventas − gasto operativo,Ventas netas,%,1,Directo,RATIO,Mensual,0.5,R06,Calculado,Presupuesto,,,0,,5
+FIN-06,FIN-B,Gasto operativo sobre ventas,Gasto de ventas + distribución + administración,Ventas netas,%,1,Inverso,RATIO,Mensual,0.2,R06,Calculado,Presupuesto,EBITDA,SUMA,1,,6
+FIN-07,FIN-C,Días de cobro,Cuentas por cobrar a fin de mes × 30,Ventas netas,días,1,Inverso,RATIO,Mensual,0.4,R14,Calculado,Meta,Caja,PROMEDIO,1,,7
+FIN-08,FIN-C,Días de inventario,Inventario a fin de mes × 30,Costo de ventas,días,1,Inverso,RATIO,Mensual,0.35,R05,Calculado,Meta,Caja,PROMEDIO,1,,8
+FIN-09,FIN-C,Días de pago,Cuentas por pagar a fin de mes × 30,Costo de ventas,días,1,Directo,RATIO,Mensual,0.25,R06,Calculado,Meta,Caja,PROMEDIO,1,,9
+CLI-01,CLI-A,NPS,(Promotores − detractores) × 100,Encuestas válidas,puntos,1,Directo,RATIO,Trimestral,0.4,R02,Medido,Meta,,,0,,10
+CLI-02,CLI-A,Retención de clientes,Clientes de hace 12 meses que siguen comprando,Clientes activos hace 12 meses,%,1,Directo,RATIO,Mensual,0.35,R01,Medido,Meta,,,0,,11
+CLI-03,CLI-A,Reclamos por mil pedidos,Reclamos × 1.000,Pedidos entregados,por mil,2,Inverso,RATIO,Mensual,0.25,R05,Medido,Meta,,,0,,12
+CLI-04,CLI-B,Clientes nuevos,Clientes con primera compra en el mes,,clientes,0,Directo,SUMA,Mensual,0.3,R01,Medido,Meta,,,0,,13
+CLI-05,CLI-B,Concentración en los 10 mayores,Ventas a los 10 mayores clientes de cada unidad,Ventas netas,%,1,Inverso,RATIO,Mensual,0.4,R01,Calculado,Meta,,,0,,14
+CLI-06,CLI-B,Venta en canales nuevos,Ventas en comercio electrónico y tiendas de descuento,,S/,0,Directo,SUMA,Mensual,0.3,R01,Calculado,Meta,EBITDA,SUMA,0,FIN-01,15
+CLI-07,CLI-C,Venta de exportación,Ventas de exportación,,S/,0,Directo,SUMA,Mensual,0.5,R03,Calculado,Meta,EBITDA,SUMA,0,FIN-01,16
+CLI-08,CLI-C,Países activos,Países con facturación en los últimos 3 meses,1,países,0,Directo,ULTIMO,Mensual,0.2,R03,Medido,Meta,,,0,,17
+CLI-09,CLI-C,Margen de exportación,Ventas de exportación − su costo de ventas,Ventas de exportación,%,1,Directo,RATIO,Mensual,0.3,R03,Calculado,Meta,,,0,,18
+CLI-10,CLI-D,Participación de mercado,Ventas nacionales,"Mercado nacional estimado, a precio de fabricante",%,1,Directo,RATIO,Mensual,0.4,R02,Calculado,Meta,,,0,,19
+CLI-11,CLI-D,Cobertura de puntos de venta,Puntos de venta atendidos,Puntos de venta del universo objetivo,%,1,Directo,ULTIMO,Mensual,0.3,R01,Medido,Meta,,,0,,20
+CLI-12,CLI-D,Quiebre de stock en anaquel,Revisiones con producto agotado,Revisiones en punto de venta,%,1,Inverso,RATIO,Mensual,0.3,R05,Medido,Meta,,,0,,21
+PRO-01,PRO-A,OTIF,Pedidos entregados completos y a tiempo,Pedidos entregados,%,1,Directo,RATIO,Mensual,0.4,R18,Medido,Meta,,,0,,22
+PRO-02,PRO-A,Costo unitario de producción,Costo de producción,Cajas producidas,S/ por caja,2,Inverso,RATIO,Mensual,0.35,R04,Calculado,Meta,EBITDA,SUMA,0,FIN-04,23
+PRO-03,PRO-A,Merma,Toneladas de merma,Toneladas procesadas (producidas + merma),%,2,Inverso,RATIO,Mensual,0.25,R04,Calculado,Meta,EBITDA,SUMA,0,PRO-02,24
+PRO-04,PRO-B,Frecuencia de accidentes,Accidentes con tiempo perdido × 1.000.000,"Horas-hombre trabajadas (planta, ventas y oficinas)",por millón de horas,2,Inverso,RATIO,Mensual,0.4,R09,Medido,Meta,,,0,,25
+PRO-05,PRO-B,Hallazgos de auditoría cerrados,Hallazgos cerrados dentro del plazo,Hallazgos que vencían en el mes,%,1,Directo,RATIO,Mensual,0.3,R07,Medido,Meta,,,0,,26
+PRO-06,PRO-B,Cartera vencida,Cuentas por cobrar vencidas a fin de mes,Cuentas por cobrar a fin de mes,%,1,Inverso,RATIO,Mensual,0.3,R14,Calculado,Meta,Caja,PROMEDIO,0,FIN-07,27
+PRO-07,PRO-C,OEE,Horas estándar de la producción buena,Horas planificadas de línea,%,1,Directo,RATIO,Mensual,0.45,R04,Calculado,Meta,,,0,,28
+PRO-08,PRO-C,Utilización de planta,Cajas producidas,Capacidad práctica en cajas,%,1,Directo,RATIO,Mensual,0.25,R04,Calculado,Meta,,,0,,29
+PRO-09,PRO-C,Cajas por hora-hombre,Cajas producidas,Horas-hombre de planta,cajas/HH,2,Directo,RATIO,Mensual,0.3,R04,Calculado,Meta,,,0,,30
+PRO-10,PRO-D,Desviación frente al presupuesto,Suma mensual de |gasto operativo real − presupuestado|,Gasto operativo presupuestado,%,1,Inverso,RATIO,Mensual,0.4,R07,Calculado,Meta,,,0,,31
+PRO-11,PRO-D,Precisión del forecast,Ventas netas − |ventas netas − forecast del mes|,Ventas netas,%,1,Directo,RATIO,Mensual,0.35,R07,Calculado,Meta,,,0,,32
+PRO-12,PRO-D,Días de cierre contable,Días hábiles hasta el cierre del mes,1,días,1,Inverso,PROMEDIO,Mensual,0.25,R06,Medido,Meta,,,0,,33
+APR-01,APR-A,Horas de capacitación,Horas de capacitación dictadas por participante,,horas,0,Directo,SUMA,Mensual,0.3,R17,Medido,Meta,,,0,,34
+APR-02,APR-A,Cobertura del plan de capacitación,Participantes que completaron su curso,Participantes programados,%,1,Directo,RATIO,Mensual,0.4,R17,Medido,Meta,,,0,,35
+APR-03,APR-A,Puestos clave con sucesor,Puestos clave con sucesor listo o en desarrollo,Puestos clave,%,1,Directo,ULTIMO,Trimestral,0.3,R08,Medido,Meta,,,0,,36
+APR-04,APR-B,Clima laboral,Respuestas favorables,Respuestas válidas,%,1,Directo,ULTIMO,Semestral,0.4,R08,Medido,Meta,,,0,,37
+APR-05,APR-B,Rotación voluntaria,Renuncias × 12 (anualizado),Colaboradores del mes,%,1,Inverso,RATIO,Mensual,0.35,R08,Medido,Meta,,,0,,38
+APR-06,APR-B,Ausentismo,Horas de ausencia,Horas programadas,%,2,Inverso,RATIO,Mensual,0.25,R08,Medido,Meta,,,0,,39
+APR-07,APR-C,Ahorro por mejora continua,Ahorro validado por Finanzas,,S/,0,Directo,SUMA,Mensual,0.45,R16,Medido,Meta,EBITDA,SUMA,0,FIN-04,40
+APR-08,APR-C,Ideas implementadas,Ideas de mejora implementadas,,ideas,0,Directo,SUMA,Mensual,0.25,R16,Medido,Meta,,,0,,41
+APR-09,APR-C,Procesos automatizados,Procesos administrativos automatizados en el mes,,procesos,0,Directo,SUMA,Mensual,0.3,R20,Medido,Meta,,,0,,42
+APR-10,APR-D,Energía por tonelada,Energía consumida (kWh),Toneladas producidas,kWh/t,1,Inverso,RATIO,Mensual,0.4,R09,Calculado,Meta,,,0,,43
+APR-11,APR-D,Residuos reciclados,Toneladas de residuos recicladas,Toneladas de residuos generadas,%,1,Directo,RATIO,Mensual,0.3,R09,Calculado,Meta,,,0,,44
+APR-12,APR-D,Agua por tonelada,Agua consumida (m³),Toneladas producidas,m³/t,2,Inverso,RATIO,Mensual,0.3,R09,Calculado,Meta,,,0,,45

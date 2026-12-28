@@ -1,0 +1,5 @@
+﻿codigo,nombre,desde,hasta,color,orden
+CRI,Crítico,0.0,0.8,#B42318,1
+RIE,En riesgo,0.8,0.95,#C98A1B,2
+CUM,Cumplido,0.95,1.05,#2E7D5B,3
+SOB,Sobresaliente,1.05,9.99,#1F3A5F,4

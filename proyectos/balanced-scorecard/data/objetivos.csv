@@ -1,0 +1,16 @@
+﻿codigo,perspectiva,nombre,peso,orden
+FIN-A,FIN,Incrementar los ingresos,0.35,1
+FIN-B,FIN,Mejorar la rentabilidad,0.4,2
+FIN-C,FIN,Mejorar el ciclo de conversión de efectivo,0.25,3
+CLI-A,CLI,Satisfacción y fidelización,0.3,4
+CLI-B,CLI,Diversificar clientes,0.2,5
+CLI-C,CLI,Internacionalización,0.2,6
+CLI-D,CLI,Participación de mercado,0.3,7
+PRO-A,PRO,Mejorar los procesos internos,0.35,8
+PRO-B,PRO,Gestionar y reducir riesgos,0.2,9
+PRO-C,PRO,Uso eficiente de la capacidad instalada,0.25,10
+PRO-D,PRO,Control de gestión,0.2,11
+APR-A,APR,Fortalecer capacidades,0.25,12
+APR-B,APR,Clima y cultura,0.3,13
+APR-C,APR,Innovación y mejora continua,0.25,14
+APR-D,APR,Sostenibilidad,0.2,15

@@ -1,0 +1,5 @@
+﻿codigo,nombre,peso,orden
+FIN,Financiera,0.35,1
+CLI,Cliente,0.2,2
+PRO,Procesos,0.3,3
+APR,Aprendizaje,0.15,4
