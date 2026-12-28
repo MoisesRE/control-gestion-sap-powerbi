@@ -39,10 +39,19 @@ from finanzas_etl.carga_sqlserver import ConfigSqlServer, conectar  # noqa: E402
 from finanzas_etl.logging_setup import configurar, logger  # noqa: E402
 from generar_cifras_web import controles_del_esquema  # noqa: E402
 
-RAIZ_PROYECTO = Path(__file__).resolve().parents[1]  # PL-sap-costes
-RAIZ_REPO = RAIZ_PROYECTO.parent                      # Portafolio (contiene sitio/)
-SITIO = RAIZ_REPO / "sitio"
-SALIDA_POR_DEFECTO = SITIO / "docs" / "datos" / "pl-centros-de-coste" / "modelo.json"
+PROYECTO = Path(__file__).resolve().parents[1]  # raíz del proyecto
+
+
+def carpeta_docs() -> Path:
+    """`docs/` del sitio: en el portafolio (`<raíz>/sitio/docs`) o en un clon del repositorio."""
+    for p in PROYECTO.parents:
+        for docs in (p / "sitio" / "docs", p / "docs"):
+            if (docs / "assets" / "proyectos.json").is_file():
+                return docs
+    return PROYECTO / "docs"
+
+
+SALIDA_POR_DEFECTO = carpeta_docs() / "datos" / "pl-centros-de-coste" / "modelo.json"
 
 SLUG = "pl-centros-de-coste"
 EMPRESA_FICTICIA = "Grupo Servicios Andinos S.A.C."
@@ -385,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     filas = sum(len(t["filas"]) for t in modelo["tablas"].values())
     log.info(
         "escrito %s: %d filas, %.0f KB, %d cifras de control",
-        args.salida.relative_to(RAIZ_REPO),
+        args.salida,
         filas,
         tam / 1024,
         len(modelo["control"]["cifras"]),

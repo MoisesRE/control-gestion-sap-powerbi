@@ -17,7 +17,7 @@ scripts/generar_excel.py                              docs/cifras.json + captura
 
 | Pieza | Dónde | Qué hace |
 |---|---|---|
-| Catálogo | `datos/catalogo/*.csv` | 88 centros, 152 cuentas con su línea del P&L, 4 escenarios y 24 meses. Es lo único que no se simula |
+| Catálogo | `datos/catalogo/*.csv` | 88 centros, 152 cuentas con su línea del P&L, 4 escenarios y 24 meses. Los nombres de los centros son ficticios. Está incluido en el repositorio |
 | Generador | `scripts/generar_excel.py` | Simula los importes con semilla fija y escribe `datos/fuente_simulada.xlsx`; el libro sale idéntico byte a byte en cada ejecución |
 | Excel | `datos/fuente_simulada.xlsx` | Siete hojas: `Centros`, `Cuentas`, `Escenarios`, `Calendario`, `Resultado` (57.330 filas), `Apuntes` (99.031) y `PL_Oficial` (336) |
 | Base | `sql_server/*.sql` | Esquemas `core` (estrella), `pl` (vistas del P&L) y `qa` (el P&L oficial y los controles) |
@@ -32,13 +32,17 @@ defecto, autenticación de Windows) y el *ODBC Driver 18 for SQL Server*. Para e
 informe, Power BI Desktop con PBIP, TMDL y PBIR activados.
 
 ```powershell
-pip install -e .[dev]                       # desde proyectos/pl-sap-costes
-python scripts/generar_excel.py             # opcional: regenera el Excel (≈1 min)
+pip install -e .[dev]                       # desde la carpeta de este proyecto
+python scripts/generar_excel.py             # crea el Excel desde el catálogo (≈1 min)
 cd src; python -m finanzas_etl.carga_sqlserver --recrear   # crea y carga finanzas_pl (≈30 s)
 cd ..; python scripts/generar_cifras_web.py                # cifras de la web
 start powerbi/ResultadoFinanciero.pbip      # refrescar en Power BI Desktop
 $env:PYTHONPATH = "src"; python -m pytest -o addopts="" -q # pruebas
 ```
+
+En un clon del repositorio hay que empezar por `generar_excel.py`: el Excel no se
+versiona porque sale idéntico del catálogo. `--recrear` borra la base `finanzas_pl` si
+ya existe; usa `--base` para cargar en otra.
 
 `carga_sqlserver` acepta `--servidor` y `--base` (o `FINANZAS_SQLSERVER_SERVIDOR`
 y `FINANZAS_SQLSERVER_BASE`). El modelo de Power BI lee de los parámetros
@@ -99,7 +103,7 @@ Los márgenes simulados son 9,0 % (presupuesto 2025), 2,4 % (real 2025), 10,9 %
   origen SQL Server).
 - `tests/test_cifras_web.py`: `docs/cifras.json` frente a la cuenta de resultados
   simulada.
-- `tests/test_auditoria.py`: la auditoría de lo publicable.
+- `tests/test_auditoria.py`: la puerta de publicación del repositorio anterior; se salta si no está.
 - `powerbi/validacion.dax`: las medidas del informe contra las vistas de SQL Server.
 
 ## Estructura
@@ -114,5 +118,5 @@ src/finanzas_etl/      carga_sqlserver, config, logging_setup
 tests/
 ```
 
-La web (`docs/`) y la publicación sin historial (`herramientas/`) viven en la
-raíz del repositorio; ver su README.
+`docs/` (cifras y capturas) se genera con los scripts. La web lee otro archivo:
+`scripts/exportar_web.py` escribe el `modelo.json` del tablero en el `docs/` del sitio.

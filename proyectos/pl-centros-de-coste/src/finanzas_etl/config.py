@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-#: Raiz de este proyecto: `proyectos/<nombre>/` dentro del repositorio.
+#: Raiz de este proyecto, sea cual sea la carpeta que lo aloje.
 RAIZ = Path(__file__).resolve().parents[2]
-#: Raiz del repositorio, que aloja la web y todos los proyectos.
-RAIZ_REPO = RAIZ.parents[1]
-#: Carpeta que sirve GitHub Pages. El proyecto no edita sus paginas: solo
-#: deposita en ella lo que la web lee, las cifras y las capturas del informe.
-WEB = RAIZ_REPO / "docs"
+#: Salidas para la web (`cifras.json` y capturas del informe). Viven dentro del
+#: proyecto; el sitio publicado lee otro fichero, el `modelo.json` que escribe
+#: `scripts/exportar_web.py`.
+WEB = RAIZ / "docs"

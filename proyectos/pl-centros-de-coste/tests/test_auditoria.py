@@ -14,6 +14,11 @@ import pytest
 
 HERRAMIENTAS = Path(__file__).resolve().parents[3] / "herramientas"
 
+# `auditar.py` y `publicar.py` eran del repositorio anterior. El sitio actual tiene otro
+# `auditar.py`, con otra interfaz, y no tiene `publicar.py`: sin el no hay nada que probar.
+if not (HERRAMIENTAS / "publicar.py").is_file():
+    pytest.skip("la puerta de publicacion anterior ya no existe", allow_module_level=True)
+
 
 def _cargar(nombre: str):
     sys.path.insert(0, str(HERRAMIENTAS))

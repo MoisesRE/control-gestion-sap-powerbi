@@ -10,7 +10,7 @@ Todas las páginas se generan por script (PBIR) y usan **solo visuales nativos**
 
 ## 0. Abrir y actualizar
 
-1. Abrir `portafolio_bi/powerbi/Reporte_Resultados_Comercial.pbip`.
+1. Abrir `powerbi/Reporte_Resultados_Comercial.pbip`.
 2. Credenciales: **Windows**, servidor `localhost`, base `RutaAndina_DW`.
 3. **Actualizar** (crea también las columnas y la tabla calculadas nuevas).
 
@@ -78,8 +78,7 @@ barra total de la cascada debe ser igual a la venta contable YTD.
 ## 6. Regenerar o validar
 
 ```powershell
-python portafolio_bi/scripts/validar_pbir.py
-python portafolio_bi/scripts/verificar_confidencialidad.py
+python scripts/validar_pbir.py
 ```
 
 ## 7. Capturas

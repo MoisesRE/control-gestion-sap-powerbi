@@ -2,6 +2,7 @@
 
 Lista blanca por proyecto (qué carpetas y archivos entran) más exclusiones globales
 (nunca: .env, _original/, .pbi/, *.pbix, *.abf, datos crudos, verificar_confidencialidad.py…).
+Los datos de origen solo entran si están revisados y nombrados uno a uno en «datos_revisados».
 Borra lo que copió antes y vuelve a copiar; lo que ya está en proyectos/<slug>/animacion/
 (guion de la animación) se mantiene.
 
@@ -37,16 +38,27 @@ PROYECTOS = {
         "fuente": "planeamiento_estrategico",
         "incluir": ["README.md", "sql", "scripts", "powerbi", "plantilla_csv", "docs"],
         "excluir": ["docs/control_confidencialidad.md"],
+        "datos_revisados": [
+            "data/anonimizado/avance_iniciativas.csv", "data/anonimizado/gantt_seguimiento.csv",
+            "data/anonimizado/indicadores.csv", "data/anonimizado/iniciativas.csv",
+            "data/anonimizado/metas_mensuales.csv",
+        ],
     },
     "pl-centros-de-coste": {
         "fuente": "PL-sap-costes",
         "incluir": ["README.md", "pyproject.toml", "sql_server", "scripts", "src", "tests",
                     "powerbi", "plantilla_csv"],
         "excluir": [],
+        # El Excel no se copia: scripts/generar_excel.py lo rehace desde el catálogo
+        "datos_revisados": [
+            "datos/catalogo/centro.csv", "datos/catalogo/cuenta.csv",
+            "datos/catalogo/escenario.csv", "datos/catalogo/tiempo.csv",
+        ],
     },
     "resultados-comerciales": {
-        "fuente": "reporte_de_resultados/portafolio_bi",
+        "fuente": "reporte_de_resultados",
         "incluir": ["README.md", "sql", "etl", "scripts", "powerbi", "plantilla_csv", "docs"],
+        # Sin «datos_revisados»: sus CSV de origen no se publican (lo explica su README)
         # El ETL 01–04 lee el .pbix original y la clave de anonimización: no se publica
         "excluir": ["docs/INFORME_EJECUCION.md", "etl/01_*", "etl/02_*", "etl/03_*", "etl/04_*"],
     },
@@ -126,6 +138,10 @@ def sincronizar(slug: str, simular: bool, reglas: list) -> tuple[int, int]:
             saltados += 1
             continue
         copiar.append(rel)
+    for nombre in cfg.get("datos_revisados", []):
+        if not (fuente / nombre).is_file():
+            sys.exit(f"Falta el dato de origen {fuente / nombre}")
+        copiar.append(Path(nombre))
 
     if simular:
         for rel in copiar:

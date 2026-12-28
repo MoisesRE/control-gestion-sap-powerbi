@@ -92,7 +92,7 @@ En los dos últimos cortes, la curva S cae de 63,6 % a 51,8 % (real) y de 96,3 %
 
 **Requisitos:** Windows, SQL Server 2022 o superior (Express sirve) con autenticación Windows, la utilidad `sqlcmd` y Power BI Desktop. Python con pandas es opcional, para el contraste independiente.
 
-1. Crear y cargar la base (unos 30 s, se puede repetir sin problemas):
+1. Crear y cargar la base (unos 30 s) desde los 5 CSV incluidos en `data/anonimizado/`. Si la base `PlaneamientoEstrategico` ya existe, se borra y se vuelve a crear:
 
    ```powershell
    .\scripts\cargar_bd.ps1
@@ -125,13 +125,12 @@ planeamiento_estrategico/
     ├── diccionario_datos.md columnas y medidas en lenguaje de negocio
     ├── medidas.md           catálogo de medidas y relaciones del modelo
     ├── validacion_sql.md    pruebas, conciliaciones y cifras de control
-    ├── control_confidencialidad.md
     └── img/                 capturas y logo ficticio
 ```
 
 ## Confidencialidad
 
-Caso ficticio. El holding, las unidades, las gerencias, las personas, las iniciativas, las tareas y los KPI son inventados o se reescribieron a partir de un caso real. Los datos están anonimizados y los montos y conteos de los KPI, escalados. Se conservaron a propósito la estructura y los problemas de calidad del origen para resolverlos en SQL. Cualquier parecido con empresas o personas reales es coincidencia. Detalle del control en [`docs/control_confidencialidad.md`](docs/control_confidencialidad.md).
+Caso ficticio. El holding, las unidades, las gerencias, las personas, las iniciativas, las tareas y los KPI son inventados o se reescribieron a partir de un caso real. Los datos están anonimizados y los montos y conteos de los KPI, escalados. Se conservaron a propósito la estructura y los problemas de calidad del origen para resolverlos en SQL. Cualquier parecido con empresas o personas reales es coincidencia.
 
 ## Autor
 

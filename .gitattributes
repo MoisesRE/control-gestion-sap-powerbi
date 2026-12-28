@@ -1,0 +1,4 @@
+# Los CSV de origen se cargan con BULK INSERT, que espera filas terminadas en LF.
+# Sin esto, Git para Windows los pasa a CRLF al clonar y la carga da cifras erróneas.
+proyectos/*/data/**/*.csv text eol=lf
+proyectos/*/datos/**/*.csv text eol=lf

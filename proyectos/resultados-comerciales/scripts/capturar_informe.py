@@ -20,7 +20,7 @@ import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[1]  # portafolio_bi
+RAIZ = Path(__file__).resolve().parents[1]  # raíz del proyecto
 INFORME = RAIZ / "powerbi" / "Reporte_Resultados_Comercial.Report"
 PAGINAS = INFORME / "definition" / "pages"
 DESTINO = RAIZ / "docs" / "capturas"

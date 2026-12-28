@@ -28,9 +28,19 @@ from pathlib import Path
 
 import pyodbc
 
-RAIZ = Path(__file__).resolve().parents[3]  # .../Portafolio
-PROYECTO = Path(__file__).resolve().parents[1]  # .../portafolio_bi
-SALIDA_POR_DEFECTO = RAIZ / "sitio" / "docs" / "datos" / "resultados-comerciales" / "modelo.json"
+PROYECTO = Path(__file__).resolve().parents[1]  # raíz del proyecto
+
+
+def carpeta_docs() -> Path:
+    """`docs/` del sitio: en el portafolio (`<raíz>/sitio/docs`) o en un clon del repositorio."""
+    for p in PROYECTO.parents:
+        for docs in (p / "sitio" / "docs", p / "docs"):
+            if (docs / "assets" / "proyectos.json").is_file():
+                return docs
+    return PROYECTO / "docs"
+
+
+SALIDA_POR_DEFECTO = carpeta_docs() / "datos" / "resultados-comerciales" / "modelo.json"
 
 CN = (
     "DRIVER={ODBC Driver 17 for SQL Server};SERVER=localhost;"
@@ -368,7 +378,7 @@ def armar_modelo(fecha_origen):
             "corte": CORTE,
             "moneda": {"codigo": "PEN", "simbolo": "S/"},
             "origen": {
-                "script": "reporte_de_resultados/portafolio_bi/scripts/exportar_web.py",
+                "script": "reporte_de_resultados/scripts/exportar_web.py",
                 "fuente": "Vistas rpt.* de SQL Server (RutaAndina_DW); datos anonimizados",
                 "fecha": fecha_origen,
             },

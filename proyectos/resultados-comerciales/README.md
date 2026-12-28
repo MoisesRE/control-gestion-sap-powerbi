@@ -96,8 +96,21 @@ El detalle completo está en [`docs/medidas_dax.md`](docs/medidas_dax.md).
 
 ## Cómo reproducirlo
 
+> **Limitación: los datos de origen no están en el repositorio.** Los 10 CSV que carga
+> `sql/run_all.ps1` (`data/anonimizado/`, 378 MB) no se publican, por su tamaño y porque
+> no han pasado la revisión de confidencialidad de este repositorio. Sin ellos **no se puede reconstruir la
+> base desde un clon**: el script lo detecta y se detiene antes de tocarla.
+>
+> Lo que sí se puede hacer es leer el SQL y el modelo, y abrir el informe sin SQL Server
+> con la plantilla y el ZIP de datos de
+> [Releases](https://github.com/MoisesRE/control-gestion-sap-powerbi/releases)
+> (instrucciones en `COMO_USAR.md`, dentro del ZIP).
+
+Con los CSV de origen disponibles, los pasos son estos.
+
 Requisitos: SQL Server local (instancia por defecto, autenticación de Windows),
-`sqlcmd`, PowerShell y Power BI Desktop (con soporte de proyectos `.pbip`).
+`sqlcmd`, *ODBC Driver 17 for SQL Server*, Python 3 con los paquetes de
+`etl/requirements.txt`, PowerShell 7 y Power BI Desktop (con soporte de proyectos `.pbip`).
 
 1. Ejecutar `sql/run_all.ps1` (crea la BD `RutaAndina_DW`, carga datos y corre las 7 pruebas).
 2. Abrir `powerbi/Reporte_Resultados_Comercial.pbip` en Power BI Desktop.

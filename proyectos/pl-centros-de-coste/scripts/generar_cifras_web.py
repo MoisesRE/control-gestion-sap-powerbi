@@ -3,7 +3,7 @@
 El dashboard es la unica pieza del proyecto que lee cualquiera sin clonar el
 repositorio, y por eso es la que mas tienta a escribir las cifras a mano en el
 HTML. Se hace al contrario: las cifras salen de la base por este script, el
-HTML las lee de `docs/cifras.json`, en la raiz del repositorio, y no contiene ni un importe.
+HTML las lee de `docs/cifras.json`, en este proyecto, y no contiene ni un importe.
 
 La razon no es comodidad. Una cifra escrita a mano no se puede reconciliar
 contra nada, y se podre en silencio: el dia que cambie la simulacion
@@ -537,7 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     DESTINO.write_text(texto, encoding="utf-8", newline="\n")
     log.info(
         "escrito %s: %d escenarios, %d periodos, %d lineas de P&L, %d centros",
-        DESTINO.relative_to(RAIZ.parents[1]),
+        DESTINO.relative_to(RAIZ),
         len(datos["escenarios"]),
         len(datos["mensual"]),
         len(datos["pl_oficial"]),

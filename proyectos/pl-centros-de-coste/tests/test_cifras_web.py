@@ -19,8 +19,8 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
-#: La web vive en la raiz del repositorio, dos niveles por encima del proyecto.
-CIFRAS = RAIZ.parents[1] / "docs" / "cifras.json"
+#: Donde lo deja `scripts/generar_cifras_web.py`.
+CIFRAS = RAIZ / "docs" / "cifras.json"
 
 #: La cuenta de resultados por escenario, tal y como la generan el Excel simulado
 #: y `pl.v_pl_resumen` en SQL Server (las mismas cifras que fija

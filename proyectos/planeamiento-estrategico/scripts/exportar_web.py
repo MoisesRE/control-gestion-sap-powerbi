@@ -26,8 +26,19 @@ from pathlib import Path
 
 import pyodbc
 
-RAIZ = Path(__file__).resolve().parents[2]  # carpeta que contiene _plan_portafolio y sitio
-SALIDA_POR_DEFECTO = RAIZ / "sitio" / "docs" / "datos" / "planeamiento-estrategico" / "modelo.json"
+PROYECTO = Path(__file__).resolve().parents[1]  # raíz del proyecto
+
+
+def carpeta_docs() -> Path:
+    """`docs/` del sitio: en el portafolio (`<raíz>/sitio/docs`) o en un clon del repositorio."""
+    for p in PROYECTO.parents:
+        for docs in (p / "sitio" / "docs", p / "docs"):
+            if (docs / "assets" / "proyectos.json").is_file():
+                return docs
+    return PROYECTO / "docs"
+
+
+SALIDA_POR_DEFECTO = carpeta_docs() / "datos" / "planeamiento-estrategico" / "modelo.json"
 
 MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"]
 

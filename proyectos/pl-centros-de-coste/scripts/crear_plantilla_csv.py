@@ -50,17 +50,16 @@ PBIP = PBIP_DIR / f"{X}.pbip"
 MARCA_50MB = 50 * 1024 * 1024
 
 
-def repositorio() -> Path:
-    p = RAIZ
-    for _ in range(5):
-        if (p / "sitio").is_dir() and (p / "_plan_portafolio").is_dir():
-            return p
-        p = p.parent
-    raise SystemExit("No encuentro la raíz del portafolio.")
+def carpeta_releases() -> Path:
+    """`_releases/` del sitio: en el portafolio (`<raíz>/sitio`) o en un clon del repositorio."""
+    for p in RAIZ.parents:
+        for sitio in (p / "sitio", p):
+            if (sitio / "docs" / "assets" / "proyectos.json").is_file():
+                return sitio / "_releases"
+    return RAIZ / "_releases"
 
 
-REPO = repositorio()
-ZIP_RUTA = REPO / "sitio" / "_releases" / SLUG / f"{SLUG}-datos.zip"
+ZIP_RUTA = carpeta_releases() / SLUG / f"{SLUG}-datos.zip"
 
 
 # -------------------------------------------------------------------- utilidades

@@ -7,7 +7,7 @@ tocar el original, vuelca cada partición SQL a un CSV (UTF-8, coma, punto
 decimal, fechas ISO) y reescribe las particiones en M para que lean el CSV desde
 el parámetro `CarpetaDatos`. No se modifica ningún archivo del PBIP original.
 
-Solo trabaja dentro de `reporte_de_resultados/portafolio_bi/`.
+Solo trabaja dentro de la carpeta del proyecto (el ZIP va a `_releases/` del sitio).
 
 Opciones:
   --carpeta-datos RUTA   valor por defecto del parámetro CarpetaDatos
@@ -38,7 +38,7 @@ SERVIDOR = "localhost"
 BASE_DATOS = "RutaAndina_DW"
 EMPRESA = "Grupo Comercial Andes"  # empresa ficticia del caso
 
-RAIZ = Path(__file__).resolve().parents[1]  # reporte_de_resultados/portafolio_bi
+RAIZ = Path(__file__).resolve().parents[1]  # carpeta del proyecto
 DESTINO = RAIZ / "plantilla_csv"
 DATOS = DESTINO / "datos"
 PBIP_DIR = RAIZ / "powerbi"
@@ -47,17 +47,16 @@ PBIP = PBIP_DIR / f"{X}.pbip"
 MARCA_50MB = 50 * 1024 * 1024
 
 
-def repositorio() -> Path:
-    p = RAIZ
-    for _ in range(6):
-        if (p / "sitio").is_dir() and (p / "_plan_portafolio").is_dir():
-            return p
-        p = p.parent
-    raise SystemExit("No encuentro la raíz del portafolio.")
+def carpeta_releases() -> Path:
+    """`_releases/` del sitio: en el portafolio (`<raíz>/sitio`) o en un clon del repositorio."""
+    for p in RAIZ.parents:
+        for sitio in (p / "sitio", p):
+            if (sitio / "docs" / "assets" / "proyectos.json").is_file():
+                return sitio / "_releases"
+    return RAIZ / "_releases"
 
 
-REPO = repositorio()
-ZIP_RUTA = REPO / "sitio" / "_releases" / SLUG / f"{SLUG}-datos.zip"
+ZIP_RUTA = carpeta_releases() / SLUG / f"{SLUG}-datos.zip"
 
 
 # -------------------------------------------------------------------- utilidades

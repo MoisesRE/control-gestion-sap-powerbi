@@ -11,7 +11,7 @@
    "simbolo": "S/"
   },
   "origen": {
-   "script": "reporte_de_resultados/portafolio_bi/scripts/exportar_web.py",
+   "script": "reporte_de_resultados/scripts/exportar_web.py",
    "fuente": "Vistas rpt.* de SQL Server (RutaAndina_DW); datos anonimizados",
    "fecha": "2026-12-20"
   },
