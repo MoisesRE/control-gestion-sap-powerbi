@@ -15,23 +15,23 @@
     var v = function (n, d) { var x = cs.getPropertyValue(n).trim(); return x || d; };
     return {
       serie: {
-        'serie-1': v('--serie-1', '#2B5C94'),
-        'serie-2': v('--serie-2', '#B8862A'),
-        'serie-3': v('--serie-3', '#13968E'),
-        'serie-4': v('--serie-4', '#8A62C0'),
-        contexto: v('--serie-contexto', '#A3ACB8')
+        'serie-1': v('--serie-1', '#00836E'),
+        'serie-2': v('--serie-2', '#C27B32'),
+        'serie-3': v('--serie-3', '#5A78C8'),
+        'serie-4': v('--serie-4', '#8E3F6E'),
+        contexto: v('--serie-contexto', '#A9AFA9')
       },
-      positivo: v('--color-positivo', '#2F7A4F'),
-      negativo: v('--color-negativo', '#B3402F'),
-      total: v('--serie-1', '#2B5C94'),
-      tinta: v('--color-tinta', '#1C2633'),
-      texto: v('--color-grafito', '#4B5563'),
-      secundario: v('--color-grafito', '#4B5563'),
-      rejilla: v('--viz-rejilla', '#E6EAF0'),
-      eje: v('--viz-eje', '#AEB8C6'),
-      seleccion: v('--color-laton', '#C29B3E'),
+      positivo: v('--color-positivo', '#4C7A1E'),
+      negativo: v('--color-negativo', '#AE2F2A'),
+      total: v('--viz-total', '#46524D'),
+      tinta: v('--color-tinta', '#252B29'),
+      texto: v('--color-grafito', '#4A5450'),
+      secundario: v('--color-grafito', '#4A5450'),
+      rejilla: v('--viz-rejilla', '#ECE8E0'),
+      eje: v('--viz-eje', '#B5BAB3'),
+      seleccion: v('--color-tinta', '#252B29'),
       superficie: v('--color-hoja', '#FFFFFF'),
-      linea: v('--color-linea', '#D8DEE6'),
+      linea: v('--color-linea', '#E3DFD6'),
       fuente: v('--fuente-texto', 'Archivo, "Segoe UI", Arial, sans-serif')
     };
   }
@@ -62,7 +62,7 @@
         borderWidth: 1,
         padding: [8, 10],
         textStyle: { color: t.tinta, fontFamily: t.fuente, fontSize: 13 },
-        extraCssText: 'border-radius:4px;box-shadow:0 2px 10px rgba(28,38,51,.08);line-height:1.45;',
+        extraCssText: 'border-radius:4px;box-shadow:0 2px 10px rgba(37,43,41,.1);line-height:1.45;',
         transitionDuration: 0.12
       }
     };
@@ -203,7 +203,8 @@
       if (visual.area && i === 0) serie.areaStyle = { color: color, opacity: 0.1 };
       if (conEtiqueta && i === 0) {
         serie.endLabel = {
-          show: true, distance: 6, color: t.tinta, fontWeight: 600, fontSize: 12,
+          show: s.valores.some(function (x) { return x !== null && x !== undefined; }),   // sin valores, el rótulo caería fuera del gráfico
+          distance: 6, color: t.tinta, fontWeight: 600, fontSize: 12,
           formatter: function (p) { return formatear(p.value, s.formato, { simbolo: ctx.simbolo }); }
         };
       }
@@ -258,7 +259,7 @@
     o.xAxis = horizontal ? val : cat;
     o.yAxis = horizontal ? cat : (val2 ? [val, val2] : val);
     o.tooltip.trigger = 'axis';
-    o.tooltip.axisPointer = { type: 'shadow', shadowStyle: { color: 'rgba(31,58,95,0.06)' } };
+    o.tooltip.axisPointer = { type: 'shadow', shadowStyle: { color: 'rgba(22,78,69,0.07)' } };
     o.tooltip.formatter = function (ps) {
       var i = ps[0].dataIndex;
       return tituloTooltip(datos.categorias[i].nombre, t) + ps.map(function (p) {
@@ -408,7 +409,7 @@
     o.xAxis = ejeCategoria(t, nombres, { axisLabel: { color: t.secundario, fontSize: 11, interval: 'auto', hideOverlap: true, rotate: nombres.length > 8 ? 40 : 0 } });
     o.yAxis = ejeValor(t, { tipo: 'porcentaje' }, ctx, {}, [0, 1], { min: 0, max: 1 });
     o.tooltip.trigger = 'axis';
-    o.tooltip.axisPointer = { type: 'shadow', shadowStyle: { color: 'rgba(31,58,95,0.06)' } };
+    o.tooltip.axisPointer = { type: 'shadow', shadowStyle: { color: 'rgba(22,78,69,0.07)' } };
     o.tooltip.formatter = function (ps) {
       var f = datos.filas[ps[0].dataIndex];
       return tituloTooltip(f.nombre, t) +

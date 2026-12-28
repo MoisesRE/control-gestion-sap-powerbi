@@ -153,7 +153,7 @@ del proyecto declara.
   "contrato": "tablero-vista/1",
   "modelo": "../../datos/<slug>/modelo.json",
   "titulo": "Nombre del informe, como en Power BI",
-  "aviso_datos": "Cifras ficticias",
+  "aviso_datos": "Empresa ficticia, datos simulados",
   "paginas": [
     {
       "id": "resultados",
@@ -195,6 +195,7 @@ negocio que responde la página), `segmentadores` y `visuales`.
 | `titulo`, `subtitulo` | `titulo` obligatorio salvo en `kpi`. Que el título diga la conclusión o la pregunta. |
 | `ancho` | 2 a 12 columnas en escritorio (por defecto 6). En móvil todo ocupa el ancho, salvo las tarjetas KPI, de dos en dos. |
 | `alto` | `s`, `m` o `l` (220, 300 o 380 px) |
+| `ayuda` | Opcional, texto de una o dos frases: qué mide y cómo se calcula. Pone un «?» junto al título. Recomendado en todos los `kpi`. |
 | `filtra` | `false` para que no filtre a los demás |
 | `ignora` | Opcional, lista de dimensiones cuyos segmentadores y selecciones **no** filtran este visual (como «Editar interacciones → Ninguno» en Power BI; p. ej. `["mes"]` para que una curva S muestre siempre el año) |
 

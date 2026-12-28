@@ -1,0 +1,106 @@
+/* =========================================================================
+   Cascada «del presupuesto al real» del caso P&L por centros de coste.
+   Requiere tokens.css y componentes.css. La dibuja assets/js/cascada.js
+   ========================================================================= */
+
+/* --- Cascada del P&L: figura de la página del caso ---
+   Verde y rojo solo porque son variaciones (DISENO.md); los totales van en grafito.
+   Los valores y rótulos usan tinta de texto, nunca el color de la barra. */
+.cascada {
+  position: relative;
+  margin-top: var(--e-5);
+  padding: var(--e-5) var(--e-6) var(--e-5);
+  background: var(--color-hoja);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-tarjeta);
+  color: var(--color-grafito);
+}
+.cascada :focus-visible { outline-color: var(--color-petroleo); }
+.cascada__titulo {
+  color: var(--color-petroleo);
+  font-size: var(--t-21);
+  font-stretch: var(--ancho-titulares);
+  font-weight: var(--peso-titulares);
+  line-height: 1.25;
+}
+.cascada__sub { margin-top: var(--e-1); color: var(--color-grafito); font-size: var(--t-14); }
+.cascada__lienzo { position: relative; margin-top: var(--e-4); min-height: 16rem; }
+.cascada__lienzo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cascada__lienzo text { font-family: var(--fuente-texto); fill: var(--color-grafito); }
+.cascada__eje { font-size: 12px; }
+.cascada__rotulo { font-size: 13px; fill: var(--color-tinta) !important; }
+.cascada__valor { font-size: 14px; font-weight: 600; font-stretch: var(--ancho-cifras); fill: var(--color-tinta) !important; font-variant-numeric: tabular-nums; }
+.cascada__valor--total { fill: var(--color-tinta) !important; font-size: 16px; }
+.cascada__rejilla line { stroke: var(--color-linea); stroke-width: 1; }
+.cascada__base { stroke: var(--color-linea-fuerte); stroke-width: 1; }
+.cascada__conector { stroke: var(--color-linea-fuerte); stroke-width: 1; stroke-dasharray: 3 3; }
+.cascada__barra--total { fill: #46524D; }   /* --viz-total de tablero.css */
+.cascada__barra--sube { fill: var(--color-positivo); }
+.cascada__barra--baja { fill: var(--color-negativo); }
+.cascada__columna { cursor: default; }
+.cascada__columna rect.cascada__zona { fill: transparent; }
+.cascada__columna:hover .cascada__zona { fill: var(--color-petroleo-suave); fill-opacity: 0.55; }
+
+.cascada__globo {
+  position: absolute;
+  z-index: 2;
+  min-width: 12rem;
+  padding: var(--e-2) var(--e-3);
+  background: var(--color-petroleo-oscuro);
+  color: var(--color-sobre-petroleo);
+  border-radius: var(--radio-medio);
+  font-size: var(--t-14);
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow: var(--sombra-panel);
+}
+.cascada__globo[hidden] { display: none; }
+.cascada__globo b { display: block; color: #fff; font-weight: 600; }
+.cascada__globo span { display: block; color: var(--color-sobre-petroleo-suave); font-variant-numeric: tabular-nums; }
+
+.cascada__datos { margin-top: var(--e-3); font-size: var(--t-14); }
+.cascada__datos summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  color: var(--color-petroleo);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cascada__datos summary:focus-visible { outline: 2px solid var(--color-petroleo); outline-offset: 3px; border-radius: 2px; }
+.cascada__datos table { margin-top: var(--e-3); }
+.estado--compacto th, .estado--compacto td { padding: var(--e-2) 0; font-size: var(--t-14); }
+.estado--compacto td, .estado--compacto thead th + th { padding-left: var(--e-3); text-align: right; white-space: nowrap; }
+.estado--compacto thead th { color: var(--color-tinta); font-weight: 600; }
+.estado--compacto tr[data-tipo="total"] th, .estado--compacto tr[data-tipo="total"] td { color: var(--color-petroleo); font-weight: 600; }
+.cascada__nota { margin-top: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--color-linea); color: var(--color-grafito); font-size: var(--t-14); line-height: 1.5; }
+
+@media (max-width: 40rem) {
+  .cascada { padding: var(--e-4); margin-inline: calc(-0.5 * var(--margen-lateral)); }
+  .cascada__titulo { font-size: var(--t-18); }
+  .cascada__lienzo { min-height: 15rem; }
+}
+
+/* La cascada se traza una vez, barra a barra, al llegar a ella */
+@media (prefers-reduced-motion: no-preference) {
+  .cascada__lienzo[data-trazar] .cascada__barra {
+    transform-box: fill-box;
+    animation: crecer 520ms var(--curva) both;
+    animation-delay: calc(250ms + var(--i) * 140ms);
+  }
+  .cascada__lienzo[data-trazar] .cascada__barra--total,
+  .cascada__lienzo[data-trazar] .cascada__barra--sube { transform-origin: 50% 100%; }
+  .cascada__lienzo[data-trazar] .cascada__barra--baja { transform-origin: 50% 0%; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra { animation-name: crecer-h; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--total,
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--sube { transform-origin: 0% 50%; }
+  .cascada__lienzo[data-orientacion="h"][data-trazar] .cascada__barra--baja { transform-origin: 100% 50%; }
+  .cascada__lienzo[data-trazar] .cascada__valor,
+  .cascada__lienzo[data-trazar] .cascada__conector {
+    animation: aparecer 300ms ease-out both;
+    animation-delay: calc(560ms + var(--i) * 140ms);
+  }
+}
+@keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes crecer-h { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }

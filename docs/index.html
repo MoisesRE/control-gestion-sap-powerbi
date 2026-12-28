@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moisés Retuerto · Control de Gestión y FP&amp;A · Portafolio</title>
-  <meta name="description" content="Control de Gestión y Planeamiento Financiero en Lima, Perú: presupuesto, forecast, cierre mensual y análisis del P&amp;L y de desviaciones por centro de costo, con Excel, Power BI y SAP. Casos con tablero interactivo.">
+  <title>Moisés Retuerto · Control de Gestión y Planeamiento Financiero</title>
+  <meta name="description" content="Analista Senior de control de gestión en Lima, con más de 7 años de experiencia. Cinco casos con tablero interactivo: presupuesto, P&amp;L por centro de coste, cierre proyectado, Balanced Scorecard y costeo ABC, con Power BI y SQL Server.">
   <meta name="author" content="Moisés Retuerto">
   <link rel="canonical" href="https://moisesre.github.io/control-gestion-sap-powerbi/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_PE">
-  <meta property="og:title" content="Moisés Retuerto · Control de Gestión y FP&amp;A">
-  <meta property="og:description" content="Presupuesto, forecast, cierre mensual y análisis de desviaciones del P&amp;L por centro de costo. Casos con tablero interactivo y descargas.">
+  <meta property="og:title" content="Moisés Retuerto · Control de Gestión y Planeamiento Financiero">
+  <meta property="og:description" content="Cinco casos prácticos de control de gestión con tablero interactivo, la lectura del controller y archivos para descargar.">
   <meta property="og:url" content="https://moisesre.github.io/control-gestion-sap-powerbi/">
   <meta property="og:image" content="https://moisesre.github.io/control-gestion-sap-powerbi/media/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada del portafolio de Moisés Retuerto: Control de Gestión y FP&amp;A">
+  <meta property="og:image:alt" content="Moisés Retuerto, Control de Gestión y Planeamiento Financiero. Cinco casos con tablero interactivo.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1F3A5F">
+  <meta name="theme-color" content="#164E45">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-latin-wght-wdth.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/componentes.css">
-  <link rel="stylesheet" href="assets/css/hub.css">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=2">
+  <link rel="stylesheet" href="assets/css/componentes.css?v=2">
+  <link rel="stylesheet" href="assets/css/hub.css?v=3">
+  <link rel="stylesheet" href="assets/css/escena.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,216 +35,415 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" }
   }
   </script>
+  <script src="assets/js/sitio.js" defer></script>
   <script src="assets/js/hub.js" defer></script>
+  <script src="assets/js/escena.js" defer></script>
 </head>
 <body>
-  <!-- Iconos (trazo, 24 × 24) -->
+  <!-- bloque:iconos -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3.6 20.4l1.2-3.9A8.6 8.6 0 1 1 8 19.3z"/>
-        <path d="M9.1 8.6c.2-.6.6-.9 1-.9h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.3.8-.9 1-.9.3-2.6.2-4.5-1.7S8.8 9.5 9.1 8.6z"/>
-      </symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/>
-        <path d="M7.8 10.4v6.2M7.8 7.4v.1M11.4 16.6v-6.2M11.4 13.2c0-1.6 1-2.9 2.5-2.9s2.4 1 2.4 2.8v3.5"/>
-      </symbol>
-      <symbol id="i-descarga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3.8v11.4M7.6 10.8l4.4 4.4 4.4-4.4M4.8 19.6h14.4"/>
-      </symbol>
-      <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.6"/>
-        <path d="M3.8 6.4l8.2 6.4 8.2-6.4"/>
-      </symbol>
-      <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6.7 3.6h2.5l1.4 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.4v2.5a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z"/>
-      </symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></symbol>
+      <symbol id="i-arriba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.2V5.4M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-descarga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v11.4M7.6 10.8l4.4 4.4 4.4-4.4M4.8 19.6h14.4"/></symbol>
+      <symbol id="i-siguiente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12h13.8M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.8 4.8"/></symbol>
+      <symbol id="i-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 7.2 3.6 12l4.8 4.8M15.6 7.2l4.8 4.8-4.8 4.8M13.4 5.2l-2.8 13.6"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4l1.2-3.9A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.1 8.6c.2-.6.6-.9 1-.9h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .4-.3.8-.9 1-.9.3-2.6.2-4.5-1.7S8.8 9.5 9.1 8.6z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/><path d="M7.8 10.4v6.2M7.8 7.4v.1M11.4 16.6v-6.2M11.4 13.2c0-1.6 1-2.9 2.5-2.9s2.4 1 2.4 2.8v3.5"/></symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.6"/><path d="M3.8 6.4l8.2 6.4 8.2-6.4"/></symbol>
+      <symbol id="i-lugar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.8s-6.6-5.6-6.6-10.6a6.6 6.6 0 0 1 13.2 0c0 5-6.6 10.6-6.6 10.6z"/><circle cx="12" cy="10.2" r="2.4"/></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 5.4v13.2M15.4 5.4v13.2"/></symbol>
+      <symbol id="i-reproducir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L18.8 12z"/></symbol>
+      <symbol id="i-repetir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12a6.8 6.8 0 1 0 2.1-4.9M5 4.6v3.9h3.9"/></symbol>
     </defs>
   </svg>
+  <!-- /bloque:iconos -->
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- bloque:cabecera -->
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
       <a class="marca" href="#inicio">Moisés Retuerto</a>
-      <nav class="nav" aria-label="Secciones" data-abierto="false">
-        <button class="boton boton--compacto nav__menu" type="button" aria-expanded="false" aria-controls="nav-lista">Menú</button>
+      <nav class="nav" aria-label="Principal" data-abierto="false">
+        <button class="boton boton--compacto nav__menu" type="button" aria-expanded="false" aria-controls="nav-lista">Menú<svg class="nav__flecha" aria-hidden="true"><use href="#i-flecha"/></svg></button>
         <ul class="nav__lista" id="nav-lista">
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li class="nav__grupo" data-abierto="false">
+            <button class="nav__enlace" type="button" aria-expanded="false" aria-controls="menu-proyectos">Proyectos<svg class="nav__flecha" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            <div class="submenu" id="menu-proyectos">
+            <ul>
+              <li><a class="submenu__enlace" href="proyectos/planeamiento-estrategico/">
+                <span class="submenu__titulo">Seguimiento del plan estratégico</span>
+                <span class="submenu__detalle">Holding de servicios</span>
+              </a></li>
+              <li><a class="submenu__enlace" href="proyectos/pl-centros-de-coste/">
+                <span class="submenu__titulo">P&amp;L por centros de coste</span>
+                <span class="submenu__detalle">Ejecución presupuestaria de una empresa de servicios</span>
+              </a></li>
+              <li><a class="submenu__enlace" href="proyectos/resultados-comerciales/">
+                <span class="submenu__titulo">Venta real frente a presupuesto</span>
+                <span class="submenu__detalle">Cierre proyectado de una distribuidora multicanal</span>
+              </a></li>
+              <li><a class="submenu__enlace" href="proyectos/balanced-scorecard/">
+                <span class="submenu__titulo">Balanced Scorecard</span>
+                <span class="submenu__detalle">Grupo de consumo masivo</span>
+              </a></li>
+              <li><a class="submenu__enlace" href="proyectos/costeo-abc/">
+                <span class="submenu__titulo">Costeo por actividades (ABC)</span>
+                <span class="submenu__detalle">Empresa de transporte de carga</span>
+              </a></li>
+            </ul>
+            <p class="submenu__pie">
+              <a href="#proyectos">Ver todos los proyectos</a>
+              <a href="#metodo">Método y controles</a>
+            </p>
+            </div>
+          </li>
+          <li><a class="nav__enlace" href="#trayectoria">Experiencia</a></li>
+          <li><a class="nav__enlace" href="#habilidades">Habilidades</a></li>
+          <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
+          <li class="nav__solo-movil"><a class="nav__enlace" href="cv/CV_Moises_Retuerto.pdf" download>Descargar CV<svg class="nav__flecha" aria-hidden="true"><use href="#i-descarga"/></svg></a></li>
         </ul>
-        <a class="boton boton--compacto nav__cv" href="cv/CV_Moises_Retuerto.pdf" download>
-          <svg aria-hidden="true"><use href="#i-descarga"/></svg>CV
-        </a>
+        <a class="boton boton--compacto nav__cv" href="cv/CV_Moises_Retuerto.pdf" download><svg aria-hidden="true"><use href="#i-descarga"/></svg>CV</a>
       </nav>
     </div>
   </header>
+  <!-- /bloque:cabecera -->
 
   <main id="contenido">
-    <!-- 1. Portada -->
-    <section class="portada" id="inicio" aria-labelledby="titulo-nombre">
+    <!-- 1. Portada: quién soy y qué hago; al lado, la animación de los datos a la decisión (escena.css y escena.js) -->
+    <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+      <div class="universo" aria-hidden="true"><i class="universo__sol"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--luna"></i><i class="universo__astro universo__astro--roca"></i></div>
       <div class="contenedor portada__rejilla">
-        <div class="portada__texto">
+        <div class="portada__texto sobre-petroleo">
           <div class="identidad">
-            <figure class="retrato">
-              <img src="assets/img/moises-retuerto.jpg" width="240" height="321" alt="Retrato de Moisés Retuerto, con traje gris">
-            </figure>
-            <h1 class="nombre" id="titulo-nombre"><span>Moisés</span> <span>Retuerto</span></h1>
+            <span class="identidad__foto"><img src="assets/img/moises-retuerto.jpg" width="240" height="321" alt="Retrato de Moisés Retuerto, con traje gris y corbata" fetchpriority="high"></span>
+            <p class="identidad__datos">
+              <span class="identidad__nombre">Moisés Retuerto</span>
+              <span class="identidad__lugar"><svg aria-hidden="true"><use href="#i-lugar"/></svg>Lima, Perú</span>
+            </p>
           </div>
-
-          <ul class="rol" aria-label="Especialidad">
-            <li>Control de Gestión</li>
-            <li>Planeamiento Financiero</li>
-            <li>Análisis de Datos</li>
-          </ul>
-
-          <p class="propuesta">Elaboro el presupuesto Opex y Capex y el forecast, cierro el P&amp;L de gestión cada mes y mido la rentabilidad y el margen de contribución por unidad de negocio, canal y centro de costo, con costeo ABC, análisis de variaciones y KPI para el comité.</p>
-          <p class="contexto">Analista Sr. con más de 7 años en servicios, minería, logística, infraestructura y transporte. Construyo modelos de escenarios y evalúo proyectos con VAN, TIR y payback. Trabajo con Excel avanzado, Power BI, SQL, Python y SAP CO. Vivo en Lima, Perú.</p>
-
+          <h1 class="titular" id="titulo-portada">Control de Gestión y Planeamiento Financiero</h1>
+          <p class="portada__entrada">Analista Senior con más de 7 años de experiencia en presupuestos, rentabilidad y análisis financiero. Desarrollo soluciones de Business Intelligence con Power BI, SQL y Python para apoyar decisiones de gestión.</p>
           <div class="acciones">
-            <a class="boton boton--principal" href="#proyectos">Ver proyectos</a>
-            <a class="boton" href="cv/CV_Moises_Retuerto.pdf" download>
-              <svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar CV
-            </a>
-            <a class="boton" href="https://wa.me/51955833558?text=Hola%20Mois%C3%A9s%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp
-            </a>
-            <a class="boton" href="https://www.linkedin.com/in/moises-retuerto-b5882747/" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn
-            </a>
+            <a class="boton boton--principal" href="#proyectos">Explorar proyectos</a>
+            <a class="boton" href="cv/CV_Moises_Retuerto.pdf" download><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar CV</a>
           </div>
-          <p class="contacto-rapido">
-            <a href="mailto:moisesretuertoe@hotmail.com"><svg aria-hidden="true"><use href="#i-correo"/></svg>moisesretuertoe@hotmail.com</a>
-            <a href="tel:+51955833558"><svg aria-hidden="true"><use href="#i-telefono"/></svg>+51 955 833 558</a>
-            <span class="cv-fecha" data-cv-fecha></span>
+          <p class="portada__enlaces">
+            <a href="https://www.linkedin.com/in/moises-retuerto-b5882747/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a href="#contacto"><svg aria-hidden="true"><use href="#i-correo"/></svg>Contacto</a>
           </p>
         </div>
 
-        <figure class="cascada" aria-labelledby="cascada-titulo">
-          <figcaption class="cascada__cabecera">
-            <p class="cascada__titulo" id="cascada-titulo">Resultado 2025: del presupuesto al real</p>
-            <p class="cascada__sub">Efecto de cada línea del P&amp;L en el resultado, en miles de soles</p>
-          </figcaption>
-          <div class="cascada__lienzo" data-cascada aria-hidden="true"></div>
-          <details class="cascada__datos">
-            <summary>Ver datos</summary>
-            <table class="estado estado--compacto" data-cascada-datos>
-              <caption class="solo-lectores">Resultado 2025 del caso P&amp;L por centros de coste, en miles de soles</caption>
-              <thead>
-                <tr><th scope="col">Línea</th><th scope="col">Real</th><th scope="col">Presupuesto</th><th scope="col">Efecto</th></tr>
-              </thead>
-              <tbody>
-                <tr data-tipo="total"><th scope="row">Resultado presupuestado</th><td></td><td>6 807</td><td>6 807</td></tr>
-                <tr data-tipo="paso"><th scope="row">Ingresos</th><td>70 111</td><td>75 985</td><td>−5 875</td></tr>
-                <tr data-tipo="paso"><th scope="row">Costo de ventas</th><td>−55 170</td><td>−55 806</td><td>+636</td></tr>
-                <tr data-tipo="paso"><th scope="row">Gastos administrativos</th><td>−7 424</td><td>−7 497</td><td>+73</td></tr>
-                <tr data-tipo="paso"><th scope="row">Depreciación</th><td>−4 480</td><td>−4 557</td><td>+77</td></tr>
-                <tr data-tipo="paso"><th scope="row">Otros ingresos y gastos</th><td>−1 349</td><td>−1 318</td><td>−30</td></tr>
-                <tr data-tipo="total"><th scope="row">Resultado real</th><td>1 688</td><td></td><td>1 688</td></tr>
-              </tbody>
-            </table>
-          </details>
-          <p class="cascada__nota">Empresa y datos ficticios del caso <a href="proyectos/pl-centros-de-coste/">P&amp;L por centros de coste</a>: el ingreso explica casi toda la brecha y el costo apenas se movió.</p>
-        </figure>
+        <!-- Cuatro escenas con cifras del caso P&L por centros de coste (datos simulados). Arranca en CSS;
+             escena.js pasa de una a otra. Sin JavaScript o con movimiento reducido se ve el tablero, quieto. -->
+        <div class="demo" data-demo data-escena="datos" data-estado="corre" role="group" aria-label="De los datos a la decisión, en cuatro pasos">
+          <ol class="demo__pasos">
+            <li><button type="button" class="demo__paso" data-ir="datos" aria-current="step">Datos<span class="demo__avance" data-avance></span></button></li>
+            <li><button type="button" class="demo__paso" data-ir="modelo">Modelo<span class="demo__avance" data-avance></span></button></li>
+            <li><button type="button" class="demo__paso" data-ir="analisis">Análisis<span class="demo__avance" data-avance></span></button></li>
+            <li><button type="button" class="demo__paso" data-ir="decision">Decisión<span class="demo__avance" data-avance></span></button></li>
+          </ol>
+          <div class="demo__escenas">
 
-        <div class="cifras-cv">
-          <h2 class="solo-lectores">Resumen en cifras</h2>
-          <dl class="cifras-cv__lista">
-            <div><dt>años en control de gestión, costos y proyectos</dt><dd><span class="cifra">+7</span></dd></div>
-            <div><dt>de P&amp;L y presupuesto a mi cargo, en USD al mes</dt><dd><span class="cifra">8 M</span></dd></div>
-            <div><dt>unidades de negocio consolidadas en un P&amp;L</dt><dd><span class="cifra">5</span></dd></div>
-            <div><dt>de ahorro en la estructura de costos con costeo ABC</dt><dd><span class="cifra">7 %</span></dd></div>
-          </dl>
-          <p class="cifras-cv__nota">Cifras de mi CV. El detalle por empresa está en <a href="#trayectoria">Trayectoria</a>.</p>
-        </div>
-      </div>
-    </section>
+            <div class="escena escena--datos">
+              <p class="escena__lema">Consulto el real y el presupuesto de cada mes</p>
+              <div class="escena__cuerpo">
+                <pre class="consulta" aria-label="Consulta SQL"><code><span class="consulta__linea"><b>SELECT</b> periodo,</span><span class="consulta__linea">       importe_real,</span><span class="consulta__linea">       importe_presupuesto</span><span class="consulta__linea"><b>FROM</b>   pl.v_ejecucion_presupuestaria</span><span class="consulta__linea"><b>WHERE</b>  ejercicio = <i>2025</i></span><span class="consulta__linea">  <b>AND</b>  linea_pl = <i>'Ingresos'</i>;</span></code></pre>
+                <table class="muestra">
+                  <caption>Ingresos 2025, miles de S/</caption>
+                  <thead><tr><th scope="col">Mes</th><th scope="col">Real</th><th scope="col">Presupuesto</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Enero</th><td>6 381</td><td>6 901</td></tr>
+                    <tr><th scope="row">Febrero</th><td>6 032</td><td>6 586</td></tr>
+                    <tr><th scope="row">Marzo</th><td>5 550</td><td>6 024</td></tr>
+                    <tr><th scope="row">Abril</th><td>5 666</td><td>6 132</td></tr>
+                    <tr class="muestra__resto"><th scope="row">Mayo a diciembre</th><td>46 482</td><td>50 342</td></tr>
+                  </tbody>
+                  <tfoot><tr><th scope="row">Año</th><td>70&nbsp;111</td><td>75&nbsp;985</td></tr></tfoot>
+                </table>
+              </div>
+            </div>
 
-    <!-- 2. Proyectos (se pintan desde assets/proyectos.json) -->
-    <section class="seccion seccion--banda" id="proyectos" aria-labelledby="titulo-proyectos">
-      <div class="contenedor seccion__rejilla seccion__rejilla--ancha">
-        <header class="seccion__cabecera casos__cabecera">
-          <h2 class="seccion__titulo" id="titulo-proyectos">Proyectos</h2>
-          <p class="seccion__entrada">Casos de control de gestión reconstruidos con empresas y datos ficticios. Cada uno tiene su página con el tablero para probar, la lectura de controller y las descargas.</p>
-          <nav class="casos__indice" aria-label="Casos publicados">
-            <ul data-indice-casos></ul>
-          </nav>
-        </header>
-        <div>
-          <div class="casos" id="lista-casos" aria-live="polite">
-            <noscript><p class="casos__error">Activa JavaScript para ver la lista de proyectos.</p></noscript>
+            <div class="escena escena--modelo">
+              <p class="escena__lema">Los relaciono en un modelo con medidas DAX</p>
+              <div class="estrella">
+                <p class="estrella__dim"><b>Periodo contable</b>24 meses</p>
+                <p class="estrella__dim"><b>Escenario</b>Real y presupuesto</p>
+                <div class="estrella__hechos">
+                  <p class="estrella__nombre">Resultado</p>
+                  <p>Importe por mes, escenario, centro y cuenta</p>
+                  <p class="estrella__medida"><b>Desviación</b> = [Resultado Real] − [Resultado Presupuesto]</p>
+                </div>
+                <p class="estrella__dim estrella__dim--abajo"><b>Centro de coste</b>88 centros</p>
+                <p class="estrella__dim estrella__dim--abajo"><b>Cuenta</b>152 cuentas</p>
+              </div>
+            </div>
+
+            <div class="escena escena--analisis">
+              <p class="escena__lema">Ubico dónde está el desvío</p>
+              <dl class="mini-kpi">
+                <div><dt>Ingresos</dt><dd><span class="cifra">S/&nbsp;70,1&nbsp;M</span><small>92,3&nbsp;% del presupuesto</small></dd></div>
+                <div><dt>Resultado</dt><dd><span class="cifra">S/&nbsp;1,7&nbsp;M</span><small>Presupuesto: S/&nbsp;6,8&nbsp;M</small></dd></div>
+                <div><dt>Margen</dt><dd><span class="cifra">2,4&nbsp;%</span><small>Presupuesto: 9,0&nbsp;%</small></dd></div>
+              </dl>
+              <div class="mini-graficos">
+                <div class="mini-grafico" role="img" aria-label="Ingresos por mes de 2025: el real queda por debajo del presupuesto en los doce meses">
+                  <p class="mini-grafico__titulo">Ingresos por mes <span class="clave clave--real">Real</span><span class="clave clave--ppto">Presupuesto</span></p>
+                  <div class="meses"><span class="mes" style="--r:88.6;--p:95.8"><i></i><b>E</b></span><span class="mes" style="--r:83.8;--p:91.5"><i></i><b>F</b></span><span class="mes" style="--r:77.1;--p:83.7"><i></i><b>M</b></span><span class="mes" style="--r:78.7;--p:85.2"><i></i><b>A</b></span><span class="mes" style="--r:76.5;--p:81.5"><i></i><b>M</b></span><span class="mes" style="--r:76.6;--p:81.0"><i></i><b>J</b></span><span class="mes" style="--r:89.0;--p:94.3"><i></i><b>J</b></span><span class="mes" style="--r:82.2;--p:89.6"><i></i><b>A</b></span><span class="mes" style="--r:74.5;--p:83.5"><i></i><b>S</b></span><span class="mes" style="--r:78.1;--p:86.4"><i></i><b>O</b></span><span class="mes" style="--r:79.2;--p:87.1"><i></i><b>N</b></span><span class="mes" style="--r:89.6;--p:95.7"><i></i><b>D</b></span></div>
+                </div>
+                <div class="mini-grafico" role="img" aria-label="Efecto en el resultado, en millones de soles: ingresos −5,9; costo de ventas +0,6; gastos administrativos +0,1; depreciación +0,1">
+                  <p class="mini-grafico__titulo">Efecto en el resultado, S/&nbsp;M</p>
+                  <div class="efectos">
+                    <p class="efecto efecto--baja" style="--v:100"><span>Ingresos</span><i></i><b>−5,9</b></p>
+                    <p class="efecto efecto--sube" style="--v:10.8"><span>Costo de ventas</span><i></i><b>+0,6</b></p>
+                    <p class="efecto efecto--sube" style="--v:1.2"><span>Gastos adm.</span><i></i><b>+0,1</b></p>
+                    <p class="efecto efecto--sube" style="--v:1.3"><span>Depreciación</span><i></i><b>+0,1</b></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="escena escena--decision">
+              <p class="escena__lema">Lo convierto en una acción para el comité</p>
+              <div class="hallazgo-demo">
+                <p class="escena__tipo">Resultado observado</p>
+                <p class="hallazgo-demo__titulo">Falló el ingreso, no el costo</p>
+                <div class="margenes" role="img" aria-label="Margen de 2025: 9,0 % presupuestado y 2,4 % real">
+                  <p class="margen margen--ppto" style="--v:100"><span>Margen previsto</span><i></i><b>9,0&nbsp;%</b></p>
+                  <p class="margen margen--real" style="--v:26.9"><span>Margen real</span><i></i><b>2,4&nbsp;%</b></p>
+                </div>
+                <p>Los ingresos cerraron S/&nbsp;5,9&nbsp;M por debajo del presupuesto; los costos bajaron solo S/&nbsp;0,8&nbsp;M.</p>
+              </div>
+              <div class="accion-demo">
+                <p class="escena__tipo escena__tipo--propuesta">Acción recomendada</p>
+                <p><strong>Pasar a un presupuesto flexible mensual</strong> de los costos variables y seguir, con su responsable, los diez centros que concentran la brecha.</p>
+              </div>
+            </div>
           </div>
-          <p class="aviso casos__aviso">Las empresas de los casos son ficticias y solo se indica su sector. Los datos son simulados o anonimizados: ninguna cifra corresponde a un empleador real.</p>
+          <div class="demo__pie">
+            <p>Datos de ejemplo: cifras simuladas del caso <a href="proyectos/pl-centros-de-coste/">P&amp;L por centros de coste</a>.</p>
+            <button type="button" class="demo__control" data-control><svg aria-hidden="true"><use href="#i-pausa"/></svg><span>Pausar</span></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Método de trabajo y controles: la cadena se traza una vez al entrar en pantalla (hub.js) -->
-    <section class="seccion" id="metodo" aria-labelledby="titulo-metodo">
-      <div class="contenedor seccion__rejilla seccion__rejilla--ancha">
-        <header class="seccion__cabecera">
-          <h2 class="seccion__titulo" id="titulo-metodo">Método de trabajo y controles</h2>
-          <p class="seccion__entrada">El mismo recorrido en cada proyecto, con un control en cada paso: la cifra que llega al comité es la misma que salió del sistema.</p>
-        </header>
-        <ol class="pasos pasos--cadena" data-cadena>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">1</span>
-            <div>
-              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="20" cy="9" rx="11" ry="4"/><path d="M9 9v22c0 2.2 4.9 4 11 4s11-1.8 11-4V9"/><path d="M9 20c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg>
-              <h3 class="paso__titulo">Dato</h3>
-              <p class="paso__texto">Extraigo de SAP, Exactus, Oracle o Excel y guardo el origen sin tocarlo, para poder volver a él.</p>
-              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> filas y totales del origen.</span></p>
-            </div>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">2</span>
-            <div>
-              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 6 34 13 20 20 6 13z"/><path d="M6 20l14 7 14-7"/><path d="M6 27l14 7 14-7"/></svg>
-              <h3 class="paso__titulo">SQL</h3>
-              <p class="paso__texto">Limpio y ordeno en capas: carga, modelo estrella y vistas de reporte.</p>
-              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> cada capa cuadra con la anterior.</span></p>
-            </div>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">3</span>
-            <div>
-              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="15" y="15" width="10" height="10" rx="1"/><circle cx="7" cy="7" r="3"/><circle cx="33" cy="7" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="33" cy="33" r="3"/><path d="M9.2 9.2 15 15M30.8 9.2 25 15M9.2 30.8 15 25M30.8 30.8 25 25"/></svg>
-              <h3 class="paso__titulo">Modelo</h3>
-              <p class="paso__texto">Modelo semántico en Power BI con medidas DAX documentadas y una fecha de corte explícita.</p>
-              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> las medidas clave contra una consulta independiente.</span></p>
-            </div>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">4</span>
-            <div>
-              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 34h30"/><path d="M9 34V20M17 34V12M25 34V24M33 34V8"/></svg>
-              <h3 class="paso__titulo">Tablero</h3>
-              <p class="paso__texto">Cada página responde una pregunta: dónde está el desvío, de cuánto es y por qué.</p>
-              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> totales iguales al P&amp;L oficial o al mayor.</span></p>
-            </div>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">5</span>
-            <div>
-              <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="7" y="5" width="26" height="30" rx="2"/><path d="M12 13h16M12 19h16M12 25h8"/><path d="m22 27 3 3 6-7"/></svg>
-              <h3 class="paso__titulo">Decisión</h3>
-              <p class="paso__texto">Lectura para el comité: hallazgo, impacto en el P&amp;L, responsable y fecha.</p>
-              <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> seguimiento hasta ver el ahorro en el P&amp;L.</span></p>
-            </div>
-          </li>
-        </ol>
+    <!-- 2. Indicadores: cifras del CV. Son de experiencias distintas, por eso cada una lleva su sector y sus fechas -->
+    <section class="logros" id="indicadores" aria-labelledby="titulo-indicadores">
+      <div class="contenedor">
+        <h2 class="solo-lectores" id="titulo-indicadores">Indicadores de experiencia</h2>
+        <dl class="logros__lista">
+          <div><dt>de experiencia en control de gestión, costos y proyectos</dt><dd class="cifra">+7 años</dd><dd class="logros__contexto">Desde 2018, en cinco empresas</dd></div>
+          <div><dt>de presupuesto mensual gestionado</dt><dd class="cifra">USD&nbsp;8&nbsp;M</dd><dd class="logros__contexto">Infraestructura y minería, 2022–2024</dd></div>
+          <div><dt>unidades de negocio consolidadas en un P&amp;L</dt><dd class="cifra">5</dd><dd class="logros__contexto">Infraestructura y minería, 2022–2024</dd></div>
+          <div><dt>de ahorro en la estructura de costos con costeo ABC</dt><dd class="cifra">7&nbsp;%</dd><dd class="logros__contexto">Envíos y transporte, 2024–2026</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- 4. Trayectoria: única sección con empleadores reales (D3). auditar.py la exceptúa por data-auditoria. -->
+    <!-- 3. Proyectos: las tarjetas salen de assets/proyectos.json (herramientas/generar_bloques.py) -->
+    <section class="seccion seccion--proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="contenedor">
+        <header class="proyectos__cabecera">
+          <h2 class="seccion__titulo" id="titulo-proyectos">Proyectos destacados</h2>
+          <p class="seccion__entrada">Cinco casos con tablero interactivo, lectura del controller y archivos para descargar. Las empresas son ficticias: dos casos usan datos simulados y tres, datos anonimizados.</p>
+        </header>
+        <!-- bloque:filtros -->
+        <form class="buscador" role="search" data-buscador hidden>
+          <div class="buscador__campo">
+            <label class="solo-lectores" for="buscar-proyecto">Buscar por nombre o palabra clave</label>
+            <svg aria-hidden="true"><use href="#i-buscar"/></svg>
+            <input type="search" id="buscar-proyecto" placeholder="Buscar: EBITDA, forecast, rutas…" autocomplete="off" aria-controls="lista-casos">
+          </div>
+          <div class="buscador__filtros" role="group" aria-label="Categoría de análisis">
+            <button class="filtro" type="button" aria-pressed="true" data-categoria="">Todos</button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="Estrategia y KPI">Estrategia y KPI</button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="Presupuesto y resultados">Presupuesto y resultados</button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="Costos y rentabilidad">Costos y rentabilidad</button>
+          </div>
+          <p class="buscador__cuenta" aria-live="polite" data-cuenta></p>
+        </form>
+        <!-- /bloque:filtros -->
+        <ul class="tarjetas" id="lista-casos">
+          <!-- bloque:tarjetas -->
+          <li class="tarjeta" id="caso-planeamiento-estrategico" data-categoria="Estrategia y KPI" data-busca="seguimiento del plan estrategico de un holding seguimiento del plan estrategico holding de servicios holding de servicios estrategia y kpi avance semanal de 42 iniciativas frente al cronograma: curva s, spi por unidad y kpi contra su meta. el plan se seguia en hojas sueltas: nadie podia decir cada viernes cuanto avanzaba ni donde estaba el atraso. ¿que iniciativas estrategicas van atrasadas, en que unidad se concentra el atraso y que kpi no llegan a su meta? power bi sql server curva s y spi kpi power bi sql server dax python planeamiento estrategia iniciativas cronograma gantt pmo proyectos atraso semaforo holding dax python">
+            <div class="tarjeta__vista" data-video="media/planeamiento-estrategico/animacion-ligera.mp4">
+              <img src="media/planeamiento-estrategico/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Vista principal del informe: avance real de 53,8 % frente a 79,4 % del plan, curva S, SPI por pilar y tabla de iniciativas">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/planeamiento-estrategico/">Seguimiento del plan estratégico</a></h3>
+              <p class="tarjeta__sector">Holding de servicios</p>
+              <p class="tarjeta__problema">El plan se seguía en hojas sueltas: nadie podía decir cada viernes cuánto avanzaba ni dónde estaba el atraso.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">0,68</span> <span>de SPI: el plan va al 53,8 % cuando debía ir al 79,4 %</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
+            <a class="boton tarjeta__boton" href="proyectos/planeamiento-estrategico/" aria-label="Explorar proyecto: Seguimiento del plan estratégico">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
+          <li class="tarjeta" id="caso-pl-centros-de-coste" data-categoria="Presupuesto y resultados" data-busca="p&amp;l por centros de coste y ejecucion presupuestaria p&amp;l por centros de coste ejecucion presupuestaria de una empresa de servicios servicios presupuesto y resultados del resultado presupuestado al real: que linea del p&amp;l y cuales de los 88 centros explican la brecha. el comite veia el resultado total, pero no que linea del p&amp;l ni que centros explicaban la brecha con el presupuesto. ¿por que el resultado se aparta del presupuesto y que centros de coste y cuentas explican la diferencia? power bi sql server excel real vs. presupuesto power bi sql server dax python excel perdidas y ganancias estado de resultados pyg centro de costo ceco ejecucion presupuestaria desviacion variaciones cascada margen sucursales cierre sap dax python">
+            <div class="tarjeta__vista" data-video="media/pl-centros-de-coste/animacion-ligera.mp4">
+              <img src="media/pl-centros-de-coste/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Página de ejecución presupuestaria: ingresos reales de S/ 73 138 mil, 95,7 % del presupuesto, y desviación por línea de coste">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/pl-centros-de-coste/">P&amp;L por centros de coste</a></h3>
+              <p class="tarjeta__sector">Servicios</p>
+              <p class="tarjeta__problema">El comité veía el resultado total, pero no qué línea del P&amp;L ni qué centros explicaban la brecha con el presupuesto.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">−S/ 5,1 M</span> <span>frente al resultado presupuestado de 2025: falló el ingreso, no el costo</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX, Python y Excel</p>
+            <a class="boton tarjeta__boton" href="proyectos/pl-centros-de-coste/" aria-label="Explorar proyecto: P&amp;L por centros de coste">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
+          <li class="tarjeta" id="caso-resultados-comerciales" data-categoria="Presupuesto y resultados" data-busca="venta real frente a presupuesto y cierre proyectado venta real frente a presupuesto cierre proyectado de una distribuidora multicanal distribucion comercial multicanal presupuesto y resultados venta contable, produccion y presupuesto a la misma fecha: cumplimiento por canal y cierre proyectado. tres cifras de venta en reportes separados: a mitad de mes nadie sabia con cuanto se iba a cerrar. ¿con cuanto cerramos el mes y el ano, que canales estan por debajo del presupuesto y si la variacion viene de precio, volumen o mix? power bi sql server forecast precio, volumen y mix power bi sql server dax python ventas comercial cierre proyeccion presupuesto canales clientes pareto concentracion pvm pipeline conciliacion dax python">
+            <div class="tarjeta__vista" data-video="media/resultados-comerciales/animacion-ligera.mp4">
+              <img src="media/resultados-comerciales/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Resumen ejecutivo del informe: venta acumulada, 98,7 % de cumplimiento, proyección de cierre y real frente a presupuesto por mes">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/resultados-comerciales/">Venta real frente a presupuesto</a></h3>
+              <p class="tarjeta__sector">Distribución comercial multicanal</p>
+              <p class="tarjeta__problema">Tres cifras de venta en reportes separados: a mitad de mes nadie sabía con cuánto se iba a cerrar.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">98,7 %</span> <span>de cumplimiento a la fecha, que oculta un canal compensando a los demás</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
+            <a class="boton tarjeta__boton" href="proyectos/resultados-comerciales/" aria-label="Explorar proyecto: Venta real frente a presupuesto">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
+          <li class="tarjeta" id="caso-balanced-scorecard" data-categoria="Estrategia y KPI" data-busca="balanced scorecard de un grupo de consumo masivo balanced scorecard grupo de consumo masivo consumo masivo estrategia y kpi 45 kpi en cuatro perspectivas y lo que cuesta cada desvio en ebitda y capital de trabajo. cada gerencia media lo suyo: el comite no sabia si la estrategia avanzaba ni cuanto costaba cada desvio. ¿la empresa esta cumpliendo su estrategia, donde se desvia y cuanto cuesta esa desviacion? power bi sql server balanced scorecard ebitda power bi sql server dax python cuadro de mando integral bsc estrategia kpi perspectivas objetivos capital de trabajo iniciativas mapa estrategico consumo dax python">
+            <div class="tarjeta__vista" data-video="media/balanced-scorecard/animacion-ligera.mp4">
+              <img src="media/balanced-scorecard/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Resumen del Balanced Scorecard: cumplimiento de 97,1 %, 32 de 45 KPI en meta y mapa estratégico por perspectiva">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/balanced-scorecard/">Balanced Scorecard</a></h3>
+              <p class="tarjeta__sector">Consumo masivo</p>
+              <p class="tarjeta__problema">Cada gerencia medía lo suyo: el comité no sabía si la estrategia avanzaba ni cuánto costaba cada desvío.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">97,1 %</span> <span>de cumplimiento del grupo, que oculta una unidad en 91,3 %</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
+            <a class="boton tarjeta__boton" href="proyectos/balanced-scorecard/" aria-label="Explorar proyecto: Balanced Scorecard">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
+          <li class="tarjeta" id="caso-costeo-abc" data-categoria="Costos y rentabilidad" data-busca="costeo por actividades (abc) de una empresa de carga costeo por actividades (abc) empresa de transporte de carga transporte de carga costos y rentabilidad 40 reglas llevan el gasto a cada canal, ruta, cliente y agencia para ubicar donde se pierde margen. la contabilidad dice cuanto se gasta, pero no que canal, ruta o cliente se atiende a perdida. ¿por que una empresa que vende s/ 69 millones pierde dinero, y en que canal, ruta y cliente? power bi sql server costeo abc punto de equilibrio power bi sql server dax python costos costes rentabilidad margen de contribucion costo fijo costo variable hundido canal ruta cliente agencia logistica transporte tarifa dax rutas">
+            <div class="tarjeta__vista" data-video="media/costeo-abc/animacion-ligera.mp4">
+              <img src="media/costeo-abc/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Resumen ejecutivo del costeo: venta de S/ 69,0 M, costo de S/ 73,8 M, margen de −7,0 % y utilidad por canal">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/costeo-abc/">Costeo por actividades (ABC)</a></h3>
+              <p class="tarjeta__sector">Transporte de carga</p>
+              <p class="tarjeta__problema">La contabilidad dice cuánto se gasta, pero no qué canal, ruta o cliente se atiende a pérdida.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">−S/ 4,8 M</span> <span>de utilidad en dos años; un solo canal explica el 80 %</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
+            <a class="boton tarjeta__boton" href="proyectos/costeo-abc/" aria-label="Explorar proyecto: Costeo por actividades (ABC)">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
+          <!-- /bloque:tarjetas -->
+          <li class="tarjeta-repo" data-repositorio>
+            <h3>Documentación técnica</h3>
+            <p>SQL, medidas DAX, scripts de control y proyecto PBIP de cada caso.</p>
+            <a class="boton" href="https://github.com/MoisesRE/control-gestion-sap-powerbi" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-codigo"/></svg>Ver en GitHub</a>
+          </li>
+        </ul>
+        <div class="sin-resultados" data-sin-resultados hidden>
+          <p><strong>Ningún proyecto coincide con la búsqueda.</strong> Prueba con otra palabra, por ejemplo «margen» o «iniciativas», o quita la categoría.</p>
+          <button class="boton" type="button" data-limpiar>Ver los cinco proyectos</button>
+        </div>
+
+        <!-- Contenido secundario: plegado, y se abre solo al llegar por su enlace (#portafolio, #metodo; sitio.js) -->
+        <div class="desplegables">
+          <details class="desplegable" id="portafolio">
+            <summary><h3>Qué trae cada caso y de dónde salen los datos</h3><svg aria-hidden="true"><use href="#i-flecha"/></svg></summary>
+            <div class="desplegable__cuerpo">
+              <div class="grupos grupos--3">
+                <div>
+                  <h4 class="grupo__titulo">Qué trae cada caso</h4>
+                  <ul class="grupo__lista">
+                    <li>Contexto, problema y objetivo <small>con los indicadores principales</small></li>
+                    <li>Tablero interactivo <small>réplica del informe de Power BI, con filtros y las mismas cifras</small></li>
+                    <li>Lectura del controller <small>lo observado, separado de lo que interpreto y recomiendo</small></li>
+                    <li>Recursos <small>archivos de Power BI, datos, documentación, capturas y código</small></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="grupo__titulo">Con qué está hecho</h4>
+                  <ul class="grupo__lista">
+                    <li>Power BI <small>modelo estrella, medidas DAX y Power Query</small></li>
+                    <li>SQL Server <small>limpieza, modelo de datos y consultas de control</small></li>
+                    <li>Python y Excel <small>generación de datos, exportación y pruebas</small></li>
+                    <li>SAP <small>los casos no se conectan a SAP; el de P&amp;L conserva su convenio de signos (ingreso +, coste −)</small></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="grupo__titulo">De dónde salen los datos</h4>
+                  <ul class="grupo__lista">
+                    <li>Las empresas son ficticias <small>ninguna cifra de los casos corresponde a un empleador real</small></li>
+                    <li>Dos casos usan datos simulados <small>P&amp;L por centros de coste y Balanced Scorecard</small></li>
+                    <li>Tres usan datos anonimizados <small>plan estratégico, venta frente a presupuesto y costeo ABC</small></li>
+                    <li>75 cifras de control <small>cada tablero las recalcula en tu navegador y avisa si alguna no cuadra</small></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="desplegable" id="metodo">
+            <summary><h3>Método de trabajo y controles</h3><svg aria-hidden="true"><use href="#i-flecha"/></svg></summary>
+            <div class="desplegable__cuerpo">
+              <p class="desplegable__entrada">El mismo recorrido en cada proyecto, con un control en cada paso: la cifra que llega al comité es la misma que salió del sistema. Los casos de este portafolio parten de datos simulados o anonimizados, sin conexión a SAP.</p>
+              <ol class="pasos pasos--cadena" data-cadena>
+                <li class="paso">
+                  <span class="paso__numero" aria-hidden="true">1</span>
+                  <div>
+                    <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="20" cy="9" rx="11" ry="4"/><path d="M9 9v22c0 2.2 4.9 4 11 4s11-1.8 11-4V9"/><path d="M9 20c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg>
+                    <h4 class="paso__titulo">Dato</h4>
+                    <p class="paso__texto">Extraigo de SAP, Exactus, Oracle o Excel y guardo el origen sin tocarlo, para poder volver a él.</p>
+                    <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> filas y totales del origen.</span></p>
+                  </div>
+                </li>
+                <li class="paso">
+                  <span class="paso__numero" aria-hidden="true">2</span>
+                  <div>
+                    <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 6 34 13 20 20 6 13z"/><path d="M6 20l14 7 14-7"/><path d="M6 27l14 7 14-7"/></svg>
+                    <h4 class="paso__titulo">SQL</h4>
+                    <p class="paso__texto">Limpio y ordeno en capas: carga, modelo estrella y vistas de reporte.</p>
+                    <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> cada capa cuadra con la anterior.</span></p>
+                  </div>
+                </li>
+                <li class="paso">
+                  <span class="paso__numero" aria-hidden="true">3</span>
+                  <div>
+                    <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="15" y="15" width="10" height="10" rx="1"/><circle cx="7" cy="7" r="3"/><circle cx="33" cy="7" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="33" cy="33" r="3"/><path d="M9.2 9.2 15 15M30.8 9.2 25 15M9.2 30.8 15 25M30.8 30.8 25 25"/></svg>
+                    <h4 class="paso__titulo">Modelo</h4>
+                    <p class="paso__texto">Modelo semántico en Power BI con medidas DAX documentadas y una fecha de corte explícita.</p>
+                    <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> las medidas clave contra una consulta independiente.</span></p>
+                  </div>
+                </li>
+                <li class="paso">
+                  <span class="paso__numero" aria-hidden="true">4</span>
+                  <div>
+                    <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 34h30"/><path d="M9 34V20M17 34V12M25 34V24M33 34V8"/></svg>
+                    <h4 class="paso__titulo">Tablero</h4>
+                    <p class="paso__texto">Cada página responde una pregunta: dónde está el desvío, de cuánto es y por qué.</p>
+                    <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> totales iguales al P&amp;L oficial o al mayor.</span></p>
+                  </div>
+                </li>
+                <li class="paso">
+                  <span class="paso__numero" aria-hidden="true">5</span>
+                  <div>
+                    <svg class="paso__glifo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="7" y="5" width="26" height="30" rx="2"/><path d="M12 13h16M12 19h16M12 25h8"/><path d="m22 27 3 3 6-7"/></svg>
+                    <h4 class="paso__titulo">Decisión</h4>
+                    <p class="paso__texto">Lectura para el comité: hallazgo, impacto en el P&amp;L, responsable y fecha.</p>
+                    <p class="paso__control"><svg class="paso__visto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.5l5 5L20 6"/></svg><span><b>Control:</b> seguimiento hasta ver el ahorro en el P&amp;L.</span></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experiencia: única sección con empleadores reales (D3). auditar.py la exceptúa por data-auditoria. -->
     <section class="seccion seccion--banda" id="trayectoria" aria-labelledby="titulo-trayectoria" data-auditoria="trayectoria">
       <div class="contenedor seccion__rejilla">
         <header class="seccion__cabecera">
-          <h2 class="seccion__titulo" id="titulo-trayectoria">Trayectoria</h2>
-          <p class="seccion__entrada">Siete años y cinco meses entre control de gestión, costos y control de proyectos.</p>
+          <h2 class="seccion__titulo" id="titulo-trayectoria">Experiencia profesional</h2>
+          <p class="seccion__entrada">Siete años y cinco meses entre control de gestión, costos y control de proyectos, en servicios, minería, logística, infraestructura y transporte.</p>
         </header>
         <ol class="trayectoria">
           <li class="cargo">
@@ -252,14 +451,18 @@
             <div>
               <h3 class="cargo__puesto">Analista Sr. de Planeamiento y Control de Gestión</h3>
               <p class="cargo__empresa">SilHer Corp (Signia Soluciones Logísticas)</p>
-              <ul class="cargo__tareas">
-                <li>Soporté la implementación del plan estratégico corporativo: bajé los objetivos a un mapa estratégico con metas e iniciativas por perspectiva (financiera, clientes, procesos y aprendizaje).</li>
-                <li>Seguimiento mensual del presupuesto Opex y Capex de las tres empresas.</li>
-                <li>Levanté y diagramé los procesos clave de las tres empresas (flujos, responsables y puntos de control) e hice el seguimiento tipo PMO de 30 proyectos estratégicos: hitos, % de avance y desviaciones.</li>
-                <li>Evalué la viabilidad financiera de proyectos e iniciativas de mejora con business case (VAN y TIR).</li>
-                <li>Revisión semanal de desempeño por gerencia y unidad de negocio: análisis de brechas real contra meta y planes de acción con responsable y fecha.</li>
-              </ul>
-              <p class="logro"><b>Logro:</b> implementé el Balanced Scorecard corporativo. Modelé una base de datos en SQL (KPI, metas, áreas y resultados) y la conecté a un tablero en Power BI con control semanal.</p>
+              <p class="cargo__alcance">Plan estratégico, presupuesto Opex y Capex de tres empresas y seguimiento de 30 proyectos.</p>
+              <p class="logro"><b>Balanced Scorecard corporativo implementado.</b> Modelé en SQL la base de KPI, metas, áreas y resultados y la conecté a un tablero en Power BI con control semanal.</p>
+              <details class="cargo__detalle">
+                <summary>Ver responsabilidades</summary>
+                <ul class="cargo__tareas">
+                  <li>Soporté la implementación del plan estratégico corporativo: bajé los objetivos a un mapa estratégico con metas e iniciativas por perspectiva (financiera, clientes, procesos y aprendizaje).</li>
+                  <li>Seguimiento mensual del presupuesto Opex y Capex de las tres empresas.</li>
+                  <li>Levanté y diagramé los procesos clave de las tres empresas (flujos, responsables y puntos de control) e hice el seguimiento tipo PMO de 30 proyectos estratégicos: hitos, % de avance y desviaciones.</li>
+                  <li>Evalué la viabilidad financiera de proyectos e iniciativas de mejora con business case (VAN y TIR).</li>
+                  <li>Revisión semanal de desempeño por gerencia y unidad de negocio: análisis de brechas real contra meta y planes de acción con responsable y fecha.</li>
+                </ul>
+              </details>
             </div>
           </li>
           <li class="cargo">
@@ -267,13 +470,18 @@
             <div>
               <h3 class="cargo__puesto">Analista Sr. de Control de Gestión</h3>
               <p class="cargo__empresa">Cruz del Sur SAC</p>
-              <ul class="cargo__tareas">
-                <li>Consolidé el P&amp;L, el presupuesto (Opex y Capex), el forecast y los KPI de las tres unidades de negocio (Envíos, Pasajeros y Empresas) para el comité mensual. Responsable directo del presupuesto de la UNE Envíos: USD 2.5 millones al mes.</li>
-                <li>Analicé la rentabilidad por unidad de negocio y por canal, e interpreté los estados financieros para explicar las desviaciones frente al presupuesto.</li>
-                <li>Trabajé con Operaciones, Finanzas y Comercial en las iniciativas de eficiencia, desde identificar el ahorro hasta verificar que llegara al P&amp;L.</li>
-                <li>Análisis de la venta por canal para conciliar el reporte operativo con el contable.</li>
-              </ul>
-              <p class="logro"><b>Logro:</b> implementé el costeo ABC de la UNE Envíos sobre cinco canales (Transporte, Agencias, Almacenaje, Web y Televentas). El modelo mostró que el 20 % de los clientes no era rentable; con la reasignación de esa cartera y el rediseño del mix de canales se logró un 7 % de ahorro en la estructura de costos.</p>
+              <p class="cargo__alcance">P&amp;L, presupuesto y forecast de tres unidades de negocio.</p>
+              <p class="logro"><b>7&nbsp;% de ahorro en la estructura de costos.</b> Implementé el costeo ABC de la UNE Envíos sobre cinco canales. Mostró que el 20&nbsp;% de los clientes no era rentable; el ahorro vino de reasignar esa cartera y rediseñar el mix de canales.</p>
+              <details class="cargo__detalle">
+                <summary>Ver responsabilidades</summary>
+                <ul class="cargo__tareas">
+                  <li>Consolidé el P&amp;L, el presupuesto (Opex y Capex), el forecast y los KPI de las tres unidades de negocio (Envíos, Pasajeros y Empresas) para el comité mensual. Responsable directo del presupuesto de la UNE Envíos: USD&nbsp;2,5 millones al mes.</li>
+                  <li>Costeo ABC sobre los canales Transporte, Agencias, Almacenaje, Web y Televentas.</li>
+                  <li>Analicé la rentabilidad por unidad de negocio y por canal, e interpreté los estados financieros para explicar las desviaciones frente al presupuesto.</li>
+                  <li>Trabajé con Operaciones, Finanzas y Comercial en las iniciativas de eficiencia, desde identificar el ahorro hasta verificar que llegara al P&amp;L.</li>
+                  <li>Análisis de la venta por canal para conciliar el reporte operativo con el contable.</li>
+                </ul>
+              </details>
             </div>
           </li>
           <li class="cargo">
@@ -281,13 +489,17 @@
             <div>
               <h3 class="cargo__puesto">Analista de Control de Gestión</h3>
               <p class="cargo__empresa">Mur Wy SAC (Infraestructura)</p>
-              <ul class="cargo__tareas">
-                <li>Elaboré y consolidé el P&amp;L de las cinco unidades de negocio (Minería, Infraestructura, Reparación, Transporte y Alquiler de Equipos), con un presupuesto de USD 8 millones al mes, y el análisis mensual contra presupuesto.</li>
-                <li>Analicé los ingresos y costos directos de cada proyecto (materiales, mano de obra y equipos) hasta el nivel de partida.</li>
-                <li>Publiqué en Power BI los reportes mensuales de KPI de producción, mantenimiento y materiales, con la información de Exactus.</li>
-                <li>Automaticé con macros en VBA los reportes recurrentes de las áreas operativas, que hasta entonces se armaban a mano.</li>
-              </ul>
-              <p class="logro"><b>Logro:</b> 15 % de ahorro recurrente en el costo de depreciación. Analicé en Python el uso real de la flota y los equipos de las cinco unidades, y con esa evidencia se rediseñaron las políticas de asignación y renovación de activos.</p>
+              <p class="cargo__alcance">P&amp;L de cinco unidades de negocio, con un presupuesto de USD&nbsp;8 millones al mes.</p>
+              <p class="logro"><b>15&nbsp;% de ahorro recurrente en el costo de depreciación.</b> Analicé en Python el uso real de la flota y los equipos de las cinco unidades, y con esa evidencia se rediseñaron las políticas de asignación y renovación de activos.</p>
+              <details class="cargo__detalle">
+                <summary>Ver responsabilidades</summary>
+                <ul class="cargo__tareas">
+                  <li>Elaboré y consolidé el P&amp;L de las cinco unidades de negocio (Minería, Infraestructura, Reparación, Transporte y Alquiler de Equipos) y el análisis mensual contra presupuesto.</li>
+                  <li>Analicé los ingresos y costos directos de cada proyecto (materiales, mano de obra y equipos) hasta el nivel de partida.</li>
+                  <li>Publiqué en Power BI los reportes mensuales de KPI de producción, mantenimiento y materiales, con la información de Exactus.</li>
+                  <li>Automaticé con macros en VBA los reportes recurrentes de las áreas operativas, que hasta entonces se armaban a mano.</li>
+                </ul>
+              </details>
             </div>
           </li>
           <li class="cargo">
@@ -295,13 +507,17 @@
             <div>
               <h3 class="cargo__puesto">Analista de Control de Proyectos y Contratos</h3>
               <p class="cargo__empresa">Master Drilling Group Ltd</p>
-              <ul class="cargo__tareas">
-                <li>Responsable del correcto inicio, ejecución y cierre de los proyectos asignados.</li>
-                <li>Apoyo en la elaboración de propuestas técnicas y económicas (Opex, Capex, cronogramas y APU).</li>
-                <li>Apoyo en licitaciones y adjudicaciones (RFI y TDR); responsable de la revisión de contratos y EDP.</li>
-                <li>Elaboré y sustenté los reportes de monitoreo y control del portafolio de proyectos (SPI, CPI y PPI).</li>
-              </ul>
-              <p class="logro"><b>Logro:</b> implementé el área de contratos y reestructuré el proceso de control de proyectos: estandaricé la revisión de contratos y EDP y fortalecí el seguimiento del portafolio con indicadores de desempeño (SPI, CPI y PPI).</p>
+              <p class="cargo__alcance">Control del portafolio de proyectos, contratos y licitaciones.</p>
+              <p class="logro"><b>Área de contratos implementada.</b> Estandaricé la revisión de contratos y EDP y reestructuré el control del portafolio de proyectos con indicadores de desempeño (SPI, CPI y PPI).</p>
+              <details class="cargo__detalle">
+                <summary>Ver responsabilidades</summary>
+                <ul class="cargo__tareas">
+                  <li>Responsable del correcto inicio, ejecución y cierre de los proyectos asignados.</li>
+                  <li>Apoyo en la elaboración de propuestas técnicas y económicas (Opex, Capex, cronogramas y APU).</li>
+                  <li>Apoyo en licitaciones y adjudicaciones (RFI y TDR); responsable de la revisión de contratos y EDP.</li>
+                  <li>Elaboré y sustenté los reportes de monitoreo y control del portafolio de proyectos (SPI, CPI y PPI).</li>
+                </ul>
+              </details>
             </div>
           </li>
           <li class="cargo">
@@ -309,102 +525,70 @@
             <div>
               <h3 class="cargo__puesto">Asistente de Costos y Productividad</h3>
               <p class="cargo__empresa">Aesa Infraestructura y Minería</p>
-              <ul class="cargo__tareas">
-                <li>Control del plan diario, semanal y mensual (breasting, avance y refugios).</li>
-                <li>Análisis de variaciones presupuesto contra real, curva S y RD; registro de producción, suministros y transporte.</li>
-                <li>Valorizaciones, cierre de mes y costos unitarios por centro de costo.</li>
-                <li>Planificación de materiales y adquisición de activos, quiebres de stock y lead time.</li>
-                <li>Reservas, solpeds y órdenes de compra; gestión de almacenes en SAP WM.</li>
-              </ul>
-              <p class="logro"><b>Logro:</b> construí en Excel, VBA y Power BI el dashboard de control del proyecto, que reemplazó el reporte manual de avance y costos.</p>
+              <p class="cargo__alcance">Costos unitarios, valorizaciones y cierre de mes por centro de costo.</p>
+              <p class="logro"><b>Dashboard de control del proyecto.</b> Lo construí en Excel, VBA y Power BI, y reemplazó el reporte manual de avance y costos.</p>
+              <details class="cargo__detalle">
+                <summary>Ver responsabilidades</summary>
+                <ul class="cargo__tareas">
+                  <li>Control del plan diario, semanal y mensual (breasting, avance y refugios).</li>
+                  <li>Análisis de variaciones presupuesto contra real, curva S y RD; registro de producción, suministros y transporte.</li>
+                  <li>Valorizaciones, cierre de mes y costos unitarios por centro de costo.</li>
+                  <li>Planificación de materiales y adquisición de activos, quiebres de stock y lead time.</li>
+                  <li>Reservas, solpeds y órdenes de compra; gestión de almacenes en SAP WM.</li>
+                </ul>
+              </details>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. Habilidades, formación y cursos -->
+    <!-- 5. Habilidades, herramientas y formación -->
     <section class="seccion" id="habilidades" aria-labelledby="titulo-habilidades">
       <div class="contenedor seccion__rejilla">
         <header class="seccion__cabecera">
-          <h2 class="seccion__titulo" id="titulo-habilidades">Habilidades y formación</h2>
+          <h2 class="seccion__titulo" id="titulo-habilidades">Habilidades y herramientas</h2>
         </header>
-        <div class="grupos">
-          <div class="grupos grupos--4">
-            <div>
-              <h3 class="grupo__titulo">Planeamiento financiero</h3>
-              <ul class="grupo__lista">
-                <li>Presupuesto anual Opex y Capex</li>
-                <li>Forecast y reproyecciones del año</li>
-                <li>Modelos de escenarios <small>base, optimista y pesimista</small></li>
-                <li>Análisis de sensibilidad de supuestos</li>
-                <li>Evaluación financiera de proyectos <small>VAN, TIR y payback</small></li>
-              </ul>
+        <div>
+          <div class="habilidades">
+            <div class="habilidad">
+              <h3>Planeamiento financiero</h3>
+              <ul class="chips"><li class="chip">Presupuesto Opex y Capex</li><li class="chip">Forecast y reproyecciones</li><li class="chip">Modelos de escenarios</li><li class="chip">Análisis de sensibilidad</li><li class="chip">VAN, TIR y payback</li></ul>
             </div>
-            <div>
-              <h3 class="grupo__titulo">Control de gestión</h3>
-              <ul class="grupo__lista">
-                <li>P&amp;L por unidad de negocio</li>
-                <li>Cierre de gestión mensual</li>
-                <li>Análisis de desviaciones real contra presupuesto</li>
-                <li>Costeo ABC y costos unitarios por centro de costo</li>
-                <li>Márgenes de contribución</li>
-                <li>KPI y Balanced Scorecard</li>
-              </ul>
+            <div class="habilidad">
+              <h3>Control de gestión</h3>
+              <ul class="chips"><li class="chip">P&amp;L por unidad de negocio</li><li class="chip">Cierre de gestión mensual</li><li class="chip">Real contra presupuesto</li><li class="chip">Costeo ABC y costos unitarios</li><li class="chip">Margen de contribución</li><li class="chip">KPI y Balanced Scorecard</li></ul>
             </div>
-            <div>
-              <h3 class="grupo__titulo">Datos y herramientas</h3>
-              <ul class="grupo__lista">
-                <li>Power BI <small>DAX, Power Query y M</small></li>
-                <li>SQL y Python <small>pandas para análisis de datos</small></li>
-                <li>Excel avanzado <small>VBA, macros, Power Query y tablas dinámicas</small></li>
-                <li>SAP <small>CO a nivel usuario, MM y WM</small></li>
-                <li>Oracle y Exactus</li>
-                <li>Power Automate y Claude Code</li>
-              </ul>
+            <div class="habilidad">
+              <h3>Datos y Business Intelligence</h3>
+              <ul class="chips"><li class="chip">Power BI: DAX, Power Query y M</li><li class="chip">SQL</li><li class="chip">Python con pandas</li><li class="chip">Excel avanzado: VBA, macros y tablas dinámicas</li></ul>
             </div>
-            <div>
-              <h3 class="grupo__titulo">Proyectos y costos</h3>
-              <ul class="grupo__lista">
-                <li>PMBOK</li>
-                <li>Valorizaciones y EDP</li>
-                <li>Curva S, SPI, CPI y PPI</li>
-                <li>Propuestas técnico-económicas</li>
-                <li>Planificación de materiales y control de inventarios</li>
-              </ul>
+            <div class="habilidad">
+              <h3>Sistemas y automatización</h3>
+              <ul class="chips"><li class="chip">SAP CO, MM y WM, como usuario</li><li class="chip">Oracle y Exactus</li><li class="chip">Power Automate</li><li class="chip">Claude Code</li></ul>
+            </div>
+            <div class="habilidad">
+              <h3>Proyectos y costos</h3>
+              <ul class="chips"><li class="chip">PMBOK</li><li class="chip">Curva S, SPI, CPI y PPI</li><li class="chip">Valorizaciones y EDP</li><li class="chip">Propuestas técnico-económicas</li><li class="chip">Materiales e inventarios</li></ul>
             </div>
           </div>
-          <div class="grupos grupos--2">
-            <div>
-              <h3 class="grupo__titulo">Formación</h3>
-              <ul class="grupo__lista">
-                <li>Bachiller en Administración de Empresas <small>Universidad Privada del Norte, 2014–2018</small></li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="grupo__titulo">Cursos</h3>
-              <ul class="grupo__lista">
-                <li>Supervised Machine Learning: Regression and Classification <small>DeepLearning.AI</small></li>
-                <li>Programación y presupuesto del proyecto <small>Coursera</small></li>
-                <li>Claude Cowork <small>Udemy</small></li>
-                <li>Inglés, nivel intermedio <small>Británico</small></li>
-              </ul>
-            </div>
-          </div>
-          <p class="aviso">Certificados de trabajo y de estudios disponibles a solicitud.</p>
         </div>
       </div>
     </section>
 
     <!-- 6. Contacto -->
-    <section class="cierre sobre-marino" id="contacto" aria-labelledby="titulo-contacto">
+    <section class="cierre con-atardecer sobre-petroleo" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="universo" aria-hidden="true"><i class="universo__astro universo__astro--planeta"></i></div>
       <div class="contenedor cierre__rejilla">
         <div>
-          <h2 id="titulo-contacto">Conversemos</h2>
-          <p class="cierre__entrada">Si buscas a alguien para control de gestión, FP&amp;A, costos o productividad, escríbeme. Te envío el CV o los certificados que necesites.</p>
+          <h2 id="titulo-contacto">Contacto profesional</h2>
+          <p class="cierre__entrada">Para consultas profesionales o colaboraciones en Control de Gestión, Finanzas, Costos y Business Intelligence, puedes utilizar los siguientes medios de contacto.</p>
           <div class="acciones">
             <a class="boton boton--principal" href="https://wa.me/51955833558?text=Hola%20Mois%C3%A9s%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribir por WhatsApp
+            </a>
+            <a class="boton" href="mailto:moisesretuertoe@hotmail.com?subject=Contacto%20desde%20tu%20portafolio">
+              <svg aria-hidden="true"><use href="#i-correo"/></svg>Enviar correo
             </a>
             <a class="boton" href="cv/CV_Moises_Retuerto.pdf" download>
               <svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar CV
@@ -414,10 +598,6 @@
         <table class="canales">
           <caption class="solo-lectores">Datos de contacto</caption>
           <tbody>
-            <tr>
-              <th scope="row">WhatsApp</th>
-              <td><a href="https://wa.me/51955833558?text=Hola%20Mois%C3%A9s%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">+51 955 833 558</a></td>
-            </tr>
             <tr>
               <th scope="row">Teléfono</th>
               <td><a href="tel:+51955833558">+51 955 833 558</a></td>
@@ -444,11 +624,13 @@
     </section>
   </main>
 
+  <!-- bloque:pie -->
   <footer class="pie">
     <div class="contenedor pie__fila">
       <p>© 2026 Moisés Retuerto</p>
-      <p>Los casos usan empresas ficticias y datos simulados o anonimizados.</p>
+      <p>Los casos usan empresas ficticias y datos simulados o anonimizados. <a href="https://github.com/MoisesRE/control-gestion-sap-powerbi" target="_blank" rel="noopener">Código en GitHub</a></p>
     </div>
   </footer>
+  <!-- /bloque:pie -->
 </body>
 </html>

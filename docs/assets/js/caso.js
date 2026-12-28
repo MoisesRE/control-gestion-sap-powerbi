@@ -1,4 +1,5 @@
-/* Página de caso: menú móvil, animación en bucle, cifras de control y siguiente caso.
+/* Página de caso: animación en bucle y cifras de control. El menú y la subnavegación están en sitio.js;
+   descargas y proyecto anterior/siguiente vienen en el HTML (herramientas/generar_bloques.py).
    El tablero se monta solo (assets/js/tablero/tablero.js). Documentación: DISENO.md */
 (function () {
   'use strict';
@@ -15,21 +16,6 @@
     });
     (hijos || []).forEach(function (h) { if (h) nodo.appendChild(typeof h === 'string' ? document.createTextNode(h) : h); });
     return nodo;
-  }
-
-  /* --- Menú en pantallas angostas (igual que el hub) --- */
-  var nav = document.querySelector('.nav');
-  var botonMenu = nav && nav.querySelector('.nav__menu');
-  function fijarMenu(abierto) {
-    nav.setAttribute('data-abierto', String(abierto));
-    botonMenu.setAttribute('aria-expanded', String(abierto));
-  }
-  if (botonMenu) {
-    botonMenu.addEventListener('click', function () { fijarMenu(nav.getAttribute('data-abierto') !== 'true'); });
-    nav.querySelectorAll('.nav__lista a').forEach(function (a) { a.addEventListener('click', function () { fijarMenu(false); }); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.getAttribute('data-abierto') === 'true') { fijarMenu(false); botonMenu.focus(); }
-    });
   }
 
   /* --- Animación en bucle: data-video-mp4 / data-video-webm / data-poster en .caso-medio ---
@@ -98,23 +84,5 @@
       }
     }, { rootMargin: '400px 0px' });
     cerca.observe(tablaControl);
-  }
-
-  /* --- Siguiente caso, desde assets/proyectos.json --- */
-  var siguiente = document.querySelector('[data-siguiente]');
-  var actual = document.body.getAttribute('data-slug');
-  if (siguiente) {
-    fetch('../../assets/proyectos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (datos) {
-      var lista = (datos.proyectos || []).filter(function (p) { return p.estado === 'publicado'; })
-        .sort(function (a, b) { return a.orden - b.orden; });
-      var i = lista.map(function (p) { return p.slug; }).indexOf(actual);
-      var otro = i >= 0 ? (lista.length > 1 ? lista[(i + 1) % lista.length] : null) : lista[0];
-      if (!otro) return;   // sin otro caso publicado se queda el enlace a todos los proyectos
-      siguiente.replaceChildren(
-        el('p', { class: 'caso-siguiente__etiqueta', texto: 'Siguiente caso' }),
-        el('a', { class: 'caso-siguiente__enlace', href: '../' + otro.slug + '/', texto: otro.titulo }),
-        el('p', { class: 'caso-siguiente__pregunta', texto: otro.pregunta })
-      );
-    }).catch(function () { /* se queda el enlace a todos los proyectos */ });
   }
 })();

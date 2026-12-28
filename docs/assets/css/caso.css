@@ -1,11 +1,20 @@
 /* =========================================================================
    Página de caso. Requiere tokens.css, componentes.css y tablero.css
-   Orden de la página: PLAN §4 (cabecera → resumen → tablero → hallazgos →
-   cómo está hecho → descargas → siguiente caso y contacto)
+   Orden de la página: cabecera → resumen (contexto, problema, objetivo e indicadores) →
+   tablero → lectura del controller → recomendaciones → descargas → cómo está hecho →
+   proyecto anterior y siguiente → contacto
    ========================================================================= */
 
+/* Los títulos de caso son más largos que los del inicio («Recomendaciones»): columna algo mayor */
+@media (min-width: 64rem) { .seccion__rejilla:not(.seccion__rejilla--ancha) .seccion__titulo { font-size: var(--t-24); } }
+@media (min-width: 80rem) {
+  .seccion__rejilla { grid-template-columns: 17.5rem minmax(0, 1fr); }
+  .seccion__rejilla:not(.seccion__rejilla--ancha) .seccion__titulo { font-size: var(--t-30); }
+}
+@media (min-width: 64rem) { .seccion__cabecera { top: calc(var(--alto-cabecera) + var(--alto-subnav) + var(--e-6)); } }
+
 /* --- 1. Cabecera del caso --- */
-.caso-portada { padding-block: var(--e-7) var(--e-8); }
+.caso-portada { padding-block: var(--e-6) var(--e-7); }
 .caso-portada__rejilla {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -13,27 +22,24 @@
   align-items: center;
 }
 @media (min-width: 64rem) {
-  .caso-portada { padding-block: var(--e-8) var(--e-9); }
+  .caso-portada { padding-block: var(--e-7) var(--e-8); }
   .caso-portada__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); }
 }
 @media (min-width: 80rem) {
   .caso-portada__rejilla { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e-7); }
 }
-.caso-portada__volver { font-size: var(--t-14); }
-.caso-portada__volver a { color: var(--color-grafito); }
 .caso-portada__titulo {
   margin-top: var(--e-4);
-  font-size: clamp(var(--t-36), 4.4vw, var(--t-60));
-  line-height: 1.04;
+  font-size: clamp(var(--t-30), 3.4vw, var(--t-48));
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 .caso-portada__pregunta {
   max-width: 34rem;
   margin-top: var(--e-4);
   color: var(--color-tinta);
-  font-family: var(--fuente-titulares);
   font-size: var(--t-21);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .caso-portada .chips { margin-top: var(--e-5); }
 .caso-portada__empresa { margin-top: var(--e-3); color: var(--color-grafito); font-size: var(--t-14); }
@@ -44,10 +50,10 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radio-medio);
-  background: var(--color-marino);
+  border-radius: var(--radio-tarjeta);
+  background: var(--color-petroleo);
   border: 1px solid var(--color-linea);
-  box-shadow: 0 22px 48px -28px rgba(21, 42, 69, 0.5);
+  box-shadow: var(--sombra-media);
 }
 .caso-medio video, .caso-medio img { width: 100%; height: 100%; object-fit: cover; }
 .caso-medio--vacio {
@@ -55,14 +61,14 @@
   align-content: end;
   gap: var(--e-1);
   padding: var(--e-5);
-  color: var(--color-sobre-marino-suave);
+  color: var(--color-sobre-petroleo-suave);
   font-size: var(--t-14);
   background:
     linear-gradient(to top, rgba(255, 255, 255, 0.09) 1px, transparent 1px) 0 0 / 100% 25%,
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 12.5% 100%,
-    var(--color-marino);
+    var(--color-petroleo);
 }
-.caso-medio--vacio strong { color: #fff; font-family: var(--fuente-titulares); font-size: var(--t-24); font-weight: 500; }
+.caso-medio--vacio strong { color: #fff; font-size: var(--t-24); }
 @media (max-width: 47.99rem) {
   .caso-medio--vacio { display: none; }
 }
@@ -73,33 +79,39 @@
 }
 .caso-medio__control[hidden] { display: none; }
 
-/* --- 2. Resumen en 30 segundos --- */
+/* --- 2. Resumen: contexto, problema, objetivo e indicadores principales --- */
 .resumen-caso {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e-5) var(--e-6);
-  margin: 0;
 }
+.resumen-caso h3 { font-size: var(--t-18); }
+.resumen-caso p { max-width: var(--medida); margin-top: var(--e-2); }
+.resumen-caso__subtitulo { margin-top: var(--e-7); font-size: var(--t-18); }
+.resumen-caso--dos { margin-top: var(--e-6); }
 @media (min-width: 48rem) {
   .resumen-caso { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resumen-caso--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.resumen-caso dt { color: var(--color-marino); font-family: var(--fuente-titulares); font-size: var(--t-21); font-weight: 500; line-height: 1.2; }
-.resumen-caso dd { margin: var(--e-2) 0 0; }
 
 .caso-kpi {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--e-4) var(--e-6);
-  margin: var(--e-7) 0 0;
-  padding-top: var(--e-4);
-  border-top: 1px solid var(--color-linea);
+  gap: var(--e-5) 0;
+  margin: var(--e-4) 0 0;
+  padding: var(--e-5);
+  background: var(--color-banda);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-tarjeta);
 }
 @media (min-width: 40rem) {
   .caso-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .caso-kpi div + div { padding-left: var(--e-5); border-left: 1px solid var(--color-linea); }
+  .caso-kpi div:not(:last-child) { padding-right: var(--e-5); }
 }
 .caso-kpi div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .caso-kpi dd { margin: 0; }
-.caso-kpi .cifra { font-size: clamp(var(--t-36), 3.6vw, var(--t-48)); line-height: 1; font-variant-numeric: lining-nums proportional-nums; }
+.caso-kpi .cifra { font-size: clamp(var(--t-30), 3vw, 2.625rem); line-height: 1; font-variant-numeric: lining-nums proportional-nums; }
 .caso-kpi dt { margin-top: var(--e-2); font-size: var(--t-14); line-height: 1.4; }
 
 /* --- 3. Tablero: en pantallas anchas sale del contenedor (hasta --ancho-amplio);
@@ -112,19 +124,54 @@
     margin-inline: calc((100% - var(--ancho-tablero)) / 2);
   }
 }
-.tablero-intro {
+.tablero-intro { display: grid; gap: var(--e-3); margin-bottom: var(--e-5); }
+.tablero-intro > p { max-width: 50rem; }
+/* Cómo se usa: cuatro indicaciones cortas, en una fila cuando cabe */
+.tablero-uso {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--e-3) var(--e-7);
-  margin-bottom: var(--e-5);
+  gap: var(--e-2) var(--e-6);
+  margin-top: var(--e-2);
+  font-size: var(--t-14);
+  line-height: 1.5;
 }
-@media (min-width: 64rem) {
-  .tablero-intro { grid-template-columns: 15rem minmax(0, 1fr); align-items: end; }
-  .tablero-intro .seccion__titulo { font-size: var(--t-36); }
-}
-.tablero-intro p { max-width: var(--medida); }
+.tablero-uso li { padding-left: var(--e-3); border-left: 2px solid var(--color-acento); }
+@media (min-width: 40rem) { .tablero-uso { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .tablero-uso { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* --- 4. Hallazgos y recomendación --- */
+/* --- 4. Lectura del controller: lo observado, separado de lo que interpreto --- */
+.lectura { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); }
+.lectura__bloque {
+  padding: var(--e-5);
+  background: var(--color-hoja);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-tarjeta);
+}
+.lectura__bloque header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); }
+.lectura__bloque h3 { font-size: var(--t-18); }
+.lectura__cifra { margin-top: var(--e-4); font-size: var(--t-36); line-height: 1.1; font-variant-numeric: lining-nums proportional-nums; }
+.lectura__cifra + p { max-width: var(--medida); margin-top: var(--e-3); }
+/* El borde continuo es dato; el discontinuo, criterio */
+.lectura__tipo { padding: 0.0625rem 0.5rem; border: 1px solid var(--color-linea-fuerte); border-radius: var(--radio-chip); color: var(--color-tinta); font-size: 0.8125rem; line-height: 1.5; }
+.lectura__tipo--interpretacion { border-style: dashed; }
+.lectura__bloque--principal { background: var(--color-petroleo-suave); border-color: transparent; }
+.lectura__bloque--principal .lectura__cifra { font-size: clamp(var(--t-36), 4vw, var(--t-48)); }
+.lectura__bloque--riesgo { border-style: dashed; border-color: var(--color-linea-fuerte); }
+@media (min-width: 56rem) {
+  .lectura { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lectura__bloque--principal {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(11rem, auto) minmax(0, 1fr);
+    gap: var(--e-3) var(--e-6);
+    align-items: center;
+  }
+  .lectura__bloque--principal header { grid-column: 1 / -1; }
+  .lectura__bloque--principal .lectura__cifra, .lectura__bloque--principal .lectura__cifra + p { margin-top: 0; }
+}
+.lectura__otros { margin-top: var(--e-6); margin-bottom: var(--e-4); font-size: var(--t-18); }
+.lectura ~ .aviso { max-width: var(--medida); margin-top: var(--e-5); }
+
 .hallazgos { display: grid; gap: 0; }
 .hallazgo {
   display: grid;
@@ -133,33 +180,42 @@
   padding-block: var(--e-5);
   border-top: 1px solid var(--color-linea);
 }
-.hallazgo:first-child { border-top: 0; padding-top: 0; }
 @media (min-width: 48rem) {
   .hallazgo { grid-template-columns: 9.5rem minmax(0, 1fr); }
 }
-.hallazgo__cifra { font-size: var(--t-36); line-height: 1; font-variant-numeric: lining-nums proportional-nums; }
+.hallazgo__cifra { font-size: var(--t-30); line-height: 1; font-variant-numeric: lining-nums proportional-nums; }
 .hallazgo__texto { max-width: var(--medida); }
-.recomendacion {
-  max-width: 44rem;
-  margin-top: var(--e-6);
+
+/* --- 5. Recomendaciones: lo que propongo, en un bloque aparte de la lectura --- */
+.acciones-gestion {
   padding: var(--e-5);
-  border-left: 3px solid var(--color-laton);
   background: var(--color-hoja);
+  border: 1px solid var(--color-linea);
+  border-left: 4px solid var(--color-acento);
+  border-radius: var(--radio-tarjeta);
 }
-.recomendacion h3 { font-size: var(--t-24); }
-.recomendacion p, .recomendacion ul { margin-top: var(--e-3); }
-.recomendacion li { position: relative; padding-left: var(--e-5); margin-top: var(--e-2); }
-.recomendacion li::before {
+.acciones-gestion h3 { font-size: var(--t-18); }
+.acciones-gestion ul { display: grid; margin-top: var(--e-3); }
+.acciones-gestion li {
+  position: relative;
+  max-width: 50rem;
+  padding: var(--e-3) 0 var(--e-3) 2.25rem;
+  color: var(--color-tinta);
+}
+.acciones-gestion li + li { border-top: 1px solid var(--color-linea); }
+.acciones-gestion li::before {
   content: "";
   position: absolute;
-  left: 0.3rem;
-  top: 0.75em;
-  width: 0.5rem;
-  height: 1px;
-  background: var(--color-grafito);
+  left: 0.25rem;
+  top: 1.2rem;
+  width: 0.8125rem;
+  height: 0.4375rem;
+  border: solid var(--color-acento-texto);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
 }
 
-/* --- 5. Cómo está hecho --- */
+/* --- 7. Cómo está hecho (anexo técnico) --- */
 .bloque + .bloque { margin-top: var(--e-8); }
 .bloque__titulo { font-size: var(--t-24); }
 .bloque__texto { max-width: var(--medida); margin-top: var(--e-3); }
@@ -172,7 +228,7 @@
   overflow-x: auto;
   background: var(--color-hoja);
   border: 1px solid var(--color-linea);
-  border-left: 3px solid var(--color-marino);
+  border-left: 3px solid var(--color-petroleo);
   border-radius: var(--radio-medio);
   color: var(--color-tinta);
   font: 0.84375rem/1.65 ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
@@ -181,66 +237,103 @@
 .codigo .c { color: var(--color-grafito); }
 .controles-estado { margin-top: var(--e-3); color: var(--color-tinta); font-size: var(--t-14); }
 
-/* --- 6. Descargas --- */
-.descargas { display: grid; gap: 0; }
-.descarga {
+/* --- 6. Archivos descargables, agrupados por tipo --- */
+.recursos { display: grid; gap: var(--e-6); }
+.recursos__titulo { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-18); }
+.recursos__titulo svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-acento-texto); }
+.recursos__nota { margin-top: var(--e-1); font-size: var(--t-14); }
+.recursos__lista { display: grid; margin-top: var(--e-3); border: 1px solid var(--color-linea); border-radius: var(--radio-tarjeta); }
+.recurso {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e-3) var(--e-5);
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--e-3) var(--e-4);
   align-items: center;
-  padding-block: var(--e-4);
-  border-top: 1px solid var(--color-linea);
+  padding: var(--e-4);
 }
-.descarga:first-child { border-top: 0; padding-top: 0; }
+.recurso + .recurso { border-top: 1px solid var(--color-linea); }
+.recurso > .boton { grid-column: 2; justify-self: start; }
+.recurso__tipo {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  min-height: 2rem;
+  border-radius: var(--radio-chip);
+  background: var(--color-petroleo-suave);
+  color: var(--color-petroleo);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+.recurso__nombre { color: var(--color-tinta); font-weight: 600; line-height: 1.35; }
+.recurso__texto { margin-top: 0.125rem; max-width: var(--medida); font-size: 0.9375rem; line-height: 1.5; }
+.recurso__meta { margin-top: 0.125rem; font-size: var(--t-14); overflow-wrap: anywhere; }
+.recurso--linea { grid-template-columns: 3.25rem minmax(0, 1fr) auto; padding-block: var(--e-3); }
+.recurso--linea .recurso__tipo { min-height: 1.75rem; align-self: center; }
+.recurso__enlace { display: inline-flex; align-items: center; gap: var(--e-1); min-height: 2rem; font-size: var(--t-14); font-weight: 600; }
+.recurso__enlace svg { flex: none; width: 1rem; height: 1rem; color: var(--color-acento-texto); }
 @media (min-width: 48rem) {
-  .descarga { grid-template-columns: minmax(0, 1fr) 13rem; }
+  .recurso:not(.recurso--linea) { grid-template-columns: 3.25rem minmax(0, 1fr) auto; }
+  .recurso > .boton { grid-column: 3; min-width: 10rem; }
+  /* Documentos en dos columnas: son enlaces cortos y así no alargan la página */
+  .recursos__lista--columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
+  .recursos__lista--columnas .recurso { margin: 0 -1px -1px 0; border: 0; border-right: 1px solid var(--color-linea); border-bottom: 1px solid var(--color-linea); }
 }
-/* Mismo ancho para todos los botones, en una sola columna y con el icono alineado */
-.descarga > .boton { width: 13rem; max-width: 100%; justify-content: flex-start; justify-self: start; }
-.descarga__nombre { color: var(--color-tinta); font-size: var(--t-18); font-weight: 600; line-height: 1.3; }
-.descarga__texto { margin-top: var(--e-1); max-width: var(--medida); }
-.descarga__meta { margin-top: var(--e-1); color: var(--color-grafito); font-size: var(--t-14); }
-.boton[aria-disabled="true"] {
-  border-color: var(--color-linea-fuerte);
-  background: transparent;
-  color: var(--color-grafito);
-  cursor: default;
-}
-.descargas__nota { margin-top: var(--e-5); }
 
-/* --- 7. Siguiente caso y contacto --- */
-.caso-cierre {
-  padding-block: var(--e-8);
-  background: var(--color-marino-oscuro);
-  color: var(--color-sobre-marino);
+.capturas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); margin-top: var(--e-3); }
+@media (min-width: 36rem) { .capturas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .capturas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.captura { overflow: hidden; border: 1px solid var(--color-linea); border-radius: var(--radio-tarjeta); background: var(--color-hoja); }
+.captura__imagen { display: block; border-bottom: 1px solid var(--color-linea); background: var(--color-banda); }
+.captura__imagen:focus-visible { outline-offset: -3px; }
+.captura__imagen img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.captura__pie { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-2) var(--e-2) var(--e-2) var(--e-4); }
+.captura__pie .recurso__nombre { display: block; font-size: var(--t-14); }
+.captura__pie .recurso__meta { font-size: 0.8125rem; }
+.captura__descarga { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radio-boton); }
+.captura__descarga:hover { background: var(--color-petroleo-suave); }
+.captura__descarga svg { width: 1.25rem; height: 1.25rem; }
+
+/* --- 8. Proyecto anterior y siguiente --- */
+.entre-casos { border-top: 1px solid var(--color-linea); }
+.entre-casos__fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--e-4); }
+.entre-casos__enlace { display: flex; align-items: center; gap: var(--e-3); padding-block: var(--e-3); font-size: var(--t-18); font-weight: 600; line-height: 1.3; text-decoration: none; }
+.entre-casos__enlace:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
+.entre-casos__enlace small { display: block; color: var(--color-grafito); font-size: var(--t-14); font-weight: 400; }
+.entre-casos__enlace svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-acento-texto); }
+.entre-casos__enlace--sig { justify-content: space-between; }
+.entre-casos__todos { order: 3; padding-block: var(--e-3); font-size: var(--t-14); font-weight: 600; }
+@media (min-width: 56rem) {
+  .entre-casos__fila { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--e-6); align-items: center; }
+  .entre-casos__enlace--sig { justify-content: flex-end; text-align: right; }
+  .entre-casos__todos { order: 0; }
 }
-.caso-cierre__rejilla { display: grid; gap: var(--e-7); }
+
+/* --- 9. Contacto --- */
+.caso-cierre { --suelo: 10rem; --escena: 700px; --cielo: 590px; padding-top: var(--e-7); }     /* .con-atardecer, más bajo que en el inicio */
+@media (min-width: 40rem) { .caso-cierre { --suelo: 9.5rem; --escena: 1600px; --cielo: 450px; } }
+@media (min-width: 64rem) { .caso-cierre { --suelo: max(12rem, 8.6vw); --escena: max(2000px, 100%); --cielo: 562px; } }
+.caso-cierre__rejilla { position: relative; display: grid; gap: var(--e-5) var(--e-7); }
 @media (min-width: 64rem) {
-  .caso-cierre__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .caso-cierre__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
-.caso-siguiente__etiqueta { color: var(--color-sobre-marino-suave); font-size: var(--t-14); }
-.caso-siguiente__enlace {
-  display: inline-block;
-  margin-top: var(--e-2);
-  color: #fff;
-  font-family: var(--fuente-titulares);
-  font-size: clamp(var(--t-24), 3vw, var(--t-36));
-  line-height: 1.15;
-}
-.caso-siguiente__pregunta { max-width: 30rem; margin-top: var(--e-3); color: var(--color-sobre-marino-suave); }
-.caso-cierre h2 { color: #fff; font-size: clamp(var(--t-36), 4vw, var(--t-48)); }
-.caso-cierre__entrada { max-width: 32rem; margin-top: var(--e-3); color: var(--color-sobre-marino-suave); }
-.caso-cierre .acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
+.caso-cierre h2 { color: #fff; font-size: clamp(var(--t-30), 3.4vw, var(--t-36)); }
+.caso-cierre__entrada { max-width: 32rem; margin-top: var(--e-3); color: var(--color-sobre-noche-suave); }
+.caso-cierre .acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
 .caso-cierre__datos { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-5); margin-top: var(--e-4); font-size: var(--t-14); }
-.caso-cierre__datos a { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--color-sobre-marino); }
+.caso-cierre__datos a { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--color-sobre-petroleo); }
 .caso-cierre__datos svg { width: 1rem; height: 1rem; }
 
 @media (max-width: 40rem) {
-  .caso-portada { padding-block: var(--e-6) var(--e-7); }
+  .caso-portada { padding-block: var(--e-5) var(--e-6); }
   .caso-portada .acciones { display: grid; grid-template-columns: 1fr; }
   .caso-cierre .acciones { display: grid; grid-template-columns: 1fr 1fr; }
+  .caso-cierre .acciones > :first-child { grid-column: 1 / -1; }
+  .caso-cierre .acciones .boton { padding-inline: var(--e-2); }
   .seccion--tablero .contenedor { padding-inline: var(--e-3); }
 }
+
+/* Las tablas del anexo van en una hoja blanca: la primera columna fija también lo es */
+.bloque .tabla-datos__marco { padding-inline: var(--e-4); background: var(--color-hoja); border: 1px solid var(--color-linea); border-radius: var(--radio-tarjeta); }
+.bloque .tabla-datos tbody tr:last-child > * { border-bottom: 0; }
 
 /* Tabla de controles: la etiqueta puede ser larga y lleva su fuente debajo */
 [data-controles-tabla] tbody th { white-space: normal; min-width: 14rem; }

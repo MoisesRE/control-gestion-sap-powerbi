@@ -2,7 +2,7 @@
   "contrato": "tablero-vista/1",
   "modelo": "../../datos/balanced-scorecard/modelo.json",
   "titulo": "Balanced Scorecard · Grupo Qori Valle",
-  "aviso_datos": "Cifras ficticias",
+  "aviso_datos": "Empresa ficticia, datos sintéticos",
   "paginas": [
     {
       "id": "resumen",
@@ -34,14 +34,16 @@
           "sentido": "mayor_mejor",
           "comparar_texto": "frente al año anterior",
           "comparar_nombre": "Año anterior",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Promedio del cumplimiento de los KPI, ponderado por su peso. Cada KPI tiene un tope de 120 % para que uno muy bueno no tape a los demás."
         },
         {
           "id": "kpi-meta",
           "tipo": "kpi",
           "etiqueta": "KPI en meta (de 45 en el Grupo)",
           "medida": "kpi_en_meta",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "KPI en estado «Cumplido» o «Sobresaliente» en el mes elegido."
         },
         {
           "id": "kpi-ebitda",
@@ -52,14 +54,16 @@
           "sentido": "mayor_mejor",
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Resultado antes de intereses, impuestos, depreciación y amortización, acumulado del año hasta el mes elegido."
         },
         {
           "id": "kpi-capital",
           "tipo": "kpi",
           "etiqueta": "Capital de trabajo sobre la meta",
           "medida": "capital_exceso",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Dinero de más en cobros, inventario y pagos frente a los días meta, como promedio del año."
         },
         {
           "id": "tendencia",
@@ -147,7 +151,8 @@
             }
           ],
           "ancho": 6,
-          "alto": "l"
+          "alto": "l",
+          "ayuda": "Puntos que resta = peso del KPI × lo que le falta para el 100 %. Ordena por impacto, no por porcentaje."
         },
         {
           "id": "puente",
@@ -170,7 +175,8 @@
           },
           "filtra": false,
           "ancho": 7,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Parte del EBITDA presupuestado y suma el efecto de las ventas, del margen y del gasto hasta llegar al real."
         },
         {
           "id": "capital",
@@ -315,14 +321,16 @@
           "id": "kpi-iniciativas",
           "tipo": "kpi",
           "medida": "iniciativas",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Iniciativas estratégicas que ya empezaron en el mes elegido."
         },
         {
           "id": "kpi-atrasadas",
           "tipo": "kpi",
           "etiqueta": "Vencidas o con retraso",
           "medida": "iniciativas_atrasadas",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Iniciativas con la fecha vencida o con más de 5 puntos de avance por debajo del plan."
         },
         {
           "id": "kpi-avance",
@@ -333,14 +341,16 @@
           "sentido": "mayor_mejor",
           "comparar_texto": "frente al plan",
           "comparar_nombre": "Plan",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Avance de las iniciativas ponderado por su presupuesto: las más grandes pesan más."
         },
         {
           "id": "kpi-ejecutado",
           "tipo": "kpi",
           "etiqueta": "Presupuesto ejecutado",
           "medida": "ejecucion",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Gasto ejecutado ÷ presupuesto de las iniciativas ya iniciadas."
         },
         {
           "id": "iniciativas",

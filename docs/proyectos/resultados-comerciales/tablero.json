@@ -2,7 +2,7 @@
   "contrato": "tablero-vista/1",
   "modelo": "../../datos/resultados-comerciales/modelo.json",
   "titulo": "Resultados comerciales",
-  "aviso_datos": "Cifras ficticias de una empresa anonimizada",
+  "aviso_datos": "Empresa ficticia, datos anonimizados",
   "paginas": [
     {
       "id": "resumen",
@@ -23,7 +23,9 @@
           "comparar_texto": "frente al presupuesto a la fecha",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "formato": { "tipo": "moneda", "escala": "M", "decimales": 2 },
+          "ancho": 3,
+          "ayuda": "Venta contable acumulada del año (YTD) hasta el mes elegido."
         },
         {
           "id": "kpi-cumplimiento",
@@ -31,7 +33,8 @@
           "medida": "cumplimiento",
           "etiqueta": "% Cumplimiento YTD",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Venta real ÷ presupuesto a la fecha. El presupuesto del mes en curso se prorratea por días laborables."
         },
         {
           "id": "kpi-desvio",
@@ -39,7 +42,8 @@
           "medida": "desvio_ytd",
           "etiqueta": "Desvío YTD",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Venta real − presupuesto a la fecha. En negativo, la venta va por debajo."
         },
         {
           "id": "kpi-tarifa",
@@ -52,7 +56,8 @@
           "comparar_texto": "frente al año anterior",
           "comparar_nombre": "Año anterior",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Venta ÷ kilos vendidos. Cambia por precio y también por la mezcla de servicios."
         },
         {
           "id": "venta-mensual",
@@ -65,7 +70,7 @@
             { "medida": "venta_presupuesto", "nombre": "Presupuesto", "color": "serie-2", "estilo": "discontinua" },
             { "medida": "venta_aa", "nombre": "Año anterior", "color": "contexto" }
           ],
-          "ancho": 7,
+          "ancho": 5,
           "alto": "m"
         },
         {
@@ -75,8 +80,8 @@
           "subtitulo": "Semáforo: en meta ≥ 100 %, en riesgo 95–100 %, bajo meta < 95 %.",
           "filas": "canal",
           "columnas": [
-            { "medida": "venta_real", "titulo": "Real YTD" },
-            { "medida": "presupuesto_ytd", "titulo": "Ppto a la fecha" },
+            { "medida": "venta_real", "titulo": "Real YTD", "formato": { "tipo": "moneda", "escala": "M", "decimales": 2 } },
+            { "medida": "presupuesto_ytd", "titulo": "Ppto a la fecha", "formato": { "tipo": "moneda", "escala": "M", "decimales": 2 } },
             { "medida": "desvio_ytd", "titulo": "Desvío" },
             { "medida": "cumplimiento", "titulo": "% Cumpl." }
           ],
@@ -90,7 +95,7 @@
           "orden": { "medida": "venta_real", "sentido": "desc" },
           "total": true,
           "total_etiqueta": "Total",
-          "ancho": 5,
+          "ancho": 7,
           "alto": "m"
         }
       ]
@@ -129,7 +134,8 @@
           "pasos": { "dimension": "canal", "medida": "desvio_ytd", "orden": "impacto" },
           "fin": { "medida": "venta_real", "etiqueta": "Venta real", "corto": "Real" },
           "ancho": 5,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Parte del presupuesto a la fecha y suma lo que cada canal vendió de más o de menos hasta llegar a la venta real."
         },
         {
           "id": "pareto-clientes",
@@ -143,7 +149,8 @@
           "unidad_plural": "clientes",
           "filtra": false,
           "ancho": 12,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Barras: venta de cada cliente. Línea: porcentaje acumulado. «Agencias», «Televentas» y «Web» agrupan a quienes compran sin razón social."
         }
       ]
     }

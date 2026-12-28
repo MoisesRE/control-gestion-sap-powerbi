@@ -773,7 +773,8 @@ def render(guion: dict, guion_dir: Path, args: argparse.Namespace, raiz: Path) -
                 clips[i], _ = render_toma(i, guion["tomas"][i], guion_dir, lienzo, temp, ttf, ffmpeg, ffprobe)
             orden = sorted(clips)
             lista_clips = [clips[i] for i in orden]
-            cuadro = _cuadro_poster(lista_clips, poster, temp, ffmpeg)
+            # aquí solo se renderizó la toma del póster: es la única de la lista
+            cuadro = _cuadro_poster(lista_clips, {**poster, "toma": 0}, temp, ffmpeg)
             _generar_poster_og(cuadro, guion, lienzo, destino, temp, ffmpeg, poster)
             resultado["modo"] = "solo-poster"
             return resultado
@@ -827,9 +828,10 @@ def render(guion: dict, guion_dir: Path, args: argparse.Namespace, raiz: Path) -
 def _generar_poster_og(cuadro: str, guion: dict, lienzo: dict, destino: Path,
                        temp: Path, ffmpeg: str, poster: dict) -> None:
     W, H = lienzo["ancho"], lienzo["alto"]
-    # póster webp 1600×1000 (calidad 82)
+    # póster webp 1600×1000 (calidad 82). «-q:v» y no «-quality»: hay versiones de ffmpeg que
+    # ignoran la segunda y dejan el póster borroso
     _ejecutar([ffmpeg, "-y", "-i", cuadro, "-vf", f"scale={W}:{H}:flags=lanczos",
-               "-c:v", "libwebp", "-quality", "82", str(destino / "poster.webp")], cwd=str(temp))
+               "-c:v", "libwebp", "-q:v", "82", str(destino / "poster.webp")], cwd=str(temp))
 
     # og.png 1200×630: recorte al centro del póster (o recorte 'og' del guion)
     og = guion.get("og")

@@ -16,6 +16,8 @@ Falla (sale con 1) si:
      vista de cada tablero, anclas #id y enlaces absolutos al propio sitio publicado.
   5. El CV publicado (docs/cv/*.pdf) contiene la palabra «DNI» (D9). Se lee con pypdf; si
      no está instalado, solo avisa.
+  6. Un bloque compartido (menú, tarjetas, descargas, migas…) no coincide con lo que
+     escribe generar_bloques.py a partir de assets/proyectos.json.
 
 Sale con 2 si falta la lista privada de términos (sin lista no hay revisión). Nunca
 muestra términos de la lista: eso lo hace revisar_terminos.py, que solo da ruta y columna.
@@ -23,6 +25,7 @@ muestra términos de la lista: eso lo hace revisar_terminos.py, que solo da ruta
 from __future__ import annotations
 
 import html
+import importlib.util
 import json
 import os
 import re
@@ -312,6 +315,20 @@ def revisar_cv() -> tuple[list[str], list[str]]:
     return fallos, avisos
 
 
+# ------------------------------------------------------------ 6. bloques generados
+def revisar_bloques() -> list[str]:
+    ruta = Path(__file__).resolve().parent / "generar_bloques.py"
+    # Con -I la carpeta del script no está en sys.path: se carga por ruta
+    spec = importlib.util.spec_from_file_location("generar_bloques", ruta)
+    modulo = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = modulo
+    try:
+        spec.loader.exec_module(modulo)
+        return modulo.revisar()
+    except Exception as e:  # noqa: BLE001 - si no se puede revisar, se informa y bloquea
+        return [f"generar_bloques.py no pudo revisar las páginas: {e}"]
+
+
 # ------------------------------------------------------------ principal
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
@@ -331,6 +348,7 @@ def main() -> int:
     resultados.append((f"4. Enlaces internos de docs/ ({n_enl} comprobados)", fallos_enl))
     fallos_cv, avisos_cv = revisar_cv()
     resultados.append(("5. CV publicado sin «DNI»", fallos_cv))
+    resultados.append(("6. Bloques compartidos al día (generar_bloques.py)", revisar_bloques()))
 
     print("\n=== Resumen")
     total = 0

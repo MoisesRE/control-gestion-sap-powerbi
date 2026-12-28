@@ -75,6 +75,11 @@
     return svg('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false', class: 'semaforo__icono' }, g);
   }
 
+  function iconoRestablecer() {
+    return svg('svg', { viewBox: '0 0 20 20', width: 18, height: 18, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' },
+      [svg('path', { d: 'M4.2 8.2A6.3 6.3 0 1 1 3.7 11.5' }), svg('path', { d: 'M3.6 3.9v4.4H8' })]);
+  }
+
   /* =====================================================================
      Instancia
      ===================================================================== */
@@ -196,8 +201,9 @@
     var corte = meta.corte.split('-');
     var meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
 
-    this.botonQuitar = el('button', { type: 'button', clase: 'boton boton--compacto tablero__quitar', texto: 'Quitar filtros', disabled: true });
-    this.botonQuitar.addEventListener('click', function () { self.quitarFiltros(); });
+    // aria-disabled y no disabled: al restablecer, el foco del teclado se queda en el botón
+    this.botonQuitar = el('button', { type: 'button', clase: 'boton boton--compacto tablero__quitar', 'aria-disabled': 'true' }, [iconoRestablecer(), 'Restablecer filtros']);
+    this.botonQuitar.addEventListener('click', function () { if (!self.esInicial()) self.quitarFiltros(); });
 
     this.tituloPagina = el('h3', { clase: 'tablero__pagina', id: this.id + '-titulo' });
     this.preguntaPagina = el('p', { clase: 'tablero__pregunta' });
@@ -210,13 +216,13 @@
       el('div', { clase: 'tablero__estado' }, [
         el('p', { clase: 'tablero__corte' }, [
           el('span', { texto: 'Datos al ' + Number(corte[2]) + ' ' + meses[Number(corte[1]) - 1] + ' ' + corte[0] }),
-          el('span', { texto: vista.aviso_datos || 'Cifras ficticias' })
+          el('span', { texto: vista.aviso_datos || 'Empresa ficticia' })
         ]),
         this.botonQuitar
       ])
     ]);
     this.filtros = el('div', { clase: 'tablero__filtros', role: 'group', 'aria-label': 'Segmentadores' });
-    this.activos = el('div', { clase: 'tablero__activos', 'aria-live': 'polite' });
+    this.activos = el('div', { clase: 'tablero__activos', role: 'group', 'aria-label': 'Filtros aplicados' });
     this.lienzo = el('div', { clase: 'tablero__lienzo', id: this.id + '-lienzo', role: 'tabpanel', 'aria-labelledby': this.id + '-titulo' });
 
     this.pestanas = null;
@@ -250,7 +256,12 @@
       this.redimension.observe(this.lienzo);
     }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && self.estado().seleccion && self.nodo.contains(document.activeElement)) self.limpiarSeleccion();
+      if (e.key !== 'Escape') return;
+      if (self.ayudaAbierta) { self.cerrarAyuda(true); return; }
+      if (self.estado().seleccion && self.nodo.contains(document.activeElement)) self.limpiarSeleccion();
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (self.ayudaAbierta && !self.ayudaAbierta.caja.contains(e.target)) self.cerrarAyuda(false);
     });
     this.pintarControl();
   };
@@ -383,7 +394,7 @@
     v.titulo = el('h4', { clase: 'visual__titulo', texto: def.titulo });
     v.subtitulo = el('p', { clase: 'visual__subtitulo', texto: def.subtitulo || '' });
     v.subtitulo.hidden = !def.subtitulo;
-    var cabecera = el('div', { clase: 'visual__cabecera' }, [el('div', { clase: 'visual__titulos' }, [v.titulo, v.subtitulo])]);
+    var cabecera = el('div', { clase: 'visual__cabecera' }, [el('div', { clase: 'visual__titulos' }, [v.titulo, v.subtitulo]), this.crearAyuda(def, def.titulo)]);
     if (def.tipo !== 'tabla') {
       v.botonTabla = el('button', { type: 'button', clase: 'visual__accion', 'aria-pressed': 'false', texto: 'Ver datos' });
       v.botonTabla.addEventListener('click', function () {
@@ -422,7 +433,7 @@
       self.pintarVisual(v, { animar: o.entrada, transicion: o.transicion && self.animar, retraso: k * 60 });
     });
     this.pintarActivos();
-    this.botonQuitar.disabled = this.esInicial();
+    this.botonQuitar.setAttribute('aria-disabled', String(this.esInicial()));
     if (o.anuncio) this.anunciar(o.anuncio);
     this.nodo.dispatchEvent(new CustomEvent('tablero:filtro', { bubbles: true, detail: this.estadoPublico() }));
   };
@@ -430,6 +441,7 @@
   Instancia.prototype.redibujar = function () {
     var self = this;
     this.visuales.forEach(function (v) {
+      self.marcarDesborde(v);
       if (v.grafico && !v.verTabla) {
         v.grafico.resize();
         var ancho = v.cuerpo.clientWidth;
@@ -467,18 +479,19 @@
     v.nota.textContent = nota;
     v.nota.hidden = !nota;
 
-    if (v.verTabla) {
-      if (v.grafico) { v.grafico.dispose(); v.grafico = null; }
-      v.cuerpo.style.height = '';
-      v.cuerpo.replaceChildren(this.tablaDeDatos(v));
-      return;
-    }
-
     var vacio = (datos.categorias && !datos.categorias.length) || (datos.filas && !datos.filas.length);
     if (vacio) {
       if (v.grafico) { v.grafico.dispose(); v.grafico = null; }
       v.cuerpo.style.height = '';
-      v.cuerpo.replaceChildren(el('p', { clase: 'visual__vacio', texto: 'Sin datos para los filtros elegidos. Prueba con «Quitar filtros».' }));
+      v.cuerpo.replaceChildren(this.estadoVacio());
+      return;
+    }
+
+    if (v.verTabla) {
+      if (v.grafico) { v.grafico.dispose(); v.grafico = null; }
+      v.cuerpo.style.height = '';
+      v.cuerpo.replaceChildren(this.tablaDeDatos(v));
+      this.marcarDesborde(v);
       return;
     }
 
@@ -501,11 +514,71 @@
       ancho: v.cuerpo.clientWidth, simbolo: this.modelo.meta.moneda.simbolo
     };
     var opcion = V.opciones[def.tipo](datos, def, t, ctx);
+    /* La cascada es una serie propia: si cambian sus pasos, ECharts mezclaría el dibujo anterior
+       con el nuevo (trazos y rótulos sobrantes, posiciones NaN). En ese caso se borra antes. */
+    var pasos = datos.barras ? datos.barras.map(function (b) { return b.nombre + b.tipo; }).join('|') : '';
+    if (v.pasosPintados !== undefined && pasos !== v.pasosPintados) v.grafico.clear();
+    v.pasosPintados = pasos;
     v.grafico.setOption(opcion, { notMerge: !o.transicion, lazyUpdate: false });
     v.grafico.resize();
     v.anchoPintado = ctx.ancho;
     var resumen = V.resumen(datos, this.modelo);
     v.lienzoGrafico.setAttribute('aria-label', (def.titulo || '') + '. ' + resumen + ' Usa «Ver datos» para leer todas las cifras.');
+  };
+
+  /** Mensaje para un visual sin filas: dice por qué y ofrece la salida. */
+  Instancia.prototype.estadoVacio = function () {
+    var self = this;
+    var b = el('button', { type: 'button', clase: 'boton boton--compacto' }, [iconoRestablecer(), 'Restablecer filtros']);
+    b.addEventListener('click', function () { self.quitarFiltros(); self.botonQuitar.focus(); });
+    return el('div', { clase: 'visual__vacio' }, [
+      el('p', { clase: 'visual__vacio-titulo', texto: 'No hay datos para esta combinación de filtros' }),
+      el('p', { texto: 'Cambia o quita alguno de los filtros aplicados para volver a ver este visual.' }),
+      this.esInicial() ? null : b
+    ]);
+  };
+
+  /* --- Ayuda de un indicador («?»): campo opcional "ayuda" de la vista ---
+     Se abre con clic, teclado o al pasar el cursor; Escape o un clic fuera la cierran. */
+  Instancia.prototype.crearAyuda = function (def, nombre) {
+    if (!def.ayuda) return null;
+    var self = this;
+    var id = this.id + '-ayuda-' + def.id;
+    var boton = el('button', { type: 'button', clase: 'ayuda__boton', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': 'Qué significa ' + nombre }, [el('span', { 'aria-hidden': 'true', texto: '?' })]);
+    var texto = el('p', { clase: 'ayuda__texto', id: id, role: 'status' });
+    var caja = el('span', { clase: 'ayuda' }, [boton, texto]);
+    var a = { caja: caja, boton: boton, texto: texto, fija: false };
+    texto.hidden = true;
+    var abrir = function (fija) {
+      if (self.ayudaAbierta && self.ayudaAbierta !== a) self.cerrarAyuda(false);
+      a.fija = a.fija || fija;
+      self.ayudaAbierta = a;
+      boton.setAttribute('aria-expanded', 'true');
+      texto.textContent = def.ayuda;
+      texto.hidden = false;
+      // No se sale del tablero: se corre lo justo a la izquierda
+      texto.style.setProperty('--corrimiento', '0px');
+      var limite = self.lienzo.getBoundingClientRect(), t = texto.getBoundingClientRect();
+      var sobra = Math.max(t.right - limite.right + 8, 0);
+      texto.style.setProperty('--corrimiento', -Math.min(sobra, Math.max(t.left - limite.left - 8, 0)) + 'px');
+    };
+    boton.addEventListener('click', function () {
+      if (self.ayudaAbierta === a && a.fija) self.cerrarAyuda(false); else abrir(true);
+    });
+    caja.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') abrir(false); });
+    caja.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && self.ayudaAbierta === a && !a.fija) self.cerrarAyuda(false); });
+    boton.addEventListener('blur', function () { if (self.ayudaAbierta === a) self.cerrarAyuda(false); });
+    return caja;
+  };
+
+  Instancia.prototype.cerrarAyuda = function (devolverFoco) {
+    var a = this.ayudaAbierta;
+    if (!a) return;
+    this.ayudaAbierta = null;
+    a.fija = false;
+    a.boton.setAttribute('aria-expanded', 'false');
+    a.texto.hidden = true;
+    if (devolverFoco && a.caja.contains(document.activeElement)) a.boton.focus();
   };
 
   /* --- Clics en gráficos → filtrado cruzado --- */
@@ -557,25 +630,51 @@
   Instancia.prototype.quitarFiltros = function () {
     var pag = this.vista.paginas[this.pagina];
     this.estados[pag.id] = this.estadoInicial(pag);
-    this.actualizar({ transicion: true, anuncio: 'Se quitaron los filtros.' });
+    this.actualizar({ transicion: true, anuncio: 'Filtros restablecidos: el tablero muestra la vista inicial.' });
   };
 
+  /** Vuelve un segmentador a su valor inicial. */
+  Instancia.prototype.quitarSegmentador = function (dimension) {
+    var inicial = this.estadoInicial(this.vista.paginas[this.pagina]);
+    this.estado().segmentadores[dimension] = inicial.segmentadores[dimension];
+    this.actualizar({ transicion: true, anuncio: 'Se quitó el filtro de ' + this.modelo.dimensiones[dimension].etiqueta + '.' });
+  };
+
+  /* --- Filtros aplicados: una etiqueta por cada filtro distinto del inicial, que se quita al pulsarla --- */
   Instancia.prototype.pintarActivos = function () {
     var self = this;
-    var sel = this.estado().seleccion;
-    if (!sel) { this.activos.hidden = true; this.activos.replaceChildren(); return; }
-    var dim = this.modelo.dimensiones[sel.dimension];
-    var visual = this.visuales.filter(function (v) { return v.def.id === sel.visual; })[0];
-    var quitar = el('button', { type: 'button', clase: 'tablero__activo', 'aria-label': 'Quitar el filtro de ' + dim.etiqueta }, [
-      el('span', { texto: dim.etiqueta + ': ' + sel.valores.map(function (x) { return self.modelo.nombre(sel.dimension, x); }).join(', ') }),
-      el('span', { clase: 'tablero__activo-x', 'aria-hidden': 'true', texto: '×' })
-    ]);
-    quitar.addEventListener('click', function () { self.limpiarSeleccion(); });
-    this.activos.hidden = false;
-    this.activos.replaceChildren(
-      el('span', { clase: 'tablero__activos-etiqueta', texto: 'Filtro desde «' + (visual && (visual.def.titulo || visual.def.etiqueta) || sel.visual) + '»' }),
-      quitar
-    );
+    var pag = this.vista.paginas[this.pagina];
+    var e = this.estado();
+    var inicial = this.estadoInicial(pag);
+    var nombres = function (d, ids) { return ids.map(function (x) { return self.modelo.nombre(d, x); }); };
+    var chips = [];
+    var chip = function (etiqueta, texto, detalle, quitar) {
+      var b = el('button', { type: 'button', clase: 'tablero__activo', 'aria-label': 'Quitar el filtro ' + etiqueta + ': ' + texto }, [
+        el('span', { texto: etiqueta + ': ' + texto }),
+        detalle ? el('small', { texto: detalle }) : null,
+        el('span', { clase: 'tablero__activo-x', 'aria-hidden': 'true', texto: '×' })
+      ]);
+      var k = chips.length;
+      b.addEventListener('click', function () {
+        quitar();
+        (self.activos.querySelectorAll('.tablero__activo')[Math.max(k - 1, 0)] || self.botonQuitar).focus();   // el foco no se pierde
+      });
+      chips.push(b);
+    };
+    (pag.segmentadores || []).forEach(function (s) {
+      var ids = e.segmentadores[s.dimension], ini = inicial.segmentadores[s.dimension];
+      if (JSON.stringify(ids && ids.length ? ids : null) === JSON.stringify(ini && ini.length ? ini : null)) return;
+      var lista = ids && ids.length ? nombres(s.dimension, ids) : [s.todos_texto || 'Todos'];
+      var texto = lista.length > 3 ? lista.slice(0, 2).join(', ') + ' y ' + (lista.length - 2) + ' más' : lista.join(', ');
+      chip(s.etiqueta || self.modelo.dimensiones[s.dimension].etiqueta, texto, '', function () { self.quitarSegmentador(s.dimension); });
+    });
+    if (e.seleccion) {
+      var visual = this.visuales.filter(function (v) { return v.def.id === e.seleccion.visual; })[0];
+      chip(this.modelo.dimensiones[e.seleccion.dimension].etiqueta, nombres(e.seleccion.dimension, e.seleccion.valores).join(', '),
+        'elegido en «' + (visual && (visual.def.titulo || visual.def.etiqueta) || e.seleccion.visual) + '»', function () { self.limpiarSeleccion(); });
+    }
+    this.activos.hidden = !chips.length;
+    this.activos.replaceChildren.apply(this.activos, chips.length ? [el('span', { clase: 'tablero__activos-etiqueta', texto: chips.length === 1 ? 'Filtro aplicado' : 'Filtros aplicados' })].concat(chips) : []);
   };
 
   Instancia.prototype.anunciar = function (texto) {
@@ -593,10 +692,17 @@
     var d = v.datos;
     var def = v.def;
     var m = this.modelo;
+    var sinDatos = d.valor === null || d.valor === undefined;
+    if (this.ayudaAbierta && v.nodo.contains(this.ayudaAbierta.caja)) this.cerrarAyuda(false);
     var hijos = [
-      el('p', { clase: 'kpi__etiqueta', texto: d.etiqueta }),
+      el('div', { clase: 'kpi__cabecera' }, [el('p', { clase: 'kpi__etiqueta', texto: d.etiqueta }), this.crearAyuda(def, d.etiqueta)]),
       el('p', { clase: 'kpi__valor', texto: m.formatear(d.valor, d.formato) })
     ];
+    if (sinDatos) {
+      hijos.push(el('p', { clase: 'kpi__comparacion', texto: 'Sin datos con estos filtros' }));
+      v.nodo.replaceChildren.apply(v.nodo, hijos);
+      return;
+    }
     if (d.comparacion !== null && d.comparacion !== undefined) {
       var fDelta = d.tipoDelta === 'porcentaje' ? { tipo: 'porcentaje', decimales: 1 } : (d.tipoDelta === 'puntos' ? { tipo: 'puntos', decimales: 1 } : d.formato);
       var flecha = d.delta === null || Math.abs(d.delta) < 1e-12 ? '' : (d.delta > 0 ? '▲' : '▼');
@@ -635,6 +741,7 @@
     var sel = this.estado().seleccion;
     var propia = sel && sel.visual === v.def.id ? sel.valores : null;
     var filas = d.filas.slice();
+    if (!filas.length) { v.cuerpo.replaceChildren(this.estadoVacio()); return; }
     if (v.orden) {
       var k = v.orden.columna, s = v.orden.sentido;
       filas.sort(function (a, b) {
@@ -684,6 +791,24 @@
       pie
     ]);
     v.cuerpo.replaceChildren(el('div', { clase: 'tabla-datos__marco', tabindex: '0', role: 'region', 'aria-label': v.def.titulo }, [tabla]));
+    this.marcarDesborde(v);
+  };
+
+  /** Si la tabla no cabe, lo dice: sombra en el borde y una línea «Desliza…» debajo. */
+  Instancia.prototype.marcarDesborde = function (v) {
+    var marco = v.cuerpo && v.cuerpo.querySelector('.tabla-datos__marco');
+    if (!marco) return;
+    var pista = v.cuerpo.querySelector('.tabla-datos__pista');
+    if (!pista) {
+      pista = el('p', { clase: 'tabla-datos__pista', 'aria-hidden': 'true', texto: 'Desliza la tabla para ver más columnas' });
+      v.cuerpo.appendChild(pista);
+      marco.addEventListener('scroll', function () {
+        marco.classList.toggle('tabla-datos__marco--sigue', marco.scrollLeft + marco.clientWidth < marco.scrollWidth - 4);
+      }, { passive: true });
+    }
+    var sobra = marco.scrollWidth - marco.clientWidth > 4;
+    pista.hidden = !sobra;
+    marco.classList.toggle('tabla-datos__marco--sigue', sobra && marco.scrollLeft + marco.clientWidth < marco.scrollWidth - 4);
   };
 
   /* --- Vista «Ver datos» de un gráfico --- */

@@ -563,6 +563,7 @@
         if (v.tipo !== 'kpi' && !esTexto(v.titulo)) p.push(dv + ': necesita "titulo"');
         if (v.ancho !== undefined && !(Number.isInteger(v.ancho) && v.ancho >= 2 && v.ancho <= 12)) p.push(dv + ': "ancho" debe ser un entero de 2 a 12 (columnas)');
         if (v.alto !== undefined && ['s', 'm', 'l'].indexOf(v.alto) < 0) p.push(dv + ': "alto" debe ser s, m o l');
+        if (v.ayuda !== undefined && !esTexto(v.ayuda)) p.push(dv + ': "ayuda" debe ser texto (una o dos frases)');
         var med = function (id, k) { if (!tieneMedida(id)) p.push(dv + ': "' + k + '" usa la medida "' + id + '", que no existe'); };
         var dim = function (id, k) { if (!tieneDim(id)) p.push(dv + ': "' + k + '" usa la dimensión "' + id + '", que no existe'); };
         if (v.ignora !== undefined) {

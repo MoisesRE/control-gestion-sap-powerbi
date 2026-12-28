@@ -1,7 +1,8 @@
 {
-  "version": 1,
-  "actualizado": "2026-12-27",
-  "nota": "Registro de casos. El hub pinta una fila por proyecto, en el orden de 'orden'. Agregar un caso = una entrada aquí + su página en proyectos/<slug>/. 'estado': 'publicado' enlaza a la página; 'en_preparacion' muestra el aviso. 'provisional': true marca textos y cifras que se revisan en S3-S5.",
+  "version": 2,
+  "actualizado": "2026-12-28",
+  "nota": "Registro de casos: única fuente del menú, las tarjetas del hub, las migas, los recursos descargables y el paso entre casos. Después de editarlo: python herramientas/generar_bloques.py. Agregar un caso = una entrada aquí + su página en proyectos/<slug>/ (plantillas/caso). 'estado': 'publicado' enlaza a la página; 'en_preparacion' lo deja fuera del menú y de las tarjetas. 'categoria' debe ser una de 'categorias'. 'palabras_clave' solo alimenta la búsqueda; 'problema', 'hallazgo' y 'stack' son lo que se lee en la tarjeta: el hallazgo es una cifra que está en la página del caso. En 'recursos', 'archivo' es un activo del Release <slug>-v1 y 'ruta' una carpeta o archivo del repositorio.",
+  "categorias": ["Estrategia y KPI", "Presupuesto y resultados", "Costos y rentabilidad"],
   "proyectos": [
     {
       "slug": "planeamiento-estrategico",
@@ -9,15 +10,45 @@
       "estado": "publicado",
       "provisional": false,
       "titulo": "Seguimiento del plan estratégico de un holding",
+      "titulo_corto": "Seguimiento del plan estratégico",
+      "menu_detalle": "Holding de servicios",
       "sector": "Holding de servicios",
       "empresa_ficticia": "Grupo Andesur",
+      "categoria": "Estrategia y KPI",
+      "problema": "El plan se seguía en hojas sueltas: nadie podía decir cada viernes cuánto avanzaba ni dónde estaba el atraso.",
       "pregunta": "¿Qué iniciativas estratégicas van atrasadas, en qué unidad se concentra el atraso y qué KPI no llegan a su meta?",
-      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
-      "cifras": [
-        { "valor": "42", "etiqueta": "iniciativas estratégicas en seguimiento semanal" },
-        { "valor": "0,68", "etiqueta": "SPI: el plan avanza al 53,8 % frente a 79,4 % comprometido" }
-      ],
-      "media": { "poster": "media/planeamiento-estrategico/poster.webp", "video_mp4": "media/planeamiento-estrategico/animacion-ligera.mp4" }
+      "descripcion": "Avance semanal de 42 iniciativas frente al cronograma: curva S, SPI por unidad y KPI contra su meta.",
+      "etiquetas": ["Power BI", "SQL Server", "Curva S y SPI", "KPI"],
+      "palabras_clave": ["planeamiento", "estrategia", "iniciativas", "cronograma", "Gantt", "PMO", "proyectos", "atraso", "semáforo", "holding", "DAX", "Python"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python"],
+      "hallazgo": { "valor": "0,68", "texto": "de SPI: el plan va al 53,8 % cuando debía ir al 79,4 %" },
+      "vista_alt": "Vista principal del informe: avance real de 53,8 % frente a 79,4 % del plan, curva S, SPI por pilar y tabla de iniciativas",
+      "media": { "vista": "media/planeamiento-estrategico/vista.webp", "poster": "media/planeamiento-estrategico/poster.webp", "video_mp4": "media/planeamiento-estrategico/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "PlaneamientoEstrategico_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con los datos anonimizados, listo para explorar.", "bytes": 726029 },
+          { "archivo": "PlaneamientoEstrategico_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 381979 }
+        ],
+        "datos": [
+          { "archivo": "planeamiento-estrategico-datos.zip", "nombre": "Tablas del modelo", "texto": "Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 267824 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "docs/diccionario_datos.md", "nombre": "Diccionario de datos" },
+          { "ruta": "docs/modelo_datos.md", "nombre": "Modelo de datos" },
+          { "ruta": "docs/medidas.md", "nombre": "Medidas DAX" },
+          { "ruta": "docs/validacion_sql.md", "nombre": "Validación en SQL" }
+        ],
+        "capturas": [
+          { "archivo": "01_vista_principal.webp", "nombre": "Vista principal" },
+          { "archivo": "02_vista_actividad.webp", "nombre": "Vista por actividad" },
+          { "archivo": "03_indicadores.webp", "nombre": "Indicadores" },
+          { "archivo": "00_portada.webp", "nombre": "Portada" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
     },
     {
       "slug": "pl-centros-de-coste",
@@ -25,15 +56,43 @@
       "estado": "publicado",
       "provisional": false,
       "titulo": "P&L por centros de coste y ejecución presupuestaria",
+      "titulo_corto": "P&L por centros de coste",
+      "menu_detalle": "Ejecución presupuestaria de una empresa de servicios",
       "sector": "Servicios",
       "empresa_ficticia": "Grupo Servicios Andinos S.A.C.",
+      "categoria": "Presupuesto y resultados",
+      "problema": "El comité veía el resultado total, pero no qué línea del P&L ni qué centros explicaban la brecha con el presupuesto.",
       "pregunta": "¿Por qué el resultado se aparta del presupuesto y qué centros de coste y cuentas explican la diferencia?",
-      "stack": ["Excel", "SQL Server", "Python", "Power BI", "DAX"],
-      "cifras": [
-        { "valor": "−S/ 5,1 M", "etiqueta": "de desviación del resultado 2025 frente al presupuesto, explicada línea a línea" },
-        { "valor": "88", "etiqueta": "centros de coste en el P&L, con 18 cifras de control que cuadran" }
-      ],
-      "media": { "poster": "media/pl-centros-de-coste/poster.webp", "video_mp4": "media/pl-centros-de-coste/animacion-ligera.mp4" }
+      "descripcion": "Del resultado presupuestado al real: qué línea del P&L y cuáles de los 88 centros explican la brecha.",
+      "etiquetas": ["Power BI", "SQL Server", "Excel", "Real vs. presupuesto"],
+      "palabras_clave": ["pérdidas y ganancias", "estado de resultados", "PyG", "centro de costo", "CeCo", "ejecución presupuestaria", "desviación", "variaciones", "cascada", "margen", "sucursales", "cierre", "SAP", "DAX", "Python"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python", "Excel"],
+      "hallazgo": { "valor": "−S/ 5,1 M", "texto": "frente al resultado presupuestado de 2025: falló el ingreso, no el costo" },
+      "vista_alt": "Página de ejecución presupuestaria: ingresos reales de S/ 73 138 mil, 95,7 % del presupuesto, y desviación por línea de coste",
+      "media": { "vista": "media/pl-centros-de-coste/vista.webp", "poster": "media/pl-centros-de-coste/poster.webp", "video_mp4": "media/pl-centros-de-coste/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "PlCentrosDeCoste_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con los datos simulados, listo para explorar.", "bytes": 1007864 },
+          { "archivo": "PlCentrosDeCoste_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 66913 }
+        ],
+        "datos": [
+          { "archivo": "pl-centros-de-coste-datos.zip", "nombre": "Tablas del modelo", "texto": "Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 1772036 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "plantilla_csv/COMO_USAR.md", "nombre": "Cómo usar la plantilla" }
+        ],
+        "capturas": [
+          { "archivo": "estado-de-resultados.webp", "nombre": "Estado de resultados" },
+          { "archivo": "ejecucion-presupuestaria.webp", "nombre": "Ejecución presupuestaria" },
+          { "archivo": "analisis-por-centro.webp", "nombre": "Análisis por centro" },
+          { "archivo": "cuenta-de-resultados.webp", "nombre": "Cuenta de resultados" },
+          { "archivo": "control-y-reconciliacion.webp", "nombre": "Control y reconciliación" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
     },
     {
       "slug": "resultados-comerciales",
@@ -41,15 +100,48 @@
       "estado": "publicado",
       "provisional": false,
       "titulo": "Venta real frente a presupuesto y cierre proyectado",
+      "titulo_corto": "Venta real frente a presupuesto",
+      "menu_detalle": "Cierre proyectado de una distribuidora multicanal",
       "sector": "Distribución comercial multicanal",
       "empresa_ficticia": "Grupo Comercial Andes",
+      "categoria": "Presupuesto y resultados",
+      "problema": "Tres cifras de venta en reportes separados: a mitad de mes nadie sabía con cuánto se iba a cerrar.",
       "pregunta": "¿Con cuánto cerramos el mes y el año, qué canales están por debajo del presupuesto y si la variación viene de precio, volumen o mix?",
-      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
-      "cifras": [
-        { "valor": "98,7 %", "etiqueta": "de cumplimiento del presupuesto a la fecha, con corte al 14 nov" },
-        { "valor": "3", "etiqueta": "fuentes conciliadas: contable, producción y presupuesto" }
-      ],
-      "media": { "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion-ligera.mp4" }
+      "descripcion": "Venta contable, producción y presupuesto a la misma fecha: cumplimiento por canal y cierre proyectado.",
+      "etiquetas": ["Power BI", "SQL Server", "Forecast", "Precio, volumen y mix"],
+      "palabras_clave": ["ventas", "comercial", "cierre", "proyección", "presupuesto", "canales", "clientes", "Pareto", "concentración", "PVM", "pipeline", "conciliación", "DAX", "Python"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python"],
+      "hallazgo": { "valor": "98,7 %", "texto": "de cumplimiento a la fecha, que oculta un canal compensando a los demás" },
+      "vista_alt": "Resumen ejecutivo del informe: venta acumulada, 98,7 % de cumplimiento, proyección de cierre y real frente a presupuesto por mes",
+      "media": { "vista": "media/resultados-comerciales/vista.webp", "poster": "media/resultados-comerciales/poster.webp", "video_mp4": "media/resultados-comerciales/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "ResultadosComerciales_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con datos anonimizados, listo para explorar.", "bytes": 102353048 },
+          { "archivo": "ResultadosComerciales_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 177489 }
+        ],
+        "datos": [
+          { "archivo": "resultados-comerciales-datos.zip", "nombre": "Tablas del modelo", "texto": "Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 46521283 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "docs/diccionario_datos.md", "nombre": "Diccionario de datos" },
+          { "ruta": "docs/modelo_datos.md", "nombre": "Modelo de datos" },
+          { "ruta": "docs/medidas_dax.md", "nombre": "Medidas DAX" },
+          { "ruta": "docs/metodologia_anonimizacion.md", "nombre": "Método de anonimización" },
+          { "ruta": "docs/guia_diseno.md", "nombre": "Guía de diseño del informe" }
+        ],
+        "capturas": [
+          { "archivo": "resumen-ejecutivo.webp", "nombre": "Resumen ejecutivo" },
+          { "archivo": "real-vs-ppto.webp", "nombre": "Real y presupuesto" },
+          { "archivo": "cierre-del-mes.webp", "nombre": "Cierre del mes" },
+          { "archivo": "precio-y-pvm.webp", "nombre": "Precio, volumen y mix" },
+          { "archivo": "clientes-y-pipeline.webp", "nombre": "Clientes y pipeline" },
+          { "archivo": "conciliacion.webp", "nombre": "Conciliación" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
     },
     {
       "slug": "balanced-scorecard",
@@ -57,15 +149,45 @@
       "estado": "publicado",
       "provisional": false,
       "titulo": "Balanced Scorecard de un grupo de consumo masivo",
+      "titulo_corto": "Balanced Scorecard",
+      "menu_detalle": "Grupo de consumo masivo",
       "sector": "Consumo masivo",
       "empresa_ficticia": "Grupo Qori Valle",
+      "categoria": "Estrategia y KPI",
+      "problema": "Cada gerencia medía lo suyo: el comité no sabía si la estrategia avanzaba ni cuánto costaba cada desvío.",
       "pregunta": "¿La empresa está cumpliendo su estrategia, dónde se desvía y cuánto cuesta esa desviación?",
-      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
-      "cifras": [
-        { "valor": "97,1 %", "etiqueta": "de cumplimiento de la estrategia, con 32 de 45 KPI en meta" },
-        { "valor": "−S/ 6,4 M", "etiqueta": "de EBITDA frente al presupuesto, explicado por ventas, margen y gasto" }
-      ],
-      "media": { "poster": "media/balanced-scorecard/poster.webp", "video_mp4": "media/balanced-scorecard/animacion-ligera.mp4" }
+      "descripcion": "45 KPI en cuatro perspectivas y lo que cuesta cada desvío en EBITDA y capital de trabajo.",
+      "etiquetas": ["Power BI", "SQL Server", "Balanced Scorecard", "EBITDA"],
+      "palabras_clave": ["cuadro de mando integral", "BSC", "estrategia", "KPI", "perspectivas", "objetivos", "capital de trabajo", "iniciativas", "mapa estratégico", "consumo", "DAX", "Python"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python"],
+      "hallazgo": { "valor": "97,1 %", "texto": "de cumplimiento del grupo, que oculta una unidad en 91,3 %" },
+      "vista_alt": "Resumen del Balanced Scorecard: cumplimiento de 97,1 %, 32 de 45 KPI en meta y mapa estratégico por perspectiva",
+      "media": { "vista": "media/balanced-scorecard/vista.webp", "poster": "media/balanced-scorecard/poster.webp", "video_mp4": "media/balanced-scorecard/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "BalancedScorecard_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con datos sintéticos, listo para explorar.", "bytes": 348588 },
+          { "archivo": "BalancedScorecard_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 129980 }
+        ],
+        "datos": [
+          { "archivo": "balanced-scorecard-datos.zip", "nombre": "Tablas del modelo", "texto": "Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 70631 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "docs/diccionario_datos.md", "nombre": "Diccionario de datos" },
+          { "ruta": "docs/modelo_datos.md", "nombre": "Modelo de datos" },
+          { "ruta": "docs/medidas.md", "nombre": "Medidas DAX" },
+          { "ruta": "docs/supuestos.md", "nombre": "Supuestos" },
+          { "ruta": "docs/validacion_dax.md", "nombre": "Validación en DAX" },
+          { "ruta": "docs/validacion_sql.md", "nombre": "Validación en SQL" }
+        ],
+        "capturas": [
+          { "archivo": "01_resumen.webp", "nombre": "Resumen" },
+          { "archivo": "02_bsc.webp", "nombre": "Matriz de indicadores" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
     },
     {
       "slug": "costeo-abc",
@@ -73,15 +195,43 @@
       "estado": "publicado",
       "provisional": false,
       "titulo": "Costeo por actividades (ABC) de una empresa de carga",
+      "titulo_corto": "Costeo por actividades (ABC)",
+      "menu_detalle": "Empresa de transporte de carga",
       "sector": "Transporte de carga",
       "empresa_ficticia": "Andes Cargo S.A.C.",
+      "categoria": "Costos y rentabilidad",
+      "problema": "La contabilidad dice cuánto se gasta, pero no qué canal, ruta o cliente se atiende a pérdida.",
       "pregunta": "¿Por qué una empresa que vende S/ 69 millones pierde dinero, y en qué canal, ruta y cliente?",
-      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
-      "cifras": [
-        { "valor": "−S/ 4,8 M", "etiqueta": "de utilidad en dos años; un solo canal explica el 80 %" },
-        { "valor": "S/ 77,4 M", "etiqueta": "de venta para llegar al equilibrio: 12,2 % más que la actual" }
-      ],
-      "media": { "poster": "media/costeo-abc/poster.webp", "video_mp4": "media/costeo-abc/animacion-ligera.mp4" }
+      "descripcion": "40 reglas llevan el gasto a cada canal, ruta, cliente y agencia para ubicar dónde se pierde margen.",
+      "etiquetas": ["Power BI", "SQL Server", "Costeo ABC", "Punto de equilibrio"],
+      "palabras_clave": ["costos", "costes", "rentabilidad", "margen de contribución", "costo fijo", "costo variable", "hundido", "canal", "ruta", "cliente", "agencia", "logística", "transporte", "tarifa", "DAX", "rutas"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python"],
+      "hallazgo": { "valor": "−S/ 4,8 M", "texto": "de utilidad en dos años; un solo canal explica el 80 %" },
+      "vista_alt": "Resumen ejecutivo del costeo: venta de S/ 69,0 M, costo de S/ 73,8 M, margen de −7,0 % y utilidad por canal",
+      "media": { "vista": "media/costeo-abc/vista.webp", "poster": "media/costeo-abc/poster.webp", "video_mp4": "media/costeo-abc/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "CosteoABC_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con datos anonimizados, listo para explorar.", "bytes": 28242446 },
+          { "archivo": "CosteoABC_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 222934 }
+        ],
+        "datos": [
+          { "archivo": "costeo-abc-datos.zip", "nombre": "Tablas mensuales del modelo", "texto": "Las tablas mensuales que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 27171644 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "docs/diccionario_datos.md", "nombre": "Diccionario de datos" },
+          { "ruta": "docs/reglas_reparto.md", "nombre": "Reglas de reparto" },
+          { "ruta": "docs/conciliacion.md", "nombre": "Conciliación" },
+          { "ruta": "docs/limitaciones.md", "nombre": "Limitaciones" }
+        ],
+        "capturas": [
+          { "archivo": "01_resumen.webp", "nombre": "Resumen ejecutivo" },
+          { "archivo": "05_rutas.webp", "nombre": "Rutas" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "El motor SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
     }
   ]
 }

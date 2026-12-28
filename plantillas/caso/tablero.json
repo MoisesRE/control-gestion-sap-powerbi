@@ -3,7 +3,7 @@
   "contrato": "tablero-vista/1",
   "modelo": "../../datos/<slug>/modelo.json",
   "titulo": "<Nombre del informe, como en Power BI>",
-  "aviso_datos": "Cifras ficticias",
+  "aviso_datos": "Empresa ficticia, datos <simulados | anonimizados>",
   "paginas": [
     {
       "id": "resumen",
@@ -14,10 +14,10 @@
         { "dimension": "<dimension_categoria>", "tipo": "botones", "multiple": true, "todos_texto": "Todas" }
       ],
       "visuales": [
-        { "id": "kpi-1", "tipo": "kpi", "medida": "<medida_real>", "comparar": "<medida_plan>", "delta": "porcentaje", "sentido": "mayor_mejor", "comparar_texto": "frente al presupuesto", "comparar_nombre": "Presupuesto", "tendencia": "<dimension_tiempo>", "ancho": 3 },
-        { "id": "kpi-2", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
-        { "id": "kpi-3", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
-        { "id": "kpi-4", "tipo": "kpi", "medida": "<medida>", "ancho": 3 },
+        { "id": "kpi-1", "tipo": "kpi", "medida": "<medida_real>", "comparar": "<medida_plan>", "delta": "porcentaje", "sentido": "mayor_mejor", "comparar_texto": "frente al presupuesto", "comparar_nombre": "Presupuesto", "tendencia": "<dimension_tiempo>", "ancho": 3, "ayuda": "<Qué mide y cómo se calcula, en una o dos frases>" },
+        { "id": "kpi-2", "tipo": "kpi", "medida": "<medida>", "ancho": 3, "ayuda": "<Qué mide>" },
+        { "id": "kpi-3", "tipo": "kpi", "medida": "<medida>", "ancho": 3, "ayuda": "<Qué mide>" },
+        { "id": "kpi-4", "tipo": "kpi", "medida": "<medida>", "ancho": 3, "ayuda": "<Qué mide>" },
         {
           "id": "evolucion", "tipo": "lineas", "titulo": "<Conclusión o pregunta del gráfico>", "subtitulo": "<Unidad. Qué hacer con el clic>",
           "eje": "<dimension_tiempo>",

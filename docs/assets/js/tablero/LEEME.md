@@ -77,7 +77,8 @@ carga, contrato con N problemas, página abierta como `file://`) y el detalle va
 | `irAPagina(i)` | Cambia a la página `i` (0, 1…). |
 | `fijarSegmentador(dimension, ids)` | Fija un segmentador de la página actual; `null` o `[]` lo deja en «todos». |
 | `seleccionar(visualId, ids)` | Selección cruzada desde un visual, como un clic. `null` la quita. |
-| `quitarFiltros()` | Vuelve la página a su estado inicial. |
+| `quitarFiltros()` | Vuelve la página a su estado inicial (botón «Restablecer filtros»). |
+| `quitarSegmentador(dimension)` | Vuelve un segmentador a su valor inicial. |
 | `estadoPublico()` | `{ pagina, segmentadores, seleccion }`. |
 | `destruir()` | Libera los gráficos y vacía el nodo. |
 | `modelo` | El modelo: `modelo.evaluar('venta_real', { unidad: ['SUR'] })`, `modelo.controlar()`. |
@@ -110,10 +111,18 @@ Se emiten en el nodo y suben por el DOM.
   `"filtra": false` no filtran a los demás, pero sí se filtran.
 - Un filtro sobre una dimensión que una tabla no tiene no la afecta (igual que una
   relación inexistente en el modelo).
+- **Filtros aplicados**: cada segmentador distinto de su valor inicial y la selección cruzada
+  salen como etiquetas debajo de los segmentadores; se quitan una por una o todas con
+  «Restablecer filtros».
+- **Sin datos**: si una combinación de filtros no deja filas, el visual lo dice y ofrece
+  restablecer; las tarjetas KPI muestran «—» y «Sin datos con estos filtros».
+- **Ayuda**: con el campo `ayuda`, el título lleva un «?» que explica cómo se calcula. Se abre
+  con el cursor, clic o teclado; Esc la cierra.
 - **Tooltips**: valor primero y en negrita; en líneas, la cruz recorre el mes completo.
 - **«Ver datos»** en cada gráfico muestra la tabla con las mismas cifras; sus filas tienen
   botones para filtrar, de modo que todo se puede hacer con teclado.
-- Las tablas ordenan al pulsar la cabecera y fijan su primera columna en pantallas angostas.
+- Las tablas ordenan al pulsar la cabecera y fijan su primera columna; si no caben, lo indican con
+  una sombra y «Desliza la tabla para ver más columnas».
 
 ## Accesibilidad
 
@@ -132,14 +141,15 @@ Definida en `tablero.css` y validada para daltonismo sobre blanco (todas las pru
 
 | Variable | Color | Uso |
 |---|---|---|
-| `--serie-1` | `#2B5C94` | Serie principal (real) |
-| `--serie-2` | `#B8862A` | Segunda serie (presupuesto, plan) |
-| `--serie-3` | `#13968E` | Tercera serie |
-| `--serie-4` | `#8A62C0` | Cuarta serie |
-| `--serie-contexto` | `#A3ACB8` | Contexto (año anterior, «Resto») |
+| `--serie-1` | `#00836E` | Serie principal (real) |
+| `--serie-2` | `#C27B32` | Segunda serie (presupuesto, plan) |
+| `--serie-3` | `#5A78C8` | Tercera serie |
+| `--serie-4` | `#8E3F6E` | Cuarta serie |
+| `--serie-contexto` | `#A9AFA9` | Contexto (año anterior, «Resto») |
+| `--viz-total` | `#46524D` | Totales de la cascada |
 | `--color-positivo` / `--color-negativo` | tokens del sitio | Cascada: suma / resta al resultado |
-| `--color-alerta` | `#A86A12` | Semáforo «en riesgo» (siempre con icono y texto) |
-| `--viz-rejilla` / `--viz-eje` | `#E6EAF0` / `#AEB8C6` | Rejilla y ejes, recesivos |
+| `--color-alerta` | `#915A10` | Semáforo «en riesgo» (siempre con icono y texto) |
+| `--viz-rejilla` / `--viz-eje` | `#ECE8E0` / `#B5BAB3` | Rejilla y ejes, recesivos |
 
 En la vista, cada serie elige `color`: `serie-1` … `serie-4` o `contexto`. Máximo 4 series
 por visual; un quinto concepto va a otra página o se agrupa en «Otros».
@@ -150,7 +160,7 @@ por visual; un quinto concepto va a otra página o se agrupa en «Otros».
 |---|---|
 | `modelo.json` | ≤ 800 KB recomendado; 1,5 MB máximo (el verificador falla por encima) |
 | `tablero.json` | ≤ 30 KB |
-| Motor (`modelo.js` + `visuales.js` + `tablero.js`) | ≈ 105 KB sin comprimir |
+| Motor (`modelo.js` + `visuales.js` + `tablero.js`) | ≈ 125 KB sin comprimir |
 | ECharts | 1 MB sin comprimir, ≈ 335 KB con gzip; se carga diferido |
 
 La carga inicial de la página (sin tablero ni vídeo) queda muy por debajo de 3 MB.

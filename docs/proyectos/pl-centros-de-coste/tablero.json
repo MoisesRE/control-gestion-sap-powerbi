@@ -2,7 +2,7 @@
   "contrato": "tablero-vista/1",
   "modelo": "../../datos/pl-centros-de-coste/modelo.json",
   "titulo": "P&L por centros de coste y ejecución presupuestaria",
-  "aviso_datos": "Cifras ficticias de un P&L por centros de coste",
+  "aviso_datos": "Empresa ficticia, datos simulados",
   "paginas": [
     {
       "id": "estado-de-resultados",
@@ -40,7 +40,8 @@
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Solo la línea «Ingresos» del P&L. No incluye ingresos diversos."
         },
         {
           "id": "kpi-resultado",
@@ -52,7 +53,8 @@
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Suma de las ocho líneas del P&L: los ingresos suman y los costes van en negativo."
         },
         {
           "id": "kpi-margen",
@@ -64,7 +66,8 @@
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Resultado ÷ ingresos. El presupuesto se calcula igual, con sus propias cifras."
         },
         {
           "id": "kpi-ejecucion",
@@ -72,7 +75,8 @@
           "etiqueta": "Ejecución del resultado",
           "medida": "ejecucion",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Resultado real ÷ resultado presupuestado. 100 % es cumplir el presupuesto."
         },
         {
           "id": "resultado-mensual",
@@ -101,7 +105,8 @@
           "total": true,
           "total_etiqueta": "Resultado",
           "ancho": 6,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Desviación = real − presupuesto. En los costes, una desviación positiva significa que se gastó menos de lo previsto."
         }
       ]
     },
@@ -137,7 +142,8 @@
           "etiqueta": "Ejecución de ingresos",
           "medida": "ejecucion_ingresos",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Ingresos reales ÷ ingresos presupuestados. 100 % es cumplir el presupuesto."
         },
         {
           "id": "kpi-desviacion",
@@ -145,7 +151,8 @@
           "etiqueta": "Desviación del resultado",
           "medida": "desviacion",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Resultado real − resultado presupuestado. En negativo, la empresa ganó menos de lo previsto."
         },
         {
           "id": "kpi-ingresos-ejec",
@@ -157,7 +164,8 @@
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Solo la línea «Ingresos» del P&L. No incluye ingresos diversos."
         },
         {
           "id": "kpi-resultado-ejec",
@@ -169,7 +177,8 @@
           "comparar_texto": "frente al presupuesto",
           "comparar_nombre": "Presupuesto",
           "tendencia": "mes",
-          "ancho": 3
+          "ancho": 3,
+          "ayuda": "Suma de las ocho líneas del P&L: los ingresos suman y los costes van en negativo."
         },
         {
           "id": "puente",
@@ -193,7 +202,8 @@
             "corto": "Real"
           },
           "ancho": 12,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Parte del resultado presupuestado y suma lo que cada línea aporta o quita hasta llegar al real."
         },
         {
           "id": "ejecucion-centro",

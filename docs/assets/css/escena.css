@@ -1,0 +1,290 @@
+/* =========================================================================
+   Animación de la portada: de los datos a la decisión en cuatro escenas
+   (12 s por vuelta, dos vueltas). Solo HTML y CSS; escena.js cambia de escena
+   cuando termina la barra de avance del paso y maneja la pausa.
+   Regla: el estado final de cada pieza es su CSS normal, y la animación solo
+   existe con data-estado="corre". Al pausar, la escena se ve completa y quieta.
+   ========================================================================= */
+.demo {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hoja);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-panel);
+  font-size: var(--t-14);
+  line-height: 1.45;
+}
+
+/* --- Pasos: dicen en qué escena va y permiten saltar a otra --- */
+.demo__pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.demo__paso {
+  position: relative;
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--e-2) var(--e-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-grafito);
+  font: 550 0.9375rem/1.2 var(--fuente-texto);
+  cursor: pointer;
+}
+.demo__paso:hover { background: var(--color-petroleo-suave); color: var(--color-petroleo); }
+.demo__paso:focus-visible { outline-offset: -4px; }
+.demo__paso[aria-current] { color: var(--color-petroleo); font-weight: 700; }
+.demo__avance { position: absolute; inset: auto 0 0; height: 3px; background: var(--color-linea); }
+.demo__avance::after { content: ""; position: absolute; inset: 0; background: var(--color-acento); transform: scaleX(0); transform-origin: 0 50%; }
+.demo__paso[aria-current] .demo__avance::after { transform: none; }
+.demo__pasos li:nth-child(1) { --dura: 3200ms; }
+.demo__pasos li:nth-child(2) { --dura: 2600ms; }
+.demo__pasos li:nth-child(3) { --dura: 3200ms; }
+.demo__pasos li:nth-child(4) { --dura: 3000ms; }
+
+/* --- Escenas: todas en la misma celda, así el panel no cambia de alto --- */
+.demo__escenas { display: grid; padding: var(--e-5); }
+.escena {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--e-4);
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 320ms ease, visibility 0s 320ms;
+}
+.demo[data-escena="datos"] .escena--datos,
+.demo[data-escena="modelo"] .escena--modelo,
+.demo[data-escena="analisis"] .escena--analisis,
+.demo[data-escena="decision"] .escena--decision { visibility: visible; opacity: 1; transition-delay: 0s; }
+.escena__lema {
+  color: var(--color-petroleo);
+  font-size: var(--t-18);
+  font-stretch: var(--ancho-titulares);
+  font-weight: var(--peso-titulares);
+  line-height: 1.3;
+}
+.escena__cuerpo { display: grid; gap: var(--e-4); align-content: start; }
+
+/* Escena 1: consulta y muestra de datos */
+.consulta {
+  margin: 0;
+  padding: var(--e-3) var(--e-4);
+  overflow: hidden;
+  background: var(--color-petroleo-oscuro);
+  border-radius: var(--radio-medio);
+  color: var(--color-sobre-petroleo);
+  font: 0.75rem/1.75 ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+.consulta__linea { display: block; white-space: pre; }
+.consulta b { color: var(--color-acento-brillo); font-weight: 600; }
+.consulta i { color: var(--color-linea-fuerte); font-style: normal; }
+.muestra { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.muestra caption { padding-bottom: var(--e-1); color: var(--color-grafito); font-size: 0.8125rem; text-align: left; }
+.muestra th, .muestra td { padding: 0.25rem 0; border-bottom: 1px solid var(--color-linea); font-size: 0.8125rem; font-weight: 400; text-align: right; }
+.muestra th:first-child { text-align: left; }
+.muestra thead th { border-bottom-color: var(--color-linea-fuerte); color: var(--color-tinta); font-weight: 600; }
+.muestra td { color: var(--color-tinta); }
+.muestra tfoot th, .muestra tfoot td { border-bottom: 0; color: var(--color-petroleo); font-weight: 700; }
+
+/* Escena 2: modelo en estrella, con las líneas de relación entre tablas */
+.estrella {
+  --hueco: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hueco) var(--e-5);
+  align-content: center;
+  font-size: 0.8125rem;
+}
+.estrella__dim {
+  position: relative;
+  padding: var(--e-3);
+  background: var(--color-petroleo-suave);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-medio);
+  color: var(--color-grafito);
+  text-align: center;
+}
+.estrella__dim b { display: block; color: var(--color-petroleo); font-size: 0.9375rem; font-weight: 650; }
+.estrella__dim::after {        /* relación con la tabla de hechos */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  width: 2px;
+  height: var(--hueco);
+  background: var(--color-acento);
+  transform-origin: 50% 0;
+}
+.estrella__dim--abajo::after { top: auto; bottom: calc(100% + 1px); transform-origin: 50% 100%; }
+.estrella__hechos {
+  grid-column: 1 / -1;
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  background: var(--color-petroleo);
+  border-radius: var(--radio-medio);
+  color: var(--color-sobre-petroleo);
+  text-align: center;
+}
+.estrella__nombre { color: #fff; font-size: var(--t-18); font-weight: 650; }
+.estrella__medida {
+  margin-top: var(--e-3);
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--color-linea-petroleo);
+  border-radius: var(--radio-chip);
+  background: var(--color-petroleo-oscuro);
+}
+.estrella__medida b { color: var(--color-acento-brillo); font-weight: 600; }
+
+/* Escena 3: el tablero, con los colores de datos del sitio (real en verde petróleo, presupuesto en cobre) */
+.escena--analisis { --real: #00836E; --ppto: #C27B32; grid-template-rows: auto auto 1fr; }
+.escena--decision { --real: #00836E; --ppto: #C27B32; }
+.mini-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); margin: 0; }
+.mini-kpi div { padding: var(--e-2) var(--e-3); background: var(--color-papel); border-radius: var(--radio-medio); }
+.mini-kpi dt { font-size: 0.8125rem; }
+.mini-kpi dd { margin: 0; }
+.mini-kpi .cifra { display: block; font-size: 1.25rem; line-height: 1.3; }
+.mini-kpi small { display: block; font-size: 0.75rem; line-height: 1.35; }
+.mini-graficos { display: grid; gap: var(--e-4); align-content: start; }
+.mini-grafico { display: grid; grid-template-rows: auto 1fr; gap: var(--e-2); min-width: 0; }
+.mini-grafico__titulo { display: flex; flex-wrap: wrap; gap: 0 var(--e-3); color: var(--color-tinta); font-size: 0.8125rem; font-weight: 600; }
+.clave { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--color-grafito); font-weight: 400; }
+.clave::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--real); }
+.clave--ppto::before { width: 0.75rem; height: 3px; background: var(--ppto); }
+.meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; min-height: 7.5rem; }
+.mes { position: relative; display: grid; grid-template-rows: 1fr 1.125rem; }
+.mes i { position: relative; border-bottom: 1px solid var(--color-linea-fuerte); }
+.mes i::before { content: ""; position: absolute; inset: auto 15% 0; height: calc(var(--r) * 1%); background: var(--real); border-radius: 2px 2px 0 0; transform-origin: 50% 100%; }
+.mes i::after { content: ""; position: absolute; inset: auto 0 calc(var(--p) * 1%); height: 3px; margin-bottom: -1.5px; background: var(--ppto); }
+.mes b { color: var(--color-grafito); font-size: 0.75rem; font-weight: 400; line-height: 1.125rem; text-align: center; }
+.efectos { display: grid; align-content: space-evenly; gap: var(--e-1); }
+.efecto { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 2.25rem; gap: var(--e-2); align-items: center; font-size: 0.8125rem; }
+.efecto i, .margen i { display: block; width: calc(var(--v) * 1%); min-width: 3px; height: 0.875rem; border-radius: 2px; transform-origin: 0 50%; }
+.efecto--baja i { background: var(--color-negativo); }
+.efecto--sube i { background: var(--color-positivo); }
+.efecto b { color: var(--color-tinta); font-weight: 600; text-align: right; }
+
+/* Escena 4: hallazgo y acción, separados como en los casos */
+.escena--decision { grid-template-rows: auto 1fr auto; }
+.escena__tipo { color: var(--color-grafito); font-size: 0.8125rem; font-weight: 600; }
+.escena__tipo--propuesta { color: var(--color-acento-texto); }
+.hallazgo-demo { display: grid; align-content: space-evenly; gap: var(--e-2); }
+.hallazgo-demo__titulo { color: var(--color-petroleo); font-size: var(--t-24); font-stretch: var(--ancho-titulares); font-weight: 680; line-height: 1.2; letter-spacing: -0.015em; }
+.margenes { display: grid; gap: var(--e-2); margin-block: var(--e-2); }
+.margen { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3rem; gap: var(--e-2); align-items: center; }
+.margen i { height: 1.375rem; }
+.margen--ppto i { background: var(--ppto); }
+.margen--real i { background: var(--real); }
+.margen b { color: var(--color-tinta); font-size: var(--t-16); font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.accion-demo { display: grid; gap: var(--e-1); padding: var(--e-3) var(--e-4); background: var(--color-acento-suave); border-left: 4px solid var(--color-acento); border-radius: 0 var(--radio-medio) var(--radio-medio) 0; color: var(--color-tinta); }
+
+/* --- Pie: de dónde salen las cifras y el control --- */
+.demo__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 3.25rem;
+  padding: var(--e-1) var(--e-2) var(--e-1) var(--e-5);
+  border-top: 1px solid var(--color-linea);
+  font-size: 0.8125rem;
+}
+.demo__control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: 2.75rem;
+  min-width: 6.75rem;
+  justify-content: center;
+  padding: var(--e-1) var(--e-3);
+  border: 0;
+  border-radius: var(--radio-boton);
+  background: transparent;
+  color: var(--color-petroleo);
+  font: 600 var(--t-14)/1.2 var(--fuente-texto);
+  cursor: pointer;
+}
+.demo__control:hover { background: var(--color-petroleo-suave); }
+.demo__control:focus-visible { outline-offset: -2px; }
+.demo__control svg { width: 1.125rem; height: 1.125rem; }
+.demo__control[hidden] { display: none; }
+
+@container (min-width: 34rem) {
+  .escena__cuerpo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--e-5); align-content: stretch; }
+  .consulta { display: grid; align-content: center; font-size: clamp(0.75rem, 2.05cqw, 0.875rem); line-height: 2; }
+  .muestra { height: calc(100% - 1.625rem); }   /* el título de la tabla va aparte de su alto */
+  .muestra th, .muestra td { font-size: var(--t-14); }
+  .hallazgo-demo__titulo { font-size: var(--t-30); }
+  .accion-demo { padding-block: var(--e-4); font-size: 0.9375rem; }
+  .mini-graficos { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--e-5); align-content: stretch; }
+  .mini-kpi .cifra { font-size: 1.375rem; }
+  .meses { min-height: 9rem; }
+  .estrella { --hueco: 2rem; }
+}
+/* La muestra conserva las cifras en una línea y separa los encabezados. */
+.muestra th, .muestra td { padding-inline: 0.25rem; }
+.muestra th:not(:first-child), .muestra td { white-space: nowrap; }
+@container (min-width: 34rem) {
+  .escena--datos .escena__cuerpo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .muestra th, .muestra td { font-size: clamp(0.75rem, 2.1cqw, 0.875rem); }
+}
+
+@container (max-width: 33.99rem) {
+  .demo__escenas { padding: var(--e-4); }
+  .demo__paso { font-size: var(--t-14); }
+  .escena__lema { font-size: var(--t-16); }
+  .consulta { padding: var(--e-3); font-size: 0.71875rem; }
+  .mini-kpi div { padding: var(--e-2); }
+  .mini-kpi .cifra { font-size: 1.0625rem; }
+  .hallazgo-demo__titulo { font-size: var(--t-21); }
+  .demo__pie { padding-left: var(--e-4); }
+}
+
+/* --- Movimiento: cada pieza entra una vez, en el orden en que se lee --- */
+@media (prefers-reduced-motion: no-preference) {
+  .demo[data-estado="corre"] .demo__paso[aria-current] .demo__avance::after { animation: demo-avance var(--dura) linear both; }
+
+  .demo[data-estado="corre"][data-escena="datos"] .consulta__linea { animation: demo-escribe 360ms steps(24) both; }
+  .demo[data-estado="corre"][data-escena="datos"] :is(.muestra caption, .muestra tr) { animation: demo-entra 320ms ease-out both; animation-delay: calc(1150ms + var(--n, 0) * 90ms); }
+  .demo[data-estado="corre"][data-escena="modelo"] .estrella__hechos { animation: demo-entra 420ms ease-out both; }
+  .demo[data-estado="corre"][data-escena="modelo"] .estrella__dim { animation: demo-entra 380ms ease-out both; animation-delay: calc(320ms + var(--n, 0) * 160ms); }
+  .demo[data-estado="corre"][data-escena="modelo"] .estrella__dim::after { animation: demo-crece-y 420ms var(--curva) both; animation-delay: calc(620ms + var(--n, 0) * 160ms); }
+  .demo[data-estado="corre"][data-escena="modelo"] .estrella__medida { animation: demo-entra 420ms ease-out 1500ms both; }
+  .demo[data-estado="corre"][data-escena="analisis"] .mini-kpi div { animation: demo-entra 360ms ease-out both; animation-delay: calc(80ms + var(--n, 0) * 120ms); }
+  .demo[data-estado="corre"][data-escena="analisis"] .mes i::before { animation: demo-crece-y 520ms var(--curva) both; animation-delay: calc(420ms + var(--n, 0) * 45ms); }
+  .demo[data-estado="corre"][data-escena="analisis"] .mes i::after { animation: demo-aparece 260ms ease-out both; animation-delay: calc(1000ms + var(--n, 0) * 45ms); }
+  .demo[data-estado="corre"][data-escena="analisis"] .efecto i { animation: demo-crece-x 520ms var(--curva) both; animation-delay: calc(1200ms + var(--n, 0) * 120ms); }
+  .demo[data-estado="corre"][data-escena="decision"] .margen i { animation: demo-crece-x 640ms var(--curva) both; animation-delay: calc(200ms + var(--n, 0) * 220ms); }
+  .demo[data-estado="corre"][data-escena="decision"] .accion-demo { animation: demo-entra 460ms ease-out 1100ms both; }
+
+  .demo[data-visible="no"] *, .demo[data-visible="no"] *::before, .demo[data-visible="no"] *::after { animation-play-state: paused !important; }
+}
+.consulta__linea:nth-child(2) { animation-delay: 160ms !important; }
+.consulta__linea:nth-child(3) { animation-delay: 320ms !important; }
+.consulta__linea:nth-child(4) { animation-delay: 480ms !important; }
+.consulta__linea:nth-child(5) { animation-delay: 640ms !important; }
+.consulta__linea:nth-child(6) { animation-delay: 800ms !important; }
+.muestra tbody tr:nth-child(1) { --n: 1; } .muestra tbody tr:nth-child(2) { --n: 2; }
+.muestra tbody tr:nth-child(3) { --n: 3; } .muestra tbody tr:nth-child(4) { --n: 4; }
+.muestra tbody tr:nth-child(5) { --n: 5; } .muestra tfoot tr { --n: 6; }
+.estrella__dim:nth-child(2) { --n: 1; } .estrella__dim:nth-child(4) { --n: 2; } .estrella__dim:nth-child(5) { --n: 3; }
+.mini-kpi div:nth-child(2), .efecto:nth-child(2), .margen:nth-child(2), .mes:nth-child(2) { --n: 1; }
+.mini-kpi div:nth-child(3), .efecto:nth-child(3), .mes:nth-child(3) { --n: 2; }
+.efecto:nth-child(4), .mes:nth-child(4) { --n: 3; }
+.mes:nth-child(5) { --n: 4; } .mes:nth-child(6) { --n: 5; } .mes:nth-child(7) { --n: 6; } .mes:nth-child(8) { --n: 7; }
+.mes:nth-child(9) { --n: 8; } .mes:nth-child(10) { --n: 9; } .mes:nth-child(11) { --n: 10; } .mes:nth-child(12) { --n: 11; }
+
+@keyframes demo-avance { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes demo-escribe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes demo-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes demo-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes demo-crece-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes demo-crece-x { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Sin JavaScript no hay quien cambie de escena: se ve el tablero, quieto, y sin controles que no responden */
+@media (scripting: none) {
+  .demo[data-escena] .escena { visibility: hidden; opacity: 0; }
+  .demo[data-escena] .escena--analisis { visibility: visible; opacity: 1; }
+  .demo__pasos, .demo__control { display: none; }
+}
+@media print { .demo { display: none; } }

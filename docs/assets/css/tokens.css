@@ -1,21 +1,9 @@
 /* =========================================================================
-   Tokens del sistema de diseño (D7: estilo sobrio financiero)
-   Lo usan el hub y todas las páginas de caso. Documentación: sitio/DISENO.md
+   Tokens del sistema de diseño: verde petróleo, blanco cálido, cobre y una sola familia (Archivo)
+   Lo usan el hub, las páginas de caso y el 404. Documentación: sitio/DISENO.md
    ========================================================================= */
 
-/* --- Fuentes alojadas en el repo (OFL, ver assets/fonts/licencias/) --- */
-@font-face {
-  font-family: "Newsreader";
-  src: url("../fonts/newsreader-latin-opsz.woff2") format("woff2-variations"),
-       url("../fonts/newsreader-latin-opsz.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-                 U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+/* --- Fuente alojada en el repo (OFL, ver assets/fonts/licencias/) --- */
 @font-face {
   font-family: "Archivo";
   src: url("../fonts/archivo-latin-wght-wdth.woff2") format("woff2-variations"),
@@ -30,44 +18,56 @@
 }
 
 :root {
-  /* --- Color --- */
-  --color-papel: #FAFBFC;        /* fondo de página: blanco frío, no crema */
-  --color-hoja: #FFFFFF;         /* superficies tipo hoja de informe */
-  --color-banda: #F1F4F8;        /* secciones alternas */
-  --color-linea: #D8DEE6;        /* filetes de tabla y separadores */
-  --color-linea-fuerte: #AEB8C6;
-  --color-marino: #1F3A5F;       /* titulares, cifras, botón principal */
-  --color-marino-oscuro: #152A45;/* banda de contacto */
-  --color-marino-suave: #E7EDF4;
-  --color-grafito: #4B5563;      /* texto corrido */
-  --color-tinta: #1C2633;        /* texto de máximo énfasis */
-  --color-laton: #C29B3E;        /* acento: solo rayas, marcas y foco sobre marino */
-  --color-laton-texto: #7D5F1A;  /* latón para texto sobre fondo claro (contraste 6,0:1 sobre blanco) */
-  --color-laton-suave: #F5EEDC;
-  --color-positivo: #2F7A4F;     /* verde y rojo: SOLO variaciones y semáforos */
-  --color-negativo: #B3402F;
-  --color-sobre-marino: #F4F6F9;
-  --color-sobre-marino-suave: #B9C5D6;
+  /* --- Color (contrastes calculados; ver DISENO.md) ---
+     Fondos claros, titulares en verde petróleo y cobre solo en detalles. Todo color del sitio sale
+     de aquí; los de los gráficos, de tablero.css. */
+  --color-papel: #F7F5F0;        /* fondo de página: blanco cálido */
+  --color-hoja: #FFFFFF;         /* tarjetas, paneles y controles */
+  --color-banda: #FFFFFF;        /* secciones alternas */
+  --color-linea: #E3DFD6;        /* filetes y bordes de tarjeta */
+  --color-linea-fuerte: #A9BDB0; /* salvia: bordes con intención, guiones, detalles */
+  --color-borde-control: #7F8A83;/* campos y filtros: 3,3:1 sobre papel */
+  --color-petroleo: #164E45;     /* titulares, cifras, botón principal (8,7:1 sobre papel) */
+  --color-petroleo-oscuro: #0F3A33; /* contacto, pie y consulta SQL */
+  --color-petroleo-suave: #E6ECE7;  /* estados: hover, elegido */
+  --color-grafito: #4A5450;      /* texto corrido (7,2:1 sobre papel) */
+  --color-tinta: #252B29;        /* texto de máximo énfasis (13,2:1) */
+  --color-acento: #B77946;       /* cobre: trazos, marcas e iconos, nunca texto (3,3:1 sobre papel) */
+  --color-acento-texto: #8A5323; /* cobre para texto sobre claro (5,8:1 sobre papel) */
+  --color-acento-suave: #F4E9DC;
+  --color-acento-brillo: #E0AE7C;/* cobre claro sobre petróleo: foco, botón y trazos (6,3:1) */
+  --color-acento-brillo-hover: #EBC39A;
+  --color-positivo: #4C7A1E;     /* verde hoja y rojo: SOLO variaciones y semáforos */
+  --color-negativo: #AE2F2A;
+  --color-sobre-petroleo: #F1EEE6;
+  --color-sobre-petroleo-suave: #C3D3C9;
+  --color-noche: #031216;        /* cielo de la portada, del cierre de cada página y del pie */
+  --color-noche-clara: #07262B;
+  --color-sobre-noche: #FBF6EC;  /* titulares sobre el cielo */
+  --color-sobre-noche-suave: #DCE5DF;
+  --color-linea-petroleo: rgba(255, 255, 255, 0.18);
 
-  /* --- Tipografía --- */
-  --fuente-titulares: "Newsreader", Georgia, "Times New Roman", serif;
+  /* --- Tipografía: una familia variable; el papel lo dan el ancho y el peso --- */
   --fuente-texto: "Archivo", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulares: var(--fuente-texto);
+  --ancho-titulares: 110%;       /* titulares: algo expandida */
+  --peso-titulares: 640;
+  --ancho-cifras: 90%;           /* cifras: semicondensada */
 
-  /* Escala clásica (Bringhurst): 12 · 14 · 16 · 18 · 21 · 24 · 36 · 48 · 60 · 72 */
+  /* Escala: 12 · 14 · 16 · 18 · 21 · 24 · 30 · 36 · 48 · 60 */
   --t-12: 0.75rem;
   --t-14: 0.875rem;
   --t-16: 1rem;
   --t-18: 1.125rem;
   --t-21: 1.3125rem;
   --t-24: 1.5rem;
+  --t-30: 1.875rem;
   --t-36: 2.25rem;
   --t-48: 3rem;
   --t-60: 3.75rem;
-  --t-72: 4.5rem;
 
   --interlinea-texto: 1.6;
-  --interlinea-titular: 1.08;
-  --ancho-cifras: 87.5%;         /* Archivo semicondensada para cifras */
+  --interlinea-titular: 1.15;
 
   /* --- Espacio (base 4 px) --- */
   --e-1: 0.25rem;
@@ -78,19 +78,26 @@
   --e-6: 2rem;
   --e-7: 3rem;
   --e-8: 4rem;
-  --e-9: 6rem;
+  --e-9: 5.5rem;
 
   /* --- Maqueta --- */
-  --ancho-max: 82rem;            /* 1312 px: deja ~64 px de margen a 1440 px */
+  --ancho-max: 82rem;            /* 1312 px */
   --ancho-amplio: 100rem;        /* 1600 px: el tablero puede ocupar más que el texto */
-  --medida: 40rem;               /* línea de texto corrido: < 80 caracteres */
+  --medida: 42rem;               /* línea de texto corrido: < 80 caracteres */
   --margen-lateral: clamp(1.25rem, 4vw, 2.5rem);
-  --alto-cabecera: 3.75rem;
+  --alto-cabecera: 4rem;
+  --alto-subnav: 3rem;
 
   /* --- Forma: el radio sigue la jerarquía, no es uno para todo --- */
-  --radio-chip: 3px;
-  --radio-boton: 6px;
-  --radio-medio: 4px;
+  --radio-chip: 6px;
+  --radio-boton: 8px;
+  --radio-medio: 8px;            /* visuales del tablero, imágenes, código */
+  --radio-tarjeta: 12px;         /* tarjetas, paneles y hojas */
+
+  /* --- Sombra: solo lo que flota o responde --- */
+  --sombra-baja: 0 1px 2px rgba(37, 43, 41, 0.06);
+  --sombra-media: 0 10px 28px -14px rgba(37, 43, 41, 0.28);
+  --sombra-panel: 0 18px 44px -16px rgba(37, 43, 41, 0.32);
 
   /* --- Movimiento --- */
   --duracion-corta: 160ms;

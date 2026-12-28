@@ -26,21 +26,24 @@
           "tipo": "kpi",
           "medida": "venta",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta del periodo y del canal elegidos."
         },
         {
           "id": "kpi-utilidad",
           "tipo": "kpi",
           "medida": "utilidad",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta − costo total: variable, fijo y hundido."
         },
         {
           "id": "kpi-margen",
           "tipo": "kpi",
           "medida": "margen",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Utilidad ÷ venta. En negativo, se vende por debajo del costo."
         },
         {
           "id": "kpi-contribucion",
@@ -48,7 +51,8 @@
           "medida": "contribucion_pct",
           "ancho": 3,
           "etiqueta": "Contribución sobre la venta",
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "(Venta − costo variable) ÷ venta. Es lo que queda para cubrir los costos fijos."
         },
         {
           "id": "puente",
@@ -71,7 +75,8 @@
           },
           "filtra": false,
           "ancho": 6,
-          "alto": "m"
+          "alto": "m",
+          "ayuda": "Resta a la venta cada tipo de costo hasta llegar a la utilidad. El costo hundido ya se gastó y no depende de lo que se decida hoy."
         },
         {
           "id": "canales",
@@ -249,28 +254,32 @@
           "tipo": "kpi",
           "medida": "t_venta",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta de Transporte y Distribución según los filtros elegidos."
         },
         {
           "id": "kpi-utilidad",
           "tipo": "kpi",
           "medida": "t_utilidad",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta − costo total asignado por el motor ABC."
         },
         {
           "id": "kpi-tarifa",
           "tipo": "kpi",
           "medida": "t_tarifa_kg",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta ÷ kilos facturados: la tarifa promedio que se cobra."
         },
         {
           "id": "kpi-costo",
           "tipo": "kpi",
           "medida": "t_costo_kg",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Costo total ÷ kilos facturados. Si supera a la venta por kg, se pierde en cada kilo."
         },
         {
           "id": "rutas",
@@ -415,28 +424,32 @@
           "tipo": "kpi",
           "medida": "g_venta",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta de las agencias en el periodo elegido."
         },
         {
           "id": "kpi-utilidad",
           "tipo": "kpi",
           "medida": "g_utilidad",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta − costo total asignado a la agencia."
         },
         {
           "id": "kpi-margen",
           "tipo": "kpi",
           "medida": "g_margen",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Utilidad ÷ venta. En negativo, se vende por debajo del costo."
         },
         {
           "id": "kpi-contribucion",
           "tipo": "kpi",
           "medida": "g_contribucion",
           "ancho": 3,
-          "tendencia": "mes"
+          "tendencia": "mes",
+          "ayuda": "Venta − costo variable. Si es negativa, la agencia no cubre ni lo que cuesta atender cada envío."
         },
         {
           "id": "pierden",
