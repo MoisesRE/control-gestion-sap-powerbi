@@ -1,0 +1,73 @@
+table Fecha
+	lineageTag: 93669ece-d73e-455c-aeed-f7123b185794
+	dataCategory: Time
+
+	column 'Fecha Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fce38e9-b98a-465e-88bc-851a0e501bbd
+		summarizeBy: none
+		sourceColumn: Fecha Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f2221be-0ba1-4e82-b057-4e64af6d9ed6
+		summarizeBy: none
+		sourceColumn: Año
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d540972-4467-452d-b9ad-5d3c135dc83f
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Mes'
+		dataType: string
+		lineageTag: 0b4a2477-e385-4d8f-bbd9-648be36f412e
+		summarizeBy: none
+		sourceColumn: Nombre Mes
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 60f16e9d-a40c-4d7e-9d55-58c05e4c9d01
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Mes en formato AAAA-MM. Su orden alfabético es el cronológico: usar en ejes de varios años.
+	column Año-Mes
+		dataType: string
+		lineageTag: 41d7c6b2-8e09-4f5a-b3c1-97a20e6d5f18
+		summarizeBy: none
+		sourceColumn: Año-Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Fecha.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha Key", Int64.Type}, {"Año", Int64.Type}, {"Mes", Int64.Type}, {"Nombre Mes", type text}, {"Fecha", type date}, {"Año-Mes", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
+

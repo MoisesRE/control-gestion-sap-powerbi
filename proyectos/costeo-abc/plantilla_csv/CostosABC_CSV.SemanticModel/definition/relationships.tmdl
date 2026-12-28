@@ -1,0 +1,28 @@
+relationship Rel_Fecha_Hechos
+	fromColumn: 'Hechos Costos'.'Fecha Key'
+	toColumn: Fecha.'Fecha Key'
+
+relationship Rel_Cliente_Hechos
+	fromColumn: 'Hechos Costos'.'Cliente Key'
+	toColumn: Cliente.'Cliente Key'
+
+relationship Rel_Canal_Hechos
+	fromColumn: 'Hechos Costos'.'Canal Key'
+	toColumn: Canal.'Canal Key'
+
+relationship Rel_Agencia_Hechos
+	fromColumn: 'Hechos Costos'.'Agencia Key'
+	toColumn: Agencia.'Agencia Key'
+
+relationship Rel_Actividad_Hechos
+	fromColumn: 'Hechos Costos'.'Actividad Key'
+	toColumn: Actividad.'Actividad Key'
+
+relationship Rel_Origen_Hechos
+	fromColumn: 'Hechos Costos'.'Origen Key'
+	toColumn: Origen.'Localidad Key'
+
+relationship Rel_Destino_Hechos
+	fromColumn: 'Hechos Costos'.'Destino Key'
+	toColumn: Destino.'Localidad Key'
+

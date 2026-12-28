@@ -246,6 +246,8 @@
     var secundarias = datos.series.filter(function (s) { return s.eje === 'secundario'; });
     var val = ejeValor(t, formato, ctx, {}, todos(principales).concat(visual.referencia ? [visual.referencia.valor] : []), { desdeCero: true });
     if (horizontal && etiquetas) { val.axisLabel.show = false; val.splitLine.show = false; }
+    /* Con negativos, su etiqueta sale a la izquierda de la barra: se aparta el nombre para que no se pisen */
+    if (horizontal && etiquetas && todos(principales).some(function (x) { return x < 0; })) cat.axisLabel.margin = 68;
     var val2 = secundarias.length && !horizontal
       ? ejeValor(t, secundarias[0].formato, ctx, { position: 'right', splitLine: { show: false } }, todos(secundarias), { desdeCero: true })
       : null;

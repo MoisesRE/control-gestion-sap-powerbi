@@ -1,0 +1,186 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "costeo-abc",
+  "lienzo": {
+    "ancho": 1600,
+    "alto": 1000,
+    "fps": 30,
+    "fondo": "#FAFBFC"
+  },
+  "salida": {
+    "max_mb": 4,
+    "crf_mp4": 28,
+    "crf_webm": 36
+  },
+  "poster": {
+    "toma": 0,
+    "segundo": 0.3
+  },
+  "tomas": [
+    {
+      "id": "resumen",
+      "imagen": "capturas/01_resumen.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.3125,
+          "y": 0.32,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Vende S/ 69,0 M y cuesta S/ 73,8 M",
+        "aparece": 1.4,
+        "desaparece": 5.4
+      },
+      "resaltes": [
+        {
+          "x": 0.012,
+          "y": 0.128,
+          "ancho": 0.485,
+          "alto": 0.09,
+          "aparece": 2.0,
+          "desaparece": 5.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "canal",
+      "imagen": "capturas/04_transporte.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.3125,
+          "y": 0.36,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Transporte y Distribución explica el 80 % de la pérdida",
+        "aparece": 1.4,
+        "desaparece": 4.9
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "clientes",
+      "imagen": "capturas/05_rutas.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.3125,
+          "y": 0.42,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Un cliente pierde S/ 4,9 M, más que toda la empresa",
+        "aparece": 1.4,
+        "desaparece": 5.4
+      },
+      "resaltes": [
+        {
+          "x": 0.018,
+          "y": 0.366,
+          "ancho": 0.485,
+          "alto": 0.031,
+          "aparece": 2.0,
+          "desaparece": 5.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "agencias",
+      "imagen": "capturas/06_agencias.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.3125,
+          "y": 0.42,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Margen y costo por kilo de cada agencia",
+        "aparece": 1.4,
+        "desaparece": 4.9
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "procesos",
+      "imagen": "capturas/07_procesos.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.5,
+          "y": 0.36,
+          "escala": 1.4
+        },
+        "curva": "salida"
+      },
+      "rotulo": {
+        "texto": "Troncal y reparto son el 55 % del costo",
+        "aparece": 1.4,
+        "desaparece": 4.9
+      },
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    }
+  ]
+}

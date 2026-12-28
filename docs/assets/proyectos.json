@@ -66,6 +66,22 @@
         { "valor": "−S/ 6,4 M", "etiqueta": "de EBITDA frente al presupuesto, explicado por ventas, margen y gasto" }
       ],
       "media": { "poster": "media/balanced-scorecard/poster.webp", "video_mp4": "media/balanced-scorecard/animacion-ligera.mp4" }
+    },
+    {
+      "slug": "costeo-abc",
+      "orden": 5,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "Costeo por actividades (ABC) de una empresa de carga",
+      "sector": "Transporte de carga",
+      "empresa_ficticia": "Andes Cargo S.A.C.",
+      "pregunta": "¿Por qué una empresa que vende S/ 69 millones pierde dinero, y en qué canal, ruta y cliente?",
+      "stack": ["SQL Server", "Power BI", "DAX", "Python"],
+      "cifras": [
+        { "valor": "−S/ 4,8 M", "etiqueta": "de utilidad en dos años; un solo canal explica el 80 %" },
+        { "valor": "S/ 77,4 M", "etiqueta": "de venta para llegar al equilibrio: 12,2 % más que la actual" }
+      ],
+      "media": { "poster": "media/costeo-abc/poster.webp", "video_mp4": "media/costeo-abc/animacion-ligera.mp4" }
     }
   ]
 }

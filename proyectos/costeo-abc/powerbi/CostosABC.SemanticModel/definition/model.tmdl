@@ -1,0 +1,27 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Servidor","BaseDatos","Hechos Costos","Fecha","Cliente","Canal","Agencia","Origen","Destino","Actividad"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table Actividad
+ref table Agencia
+ref table Canal
+ref table Cliente
+ref table Fecha
+ref table 'Hechos Costos'
+ref table Origen
+ref table Destino
+ref table _Medidas
+
+ref cultureInfo es-ES
+

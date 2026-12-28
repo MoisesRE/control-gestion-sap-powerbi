@@ -1,0 +1,126 @@
+table 'Hechos Costos'
+	lineageTag: 930956d4-577c-476d-9c39-cc2e67483b4d
+
+	column 'Fecha Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c55b9037-e17d-479d-82ef-12ffb2a9250c
+		summarizeBy: none
+		sourceColumn: Fecha Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cliente Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3e0a27d-7d1c-4d68-8566-7c3badfe0a5d
+		summarizeBy: none
+		sourceColumn: Cliente Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Canal Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71c91374-e51b-409a-9db2-1797f2c8d34d
+		summarizeBy: none
+		sourceColumn: Canal Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agencia Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1450610-e558-4626-976c-a49b1d072735
+		summarizeBy: none
+		sourceColumn: Agencia Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actividad Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0aced7a0-fbd9-4765-b942-8f8976536ab8
+		summarizeBy: none
+		sourceColumn: Actividad Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Venta
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: c92d8173-80f4-4596-8b3b-3a80d1dba1c3
+		summarizeBy: none
+		sourceColumn: Venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Costo
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 371c4ac1-1bb8-4518-a3db-02ce68ecf887
+		summarizeBy: none
+		sourceColumn: Costo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Venta (kg)'
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 58e05738-5d6b-41df-8216-ce2ebab9fbbe
+		summarizeBy: none
+		sourceColumn: Peso Venta (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Actividad (kg)'
+		dataType: double
+		isHidden
+		formatString: #,##0.00
+		lineageTag: bc78ffc8-320c-4e1c-af5b-00c6167dd7ba
+		summarizeBy: none
+		sourceColumn: Peso Actividad (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origen Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7a1e2f3-4b5c-4d6e-8f9a-0b1c2d3e4f5a
+		summarizeBy: none
+		sourceColumn: Origen Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Destino Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8b2f3a4-5c6d-4e7f-9a0b-1c2d3e4f5a6b
+		summarizeBy: none
+		sourceColumn: Destino Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Hechos Costos' = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(Binary.Decompress(File.Contents(Carpeta & "Hechos Costos.csv.gz"), Compression.GZip), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha Key", Int64.Type}, {"Cliente Key", Int64.Type}, {"Canal Key", Int64.Type}, {"Agencia Key", Int64.Type}, {"Actividad Key", Int64.Type}, {"Venta", type number}, {"Costo", type number}, {"Peso Venta (kg)", type number}, {"Peso Actividad (kg)", type number}, {"Origen Key", Int64.Type}, {"Destino Key", Int64.Type}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
+

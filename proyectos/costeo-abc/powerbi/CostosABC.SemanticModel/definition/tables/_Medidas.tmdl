@@ -1,0 +1,537 @@
+table _Medidas
+	lineageTag: 3b2f0f8e-1c4d-4a2e-9b7e-0a11c8d4e5f6
+
+	/// Venta neta en soles. Incluye enero de 2027, mes con venta pero todavía sin costo distribuido.
+	measure Venta = SUM('Hechos Costos'[Venta])
+		formatString: "S/ "#,0
+		displayFolder: Resultado
+		lineageTag: 32ab830c-245a-4252-9526-082bcedeaded
+
+	/// Costo distribuido por el modelo ABC en soles: incluye fijo, mixto, variable y hundido.
+	measure 'Costo Total' = SUM('Hechos Costos'[Costo])
+		formatString: "S/ "#,0
+		displayFolder: Resultado
+		lineageTag: aaf63aad-cdf1-496f-946f-a466c611c8c9
+
+	/// Venta menos Costo Total (incluye el costo hundido).
+	measure Utilidad = [Venta] - [Costo Total]
+		formatString: "S/ "#,0
+		displayFolder: Resultado
+		lineageTag: 4a09d651-34f7-4e3b-b7e9-95319c06ec0b
+
+	/// Utilidad como porcentaje de la Venta. En blanco si no hay venta.
+	measure 'Margen %' = DIVIDE([Utilidad], [Venta])
+		formatString: 0.0 %
+		displayFolder: Resultado
+		lineageTag: cfff8256-270a-4fa3-93cd-7846d06db890
+
+	/// Kilos facturados al cliente. Es el denominador de los indicadores por kg.
+	measure 'Peso Venta (kg)' = SUM('Hechos Costos'[Peso Venta (kg)])
+		formatString: #,0
+		displayFolder: Unitarios
+		lineageTag: f1722ee1-baa2-4abd-ae8a-75b76bad20a1
+
+	/// Venta promedio en soles por kilo facturado.
+	measure 'Venta por kg' = DIVIDE([Venta], [Peso Venta (kg)])
+		formatString: "S/ "#,0.000
+		displayFolder: Unitarios
+		lineageTag: fd50edb4-a421-4366-82db-155b5b6dd6a3
+
+	/// Costo Total en soles por kilo facturado.
+	measure 'Costo por kg' = DIVIDE([Costo Total], [Peso Venta (kg)])
+		formatString: "S/ "#,0.000
+		displayFolder: Unitarios
+		lineageTag: 7cf919c8-53ab-473f-8be1-8a74192975eb
+
+	/// Costo Total por kilo procesado en la actividad (Peso Actividad), no por kilo facturado.
+	/// Leer por actividad: al sumar actividades, un mismo kilo se cuenta en cada una.
+	measure 'Costo por kg Actividad' = DIVIDE([Costo Total], SUM('Hechos Costos'[Peso Actividad (kg)]))
+		formatString: "S/ "#,0.000
+		displayFolder: Unitarios
+		lineageTag: 49af02ce-6437-4043-9a5e-2586fefa08f9
+
+	/// Tarifa mínima por kg que cubre el Costo Total (margen 0 %). Equivale al Costo por kg.
+	measure 'Tarifa Punto Equilibrio' = [Costo por kg]
+		formatString: "S/ "#,0.000
+		displayFolder: Unitarios
+		lineageTag: 35ec32c9-d496-4746-ab89-d2b1790f9a67
+
+	/// Tarifa por kg que deja un margen de 20 % sobre la venta: Costo por kg / (1 - 20 %).
+	measure 'Tarifa Margen 20 %' = DIVIDE([Costo por kg], 0.8)
+		formatString: "S/ "#,0.000
+		displayFolder: Unitarios
+		lineageTag: acad7acf-1cb6-468d-a4cf-30c085217acf
+
+	/// Costo de las actividades «1-Costo Fijo» más la parte fija del costo mixto (% Fijo del Costo Mixto). No incluye el hundido.
+	measure 'Costo Fijo' =
+			VAR SoloFijo = CALCULATE([Costo Total], 'Actividad'[Comportamiento] = "1-Costo Fijo")
+			VAR Mixto = CALCULATE([Costo Total], 'Actividad'[Comportamiento] = "2-Costo Mixto")
+			RETURN
+				SoloFijo + Mixto * [% Fijo del Costo Mixto]
+		formatString: "S/ "#,0
+		displayFolder: Estructura
+		lineageTag: 76522a4e-84a1-4900-8d52-8ec23048940f
+
+	/// Costo de las actividades «3-Costo Variable» más la parte variable del costo mixto (1 - % Fijo del Costo Mixto).
+	measure 'Costo Variable' =
+			VAR SoloVariable = CALCULATE([Costo Total], 'Actividad'[Comportamiento] = "3-Costo Variable")
+			VAR Mixto = CALCULATE([Costo Total], 'Actividad'[Comportamiento] = "2-Costo Mixto")
+			RETURN
+				SoloVariable + Mixto * (1 - [% Fijo del Costo Mixto])
+		formatString: "S/ "#,0
+		displayFolder: Estructura
+		lineageTag: 99988d8a-a85f-4a4e-bac9-3eb62258e584
+
+	/// Costo Fijo / (Costo Fijo + Costo Variable).
+	/// Supuestos: el costo mixto se reparte según % Fijo del Costo Mixto y el costo hundido queda fuera del denominador, así que la base no es el Costo Total.
+	measure '% Costo Fijo' = DIVIDE([Costo Fijo], [Costo Fijo] + [Costo Variable])
+		formatString: 0.0 %
+		displayFolder: Estructura
+		lineageTag: d557499e-2e9b-4997-a397-31f622059322
+
+	/// Venta menos Costo Variable. Del costo mixto solo se resta su parte variable; el fijo y el hundido no se restan.
+	measure 'Margen de Contribución' = [Venta] - [Costo Variable]
+		formatString: "S/ "#,0
+		displayFolder: Estructura
+		lineageTag: 5d118e04-be67-4fe2-9271-11d9290c7473
+
+	/// Venta necesaria para cubrir el Costo Fijo: Costo Fijo / (Margen de Contribución / Venta).
+	/// Supuestos: costo mixto repartido según % Fijo del Costo Mixto y costo hundido excluido. En blanco si el margen de contribución es cero o negativo, porque no existe punto de equilibrio.
+	measure 'Punto de Equilibrio (S/)' =
+			VAR RatioContribucion = DIVIDE([Margen de Contribución], [Venta])
+			RETURN
+				IF(RatioContribucion > 0, DIVIDE([Costo Fijo], RatioContribucion))
+		formatString: "S/ "#,0
+		displayFolder: Estructura
+		lineageTag: 54e6b76b-43f0-4e8f-923f-a829d9543021
+
+	/// Venta del mismo periodo del año anterior.
+	/// Solo suma meses comparables: los que tienen datos de la empresa en ambos años. En blanco en 2025, porque 2024 no tiene datos.
+	measure 'Venta AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Venta], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Venta], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			RETURN
+				CALCULATE(CALCULATE([Venta], SAMEPERIODLASTYEAR('Fecha'[Fecha])), MesesComparables)
+		formatString: "S/ "#,0
+		displayFolder: Comparativos
+		lineageTag: bbe2721e-d506-49d2-9063-b824abccda25
+
+	/// Costo Total del mismo periodo del año anterior.
+	/// Solo suma meses comparables: los que tienen datos de la empresa en ambos años. En blanco en 2025, porque 2024 no tiene datos.
+	measure 'Costo AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			RETURN
+				CALCULATE(CALCULATE([Costo Total], SAMEPERIODLASTYEAR('Fecha'[Fecha])), MesesComparables)
+		formatString: "S/ "#,0
+		displayFolder: Comparativos
+		lineageTag: 997fd8ab-e855-40d2-a356-f055ebe75c3f
+
+	/// Variación porcentual de la Venta frente al año anterior, calculada solo con meses comparables.
+	/// Si la selección abarca varios años, compara solo los meses con base, no toda la Venta visible.
+	measure 'Var % Venta AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Venta], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Venta], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			VAR Actual = CALCULATE([Venta], MesesComparables)
+			VAR Anterior = [Venta AA]
+			RETURN
+				DIVIDE(Actual - Anterior, ABS(Anterior))
+		formatString: 0.0 %
+		displayFolder: Comparativos
+		lineageTag: 394bfa03-98d2-40b5-b7b8-860437b3c33b
+
+	/// Variación porcentual del Costo por kg frente al año anterior, solo con meses que tienen costo en ambos años.
+	measure 'Var % Costo por kg AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			VAR Actual = CALCULATE([Costo por kg], MesesComparables)
+			VAR Anterior = CALCULATE(CALCULATE([Costo por kg], SAMEPERIODLASTYEAR('Fecha'[Fecha])), MesesComparables)
+			RETURN
+				DIVIDE(Actual - Anterior, ABS(Anterior))
+		formatString: 0.0 %
+		displayFolder: Comparativos
+		lineageTag: 0d3d206b-1ddc-4775-bc41-1d2b5a11b9f2
+
+	/// Costo Total del periodo desplazado un mes atrás. Pensada para leerse por mes.
+	/// Solo suma meses con costo en ambos lados; en blanco en enero de 2025, porque no hay mes previo con datos.
+	measure 'Costo Mes Anterior' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], DATEADD('Fecha'[Fecha], -1, MONTH)), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			RETURN
+				CALCULATE(CALCULATE([Costo Total], DATEADD('Fecha'[Fecha], -1, MONTH)), MesesComparables)
+		formatString: "S/ "#,0
+		displayFolder: Comparativos
+		lineageTag: 965c2a7c-578c-4ae8-baa2-5b7ac2c87d95
+
+	/// Variación porcentual del Costo Total frente al mes anterior. Pensada para leerse por mes.
+	/// En blanco si falta el costo del mes o el del mes previo.
+	measure 'Var % Mes Anterior' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], DATEADD('Fecha'[Fecha], -1, MONTH)), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			VAR Actual = CALCULATE([Costo Total], MesesComparables)
+			VAR Anterior = [Costo Mes Anterior]
+			RETURN
+				DIVIDE(Actual - Anterior, ABS(Anterior))
+		formatString: 0.0 %
+		displayFolder: Comparativos
+		lineageTag: 24dc538d-3f39-463a-aa17-975d584d1c51
+
+	/// Participación en el Costo Total de todo lo seleccionado en el visual y los filtros.
+	measure '% Costo sobre Total' =
+			DIVIDE(
+				[Costo Total],
+				CALCULATE([Costo Total], ALLSELECTED())
+			)
+		formatString: 0.0 %
+		displayFolder: Participación
+		lineageTag: 54a081d3-68d4-4e43-be59-f68bf0778c47
+
+	/// Porcentaje acumulado del costo, de mayor a menor, por Actividad, Proceso o Etapa según el eje del visual.
+	/// En blanco en el total y con otros ejes, donde un acumulado no tiene sentido. Los elementos con igual costo comparten acumulado.
+	/// Puede superar levemente el 100 % antes del último elemento, porque «Tipo de Cambio» tiene costo neto negativo (ganancia cambiaria).
+	measure '% Acumulado Pareto' =
+			VAR CostoActual = [Costo Total]
+			VAR Tolerancia = 0.005 // medio céntimo: evita perder el propio elemento por redondeo
+			VAR Acumulado =
+				SWITCH(
+					TRUE(),
+					ISINSCOPE('Actividad'[Actividad]),
+						DIVIDE(
+							SUMX(
+								FILTER(ALLSELECTED('Actividad'[Actividad]), [Costo Total] >= CostoActual - Tolerancia),
+								[Costo Total]
+							),
+							CALCULATE([Costo Total], ALLSELECTED('Actividad'[Actividad]))
+						),
+					ISINSCOPE('Actividad'[Proceso]),
+						DIVIDE(
+							SUMX(
+								FILTER(ALLSELECTED('Actividad'[Proceso]), [Costo Total] >= CostoActual - Tolerancia),
+								[Costo Total]
+							),
+							CALCULATE([Costo Total], ALLSELECTED('Actividad'[Proceso]))
+						),
+					ISINSCOPE('Actividad'[Etapa]),
+						DIVIDE(
+							SUMX(
+								FILTER(ALLSELECTED('Actividad'[Etapa]), [Costo Total] >= CostoActual - Tolerancia),
+								[Costo Total]
+							),
+							CALCULATE([Costo Total], ALLSELECTED('Actividad'[Etapa]))
+						)
+				)
+			RETURN
+				IF(CostoActual <> 0, Acumulado)
+		formatString: 0.0 %
+		displayFolder: Participación
+		lineageTag: 76fe834c-03e6-4855-bd91-f55ffbb7a527
+
+	/// Participación de cada Etapa Resumen en el Costo Total de las etapas seleccionadas.
+	measure '% Distribución Etapa' =
+			DIVIDE(
+				[Costo Total],
+				CALCULATE([Costo Total], ALLSELECTED('Actividad'[Etapa Resumen]))
+			)
+		formatString: 0.0 %
+		displayFolder: Participación
+		lineageTag: a21b6ec4-00cf-4195-9671-aeb046d9e39d
+
+	/// Parte del costo mixto que se trata como fija; el resto es variable. Cambiar aquí el supuesto actualiza todas las medidas de estructura.
+	/// Supuesto de gestión (40 % fijo, 60 % variable), no un dato: el costo mixto es transporte propio y operación de agencias, y el origen no separa sus componentes.
+	measure '% Fijo del Costo Mixto' = 0.4
+		formatString: 0.0 %
+		displayFolder: Estructura
+		lineageTag: c2a96f1e-58b7-4d03-9e4c-73f1d0b8a625
+
+	/// Costo de las actividades «4-Hundido». Costo Fijo + Costo Variable + Costo Hundido = Costo Total.
+	measure 'Costo Hundido' =
+			CALCULATE(
+				[Costo Total],
+				'Actividad'[Comportamiento] = "4-Hundido"
+			)
+		formatString: "S/ "#,0
+		displayFolder: Estructura
+		lineageTag: 5e0c7a41-93d2-4b68-a1f7-2c84d6e3b950
+
+	/// Variación porcentual del Costo Total frente al año anterior, solo con meses que tienen costo en ambos años.
+	/// En blanco en 2025. Una subida es desfavorable.
+	measure 'Var % Costo AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			VAR Actual = CALCULATE([Costo Total], MesesComparables)
+			VAR Anterior = [Costo AA]
+			RETURN
+				DIVIDE(Actual - Anterior, ABS(Anterior))
+		formatString: 0.0 %
+		displayFolder: Comparativos
+		lineageTag: d79d0fe4-83fd-43cd-9bb8-698c4bfe0efd
+
+	/// Diferencia del Margen % frente al año anterior, en puntos porcentuales y solo con meses comparables. En blanco en 2025.
+	measure 'Var pp Margen AA' =
+			VAR MesesComparables =
+				FILTER(
+					SUMMARIZE('Fecha', 'Fecha'[Año], 'Fecha'[Mes]),
+					CALCULATE([Costo Total], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Costo Total], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE([Venta], ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+						&& CALCULATE(CALCULATE([Venta], SAMEPERIODLASTYEAR('Fecha'[Fecha])), ALLEXCEPT('Hechos Costos', 'Fecha')) <> 0
+				)
+			VAR Actual = CALCULATE([Margen %], MesesComparables)
+			VAR Anterior = CALCULATE(CALCULATE([Margen %], SAMEPERIODLASTYEAR('Fecha'[Fecha])), MesesComparables)
+			RETURN
+				IF(NOT ISBLANK(Actual) && NOT ISBLANK(Anterior), (Actual - Anterior) * 100)
+		formatString: 0.0 "pp"
+		displayFolder: Comparativos
+		lineageTag: 0fe9b7ab-d21f-4212-a61e-b2ca1f1623a7
+
+	/// Etiqueta de la tarjeta: Var % Venta AA con flecha y los años que compara. En blanco si no hay año anterior con datos.
+	/// Con 2025 y 2026 seleccionados compara 2026 con 2025, no la suma de ambos.
+	measure 'Texto Var Venta AA' =
+			VAR V = ROUND([Var % Venta AA], 3)
+			VAR Ultimo = MAX('Fecha'[Año])
+			RETURN
+				IF(
+					NOT ISBLANK([Var % Venta AA]),
+					SWITCH(TRUE(), V > 0, "▲ +", V < 0, "▼ −", "") & FORMAT(ABS(V), "0.0 %", "es-PE") & " · " & Ultimo & " vs. " & Ultimo - 1
+				)
+		displayFolder: Apoyo visual
+		lineageTag: ba224eab-eeb8-42f8-a373-be9df51b25ac
+
+	/// Color de la variación: verde si es favorable, rojo si es desfavorable, gris si no cambia.
+	measure 'Color Var Venta AA' =
+			VAR V = ROUND([Var % Venta AA], 3)
+			RETURN
+				SWITCH(TRUE(), V > 0, "#2E8B57", V < 0, "#C0392B", "#5B7083")
+		displayFolder: Apoyo visual
+		lineageTag: 31c6ed4d-79ae-41fd-b501-ca99f3f3f735
+
+	/// Etiqueta de la tarjeta: Var % Costo AA con flecha y los años que compara. En blanco si no hay año anterior con datos.
+	/// Con 2025 y 2026 seleccionados compara 2026 con 2025, no la suma de ambos.
+	measure 'Texto Var Costo AA' =
+			VAR V = ROUND([Var % Costo AA], 3)
+			VAR Ultimo = MAX('Fecha'[Año])
+			RETURN
+				IF(
+					NOT ISBLANK([Var % Costo AA]),
+					SWITCH(TRUE(), V > 0, "▲ +", V < 0, "▼ −", "") & FORMAT(ABS(V), "0.0 %", "es-PE") & " · " & Ultimo & " vs. " & Ultimo - 1
+				)
+		displayFolder: Apoyo visual
+		lineageTag: 2e6ca071-2c88-4038-9ad6-0fa53109a825
+
+	/// Color de la variación: verde si es favorable, rojo si es desfavorable, gris si no cambia. En costo, subir es desfavorable.
+	measure 'Color Var Costo AA' =
+			VAR V = ROUND([Var % Costo AA], 3)
+			RETURN
+				SWITCH(TRUE(), V > 0, "#C0392B", V < 0, "#2E8B57", "#5B7083")
+		displayFolder: Apoyo visual
+		lineageTag: dd751864-c6eb-4596-bb4c-203ba9d38e4a
+
+	/// Etiqueta de la tarjeta: Var pp Margen AA con flecha y los años que compara. En blanco si no hay año anterior con datos.
+	/// Con 2025 y 2026 seleccionados compara 2026 con 2025, no la suma de ambos.
+	measure 'Texto Var Margen AA' =
+			VAR V = ROUND([Var pp Margen AA], 1)
+			VAR Ultimo = MAX('Fecha'[Año])
+			RETURN
+				IF(
+					NOT ISBLANK([Var pp Margen AA]),
+					SWITCH(TRUE(), V > 0, "▲ +", V < 0, "▼ −", "") & FORMAT(ABS(V), "0.0", "es-PE") & " pp" & " · " & Ultimo & " vs. " & Ultimo - 1
+				)
+		displayFolder: Apoyo visual
+		lineageTag: 834ba65a-ba47-4de0-b986-3faf62c60b5d
+
+	/// Color de la variación: verde si es favorable, rojo si es desfavorable, gris si no cambia.
+	measure 'Color Var Margen AA' =
+			VAR V = ROUND([Var pp Margen AA], 1)
+			RETURN
+				SWITCH(TRUE(), V > 0, "#2E8B57", V < 0, "#C0392B", "#5B7083")
+		displayFolder: Apoyo visual
+		lineageTag: 2df3b14e-6096-475c-ae0d-f54f7acb047d
+
+	/// Etiqueta de la tarjeta: Var % Costo por kg AA con flecha y los años que compara. En blanco si no hay año anterior con datos.
+	/// Con 2025 y 2026 seleccionados compara 2026 con 2025, no la suma de ambos.
+	measure 'Texto Var Costo por kg AA' =
+			VAR V = ROUND([Var % Costo por kg AA], 3)
+			VAR Ultimo = MAX('Fecha'[Año])
+			RETURN
+				IF(
+					NOT ISBLANK([Var % Costo por kg AA]),
+					SWITCH(TRUE(), V > 0, "▲ +", V < 0, "▼ −", "") & FORMAT(ABS(V), "0.0 %", "es-PE") & " · " & Ultimo & " vs. " & Ultimo - 1
+				)
+		displayFolder: Apoyo visual
+		lineageTag: a6fc97c2-1800-4078-a207-a5c98173be55
+
+	/// Color de la variación: verde si es favorable, rojo si es desfavorable, gris si no cambia. En costo, subir es desfavorable.
+	measure 'Color Var Costo por kg AA' =
+			VAR V = ROUND([Var % Costo por kg AA], 3)
+			RETURN
+				SWITCH(TRUE(), V > 0, "#C0392B", V < 0, "#2E8B57", "#5B7083")
+		displayFolder: Apoyo visual
+		lineageTag: 9ea7a32b-a3bd-4c47-8a80-b297bde32c65
+
+	/// Rojo si el Margen % es negativo y verde si es cero o positivo.
+	measure 'Color Margen' = IF(NOT ISBLANK([Margen %]), IF([Margen %] < 0, "#C0392B", "#2E8B57"))
+		displayFolder: Apoyo visual
+		lineageTag: 45c379b1-e475-4aff-bdcb-2907f9028983
+
+	/// Periodo seleccionado en los filtros, para los subtítulos: años y, si se filtran, meses.
+	measure 'Texto Periodo' =
+			VAR Periodos = CONCATENATEX(VALUES('Fecha'[Año]), 'Fecha'[Año], "–", 'Fecha'[Año])
+			VAR Meses =
+				IF(
+					ISFILTERED('Fecha'[Nombre Mes]),
+					" · " & SELECTEDVALUE('Fecha'[Nombre Mes], COUNTROWS(VALUES('Fecha'[Nombre Mes])) & " meses")
+				)
+			RETURN
+				Periodos & Meses
+		displayFolder: Apoyo visual
+		lineageTag: 64e76cf1-27cf-4ae7-8127-734954cbdbec
+
+	/// Supuesto vigente de reparto del costo mixto, leído de % Fijo del Costo Mixto.
+	measure 'Texto Supuesto Mixto' = "Mixto: " & FORMAT([% Fijo del Costo Mixto], "0 %", "es-PE") & " fijo / " & FORMAT(1 - [% Fijo del Costo Mixto], "0 %", "es-PE") & " variable"
+		displayFolder: Apoyo visual
+		lineageTag: 283c1809-21c3-4bfb-9cca-ef43926a15ce
+
+	/// Subtítulo de los visuales por comportamiento: el costo mixto aparece aparte, así que no suman igual que Costo Fijo y Costo Variable.
+	measure 'Texto Periodo y Mixto Aparte' = [Texto Periodo] & " · El costo mixto va aparte; en % Costo Fijo se reparte " & FORMAT([% Fijo del Costo Mixto], "0 %", "es-PE") & " fijo / " & FORMAT(1 - [% Fijo del Costo Mixto], "0 %", "es-PE") & " variable"
+		displayFolder: Apoyo visual
+		lineageTag: 08366b41-761d-48b7-9aa4-4e70efcc6744
+
+	/// Subtítulo del gráfico de costo fijo y variable: incluye la parte del mixto y excluye el hundido.
+	measure 'Texto Periodo y Mixto Repartido' = [Texto Periodo] & " · " & [Texto Supuesto Mixto] & " · sin hundido"
+		displayFolder: Apoyo visual
+		lineageTag: e5ea1c31-67bf-43a0-aab9-0db0b09793ec
+
+	/// Frase del Resumen: si la venta cubre el costo, con utilidad y margen del periodo.
+	measure 'Lectura Resultado' =
+			VAR U = [Utilidad]
+			RETURN
+				"La venta (S/ " & FORMAT([Venta] / 1000000, "0.0", "es-PE") & " M) " & IF(U < 0, "no cubre", "cubre") & " el costo (S/ " & FORMAT([Costo Total] / 1000000, "0.0", "es-PE")
+					& " M): " & IF(U < 0, "pérdida", "utilidad") & " de S/ " & FORMAT(ABS(U) / 1000000, "0.0", "es-PE") & " M y margen de " & FORMAT([Margen %], "0.0 %", "es-PE") & "."
+		displayFolder: Apoyo visual
+		lineageTag: 528b65a8-2a96-41d3-a647-0216f331f052
+
+	/// Frase del Resumen: canal con mayor y con menor utilidad. Excluye los canales de costo hundido y «No asignado».
+	measure 'Lectura Canales' =
+			VAR Canales =
+				ADDCOLUMNS(
+					CALCULATETABLE(VALUES('Canal'[Canal Venta]), NOT 'Canal'[Canal Agrupado] IN { "Costo Hundido", "No asignado" }),
+					"@U", [Utilidad]
+				)
+			VAR ConDatos = FILTER(Canales, NOT ISBLANK([@U]))
+			VAR Mejor = TOPN(1, ConDatos, [@U], DESC, 'Canal'[Canal Venta], ASC)
+			VAR Peor = TOPN(1, ConDatos, [@U], ASC, 'Canal'[Canal Venta], ASC)
+			VAR UPeor = MAXX(Peor, [@U])
+			RETURN
+				"Mayor utilidad: " & MAXX(Mejor, 'Canal'[Canal Venta]) & " (S/ " & FORMAT(MAXX(Mejor, [@U]) / 1000000, "0.0", "es-PE") & " M). "
+					& IF(UPeor < 0, "Mayor pérdida: ", "Menor utilidad: ") & MAXX(Peor, 'Canal'[Canal Venta]) & " (S/ " & FORMAT(UPeor / 1000000, "0.0", "es-PE") & " M)."
+		displayFolder: Apoyo visual
+		lineageTag: 61558b4a-1a3c-4c44-895b-f9891eabd4dd
+
+	/// Frase del Resumen: las dos etapas de mayor costo y el peso del costo hundido.
+	measure 'Lectura Costos' =
+			VAR Etapas = ADDCOLUMNS(VALUES('Actividad'[Etapa Resumen]), "@C", [Costo Total])
+			VAR Primera = TOPN(1, Etapas, [@C], DESC, 'Actividad'[Etapa Resumen], ASC)
+			VAR Segunda = TOPN(1, EXCEPT(Etapas, Primera), [@C], DESC, 'Actividad'[Etapa Resumen], ASC)
+			VAR Total = [Costo Total]
+			RETURN
+				MAXX(Primera, 'Actividad'[Etapa Resumen]) & " (" & FORMAT(DIVIDE(MAXX(Primera, [@C]), Total), "0.0 %", "es-PE") & ") y "
+					& MAXX(Segunda, 'Actividad'[Etapa Resumen]) & " (" & FORMAT(DIVIDE(MAXX(Segunda, [@C]), Total), "0.0 %", "es-PE")
+					& ") son las etapas de mayor costo. Hundido: " & FORMAT(DIVIDE([Costo Hundido], Total), "0.0 %", "es-PE") & "."
+		displayFolder: Apoyo visual
+		lineageTag: 8fc3e431-3e17-4b7a-acd8-c21bbce043d7
+
+	/// Número de reglas de reparto por etapa (docs/reglas_reparto.md §3 y cfg.regla_reparto). Texto de apoyo de la Metodología: no cambia con los filtros.
+	measure 'Reglas por Etapa' =
+			SUMX(
+				VALUES('Actividad'[Etapa]),
+				SWITCH(
+					'Actividad'[Etapa],
+					"0-Ventas", 1,
+					"1-Administración", 5,
+					"2-Almacen Central", 13,
+					"3-Troncales", 4,
+					"4-Recojo y Reparto", 4,
+					"5-Estibas", 3,
+					"6-Agencia | Cedis", 1,
+					"7-Hub Sur", 4,
+					"8-Tipo de Cambio", 1,
+					"9-Apoyo Directo", 3,
+					"10-Costos Hundidos", 1
+				)
+			)
+		formatString: 0
+		displayFolder: Apoyo visual
+		lineageTag: 3bb9b8ae-e215-4b32-aadc-6a8df77f8dee
+
+	/// Drivers de cada etapa y, entre paréntesis, cuántas reglas usan cada uno. Texto de apoyo de la Metodología.
+	measure 'Driver por Etapa' =
+			SWITCH(
+				SELECTEDVALUE('Actividad'[Etapa]),
+				"0-Ventas", "Ingreso directo",
+				"1-Administración", "Venta (4) · Peso (1)",
+				"2-Almacen Central", "Peso × % personal (7) · Venta (3) · Peso (2) · Venta × % personal (1)",
+				"3-Troncales", "Costo directo por guía (3) · Peso (1)",
+				"4-Recojo y Reparto", "Costo directo por guía (4)",
+				"5-Estibas", "Costo de agencia (2) · Peso (1)",
+				"6-Agencia | Cedis", "Costo de agencia (1)",
+				"7-Hub Sur", "Costo de agencia (4)",
+				"8-Tipo de Cambio", "Venta (1)",
+				"9-Apoyo Directo", "Costo de agencia (1) · Costo directo por guía (1) · Venta (1)",
+				"10-Costos Hundidos", "Equipo (1) · más la parte hundida de las etapas 3, 4, 5 y 7"
+			)
+		displayFolder: Apoyo visual
+		lineageTag: 3bb8f06c-03bd-431b-b01e-29fb601b529b
+
+	/// Canal sobre el que está el mouse.
+	measure 'Título Tooltip Canal' = SELECTEDVALUE('Canal'[Canal Venta], SELECTEDVALUE('Canal'[Canal Agrupado], "Varios canales")) & " · " & [Texto Periodo]
+		displayFolder: Apoyo visual
+		lineageTag: 02cbbdb5-418a-49cc-8ccc-83f49fd43d64
+
+	/// Proceso o etapa sobre la que está el mouse.
+	measure 'Título Tooltip Actividad' = SELECTEDVALUE('Actividad'[Proceso], SELECTEDVALUE('Actividad'[Etapa Resumen], "Varias etapas")) & " · " & [Texto Periodo]
+		displayFolder: Apoyo visual
+		lineageTag: 5fecb642-f05d-40cb-b539-fa5e5adc4bb3
+
+	/// Origen y destino sobre los que está el mouse.
+	measure 'Título Tooltip Ruta' = SELECTEDVALUE('Origen'[Localidad Origen], "Varios orígenes") & " → " & SELECTEDVALUE('Destino'[Localidad Destino], "varios destinos")
+		displayFolder: Apoyo visual
+		lineageTag: 0a51283d-ec1c-4e06-ad36-3b1503af77bb
+
+	/// % Costo Fijo para el tooltip: 0 % si todo es variable y «n. a.» si el costo es solo hundido o no hay costo.
+	measure 'Texto % Costo Fijo' =
+			IF(
+				ISBLANK([Costo Fijo]) && ISBLANK([Costo Variable]),
+				"n. a.",
+				FORMAT(COALESCE([% Costo Fijo], 0), "0.0 %", "es-PE")
+			)
+		displayFolder: Apoyo visual
+		lineageTag: 69390bb2-9156-4ab5-8531-2ae898e8d2c5
+

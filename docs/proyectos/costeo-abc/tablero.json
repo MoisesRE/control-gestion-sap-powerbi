@@ -1,0 +1,525 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/costeo-abc/modelo.json",
+  "titulo": "Costeo ABC · Andes Cargo S.A.C.",
+  "aviso_datos": "Empresa ficticia, datos anonimizados",
+  "paginas": [
+    {
+      "id": "canal",
+      "titulo": "Canal",
+      "pregunta": "¿Qué canal gana, cuál pierde y qué costo lo explica?",
+      "segmentadores": [
+        {
+          "dimension": "anio",
+          "tipo": "botones",
+          "todos_texto": "2025 y 2026"
+        },
+        {
+          "dimension": "canal",
+          "tipo": "desplegable",
+          "todos_texto": "Todos los canales"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-venta",
+          "tipo": "kpi",
+          "medida": "venta",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-utilidad",
+          "tipo": "kpi",
+          "medida": "utilidad",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-margen",
+          "tipo": "kpi",
+          "medida": "margen",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-contribucion",
+          "tipo": "kpi",
+          "medida": "contribucion_pct",
+          "ancho": 3,
+          "etiqueta": "Contribución sobre la venta",
+          "tendencia": "mes"
+        },
+        {
+          "id": "puente",
+          "tipo": "cascada",
+          "titulo": "De la venta a la utilidad",
+          "subtitulo": "El costo mixto se reparte 40 % fijo y 60 % variable.",
+          "inicio": {
+            "medida": "venta",
+            "etiqueta": "Venta",
+            "corto": "Venta"
+          },
+          "pasos": {
+            "dimension": "paso",
+            "medida": "paso_importe"
+          },
+          "fin": {
+            "medida": "utilidad",
+            "etiqueta": "Utilidad",
+            "corto": "Utilidad"
+          },
+          "filtra": false,
+          "ancho": 6,
+          "alto": "m"
+        },
+        {
+          "id": "canales",
+          "tipo": "barras",
+          "titulo": "¿Qué canal pierde?",
+          "subtitulo": "Utilidad por canal. Elige uno para filtrar la página.",
+          "eje": "canal",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "utilidad",
+              "nombre": "Utilidad",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "m",
+          "orden": "asc"
+        },
+        {
+          "id": "mensual",
+          "tipo": "lineas",
+          "titulo": "¿La venta cubre el costo cada mes?",
+          "eje": "mes",
+          "series": [
+            {
+              "medida": "venta",
+              "nombre": "Venta",
+              "color": "serie-1"
+            },
+            {
+              "medida": "costo",
+              "nombre": "Costo",
+              "color": "serie-2"
+            }
+          ],
+          "filtra": false,
+          "ancho": 6,
+          "alto": "m"
+        },
+        {
+          "id": "etapas",
+          "tipo": "barras",
+          "titulo": "¿Qué etapa concentra el costo?",
+          "subtitulo": "Costo total por etapa del servicio.",
+          "eje": "etapa",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "etapa_costo",
+              "nombre": "Costo",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "m",
+          "orden": "desc",
+          "filtra": false
+        },
+        {
+          "id": "tabla-canal",
+          "tipo": "tabla",
+          "titulo": "Resultado por canal",
+          "subtitulo": "«Otros canales» suma Plataformas, Digital y Almacenaje: venden muy poco para sacar conclusiones.",
+          "filas": "canal",
+          "columnas": [
+            {
+              "medida": "venta",
+              "titulo": "Venta"
+            },
+            {
+              "medida": "costo",
+              "titulo": "Costo"
+            },
+            {
+              "medida": "utilidad",
+              "titulo": "Utilidad"
+            },
+            {
+              "medida": "margen",
+              "titulo": "Margen"
+            },
+            {
+              "medida": "contribucion",
+              "titulo": "Contribución"
+            },
+            {
+              "medida": "tarifa_kg",
+              "titulo": "Venta/kg"
+            },
+            {
+              "medida": "costo_kg",
+              "titulo": "Costo/kg"
+            }
+          ],
+          "orden": {
+            "medida": "venta",
+            "sentido": "desc"
+          },
+          "total": true,
+          "ancho": 12
+        },
+        {
+          "id": "tabla-anio",
+          "tipo": "tabla",
+          "titulo": "Más kilos por casi la misma venta",
+          "subtitulo": "Siempre compara los dos años.",
+          "filas": "anio",
+          "columnas": [
+            {
+              "medida": "kg",
+              "titulo": "Kilos"
+            },
+            {
+              "medida": "venta",
+              "titulo": "Venta"
+            },
+            {
+              "medida": "costo",
+              "titulo": "Costo"
+            },
+            {
+              "medida": "utilidad",
+              "titulo": "Utilidad"
+            },
+            {
+              "medida": "margen",
+              "titulo": "Margen"
+            },
+            {
+              "medida": "contribucion",
+              "titulo": "Contribución"
+            },
+            {
+              "medida": "tarifa_kg",
+              "titulo": "Venta/kg"
+            },
+            {
+              "medida": "costo_kg",
+              "titulo": "Costo/kg"
+            }
+          ],
+          "ignora": [
+            "anio"
+          ],
+          "filtra": false,
+          "ancho": 12
+        }
+      ]
+    },
+    {
+      "id": "rutas",
+      "titulo": "Rutas y clientes",
+      "pregunta": "En Transporte y Distribución, ¿qué rutas y qué clientes explican la pérdida?",
+      "segmentadores": [
+        {
+          "dimension": "anio",
+          "tipo": "botones",
+          "todos_texto": "2025 y 2026"
+        },
+        {
+          "dimension": "ruta",
+          "tipo": "desplegable",
+          "todos_texto": "Todas las rutas"
+        },
+        {
+          "dimension": "cliente",
+          "tipo": "desplegable",
+          "todos_texto": "Todos los clientes"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-venta",
+          "tipo": "kpi",
+          "medida": "t_venta",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-utilidad",
+          "tipo": "kpi",
+          "medida": "t_utilidad",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-tarifa",
+          "tipo": "kpi",
+          "medida": "t_tarifa_kg",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-costo",
+          "tipo": "kpi",
+          "medida": "t_costo_kg",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "rutas",
+          "tipo": "barras",
+          "titulo": "¿Qué rutas pierden más?",
+          "subtitulo": "Utilidad por ruta, de menor a mayor. Elige una para ver sus clientes.",
+          "eje": "ruta",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "t_utilidad",
+              "nombre": "Utilidad",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l",
+          "orden": "asc",
+          "top": 10
+        },
+        {
+          "id": "clientes",
+          "tipo": "barras",
+          "titulo": "¿Qué clientes pierden más?",
+          "subtitulo": "Utilidad por cliente, de menor a mayor. Elige uno para ver sus rutas.",
+          "eje": "cliente",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "t_utilidad",
+              "nombre": "Utilidad",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l",
+          "orden": "asc",
+          "top": 10
+        },
+        {
+          "id": "tabla-rutas",
+          "tipo": "tabla",
+          "titulo": "Resultado por ruta",
+          "subtitulo": "Contribución negativa: la tarifa no cubre ni el costo variable.",
+          "filas": "ruta",
+          "columnas": [
+            {
+              "medida": "t_venta",
+              "titulo": "Venta"
+            },
+            {
+              "medida": "t_costo",
+              "titulo": "Costo"
+            },
+            {
+              "medida": "t_utilidad",
+              "titulo": "Utilidad"
+            },
+            {
+              "medida": "t_margen",
+              "titulo": "Margen"
+            },
+            {
+              "medida": "t_contribucion",
+              "titulo": "Contribución"
+            },
+            {
+              "medida": "t_tarifa_kg",
+              "titulo": "Venta/kg"
+            },
+            {
+              "medida": "t_costo_kg",
+              "titulo": "Costo/kg"
+            }
+          ],
+          "orden": {
+            "medida": "t_utilidad",
+            "sentido": "asc"
+          },
+          "total": true,
+          "ancho": 12
+        },
+        {
+          "id": "tabla-clientes",
+          "tipo": "tabla",
+          "titulo": "Resultado por cliente",
+          "subtitulo": "Clientes con venta de S/ 500 mil o más en los dos años; el resto va agrupado.",
+          "filas": "cliente",
+          "columnas": [
+            {
+              "medida": "t_venta",
+              "titulo": "Venta"
+            },
+            {
+              "medida": "t_costo",
+              "titulo": "Costo"
+            },
+            {
+              "medida": "t_utilidad",
+              "titulo": "Utilidad"
+            },
+            {
+              "medida": "t_margen",
+              "titulo": "Margen"
+            },
+            {
+              "medida": "t_contribucion",
+              "titulo": "Contribución"
+            },
+            {
+              "medida": "t_tarifa_kg",
+              "titulo": "Venta/kg"
+            },
+            {
+              "medida": "t_costo_kg",
+              "titulo": "Costo/kg"
+            }
+          ],
+          "orden": {
+            "medida": "t_utilidad",
+            "sentido": "asc"
+          },
+          "total": true,
+          "ancho": 12
+        }
+      ]
+    },
+    {
+      "id": "agencias",
+      "titulo": "Agencias",
+      "pregunta": "¿Qué agencias ganan y cuáles no cubren su costo?",
+      "segmentadores": [
+        {
+          "dimension": "anio",
+          "tipo": "botones",
+          "todos_texto": "2025 y 2026"
+        }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-venta",
+          "tipo": "kpi",
+          "medida": "g_venta",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-utilidad",
+          "tipo": "kpi",
+          "medida": "g_utilidad",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-margen",
+          "tipo": "kpi",
+          "medida": "g_margen",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "kpi-contribucion",
+          "tipo": "kpi",
+          "medida": "g_contribucion",
+          "ancho": 3,
+          "tendencia": "mes"
+        },
+        {
+          "id": "pierden",
+          "tipo": "barras",
+          "titulo": "Las que más pierden",
+          "subtitulo": "Utilidad por agencia, de menor a mayor.",
+          "eje": "agencia",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "g_utilidad",
+              "nombre": "Utilidad",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l",
+          "orden": "asc",
+          "top": 8
+        },
+        {
+          "id": "ganan",
+          "tipo": "barras",
+          "titulo": "Las que más ganan",
+          "subtitulo": "Utilidad por agencia, de mayor a menor.",
+          "eje": "agencia",
+          "orientacion": "horizontal",
+          "series": [
+            {
+              "medida": "g_utilidad",
+              "nombre": "Utilidad",
+              "color": "serie-1"
+            }
+          ],
+          "ancho": 6,
+          "alto": "l",
+          "orden": "desc",
+          "top": 8
+        },
+        {
+          "id": "tabla-agencias",
+          "tipo": "tabla",
+          "titulo": "Resultado por agencia",
+          "subtitulo": "Agencias con venta de S/ 200 mil o más en los dos años; el resto va agrupado.",
+          "filas": "agencia",
+          "columnas": [
+            {
+              "medida": "g_venta",
+              "titulo": "Venta"
+            },
+            {
+              "medida": "g_costo",
+              "titulo": "Costo"
+            },
+            {
+              "medida": "g_utilidad",
+              "titulo": "Utilidad"
+            },
+            {
+              "medida": "g_margen",
+              "titulo": "Margen"
+            },
+            {
+              "medida": "g_contribucion",
+              "titulo": "Contribución"
+            },
+            {
+              "medida": "g_tarifa_kg",
+              "titulo": "Venta/kg"
+            },
+            {
+              "medida": "g_costo_kg",
+              "titulo": "Costo/kg"
+            }
+          ],
+          "orden": {
+            "medida": "g_utilidad",
+            "sentido": "asc"
+          },
+          "total": true,
+          "ancho": 12
+        }
+      ]
+    }
+  ]
+}

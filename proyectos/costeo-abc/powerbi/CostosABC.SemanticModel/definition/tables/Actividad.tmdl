@@ -1,0 +1,93 @@
+table Actividad
+	lineageTag: 6fe45d75-96ab-467a-8eb2-e18f35fdd1c2
+
+	column 'Actividad Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52254382-acf9-47d1-b9d6-f00fbbcf49e4
+		summarizeBy: none
+		sourceColumn: Actividad Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código
+		dataType: string
+		lineageTag: 6ae01fb5-644d-487c-aeca-d7c319ac3824
+		summarizeBy: none
+		sourceColumn: Código
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actividad
+		dataType: string
+		lineageTag: d2940d44-3764-4e2c-9720-d72051dff2b3
+		summarizeBy: none
+		sourceColumn: Actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proceso
+		dataType: string
+		lineageTag: 3c2fda19-7ed0-48e7-8726-adf30b466f40
+		summarizeBy: none
+		sourceColumn: Proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		lineageTag: e8fbb6ac-22cb-4599-8cf1-4be5f88192dd
+		summarizeBy: none
+		sourceColumn: Etapa
+		sortByColumn: 'Orden Etapa'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa Resumen'
+		dataType: string
+		lineageTag: 66cb32f2-20c2-49e4-b075-d170bd7fe587
+		summarizeBy: none
+		sourceColumn: Etapa Resumen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: e697a39d-9e69-4860-bf9e-81f5aee95ec3
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comportamiento
+		dataType: string
+		lineageTag: d833a3d9-2484-43be-bf66-193261d5f600
+		summarizeBy: none
+		sourceColumn: Comportamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número inicial de Etapa. Ordena las etapas de 0 a 10; por texto, «10-…» iría antes que «1-…». Sin número: 99.
+	column 'Orden Etapa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c1d5e92-4a3b-4f60-9e18-b2a6c07d3f41
+		summarizeBy: none
+		sourceColumn: Orden Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Actividad = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Database(Servidor, BaseDatos),
+				  #"Navegación 1" = Origen{[Schema = "rpt", Item = "vw_dim_actividad"]}[Data],
+				  #"Orden Etapa agregado" = Table.AddColumn(#"Navegación 1", "Orden Etapa", each try Number.From(Text.BeforeDelimiter([Etapa], "-")) otherwise 99, Int64.Type)
+				in
+				  #"Orden Etapa agregado"
+
+	annotation PBI_ResultType = Table
+

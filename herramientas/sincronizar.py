@@ -73,6 +73,13 @@ PROYECTOS = {
             "operacion", "perspectivas", "responsables", "resultados", "unidades",
             "ventas_apertura", "ventas_historicas")],
     },
+    "costeo-abc": {
+        "fuente": "distribucion_de_costos",
+        # Sin «datos_revisados»: los CSV
+        # por documento no se publican, solo agregados mensuales (lo explica su README)
+        "incluir": ["README.md", "sql", "scripts", "tools", "powerbi", "plantilla_csv", "docs", "img"],
+        "excluir": [],
+    },
 }
 
 # Se conservan en el destino (no los genera este script)

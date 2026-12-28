@@ -1,0 +1,12 @@
+/// Servidor SQL Server de origen. Cambiarlo para apuntar a otra instancia.
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0f6b2d1c-7a35-4c0e-9d48-61b3e7a5c214
+
+	annotation PBI_ResultType = Text
+
+/// Base de datos de origen, creada por sql/run_all.ps1.
+expression BaseDatos = "CostosABC_Portafolio" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b84e90d7-25fc-4e13-8a6f-d07c3192be58
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,32 @@
+table Cliente
+	lineageTag: 3fe07054-062e-4409-9bc1-2fefe429ca2a
+
+	column 'Cliente Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2a6af98-8800-4819-a43a-8be16df13e94
+		summarizeBy: none
+		sourceColumn: Cliente Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 52c83eca-c522-4e14-a406-d6cf23e58a0a
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Database(Servidor, BaseDatos),
+				  #"Navegación 1" = Origen{[Schema = "rpt", Item = "vw_dim_cliente"]}[Data]
+				in
+				  #"Navegación 1"
+
+	annotation PBI_ResultType = Table
+

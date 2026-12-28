@@ -1,0 +1,196 @@
+{
+  "name": "Corporativo Andes Cargo",
+  "dataColors": [
+    "#1F3A5F",
+    "#5B7083",
+    "#F2A900",
+    "#2E8B57",
+    "#C0392B",
+    "#7A8B9A",
+    "#D9B34A",
+    "#4E6E8E",
+    "#8F9AA5",
+    "#B06A4B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F3A5F",
+  "tableAccent": "#F2A900",
+  "maximum": "#2E8B57",
+  "center": "#1F3A5F",
+  "minimum": "#C0392B",
+  "bad": "#C0392B",
+  "neutral": "#5B7083",
+  "good": "#2E8B57",
+  "textClasses": {
+    "label": {
+      "color": "#1F3A5F",
+      "fontFace": "Segoe UI"
+    },
+    "callout": {
+      "color": "#1F3A5F",
+      "fontFace": "Segoe UI",
+      "fontSize": 20
+    },
+    "title": {
+      "color": "#1F3A5F",
+      "fontFace": "Segoe UI",
+      "fontSize": 12
+    },
+    "header": {
+      "color": "#1F3A5F",
+      "fontFace": "Segoe UI"
+    },
+    "lightLabel": {
+      "color": "#5B7083",
+      "fontFace": "Segoe UI"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "fontFace": "Segoe UI"
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 6,
+            "bottom": 6,
+            "left": 8,
+            "right": 8
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5B7083"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5B7083"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridVertical": true,
+            "gridVerticalColor": {
+              "solid": {
+                "color": "#E4E8EE"
+              }
+            }
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "grid": [
+          {
+            "gridVertical": true,
+            "gridVerticalColor": {
+              "solid": {
+                "color": "#E4E8EE"
+              }
+            }
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

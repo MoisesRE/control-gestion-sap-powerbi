@@ -1,0 +1,32 @@
+table Agencia
+	lineageTag: a9e3b0d2-9c48-42d8-8189-9b28f79d43f9
+
+	column 'Agencia Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f35835c3-1b7f-42fe-8cec-3334c20e313a
+		summarizeBy: none
+		sourceColumn: Agencia Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agencia
+		dataType: string
+		lineageTag: d37b4edc-e69f-4526-b081-2207fda23956
+		summarizeBy: none
+		sourceColumn: Agencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Agencia = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Database(Servidor, BaseDatos),
+				  #"Navegación 1" = Origen{[Schema = "rpt", Item = "vw_dim_agencia"]}[Data]
+				in
+				  #"Navegación 1"
+
+	annotation PBI_ResultType = Table
+

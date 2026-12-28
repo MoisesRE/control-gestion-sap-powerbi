@@ -1,0 +1,34 @@
+table Origen
+	lineageTag: 7c1a2e3b-9d4c-4e5f-8a6b-0c1d2e3f4a5b
+
+	column 'Localidad Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b2a3c4d-0e5f-4a6b-9c7d-1e2f3a4b5c6d
+		summarizeBy: none
+		sourceColumn: Localidad Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Localidad Origen'
+		dataType: string
+		lineageTag: 9c3b4d5e-1f6a-4b7c-0d8e-2f3a4b5c6d7e
+		summarizeBy: none
+		sourceColumn: Localidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Origen = m
+		mode: import
+		source =
+			let
+			    Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+			    Origen = Csv.Document(File.Contents(Carpeta & "Origen.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"Localidad Key", Int64.Type}, {"Localidad", type text}}, "en-US")
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
+

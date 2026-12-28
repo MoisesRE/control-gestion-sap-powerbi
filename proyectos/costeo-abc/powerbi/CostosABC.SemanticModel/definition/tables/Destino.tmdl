@@ -1,0 +1,32 @@
+table Destino
+	lineageTag: ad6e5f4a-2b3c-4d5e-6f7a-8b9c0d1e2f3a
+
+	column 'Localidad Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: be7f6a5b-3c4d-5e6f-7a8b-9c0d1e2f3a4b
+		summarizeBy: none
+		sourceColumn: Localidad Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Localidad Destino'
+		dataType: string
+		lineageTag: cf8a7b6c-4d5e-6f7a-8b9c-0d1e2f3a4b5c
+		summarizeBy: none
+		sourceColumn: Localidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Destino = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Database(Servidor, BaseDatos),
+				  #"Navegación 1" = Origen{[Schema = "rpt", Item = "vw_dim_localidad"]}[Data]
+				in
+				  #"Navegación 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table Canal
+	lineageTag: a1d2ab57-7a26-4584-8312-adb5e6f78134
+
+	column 'Canal Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b86d5cc-bff6-42c7-973d-6fc4767bd7ad
+		summarizeBy: none
+		sourceColumn: Canal Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Canal Venta'
+		dataType: string
+		lineageTag: 93f67716-53b0-4515-848d-c8526aa10004
+		summarizeBy: none
+		sourceColumn: Canal Venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Canal'
+		dataType: string
+		lineageTag: dc6413e3-71ef-42c0-9752-c50b6c8c673e
+		summarizeBy: none
+		sourceColumn: Tipo Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Canal Agrupado'
+		dataType: string
+		lineageTag: f29b7f03-1c04-4aae-88bf-18026f32f8bc
+		summarizeBy: none
+		sourceColumn: Canal Agrupado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Canal = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Database(Servidor, BaseDatos),
+				  #"Navegación 1" = Origen{[Schema = "rpt", Item = "vw_dim_canal"]}[Data]
+				in
+				  #"Navegación 1"
+
+	annotation PBI_ResultType = Table
+
