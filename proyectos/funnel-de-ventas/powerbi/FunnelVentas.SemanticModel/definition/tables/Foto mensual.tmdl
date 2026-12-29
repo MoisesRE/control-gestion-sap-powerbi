@@ -1,0 +1,112 @@
+/// Hechos: el funnel a cada fin de mes, solo con lo que se sabía ese día. Una fila por foto y venta. Sirve para el contraste con lo aprobado después.
+table 'Foto mensual'
+	lineageTag: 4077bdca-89a8-50b9-b8de-c7c372cccf32
+
+	/// Último día del mes. Clave hacia Fecha.
+	column 'Fecha de foto'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 05fe8b1e-0f43-5bb8-a72b-9a7479964c06
+		summarizeBy: none
+		sourceColumn: foto
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Clave hacia Oportunidad.
+	column 'Código de venta'
+		dataType: string
+		isHidden
+		lineageTag: b2dfbb05-7efb-5e1f-9343-7dfaa2545705
+		summarizeBy: none
+		sourceColumn: oportunidad
+
+		annotation SummarizationSetBy = User
+
+	/// Código del estado en esa fecha.
+	column 'Estado en la foto'
+		dataType: string
+		isHidden
+		lineageTag: ae445e26-fc5b-5ab2-8928-93909c23fb67
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = User
+
+	/// Letra de la etapa en esa fecha.
+	column 'Etapa en la foto'
+		dataType: string
+		isHidden
+		lineageTag: 558f0540-3ae7-5e19-a493-da53cf27f675
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = se aprobó en los 12 meses siguientes; vacío si aún no se cumplen.
+	column 'Aprobada en el plazo'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: c1673b6f-40cd-57eb-9066-6ca7b248f47e
+		summarizeBy: none
+		sourceColumn: aprobada_en_plazo
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = la fila entra en la medición de la conversión observada.
+	column 'En la base de conversión'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: d2c9db70-e2e4-5c74-b573-e1d50e1e2ea9
+		summarizeBy: none
+		sourceColumn: en_base_conversion
+
+		annotation SummarizationSetBy = User
+
+	/// Valor anual de la venta, en soles.
+	column 'Valor en la foto'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 10246daa-b7c5-5db6-9f38-ada210a43796
+		summarizeBy: none
+		sourceColumn: valor_anual
+
+		annotation SummarizationSetBy = User
+
+	/// Valor × probabilidad declarada en esa fecha.
+	column 'Declarado en la foto'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 2483e304-219c-5a86-a80f-35ffc9d7cbd1
+		summarizeBy: none
+		sourceColumn: declarado
+
+		annotation SummarizationSetBy = User
+
+	/// Valor × conversión observada, con las tasas medidas en el corte.
+	column 'Creíble en la foto'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 05987cb8-a367-53d7-b581-074f84b7b16c
+		summarizeBy: none
+		sourceColumn: creible
+
+		annotation SummarizationSetBy = User
+
+	partition 'Foto mensual' = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "FotoMensual"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

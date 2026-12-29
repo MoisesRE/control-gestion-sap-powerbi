@@ -1,0 +1,59 @@
+/// Catálogo de diez servicios, con nombres generales y sin marcas. Una fila por servicio.
+table Servicio
+	lineageTag: aebead55-65c4-5d43-8938-aefb28869ad0
+
+	/// Clave del servicio.
+	column 'Código de servicio'
+		dataType: string
+		isHidden
+		lineageTag: bb6783ae-eecf-5de3-bfc9-46bf5c0662a7
+		summarizeBy: none
+		sourceColumn: servicio
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del servicio.
+	column Servicio
+		dataType: string
+		lineageTag: 84e43fb7-fd32-57ac-8801-07dfbb425c84
+		summarizeBy: none
+		sourceColumn: servicio_nombre
+		sortByColumn: 'Orden de servicio'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura.
+	column 'Orden de servicio'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e2fd702-46e0-5514-b63c-e483997b42a3
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	/// El mismo nombre, con guiones de corte (soft hyphen) en las palabras largas, para los encabezados de la matriz.
+	column 'Servicio en columna' =
+				SUBSTITUTE(
+					SUBSTITUTE(SUBSTITUTE(Servicio[Servicio], "Almacenamiento", "Almacena" & UNICHAR(173) & "miento"), "Mantenimiento", "Manteni" & UNICHAR(173) & "miento"),
+					"Farmacovigilancia", "Farmaco" & UNICHAR(173) & "vigilancia"
+				)
+		dataType: string
+		isHidden
+		lineageTag: ea4991d3-fc62-52c1-a6d2-1f629049bed3
+		summarizeBy: none
+		sortByColumn: 'Orden de servicio'
+
+		annotation SummarizationSetBy = User
+
+	partition Servicio = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Servicio"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

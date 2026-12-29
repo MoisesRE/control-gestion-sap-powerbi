@@ -1,0 +1,124 @@
+﻿codigo,grupo,nombre,unidad,valor
+forecast_declarado,Forecast,Forecast declarado,S/,10448040
+forecast_estancado,Forecast,Estancado (más de 90 días sin mover),S/,-2012820
+forecast_ajuste,Forecast,Ajuste por conversión observada,S/,-1820951.4357253811
+forecast_creible,Forecast,Forecast creíble,S/,6614268.5642746175
+faltante,Forecast,Faltante: declarado − creíble,S/,3833771.4357253825
+creible_sobre_declarado,Forecast,Creíble / declarado,%,0.6330630974
+mayor_venta_numero,Concentración,Venta que más aporta (número de OP),n.º,305
+mayor_venta_valor_anual,Concentración,Valor anual de esa venta,S/,4200000
+mayor_venta_declarado,Concentración,Su aporte al declarado,S/,3150000
+mayor_venta_creible,Concentración,Su aporte al creíble,S/,2246511.6279069767
+concentracion_declarado,Concentración,Concentración en el declarado,%,0.3014919545
+concentracion_creible,Concentración,Concentración en el creíble,%,0.3396462672
+estres_declarado,Concentración,Declarado sin esa venta,S/,7298040
+estres_creible,Concentración,Creíble sin esa venta,S/,4367756.93636764
+estres_caida_declarado,Concentración,Caída del declarado,%,0.3014919545
+estres_caida_creible,Concentración,Caída del creíble,%,0.3396462672
+ventas_total,Estados y riesgo,Oportunidades,n.º,400
+ventas_en_proceso,Estados y riesgo,En proceso,n.º,139
+ventas_stand_by,Estados y riesgo,Stand-by,n.º,90
+ventas_aprobadas,Estados y riesgo,Aprobadas,n.º,69
+ventas_rechazadas,Estados y riesgo,Rechazadas,n.º,102
+ventas_vigentes,Estados y riesgo,En proceso vigentes,n.º,87
+ventas_estancadas,Estados y riesgo,En proceso estancadas,n.º,52
+pct_estancadas,Estados y riesgo,Estancadas / En proceso,%,0.3741
+ventas_sin_valor,Estados y riesgo,En proceso sin valor,n.º,17
+pct_sin_valor,Estados y riesgo,Sin valor / En proceso,%,0.122302
+ventas_sin_responsable,Estados y riesgo,En proceso sin responsable,n.º,14
+pct_sin_responsable,Estados y riesgo,Sin responsable / En proceso,%,0.100719
+sin_responsable_declarado,Estados y riesgo,Declarado sin responsable,S/,1285260
+sin_responsable_creible,Estados y riesgo,Creíble sin responsable,S/,758752.9384134378
+aprobado_valor_anual,Estados y riesgo,Ganado: valor anual de lo aprobado,S/,13090800
+aprobado_valor_anual_12m,Estados y riesgo,Ganado en los últimos 12 meses,S/,6975600
+tasa_cierre,Estados y riesgo,Tasa de cierre,%,0.403508
+tasa_cierre_con_pausadas,Estados y riesgo,Tasa de cierre con pausadas,%,0.264367
+pct_stand_by,Estados y riesgo,Stand-by / total,%,0.225
+pares_fuera_de_orden,Estados y riesgo,Pares de etapas fuera de orden,n.º,16
+ventas_fuera_de_orden,Estados y riesgo,Oportunidades con fechas fuera de orden,n.º,16
+pct_fuera_de_orden,Estados y riesgo,Fuera de orden / total,%,0.04
+fechas_despues_del_corte,Estados y riesgo,Fechas de etapa después del corte,n.º,4
+aprobadas_sin_avance,Estados y riesgo,Aprobadas que se quedaron en A o B,n.º,13
+pct_aprobadas_sin_avance,Estados y riesgo,Sin avance / aprobadas,%,0.1884057971
+llegaron_A,Funnel,Llegaron a la etapa: A Exploración,n.º,400
+llegaron_B,Funnel,Llegaron a la etapa: B Levantamiento,n.º,264
+llegaron_C,Funnel,Llegaron a la etapa: C Propuesta,n.º,179
+llegaron_D,Funnel,Llegaron a la etapa: D En revisión,n.º,132
+llegaron_E,Funnel,Llegaron a la etapa: E Negociación,n.º,97
+llegaron_F,Funnel,Llegaron a la etapa: F Cierre,n.º,69
+llegaron_G,Funnel,Llegaron a la etapa: G Inicio de servicio,n.º,53
+conversion_etapa_A,Funnel,Pasaron a la siguiente: A Exploración,%,0.66
+conversion_etapa_B,Funnel,Pasaron a la siguiente: B Levantamiento,%,0.678030303
+conversion_etapa_C,Funnel,Pasaron a la siguiente: C Propuesta,%,0.7374301676
+conversion_etapa_D,Funnel,Pasaron a la siguiente: D En revisión,%,0.7348484848
+conversion_etapa_E,Funnel,Pasaron a la siguiente: E Negociación,%,0.7113402062
+conversion_etapa_F,Funnel,Pasaron a la siguiente: F Cierre,%,0.768115942
+dias_mediana_A,Funnel,Mediana de días en la etapa: A Exploración,días,33
+dias_mediana_B,Funnel,Mediana de días en la etapa: B Levantamiento,días,34
+dias_mediana_C,Funnel,Mediana de días en la etapa: C Propuesta,días,33
+dias_mediana_D,Funnel,Mediana de días en la etapa: D En revisión,días,29.5
+dias_mediana_E,Funnel,Mediana de días en la etapa: E Negociación,días,26
+dias_mediana_F,Funnel,Mediana de días en la etapa: F Cierre,días,50
+observada_ventas_A,Funnel,"Conversión observada, ventas distintas: A Exploración",n.º,142
+observada_ventas_B,Funnel,"Conversión observada, ventas distintas: B Levantamiento",n.º,90
+observada_ventas_C,Funnel,"Conversión observada, ventas distintas: C Propuesta",n.º,56
+observada_ventas_D,Funnel,"Conversión observada, ventas distintas: D En revisión",n.º,49
+observada_ventas_E,Funnel,"Conversión observada, ventas distintas: E Negociación",n.º,29
+observada_ventas_F,Funnel,"Conversión observada, ventas distintas: F Cierre",n.º,22
+observada_casos_A,Funnel,"Conversión observada, casos: A Exploración",n.º,238
+observada_casos_B,Funnel,"Conversión observada, casos: B Levantamiento",n.º,147
+observada_casos_C,Funnel,"Conversión observada, casos: C Propuesta",n.º,97
+observada_casos_D,Funnel,"Conversión observada, casos: D En revisión",n.º,75
+observada_casos_E,Funnel,"Conversión observada, casos: E Negociación",n.º,43
+observada_casos_F,Funnel,"Conversión observada, casos: F Cierre",n.º,30
+observada_convertidos_A,Funnel,"Conversión observada, convertidos: A Exploración",n.º,40
+observada_convertidos_B,Funnel,"Conversión observada, convertidos: B Levantamiento",n.º,34
+observada_convertidos_C,Funnel,"Conversión observada, convertidos: C Propuesta",n.º,27
+observada_convertidos_D,Funnel,"Conversión observada, convertidos: D En revisión",n.º,28
+observada_convertidos_E,Funnel,"Conversión observada, convertidos: E Negociación",n.º,23
+observada_convertidos_F,Funnel,"Conversión observada, convertidos: F Cierre",n.º,20
+observada_tasa_A,Funnel,"Conversión observada, tasa: A Exploración",%,0.1680672269
+observada_tasa_B,Funnel,"Conversión observada, tasa: B Levantamiento",%,0.231292517
+observada_tasa_C,Funnel,"Conversión observada, tasa: C Propuesta",%,0.2783505155
+observada_tasa_D,Funnel,"Conversión observada, tasa: D En revisión",%,0.3733333333
+observada_tasa_E,Funnel,"Conversión observada, tasa: E Negociación",%,0.5348837209
+observada_tasa_F,Funnel,"Conversión observada, tasa: F Cierre",%,0.6666666667
+servicios_brindados_inicio,Cartera,Servicios brindados en la primera foto,n.º,36
+clientes_cartera,Cartera,Clientes en cartera,n.º,60
+clientes_activos,Cartera,Clientes activos,n.º,46
+servicios_brindados,Cartera,Servicios brindados,n.º,76
+servicios_aplicables,Cartera,Servicios aplicables,n.º,518
+brecha,Cartera,Brecha,n.º,442
+servicios_por_cliente,Cartera,Servicios por cliente,veces,1.652173913
+cobertura,Cartera,Cobertura,%,0.1467181467
+multiservicio,Cartera,Multiservicio,%,0.3166666667
+tres_o_mas,Cartera,Tres o más servicios,%,0.1166666667
+clientes_cartera_LAB,Cartera,Clientes en cartera: Laboratorios,n.º,38
+clientes_activos_LAB,Cartera,Clientes activos: Laboratorios,n.º,31
+servicios_brindados_LAB,Cartera,Servicios brindados: Laboratorios,n.º,58
+servicios_aplicables_LAB,Cartera,Servicios aplicables: Laboratorios,n.º,342
+brecha_LAB,Cartera,Brecha: Laboratorios,n.º,284
+servicios_por_cliente_LAB,Cartera,Servicios por cliente: Laboratorios,veces,1.8709677419
+cobertura_LAB,Cartera,Cobertura: Laboratorios,%,0.1695906433
+multiservicio_LAB,Cartera,Multiservicio: Laboratorios,%,0.4210526316
+tres_o_mas_LAB,Cartera,Tres o más servicios: Laboratorios,%,0.1842105263
+clientes_cartera_DIS,Cartera,Clientes en cartera: Dispositivos y diagnóstico,n.º,22
+clientes_activos_DIS,Cartera,Clientes activos: Dispositivos y diagnóstico,n.º,15
+servicios_brindados_DIS,Cartera,Servicios brindados: Dispositivos y diagnóstico,n.º,18
+servicios_aplicables_DIS,Cartera,Servicios aplicables: Dispositivos y diagnóstico,n.º,176
+brecha_DIS,Cartera,Brecha: Dispositivos y diagnóstico,n.º,158
+servicios_por_cliente_DIS,Cartera,Servicios por cliente: Dispositivos y diagnóstico,veces,1.2
+cobertura_DIS,Cartera,Cobertura: Dispositivos y diagnóstico,%,0.1022727273
+multiservicio_DIS,Cartera,Multiservicio: Dispositivos y diagnóstico,%,0.1363636364
+tres_o_mas_DIS,Cartera,Tres o más servicios: Dispositivos y diagnóstico,%,0
+puntaje_total,Cartera,Puntaje total,n.º,916
+clientes_oportunidad_alta,Cartera,Clientes con oportunidad alta,n.º,50
+clientes_oportunidad_media,Cartera,Clientes con oportunidad media,n.º,9
+clientes_oportunidad_baja,Cartera,Clientes con oportunidad baja,n.º,1
+potencial_combinaciones,Potencial,Servicios por ofrecer a clientes activos,n.º,153
+potencial_cartera,Potencial,Potencial de cartera,S/,4803731.092436966
+potencial_sobre_faltante,Potencial,Potencial / faltante,%,1.2530040387
+historico_ventas,Contraste histórico,En proceso al 30/11/2025,n.º,93
+historico_declarado,Contraste histórico,Declarado al 30/11/2025,S/,4520100
+historico_creible,Contraste histórico,Creíble al 30/11/2025,S/,2747012.9917180957
+historico_aprobado,Contraste histórico,Aprobado de esas ventas en 12 meses,S/,3128400

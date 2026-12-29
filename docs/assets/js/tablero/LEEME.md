@@ -16,7 +16,7 @@ node herramientas/verificar_tablero.js --slug <slug>
 | Archivo | Qué hace |
 |---|---|
 | `modelo.js` | Núcleo sin DOM: valida los contratos, crea el modelo, evalúa medidas, formatea cifras y calcula los datos de cada visual. Funciona igual en el navegador (`window.Tablero.modelo`) y en Node (`require`). |
-| `visuales.js` | Traduce los datos calculados a opciones de ECharts (líneas, barras, cascada, Pareto, embudo), lee la paleta desde CSS y arma las tablas «Ver datos». |
+| `visuales.js` | Traduce los datos calculados a opciones de ECharts (líneas, barras, cascada, Pareto, funnel), lee la paleta desde CSS y arma las tablas «Ver datos». |
 | `tablero.js` | Monta el tablero en la página: barra del informe, segmentadores, rejilla de visuales, pestañas de página, filtrado cruzado, anuncios para lectores de pantalla y línea de control. Pinta las tablas y el mapa de calor, que son HTML y no ECharts. |
 | `../../css/tablero.css` | Estilos del tablero y paleta de datos (variables `--serie-*` y `--calor-*`). |
 | `../../vendor/echarts-5.6.0.min.js` | ECharts 5.6.0 sin cambios (licencia Apache 2.0). Se carga solo cuando el tablero se acerca a la pantalla. |
@@ -113,7 +113,7 @@ Se emiten en el nodo y suben por el DOM.
   El visual de origen no se filtra: atenúa lo no elegido. Ctrl o Mayús suman elementos; un
   clic fuera del área de datos o la tecla Esc quitan la selección. Los visuales con
   `"filtra": false` no filtran a los demás, pero sí se filtran.
-- **Embudo**: elegir una etapa filtra por ella. El detalle dice cuánto llegó, qué parte es de la
+- **Funnel**: elegir una etapa filtra por ella. El detalle dice cuánto llegó, qué parte es de la
   primera etapa y cuánto pasa a la siguiente. Si los importes no caben (móvil), se abrevian: «S/ 6,9 M».
 - **Mapa de calor**: se puede elegir una fila, una columna o una celda; la celda filtra por las dos
   dimensiones a la vez. Cabecera, nombres y totales quedan fijos al deslizar, y las cabeceras se

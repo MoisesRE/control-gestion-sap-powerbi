@@ -1,0 +1,45 @@
+/// Los cuatro estados de una venta: En proceso, Stand-by, Aprobado y Rechazado.
+table Estado
+	lineageTag: 8a4acd96-8f44-5619-a0bf-80fb3910241b
+
+	/// PRO, STB, APR o REC. Clave.
+	column 'Código de estado'
+		dataType: string
+		isHidden
+		lineageTag: a01a64e4-0aef-5471-96eb-cafd6f30f2ed
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del estado.
+	column Estado
+		dataType: string
+		lineageTag: 98a838ff-549b-5f1f-a3dd-77ae70cec154
+		summarizeBy: none
+		sourceColumn: estado_nombre
+		sortByColumn: 'Orden de estado'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura.
+	column 'Orden de estado'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ad102bb-2138-5af0-9be2-d416cd29319a
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	partition Estado = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Estado"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

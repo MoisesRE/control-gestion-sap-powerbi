@@ -14,7 +14,7 @@
   var guion = document.currentScript;
   var RUTA_ECHARTS = guion ? new URL('../../vendor/echarts-5.6.0.min.js', guion.src).href : null;
   var ALTOS = { s: 220, m: 300, l: 380 };
-  var ETAPA_EMBUDO = 46;   // alto mínimo de cada etapa: la barra y el porcentaje que pasa a la siguiente
+  var ETAPA_FUNNEL = 46;   // alto mínimo de cada etapa: la barra y el porcentaje que pasa a la siguiente
   var preferencia = raiz.matchMedia ? raiz.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var contador = 0;
 
@@ -470,8 +470,8 @@
       ]);
     }));
 
-    // Nota: Pareto (concentración), embudo (dónde se pierde más) y descuadre de la cascada
-    var nota = datos.tipo === 'embudo' ? V.notaEmbudo(datos) : '';
+    // Nota: Pareto (concentración), funnel (dónde se pierde más) y descuadre de la cascada
+    var nota = datos.tipo === 'funnel' ? V.notaFunnel(datos) : '';
     if (datos.tipo === 'pareto' && datos.alcanzaUmbral) {
       nota = datos.alcanzaUmbral + ' de ' + datos.categoriasTotales + ' ' + (def.unidad_plural || 'elementos') +
         ' concentran el ' + Math.round(datos.umbral * 100) + ' % del total.';
@@ -502,7 +502,7 @@
 
     var alto = ALTOS[def.alto || 'm'];
     if (def.tipo === 'barras' && def.orientacion === 'horizontal') alto = Math.max(alto, datos.categorias.length * 30 + 24);
-    if (def.tipo === 'embudo') alto = Math.max(alto, datos.categorias.length * ETAPA_EMBUDO + 8);
+    if (def.tipo === 'funnel') alto = Math.max(alto, datos.categorias.length * ETAPA_FUNNEL + 8);
     if (!v.grafico) {
       v.lienzoGrafico = el('div', { clase: 'visual__grafico', role: 'img' });
       v.cuerpo.replaceChildren(v.lienzoGrafico);
@@ -520,10 +520,10 @@
       ancho: v.cuerpo.clientWidth, simbolo: this.modelo.meta.moneda.simbolo
     };
     var opcion = V.opciones[def.tipo](datos, def, t, ctx);
-    /* La cascada y el embudo son series propias: si cambian sus pasos, ECharts mezclaría el dibujo
+    /* La cascada y el funnel son series propias: si cambian sus pasos, ECharts mezclaría el dibujo
        anterior con el nuevo (trazos y rótulos sobrantes, posiciones NaN). En ese caso se borra antes. */
     var pasos = datos.barras ? datos.barras.map(function (b) { return b.nombre + b.tipo; }).join('|') : '';
-    if (def.tipo === 'embudo') pasos = datos.categorias.map(function (e) { return e.id + (e.conversion !== null); }).join('|');
+    if (def.tipo === 'funnel') pasos = datos.categorias.map(function (e) { return e.id + (e.conversion !== null); }).join('|');
     if (v.pasosPintados !== undefined && pasos !== v.pasosPintados) v.grafico.clear();
     v.pasosPintados = pasos;
     v.grafico.setOption(opcion, { notMerge: !o.transicion, lazyUpdate: false });
@@ -598,7 +598,7 @@
       var datos = v.datos;
       if (!v.grafico.containPixel({ gridIndex: 0 }, punto)) { if (self.estado().seleccion) self.limpiarSeleccion(); return; }
       var coord = v.grafico.convertFromPixel({ gridIndex: 0 }, punto);
-      var horizontal = v.def.tipo === 'embudo' || (v.def.tipo === 'barras' && v.def.orientacion === 'horizontal');
+      var horizontal = v.def.tipo === 'funnel' || (v.def.tipo === 'barras' && v.def.orientacion === 'horizontal');
       var i = Math.round(horizontal ? coord[1] : coord[0]);
       var lista = datos.categorias || datos.filas;
       if (!lista || i < 0 || i >= lista.length) return;

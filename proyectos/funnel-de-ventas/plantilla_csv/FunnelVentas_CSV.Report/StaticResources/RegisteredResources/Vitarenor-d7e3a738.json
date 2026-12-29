@@ -1,0 +1,44 @@
+{
+  "name": "Vitarenor-d7e3a738.json",
+  "dataColors": [
+    "#0B6E69",
+    "#61767E",
+    "#C2553A",
+    "#D9973F",
+    "#8DBDB9",
+    "#17333B",
+    "#5E7F9B",
+    "#A9B8BC"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17333B",
+  "tableAccent": "#0B6E69",
+  "good": "#2F7A3D",
+  "neutral": "#C98A1B",
+  "bad": "#B3361E",
+  "maximum": "#0B6E69",
+  "center": "#F0C98F",
+  "minimum": "#C2553A",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#17333B",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#17333B",
+      "fontSize": 22
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#17333B",
+      "fontSize": 12
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#17333B",
+      "fontSize": 11
+    }
+  }
+}

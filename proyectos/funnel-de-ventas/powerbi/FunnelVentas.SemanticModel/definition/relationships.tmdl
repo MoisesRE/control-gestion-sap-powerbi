@@ -1,0 +1,55 @@
+relationship 80988bfc-470a-535e-a5aa-3c4078bb33e5
+	fromColumn: Oportunidad.'Código de cliente'
+	toColumn: Cliente.'Código de cliente'
+
+relationship 782257ae-2ee9-5f58-8e2b-0f6513f59ad5
+	fromColumn: Oportunidad.'Código de servicio'
+	toColumn: Servicio.'Código de servicio'
+
+relationship 96ce9e06-ae96-54a6-a41c-47d34e9fbf87
+	fromColumn: Oportunidad.'Código de responsable'
+	toColumn: Responsable.'Código de responsable'
+
+relationship 89532640-df3c-55e3-b61b-e475ae941813
+	fromColumn: Oportunidad.'Código de estado'
+	toColumn: Estado.'Código de estado'
+
+relationship 17bbbdbd-9374-56de-930b-0cb37fd80961
+	fromColumn: Oportunidad.'Código de etapa'
+	toColumn: Etapa.'Código de etapa'
+
+relationship 443ad9ef-ecc0-5d09-a84f-7111d55c6355
+	fromColumn: Oportunidad.'Código de motivo'
+	toColumn: 'Motivo de pérdida'.'Código de motivo'
+
+relationship 2878ff8d-179a-5fe9-aa5d-a47bf2e4cd9c
+	fromColumn: 'Movimiento de etapa'.'Código de venta'
+	toColumn: Oportunidad.Venta
+
+relationship f2330b2d-ef3e-552e-86f6-aef9b190c135
+	fromColumn: 'Foto mensual'.'Código de venta'
+	toColumn: Oportunidad.Venta
+
+relationship 29afb80b-037e-5671-9c9f-2d3e6f3de857
+	fromColumn: 'Foto mensual'.'Fecha de foto'
+	toColumn: Fecha.Fecha
+
+relationship 5058ef4a-1f6d-5624-838b-2e0075af72a5
+	fromColumn: 'Servicio por mes'.'Cierre de mes'
+	toColumn: Fecha.Fecha
+
+relationship ea9e1e91-d414-5bc9-a388-a139adf8cd8f
+	fromColumn: 'Servicio por mes'.'Código de cliente'
+	toColumn: Cliente.'Código de cliente'
+
+relationship 5750f478-4710-565c-9e3a-81251e72a7b5
+	fromColumn: 'Servicio por mes'.'Código de servicio'
+	toColumn: Servicio.'Código de servicio'
+
+relationship b8354752-5f74-5876-8c5c-8dffa2ec05c1
+	fromColumn: 'Servicio por ofrecer'.'Código de cliente'
+	toColumn: Cliente.'Código de cliente'
+
+relationship 3028ea1e-7e24-5392-913a-acf68f7ac7eb
+	fromColumn: 'Servicio por ofrecer'.'Código de servicio'
+	toColumn: Servicio.'Código de servicio'

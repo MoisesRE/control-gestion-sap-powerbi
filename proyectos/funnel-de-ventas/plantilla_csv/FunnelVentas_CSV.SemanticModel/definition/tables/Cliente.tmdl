@@ -1,0 +1,90 @@
+/// Clientes en cartera, con su segmento y su prioridad. Una fila por cliente. Nombres inventados.
+table Cliente
+	lineageTag: 72a07aea-29f2-5ff6-aa32-6aea5440a511
+
+	/// Clave del cliente.
+	column 'Código de cliente'
+		dataType: string
+		isHidden
+		lineageTag: 6671f693-dcc2-56d5-82c2-432c7733f79a
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre inventado del cliente.
+	column Cliente
+		dataType: string
+		lineageTag: a5c47784-b445-5cc2-85b1-d86366a50fd7
+		summarizeBy: none
+		sourceColumn: cliente_nombre
+
+		annotation SummarizationSetBy = User
+
+	/// Laboratorios o Dispositivos y diagnóstico.
+	column Segmento
+		dataType: string
+		lineageTag: 28dc9678-c9ff-5294-8f85-a928ac872e93
+		summarizeBy: none
+		sourceColumn: segmento_nombre
+		sortByColumn: 'Orden de segmento'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura del segmento.
+	column 'Orden de segmento'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e490291d-e21f-597e-8b39-54c88311b038
+		summarizeBy: none
+		sourceColumn: segmento_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Valor del cliente para la empresa: Alta, Media o Baja. No es lo mismo que el nivel de oportunidad, que sale de la cobertura.
+	column Prioridad
+		dataType: string
+		lineageTag: 4af7dbb8-9454-5e76-8c42-9c452ed7328f
+		summarizeBy: none
+		sourceColumn: prioridad
+		sortByColumn: 'Orden de prioridad'
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura de la prioridad.
+	column 'Orden de prioridad'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c826d27-2bae-557c-9426-3f3d4e9ab62c
+		summarizeBy: none
+		sourceColumn: prioridad_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Multiplica la brecha en el puntaje.
+	column 'Peso de la prioridad'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6f21935-0ed0-5672-8b50-76e2ddf9e02a
+		summarizeBy: none
+		sourceColumn: prioridad_peso
+
+		annotation SummarizationSetBy = User
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Cliente.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"cliente", type text}, {"cliente_nombre", type text}, {"segmento_nombre", type text}, {"prioridad", type text}, {"segmento_orden", Int64.Type}, {"prioridad_orden", Int64.Type}, {"prioridad_peso", Int64.Type}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+/// Eje de la prueba sin la venta más grande. Dos filas escritas en Power Query; sin datos del caso.
+table Escenario
+	lineageTag: a9036e98-32ad-5ea2-afb7-d9fef3fdbb33
+
+	/// 1 o 2.
+	column 'Orden de escenario'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 53868c51-30b7-51aa-8ae7-28c7674fb103
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	/// Con todas las ventas o sin la más grande.
+	column Escenario
+		dataType: string
+		lineageTag: 08031085-072e-532f-8ea0-0146c284ab07
+		summarizeBy: none
+		sourceColumn: escenario
+		sortByColumn: 'Orden de escenario'
+
+		annotation SummarizationSetBy = User
+
+	partition Escenario = m
+		mode: import
+		source =
+				let
+					Tabla = #table(type table [orden = Int64.Type, escenario = text], {{1, "Con todas las ventas"}, {2, "Sin la más grande"}})
+				in
+					Tabla
+
+	annotation PBI_ResultType = Table
+

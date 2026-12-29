@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moisés Retuerto · Control de Gestión, Planeamiento Financiero y Análisis de Datos</title>
-  <meta name="description" content="Analista Senior de control de gestión en Lima, con más de 7 años de experiencia. Cinco casos con tablero interactivo: presupuesto, P&amp;L por centro de coste, cierre proyectado, Balanced Scorecard y costeo ABC, con Power BI y SQL Server.">
+  <meta name="description" content="Analista Senior de control de gestión en Lima, con más de 7 años de experiencia. Seis casos con tablero interactivo: presupuesto, P&amp;L por centro de coste, cierre proyectado, Balanced Scorecard, costeo ABC y funnel de ventas, con Power BI y SQL Server.">
   <meta name="author" content="Moisés Retuerto">
   <link rel="canonical" href="https://moisesre.github.io/control-gestion-sap-powerbi/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_PE">
   <meta property="og:title" content="Moisés Retuerto · Control de Gestión, Planeamiento Financiero y Análisis de Datos">
-  <meta property="og:description" content="Cinco casos prácticos de control de gestión con tablero interactivo, la lectura del controller y archivos para descargar.">
+  <meta property="og:description" content="Seis casos prácticos de control de gestión con tablero interactivo, la lectura del controller y archivos para descargar.">
   <meta property="og:url" content="https://moisesre.github.io/control-gestion-sap-powerbi/">
-  <meta property="og:image" content="https://moisesre.github.io/control-gestion-sap-powerbi/media/og.png?v=2">
+  <meta property="og:image" content="https://moisesre.github.io/control-gestion-sap-powerbi/media/og.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Moisés Retuerto: Control de Gestión, Planeamiento Financiero y Análisis de Datos. Cinco casos con tablero interactivo.">
+  <meta property="og:image:alt" content="Moisés Retuerto: Control de Gestión, Planeamiento Financiero y Análisis de Datos. Seis casos con tablero interactivo.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#164E45">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wght-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="assets/css/componentes.css?v=3">
-  <link rel="stylesheet" href="assets/css/hub.css?v=12">
+  <link rel="stylesheet" href="assets/css/hub.css?v=13">
   <link rel="stylesheet" href="assets/css/escena.css?v=2">
   <script type="application/ld+json">
   {
@@ -92,6 +92,10 @@
               <li><a class="submenu__enlace" href="proyectos/costeo-abc/">
                 <span class="submenu__titulo">Costeo por actividades (ABC)</span>
                 <span class="submenu__detalle">Empresa de transporte de carga</span>
+              </a></li>
+              <li><a class="submenu__enlace" href="proyectos/funnel-de-ventas/">
+                <span class="submenu__titulo">Funnel de ventas</span>
+                <span class="submenu__detalle">Cuánto del forecast es creíble</span>
               </a></li>
             </ul>
             <p class="submenu__pie">
@@ -252,7 +256,7 @@
       <div class="contenedor">
         <header class="proyectos__cabecera">
           <h2 class="seccion__titulo" id="titulo-proyectos">Proyectos destacados</h2>
-          <p class="seccion__entrada">Cinco casos con tablero interactivo, lectura del controller y archivos para descargar. Las empresas son ficticias: dos casos usan datos simulados y tres, datos anonimizados.</p>
+          <p class="seccion__entrada">Seis casos con tablero interactivo, lectura del controller y archivos para descargar. Las empresas son ficticias: tres casos usan datos simulados y tres, datos anonimizados.</p>
         </header>
         <!-- bloque:filtros -->
         <form class="buscador" role="search" data-buscador hidden>
@@ -266,6 +270,7 @@
             <button class="filtro" type="button" aria-pressed="false" data-categoria="Estrategia y KPI">Estrategia y KPI</button>
             <button class="filtro" type="button" aria-pressed="false" data-categoria="Presupuesto y resultados">Presupuesto y resultados</button>
             <button class="filtro" type="button" aria-pressed="false" data-categoria="Costos y rentabilidad">Costos y rentabilidad</button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="Gestión comercial">Gestión comercial</button>
           </div>
           <p class="buscador__cuenta" aria-live="polite" data-cuenta></p>
         </form>
@@ -337,6 +342,19 @@
             <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
             <a class="boton tarjeta__boton" href="proyectos/costeo-abc/" aria-label="Explorar proyecto: Costeo por actividades (ABC)">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
           </li>
+          <li class="tarjeta" id="caso-funnel-de-ventas" data-categoria="Gestión comercial" data-busca="funnel de ventas: cuanto del forecast es creible funnel de ventas cuanto del forecast es creible servicios para el sector salud gestion comercial del forecast declarado al creible, la prueba sin la venta mas grande y lo que falta ofrecer a la cartera actual. el forecast sumaba ventas estancadas y probabilidades que nadie habia medido: no se sabia cuanto iba a entrar. ¿cuanto del forecast es creible, donde se traba la venta y a que clientes actuales conviene ofrecer mas servicios? power bi sql server funnel de ventas forecast power bi sql server dax python funnel pipeline forecast oportunidades conversion tasa de cierre etapas cartera venta cruzada clientes crm salud laboratorios dax python">
+            <div class="tarjeta__vista" data-video="media/funnel-de-ventas/animacion-ligera.mp4">
+              <img src="media/funnel-de-ventas/vista.webp" width="960" height="600" loading="lazy" decoding="async" alt="Página Forecast del informe: S/ 10,45 M declarados, S/ 6,61 M creíbles y la cascada que lleva de una cifra a la otra">
+            </div>
+            <div class="tarjeta__texto">
+              <h3 class="tarjeta__titulo"><a href="proyectos/funnel-de-ventas/">Funnel de ventas</a></h3>
+              <p class="tarjeta__sector">Servicios para el sector salud</p>
+              <p class="tarjeta__problema">El forecast sumaba ventas estancadas y probabilidades que nadie había medido: no se sabía cuánto iba a entrar.</p>
+            </div>
+            <p class="tarjeta__hallazgo"><span class="cifra">63,3 %</span> <span>del forecast declarado es creíble, y un tercio de eso depende de una sola venta</span></p>
+            <p class="tarjeta__herramientas"><span class="solo-lectores">Herramientas: </span>Power BI, SQL Server, DAX y Python</p>
+            <a class="boton tarjeta__boton" href="proyectos/funnel-de-ventas/" aria-label="Explorar proyecto: Funnel de ventas">Explorar proyecto<svg aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+          </li>
           <!-- /bloque:tarjetas -->
           <li class="tarjeta-repo" data-repositorio>
             <h3>Documentación técnica</h3>
@@ -346,7 +364,7 @@
         </ul>
         <div class="sin-resultados" data-sin-resultados hidden>
           <p><strong>Ningún proyecto coincide con la búsqueda.</strong> Prueba con otra palabra, por ejemplo «margen» o «iniciativas», o quita la categoría.</p>
-          <button class="boton" type="button" data-limpiar>Ver los cinco proyectos</button>
+          <button class="boton" type="button" data-limpiar>Ver los seis proyectos</button>
         </div>
 
         <!-- Contenido secundario: plegado, y se abre solo al llegar por su enlace (#portafolio, #metodo; sitio.js) -->
@@ -377,9 +395,9 @@
                   <h4 class="grupo__titulo">De dónde salen los datos</h4>
                   <ul class="grupo__lista">
                     <li>Las empresas son ficticias <small>ninguna cifra de los casos corresponde a un empleador real</small></li>
-                    <li>Dos casos usan datos simulados <small>P&amp;L por centros de coste y Balanced Scorecard</small></li>
-                    <li>Tres usan datos anonimizados <small>plan estratégico, venta frente a presupuesto y costeo ABC</small></li>
-                    <li>75 cifras de control <small>cada tablero las recalcula en tu navegador y avisa si alguna no cuadra</small></li>
+                    <li>Tres casos usan datos simulados <small>P&amp;L por centros de coste, Balanced Scorecard y funnel de ventas</small></li>
+                    <li>Los otros tres usan datos anonimizados <small>plan estratégico, venta frente a presupuesto y costeo ABC</small></li>
+                    <li>109 cifras de control <small>cada tablero las recalcula en tu navegador y avisa si alguna no cuadra</small></li>
                   </ul>
                 </div>
               </div>

@@ -1,0 +1,35 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Servidor", "BaseDatos", "Fecha", "Cliente", "Servicio", "Responsable", "Etapa", "Estado", "Motivo de pérdida", "Oportunidad", "Movimiento de etapa", "Foto mensual", "Servicio por mes", "Servicio por ofrecer", "Meta de cartera", "Parámetro", "Paso del forecast", "Escenario", "Contraste", "_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fecha
+ref table Cliente
+ref table Servicio
+ref table Responsable
+ref table Etapa
+ref table Estado
+ref table 'Motivo de pérdida'
+ref table Oportunidad
+ref table 'Movimiento de etapa'
+ref table 'Foto mensual'
+ref table 'Servicio por mes'
+ref table 'Servicio por ofrecer'
+ref table 'Meta de cartera'
+ref table Parámetro
+ref table 'Paso del forecast'
+ref table Escenario
+ref table Contraste
+ref table _Medidas
+
+ref cultureInfo es-ES

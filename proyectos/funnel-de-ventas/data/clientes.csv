@@ -1,0 +1,61 @@
+﻿codigo,nombre,segmento,prioridad,contacto,contacto_cargo
+CL-01,Laboratorios Ardevia,LAB,BAJ,Patricio Nebral,Gerencia de Marketing
+CL-02,Laboratorios Belmoria,LAB,BAJ,Octavio Lumbral,Gerencia Médica
+CL-03,Laboratorios Cordelva,LAB,MED,Delfina Arbizona,Jefatura de Compras
+CL-04,Laboratorios Dantiria,LAB,BAJ,Facundo Lirial,Gerencia Médica
+CL-05,Laboratorios Elvorante,LAB,MED,Teodoro Navascal,Gerencia de Marketing
+CL-06,Laboratorios Fendaria,LAB,ALT,Irene Castelbrún,Gerencia de Marketing
+CL-07,Laboratorios Galdoria,LAB,ALT,Emiliano Sarcedo,Gerencia de Marketing
+CL-08,Laboratorios Hesperal,LAB,MED,Amparo Listrán,Dirección Técnica
+CL-09,Laboratorios Iridalba,LAB,BAJ,Abril Santibarro,Jefatura de Calidad
+CL-10,Laboratorios Jovantes,LAB,MED,Samanta Peralvo,Jefatura de Compras
+CL-11,Laboratorios Kelmaria,LAB,MED,Martina Escobedal,Gerencia Médica
+CL-12,Laboratorios Lorvenia,LAB,MED,Mauro Landazul,Jefatura de Compras
+CL-13,Laboratorios Mirandela,LAB,ALT,Benicio Almuria,Jefatura de Compras
+CL-14,Laboratorios Norvalia,LAB,MED,Rodolfo Iturrial,Dirección Técnica
+CL-15,Laboratorios Ostravel,LAB,MED,Lautaro Vidurri,Jefatura de Compras
+CL-16,Morvania Pharma,LAB,BAJ,Camila Rosandel,Gerencia Médica
+CL-17,Nuvandra Pharma,LAB,ALT,Matilde Rocaverde,Jefatura de Compras
+CL-18,Orbelia Pharma,LAB,MED,Baltasar Ocrán,Jefatura de Calidad
+CL-19,Pravelia Pharma,LAB,MED,Leonor Quintavel,Jefatura de Calidad
+CL-20,Quiventa Pharma,LAB,BAJ,Germán Pradovel,Gerencia de Marketing
+CL-21,Rovandia Pharma,LAB,BAJ,Leandro Espinar Roa,Gerencia de Marketing
+CL-22,Selvaria Pharma,LAB,BAJ,Macarena Uribal,Jefatura de Compras
+CL-23,Tavorela Pharma,LAB,MED,Ciro Montebruno,Gerencia Médica
+CL-24,Ulvenia Pharma,LAB,BAJ,Natalia Serravel,Gerencia Médica
+CL-25,Vexoria Pharma,LAB,BAJ,Nahuel Ormaeche,Gerencia de Marketing
+CL-26,Wendalia Pharma,LAB,MED,Vicente Olivarra,Gerencia de Marketing
+CL-27,Farmacéutica Altobruma,LAB,MED,Ramiro Costafina,Dirección Técnica
+CL-28,Farmacéutica Brisamar,LAB,MED,Elisa Monterrubia,Dirección Técnica
+CL-29,Farmacéutica Cieloverde,LAB,BAJ,Dorian Valcuerna,Dirección Técnica
+CL-30,Farmacéutica Dosfaros,LAB,BAJ,Aitana Velarmino,Jefatura de Compras
+CL-31,Farmacéutica Estrelada,LAB,BAJ,Genoveva Isturia,Jefatura de Calidad
+CL-32,Farmacéutica Granalba,LAB,ALT,Silvano Arcediel,Jefatura de Calidad
+CL-33,Farmacéutica Islaclara,LAB,BAJ,Úrsula Medranel,Dirección Técnica
+CL-34,Farmacéutica Lunaria,LAB,ALT,Iker Fontirroja,Gerencia Médica
+CL-35,Biotec Zarandela,LAB,ALT,Julieta Orbezal,Gerencia de Marketing
+CL-36,Biotec Yelmora,LAB,MED,Adrián Colmera,Jefatura de Calidad
+CL-37,Biotec Xaraluz,LAB,BAJ,Ariadna Pomareda Luz,Jefatura de Operaciones
+CL-38,Biotec Velamora,LAB,MED,Alonso Brizuela Mor,Jefatura de Calidad
+CL-39,Arvenza Medical,DIS,BAJ,Clarisa Univel,Gerencia Médica
+CL-40,Brontia Medical,DIS,BAJ,Micaela Trevijal,Gerencia de Marketing
+CL-41,Calidria Medical,DIS,MED,Nicanor Balderal,Dirección Técnica
+CL-42,Dravena Medical,DIS,ALT,Helena Corvalde,Gerencia Médica
+CL-43,Esquilia Medical,DIS,MED,Estela Guarnizal,Jefatura de Compras
+CL-44,Fulgoria Medical,DIS,ALT,Gael Tormesal,Dirección Técnica
+CL-45,Gravelia Medical,DIS,BAJ,Belén Tarazeda,Gerencia Médica
+CL-46,Diagnóstica Halvera,DIS,ALT,Marcelo Dovaral,Jefatura de Calidad
+CL-47,Diagnóstica Ismenia,DIS,BAJ,Florencia Badenar,Jefatura de Compras
+CL-48,Diagnóstica Jacarel,DIS,BAJ,Noelia Francovar,Gerencia de Marketing
+CL-49,Diagnóstica Kioval,DIS,BAJ,Pilar Andueza Sol,Jefatura de Compras
+CL-50,Diagnóstica Lumbrel,DIS,MED,Rafaela Montiveral,Dirección Técnica
+CL-51,Diagnóstica Monteluz,DIS,BAJ,Horacio Zumaral,Jefatura de Calidad
+CL-52,Dispositivos Nerval,DIS,ALT,Damián Esquerola,Jefatura de Calidad
+CL-53,Dispositivos Olmaria,DIS,MED,Lisandro Beraún Paz,Jefatura de Operaciones
+CL-54,Dispositivos Prismar,DIS,BAJ,Regina Valdelomo,Jefatura de Calidad
+CL-55,Dispositivos Quendal,DIS,MED,Olivia Zarumal,Gerencia de Marketing
+CL-56,Equipos Clínicos Rialva,DIS,BAJ,Ignacia Belmar Sol,Gerencia de Marketing
+CL-57,Equipos Clínicos Solenor,DIS,BAJ,Fátima Oyarbel,Gerencia Médica
+CL-58,Equipos Clínicos Tresolmos,DIS,BAJ,Joaquín Almenaro,Gerencia Médica
+CL-59,Equipos Clínicos Umbrales,DIS,ALT,Lorena Tisnado Rey,Gerencia Médica
+CL-60,Equipos Clínicos Vandoral,DIS,BAJ,Tamara Buenrostro Gil,Jefatura de Compras

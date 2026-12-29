@@ -1,0 +1,224 @@
+{
+  "contrato": "animacion-guion/1",
+  "slug": "funnel-de-ventas",
+  "lienzo": {
+    "ancho": 1600,
+    "alto": 1000,
+    "fps": 30,
+    "fondo": "#FAFBFC"
+  },
+  "salida": {
+    "max_mb": 4,
+    "crf_mp4": 28,
+    "crf_webm": 36
+  },
+  "poster": {
+    "toma": 0,
+    "segundo": 0.3
+  },
+  "tomas": [
+    {
+      "id": "creible",
+      "imagen": "capturas/01_forecast.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.3125,
+          "y": 0.42,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "De S/ 10,45 M declarados, S/ 6,61 M son creíbles",
+        "aparece": 1.4,
+        "desaparece": 5.4
+      },
+      "resaltes": [
+        {
+          "x": 0.0155,
+          "y": 0.202,
+          "ancho": 0.382,
+          "alto": 0.122,
+          "aparece": 2.0,
+          "desaparece": 5.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "concentracion",
+      "imagen": "capturas/01_forecast.png",
+      "duracion": 5.5,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.6875,
+          "y": 0.42,
+          "escala": 1.6
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "Una sola venta sostiene el 34,0 % de lo creíble",
+        "aparece": 1.4,
+        "desaparece": 4.9
+      },
+      "resaltes": [
+        {
+          "x": 0.603,
+          "y": 0.202,
+          "ancho": 0.186,
+          "alto": 0.122,
+          "aparece": 2.0,
+          "desaparece": 4.9
+        },
+        {
+          "x": 0.512,
+          "y": 0.421,
+          "ancho": 0.466,
+          "alto": 0.031,
+          "aparece": 2.0,
+          "desaparece": 4.9
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "funnel",
+      "imagen": "capturas/02_funnel.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.34,
+          "y": 0.665,
+          "escala": 1.5
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "La venta se traba al inicio: el 34,0 % no pasa de Exploración",
+        "aparece": 1.4,
+        "desaparece": 5.4
+      },
+      "resaltes": [
+        {
+          "x": 0.022,
+          "y": 0.457,
+          "ancho": 0.367,
+          "alto": 0.069,
+          "aparece": 2.0,
+          "desaparece": 5.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "riesgo",
+      "imagen": "capturas/03_riesgo.png",
+      "duracion": 5.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.34,
+          "y": 0.42,
+          "escala": 1.5
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "52 ventas llevan más de 90 días sin cambiar de etapa",
+        "aparece": 1.4,
+        "desaparece": 4.4
+      },
+      "resaltes": [
+        {
+          "x": 0.0155,
+          "y": 0.202,
+          "ancho": 0.382,
+          "alto": 0.122,
+          "aparece": 2.0,
+          "desaparece": 4.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    },
+    {
+      "id": "cartera",
+      "imagen": "capturas/04_cartera.png",
+      "duracion": 6.0,
+      "encuadre": "contener",
+      "movimiento": {
+        "tipo": "zoom",
+        "desde": {
+          "x": 0.5,
+          "y": 0.5,
+          "escala": 1.0
+        },
+        "hasta": {
+          "x": 0.66,
+          "y": 0.42,
+          "escala": 1.5
+        },
+        "curva": "suave"
+      },
+      "rotulo": {
+        "texto": "S/ 4,80 M por ofrecer a los clientes actuales",
+        "aparece": 1.4,
+        "desaparece": 5.4
+      },
+      "resaltes": [
+        {
+          "x": 0.799,
+          "y": 0.202,
+          "ancho": 0.187,
+          "alto": 0.122,
+          "aparece": 2.0,
+          "desaparece": 5.4
+        }
+      ],
+      "transicion": {
+        "tipo": "fundido",
+        "duracion": 0.6
+      }
+    }
+  ]
+}

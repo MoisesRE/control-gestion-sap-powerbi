@@ -1,0 +1,60 @@
+/// Hechos: servicios aplicables que un cliente activo no tiene, sin los que ya están en el funnel. Una fila por cliente y servicio.
+table 'Servicio por ofrecer'
+	lineageTag: cea4ec3b-a8d0-52be-bf38-165960eca245
+
+	/// Clave hacia Cliente.
+	column 'Código de cliente'
+		dataType: string
+		isHidden
+		lineageTag: d9794576-7dab-57b0-bc16-fc83b924eda2
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Servicio.
+	column 'Código de servicio'
+		dataType: string
+		isHidden
+		lineageTag: 1c24566f-493d-5200-af77-bcf96c5196c9
+		summarizeBy: none
+		sourceColumn: servicio
+
+		annotation SummarizationSetBy = User
+
+	/// Mediana del valor anual de las ventas aprobadas del servicio, en soles.
+	column 'Valor típico'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5b8adc1f-c97f-542b-9462-0ff472184f9a
+		summarizeBy: none
+		sourceColumn: valor_tipico
+
+		annotation SummarizationSetBy = User
+
+	/// Conversión observada de la etapa A.
+	column 'Tasa aplicada'
+		dataType: double
+		isHidden
+		formatString: 0.0 %
+		lineageTag: 3b40e5d3-ef57-5af1-ba1e-55622417a555
+		summarizeBy: none
+		sourceColumn: conversion_observada
+
+		annotation SummarizationSetBy = User
+
+	partition 'Servicio por ofrecer' = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Servicio por ofrecer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"cliente", type text}, {"servicio", type text}, {"valor_tipico", type number}, {"conversion_observada", type number}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

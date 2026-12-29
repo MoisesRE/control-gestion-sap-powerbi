@@ -1,0 +1,83 @@
+/// Hechos: fechas de etapa de cada venta hasta el corte. Una fila por venta y etapa. Se relaciona solo con Oportunidad; la etapa se cruza en las medidas.
+table 'Movimiento de etapa'
+	lineageTag: c9b40579-36fb-5dc3-b39f-c544762d03a4
+
+	/// Clave hacia Oportunidad.
+	column 'Código de venta'
+		dataType: string
+		isHidden
+		lineageTag: 9016c519-dc6c-5f0f-9b66-731dba574a88
+		summarizeBy: none
+		sourceColumn: oportunidad
+
+		annotation SummarizationSetBy = User
+
+	/// Letra de la etapa a la que llegó la venta.
+	column 'Etapa registrada'
+		dataType: string
+		isHidden
+		lineageTag: 1664a438-58a4-510c-af27-2fab662032e7
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = User
+
+	/// Fecha en que llegó a la etapa.
+	column 'Fecha de etapa'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 48bf192c-8899-57c5-8cd3-99ea7e92d6b5
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Siguiente etapa registrada; vacío en la última.
+	column 'Etapa siguiente'
+		dataType: string
+		isHidden
+		lineageTag: 9a0ba024-41c2-5dfa-9362-9bafaa964f77
+		summarizeBy: none
+		sourceColumn: etapa_siguiente
+
+		annotation SummarizationSetBy = User
+
+	/// Días hasta la siguiente etapa; vacío si las fechas están fuera de orden.
+	column 'Días en la etapa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 802f2628-6638-52ce-8f98-019cd659d7ea
+		summarizeBy: none
+		sourceColumn: dias_en_etapa
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = la etapa siguiente tiene una fecha anterior.
+	column 'Par fuera de orden'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: f4713491-6c2b-5b10-a68d-da23991a5690
+		summarizeBy: none
+		sourceColumn: par_fuera_de_orden
+
+		annotation SummarizationSetBy = User
+
+	partition 'Movimiento de etapa' = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Movimiento de etapa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"oportunidad", type text}, {"etapa", type text}, {"etapa_siguiente", type text}, {"fecha", type date}, {"par_fuera_de_orden", type logical}, {"dias_en_etapa", Int64.Type}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

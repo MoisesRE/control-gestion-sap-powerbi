@@ -1,0 +1,82 @@
+/// Parámetros del caso en una sola fila: corte, umbral, plazo y límites de cobertura. Sin relaciones: la leen las medidas.
+table Parámetro
+	isHidden
+	lineageTag: 879ad34b-e571-5824-a655-18c4a4bd4bda
+
+	/// Nombre de la empresa ficticia.
+	column Empresa
+		dataType: string
+		isHidden
+		lineageTag: 5c4a090f-6d37-5e9a-a1c3-2f9e585e3bc0
+		summarizeBy: none
+		sourceColumn: empresa
+
+		annotation SummarizationSetBy = User
+
+	/// Fecha en que se lee el funnel.
+	column 'Fecha de corte'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: ad0058d9-9c6d-588a-bc28-3e95ec9db5c7
+		summarizeBy: none
+		sourceColumn: fecha_corte
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Días sin mover hasta los que una venta es vigente.
+	column 'Umbral de días'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d129c957-3ce1-5ec1-9355-e10c15df3524
+		summarizeBy: none
+		sourceColumn: umbral_dias
+
+		annotation SummarizationSetBy = User
+
+	/// Plazo del forecast creíble y de la conversión observada.
+	column 'Plazo en meses'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec4eb55f-7d1d-5c0b-b6ba-89a7ee9be801
+		summarizeBy: none
+		sourceColumn: plazo_meses
+
+		annotation SummarizationSetBy = User
+
+	/// Cobertura por debajo de la cual la oportunidad es alta.
+	column 'Límite de cobertura alta'
+		dataType: double
+		isHidden
+		formatString: 0.0 %
+		lineageTag: b8e35610-5349-59ee-ac00-35bd2ee07ca4
+		summarizeBy: none
+		sourceColumn: cobertura_alta
+
+		annotation SummarizationSetBy = User
+
+	/// Cobertura por encima de la cual la oportunidad es baja.
+	column 'Límite de cobertura baja'
+		dataType: double
+		isHidden
+		formatString: 0.0 %
+		lineageTag: ef0e0114-35e4-5946-a6c8-997b0973c622
+		summarizeBy: none
+		sourceColumn: cobertura_baja
+
+		annotation SummarizationSetBy = User
+
+	partition Parámetro = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Parametro"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

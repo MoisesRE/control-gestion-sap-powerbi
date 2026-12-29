@@ -24,7 +24,7 @@
   var TIPOS_BASE = ['suma', 'conteo', 'conteo_distinto', 'promedio', 'minimo', 'maximo'];
   var TIPOS_COMPUESTOS = ['cociente', 'diferencia', 'variacion', 'negativo'];
   var TIPOS_FORMATO = ['numero', 'moneda', 'porcentaje', 'puntos', 'indice'];
-  var TIPOS_VISUAL = ['kpi', 'lineas', 'barras', 'cascada', 'pareto', 'tabla', 'embudo', 'calor'];
+  var TIPOS_VISUAL = ['kpi', 'lineas', 'barras', 'cascada', 'pareto', 'tabla', 'funnel', 'calor'];
   var NIVELES_CALOR = 5;         // tonos del mapa de calor (--calor-1 … --calor-5)
   var TIPOS_SEGMENTADOR = ['botones', 'desplegable'];
 
@@ -629,11 +629,11 @@
               if (s && s.sentido !== undefined && ['mayor_mejor', 'menor_mejor'].indexOf(s.sentido) < 0) p.push(dv + ': "semaforo.sentido" debe ser mayor_mejor o menor_mejor');
             }
             break;
-          case 'embudo':
+          case 'funnel':
             dim(v.eje, 'eje'); med(v.medida, 'medida');
             validarFormato(v.formato, dv, p);
             if (v.conversion !== undefined && typeof v.conversion !== 'boolean') p.push(dv + ': "conversion" debe ser true o false');
-            if (m && tieneDim(v.eje) && m.dimensiones[v.eje].valores.length < 2) p.push(dv + ': el embudo necesita al menos dos etapas en "' + v.eje + '"');
+            if (m && tieneDim(v.eje) && m.dimensiones[v.eje].valores.length < 2) p.push(dv + ': el funnel necesita al menos dos etapas en "' + v.eje + '"');
             break;
           case 'calor':
             dim(v.filas, 'filas'); med(v.medida, 'medida');
@@ -712,18 +712,18 @@
   /** Dimensiones por las que un visual puede filtrar a los demás; la primera es la principal. */
   function dimensionesDe(def) {
     switch (def.tipo) {
-      case 'barras': case 'lineas': case 'pareto': case 'embudo': return [def.eje];
+      case 'barras': case 'lineas': case 'pareto': case 'funnel': return [def.eje];
       case 'tabla': return [def.filas];
       case 'calor': return [def.filas, def.columnas];
     }
     return [];
   }
 
-  /** Embudo: etapas en el orden de la dimensión, con lo que pasa de cada una a la siguiente. */
-  function calcularEmbudo(modelo, v, f) {
+  /** Funnel: etapas en el orden de la dimensión, con lo que pasa de cada una a la siguiente. */
+  function calcularFunnel(modelo, v, f) {
     var indice = modelo.dimensiones[v.eje].indice;
     var grupos = modelo.agruparPor([v.medida], v.eje, f, { conVacios: true });
-    // Una etapa sin filas es un cero (nadie llegó); si no hay ninguna fila, no hay embudo
+    // Una etapa sin filas es un cero (nadie llegó); si no hay ninguna fila, no hay funnel
     var hay = grupos.some(function (g) { return g.valores[0] !== null; });
     var etapas = hay ? grupos.map(function (g) { return { id: g.id, nombre: g.nombre, corto: g.corto, valor: g.valores[0] || 0 }; }) : [];
     var conConversion = v.conversion !== false;
@@ -736,7 +736,7 @@
       if (e.conversion !== null && (menor === null || e.conversion < etapas[menor].conversion)) menor = i;
     });
     return {
-      tipo: 'embudo', dimension: v.eje, categorias: etapas, conConversion: conConversion, menorPaso: menor,
+      tipo: 'funnel', dimension: v.eje, categorias: etapas, conConversion: conConversion, menorPaso: menor,
       medidaNombre: nombreMedida(modelo, v.medida, v.nombre), formato: v.formato || modelo.formatoDe(v.medida)
     };
   }
@@ -991,7 +991,7 @@
           medidaNombre: nombreMedida(modelo, v.medida, v.nombre), formato: v.formato || modelo.formatoDe(v.medida)
         };
       }
-      case 'embudo': return calcularEmbudo(modelo, v, f);
+      case 'funnel': return calcularFunnel(modelo, v, f);
       case 'calor': return calcularCalor(modelo, v, f);
       case 'tabla': {
         if (v.pivote) return tablaPivote(modelo, v, f);

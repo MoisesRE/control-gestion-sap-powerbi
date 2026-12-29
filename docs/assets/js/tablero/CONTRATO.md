@@ -191,10 +191,10 @@ negocio que responde la página), `segmentadores` y `visuales`.
 | Campo | Regla |
 |---|---|
 | `id` | Único en la página |
-| `tipo` | `kpi`, `lineas`, `barras`, `cascada`, `pareto`, `embudo`, `tabla`, `calor` |
+| `tipo` | `kpi`, `lineas`, `barras`, `cascada`, `pareto`, `funnel`, `tabla`, `calor` |
 | `titulo`, `subtitulo` | `titulo` obligatorio salvo en `kpi`. Que el título diga la conclusión o la pregunta. |
 | `ancho` | 2 a 12 columnas en escritorio (por defecto 6). En móvil todo ocupa el ancho, salvo las tarjetas KPI, de dos en dos. |
-| `alto` | `s`, `m` o `l` (220, 300 o 380 px). Un `embudo` crece si no llega a 46 px por etapa; en `calor` es un tope (320, 440 o 600 px, y nunca más del 70 % de la ventana): con más filas, se desliza por dentro. |
+| `alto` | `s`, `m` o `l` (220, 300 o 380 px). Un `funnel` crece si no llega a 46 px por etapa; en `calor` es un tope (320, 440 o 600 px, y nunca más del 70 % de la ventana): con más filas, se desliza por dentro. |
 | `ayuda` | Opcional, texto de una o dos frases: qué mide y cómo se calcula. Pone un «?» junto al título. Recomendado en todos los `kpi`. |
 | `filtra` | `false` para que no filtre a los demás |
 | `ignora` | Opcional, lista de dimensiones cuyos segmentadores y selecciones **no** filtran este visual (como «Editar interacciones → Ninguno» en Power BI; p. ej. `["mes"]` para que una curva S muestre siempre el año) |
@@ -239,10 +239,10 @@ verificador falla si la cascada no cuadra (revisa el signo del P&L).
 `unidad_plural` («clientes»). Dibuja la participación en barras y el acumulado en línea, en
 un solo eje de 0 a 100 %, y escribe «12 de 24 clientes concentran el 80 % del total».
 
-### `embudo`
+### `funnel`
 
 ```json
-{ "tipo": "embudo", "eje": "etapa", "medida": "ventas_etapa" }
+{ "tipo": "funnel", "eje": "etapa", "medida": "ventas_etapa" }
 ```
 
 | Campo | Regla |

@@ -1,0 +1,46 @@
+/// Metas de los cuatro indicadores de cartera. Sin relaciones: la leen las medidas.
+table 'Meta de cartera'
+	isHidden
+	lineageTag: 75dab8e3-f070-53fa-94c9-f5374183e673
+
+	/// Clave del indicador.
+	column 'Código de indicador'
+		dataType: string
+		isHidden
+		lineageTag: b206c096-2123-5420-9681-ffc430a4540e
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del indicador.
+	column Indicador
+		dataType: string
+		isHidden
+		lineageTag: 93bd38e9-9ce8-508b-881f-03f682c7bdf7
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = User
+
+	/// Valor de la meta; los porcentajes, como fracción.
+	column Meta
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 6e5547fc-1fac-5daf-a099-3b80e0353ed5
+		summarizeBy: none
+		sourceColumn: meta
+
+		annotation SummarizationSetBy = User
+
+	partition 'Meta de cartera' = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "MetaCartera"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

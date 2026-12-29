@@ -1,6 +1,6 @@
 /* =========================================================================
    Tablero: opciones de ECharts por tipo de visual (líneas, barras, cascada,
-   Pareto, embudo). Recibe los datos ya calculados por modelo.js y devuelve la opción.
+   Pareto, funnel). Recibe los datos ya calculados por modelo.js y devuelve la opción.
    Reglas de marca (skill dataviz + DISENO.md): marcas finas, un solo eje,
    color por entidad y nunca por rango, texto siempre en tinta, rejilla tenue.
    ========================================================================= */
@@ -444,11 +444,11 @@
   }
 
   /* ---------------------------------------------------------------------
-     Embudo: una barra centrada por etapa y, entre dos etapas, lo que pasa
+     Funnel: una barra centrada por etapa y, entre dos etapas, lo que pasa
      --------------------------------------------------------------------- */
   var PORCENTAJE = { tipo: 'porcentaje', decimales: 1 };
 
-  function embudo(datos, visual, t, ctx) {
+  function funnel(datos, visual, t, ctx) {
     var o = base(t, ctx);
     var etapas = datos.categorias;
     var n = etapas.length;
@@ -480,7 +480,7 @@
         (e.conversion !== null ? filaTooltip(null, null, formatear(e.conversion, PORCENTAJE), 'pasa a ' + sig.nombre, t) : '');
     };
     o.series = [{
-      id: 'embudo', type: 'custom',
+      id: 'funnel', type: 'custom',
       data: etapas.map(function (e, i) { return [e.valor, i]; }),
       encode: { x: 0, y: 1 },
       renderItem: function (params, api) {
@@ -606,7 +606,7 @@
         })
       };
     }
-    if (datos.tipo === 'embudo') {
+    if (datos.tipo === 'funnel') {
       return {
         columnas: [etiquetaDimension, datos.medidaNombre].concat(datos.conConversion ? ['Pasa a la siguiente', 'Del inicio'] : []),
         filas: datos.categorias.map(function (e) {
@@ -627,8 +627,8 @@
     return { columnas: [], filas: [] };
   }
 
-  /** Dónde se pierde más y cuánto llega al final; va escrito debajo del embudo. */
-  function notaEmbudo(datos) {
+  /** Dónde se pierde más y cuánto llega al final; va escrito debajo del funnel. */
+  function notaFunnel(datos) {
     if (datos.menorPaso === null) return '';
     var e = datos.categorias, i = datos.menorPaso, fin = e[e.length - 1];
     return 'Donde más se pierde: de ' + e[i].nombre + ' a ' + e[i + 1].nombre + ' pasa el ' + formatear(e[i].conversion, PORCENTAJE) + '.' +
@@ -654,8 +654,8 @@
       if (datos.tipo === 'pareto' && datos.alcanzaUmbral) {
         return datos.alcanzaUmbral + ' de ' + datos.categoriasTotales + ' concentran el ' + Math.round(datos.umbral * 100) + ' % del total.';
       }
-      if (datos.tipo === 'embudo') {
-        return datos.categorias.map(function (e) { return e.nombre + ' ' + modelo.formatear(e.valor, datos.formato); }).join(', ') + '. ' + notaEmbudo(datos);
+      if (datos.tipo === 'funnel') {
+        return datos.categorias.map(function (e) { return e.nombre + ' ' + modelo.formatear(e.valor, datos.formato); }).join(', ') + '. ' + notaFunnel(datos);
       }
       if (datos.tipo === 'calor') {
         return datos.filas.length + ' filas de ' + datos.filasEtiqueta + ' por ' + datos.columnas.length + ' columnas de ' + datos.columnasEtiqueta + '. Medida: ' + datos.medidaNombre + '.';
@@ -667,9 +667,9 @@
   T.visuales = {
     tema: tema,
     escapar: escapar,
-    opciones: { lineas: lineas, barras: barras, cascada: cascada, pareto: pareto, embudo: embudo },
+    opciones: { lineas: lineas, barras: barras, cascada: cascada, pareto: pareto, funnel: funnel },
     leyenda: leyenda,
-    notaEmbudo: notaEmbudo,
+    notaFunnel: notaFunnel,
     textoCelda: textoCelda,
     tablaDeDatos: tablaDeDatos,
     resumen: resumen

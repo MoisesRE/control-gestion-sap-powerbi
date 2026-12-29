@@ -1,0 +1,11 @@
+/// Servidor de SQL Server donde está la base.
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3ceea832-62dd-5b80-8094-63d8f422e129
+
+	annotation PBI_ResultType = Text
+
+/// Base de datos con las vistas del esquema rpt.
+expression BaseDatos = "FunnelVentas_Portafolio" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e9044a2-d58f-5154-9692-1100ac5b5ab4
+
+	annotation PBI_ResultType = Text

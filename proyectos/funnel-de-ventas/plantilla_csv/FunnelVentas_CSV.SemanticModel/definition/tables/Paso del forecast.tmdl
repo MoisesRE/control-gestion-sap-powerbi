@@ -1,0 +1,39 @@
+/// Los cuatro pasos de la cascada, en orden fijo. Eje sin relaciones: el importe lo calculan las medidas; el de la vista no se importa.
+table 'Paso del forecast'
+	lineageTag: f0017af5-de0a-51a7-8250-e76cb35c289a
+
+	/// De 1 a 4.
+	column 'Orden de paso'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e67c4de-8df1-5569-941c-f9e5f3abb793
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del paso.
+	column Paso
+		dataType: string
+		lineageTag: b40040d7-68bf-5e44-9110-bc32fd695349
+		summarizeBy: none
+		sourceColumn: concepto
+		sortByColumn: 'Orden de paso'
+
+		annotation SummarizationSetBy = User
+
+	partition 'Paso del forecast' = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Paso del forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"concepto", type text}, {"orden", Int64.Type}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

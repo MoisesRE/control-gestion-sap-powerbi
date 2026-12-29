@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "actualizado": "2026-12-28",
+  "actualizado": "2026-12-29",
   "nota": "Registro de casos: única fuente del menú, las tarjetas del hub, las migas, los recursos descargables y el paso entre casos. Después de editarlo: python herramientas/generar_bloques.py. Agregar un caso = una entrada aquí + su página en proyectos/<slug>/ (plantillas/caso). 'estado': 'publicado' enlaza a la página; 'en_preparacion' lo deja fuera del menú y de las tarjetas. 'categoria' debe ser una de 'categorias'. 'palabras_clave' solo alimenta la búsqueda; 'problema', 'hallazgo' y 'stack' son lo que se lee en la tarjeta: el hallazgo es una cifra que está en la página del caso. En 'recursos', 'archivo' es un activo del Release <slug>-v1 y 'ruta' una carpeta o archivo del repositorio.",
-  "categorias": ["Estrategia y KPI", "Presupuesto y resultados", "Costos y rentabilidad"],
+  "categorias": ["Estrategia y KPI", "Presupuesto y resultados", "Costos y rentabilidad", "Gestión comercial"],
   "proyectos": [
     {
       "slug": "planeamiento-estrategico",
@@ -230,6 +230,54 @@
         ],
         "codigo": [
           { "ruta": "", "nombre": "Código del proyecto", "texto": "El motor SQL, el proyecto PBIP en texto y los scripts de exportación y control." }
+        ]
+      }
+    },
+    {
+      "slug": "funnel-de-ventas",
+      "orden": 6,
+      "estado": "publicado",
+      "provisional": false,
+      "titulo": "Funnel de ventas: cuánto del forecast es creíble",
+      "titulo_corto": "Funnel de ventas",
+      "menu_detalle": "Cuánto del forecast es creíble",
+      "sector": "Servicios para el sector salud",
+      "empresa_ficticia": "Vitarenor",
+      "categoria": "Gestión comercial",
+      "problema": "El forecast sumaba ventas estancadas y probabilidades que nadie había medido: no se sabía cuánto iba a entrar.",
+      "pregunta": "¿Cuánto del forecast es creíble, dónde se traba la venta y a qué clientes actuales conviene ofrecer más servicios?",
+      "descripcion": "Del forecast declarado al creíble, la prueba sin la venta más grande y lo que falta ofrecer a la cartera actual.",
+      "etiquetas": ["Power BI", "SQL Server", "Funnel de ventas", "Forecast"],
+      "palabras_clave": ["funnel", "pipeline", "forecast", "oportunidades", "conversión", "tasa de cierre", "etapas", "cartera", "venta cruzada", "clientes", "CRM", "salud", "laboratorios", "DAX", "Python"],
+      "stack": ["Power BI", "SQL Server", "DAX", "Python"],
+      "hallazgo": { "valor": "63,3 %", "texto": "del forecast declarado es creíble, y un tercio de eso depende de una sola venta" },
+      "vista_alt": "Página Forecast del informe: S/ 10,45 M declarados, S/ 6,61 M creíbles y la cascada que lleva de una cifra a la otra",
+      "media": { "vista": "media/funnel-de-ventas/vista.webp", "poster": "media/funnel-de-ventas/poster.webp", "video_mp4": "media/funnel-de-ventas/animacion-ligera.mp4" },
+      "recursos": {
+        "powerbi": [
+          { "archivo": "FunnelVentas_Demo.pbix", "nombre": "Informe con datos", "texto": "El informe completo con datos simulados, listo para explorar.", "bytes": 353440 },
+          { "archivo": "FunnelVentas_Plantilla.pbit", "nombre": "Plantilla sin datos", "texto": "El modelo y el informe sin datos. Al abrirla, pide la carpeta donde guardaste los CSV.", "bytes": 148082 }
+        ],
+        "datos": [
+          { "archivo": "funnel-de-ventas-datos.zip", "nombre": "Tablas del modelo", "texto": "Las tablas que lee el modelo, en CSV UTF-8 comprimidos en un ZIP.", "bytes": 88001 }
+        ],
+        "documentacion": [
+          { "ruta": "README.md", "nombre": "Guía del proyecto" },
+          { "ruta": "docs/diccionario_datos.md", "nombre": "Diccionario de datos" },
+          { "ruta": "docs/modelo_datos.md", "nombre": "Modelo de datos" },
+          { "ruta": "docs/medidas.md", "nombre": "Medidas DAX" },
+          { "ruta": "docs/supuestos.md", "nombre": "Supuestos" },
+          { "ruta": "docs/validacion_dax.md", "nombre": "Validación en DAX" },
+          { "ruta": "docs/validacion.md", "nombre": "Validación en SQL" }
+        ],
+        "capturas": [
+          { "archivo": "01_forecast.webp", "nombre": "Forecast" },
+          { "archivo": "02_funnel.webp", "nombre": "Funnel" },
+          { "archivo": "03_riesgo.webp", "nombre": "Riesgo" },
+          { "archivo": "04_cartera.webp", "nombre": "Cartera" }
+        ],
+        "codigo": [
+          { "ruta": "", "nombre": "Código del proyecto", "texto": "SQL, el proyecto PBIP en texto y los scripts de datos, exportación y control." }
         ]
       }
     }

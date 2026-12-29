@@ -1,0 +1,6 @@
+/// Carpeta donde están los CSV. Cámbiala por la ruta donde descomprimiste los datos.
+expression CarpetaDatos = "C:\Datos\funnel-de-ventas\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f0f5f0e-9b1c-5b0e-8a51-0d3c7b1f2a64
+
+	annotation PBI_ResultType = Text
+

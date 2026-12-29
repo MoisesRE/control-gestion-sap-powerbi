@@ -1,0 +1,73 @@
+/// Hechos: servicios activos a cada fin de mes. Una fila por mes, cliente y servicio aplicable; «No aplica» no tiene fila.
+table 'Servicio por mes'
+	lineageTag: 2f7fa9f8-6b71-515c-b332-69fb61f0c7e8
+
+	/// Último día del mes. Clave hacia Fecha.
+	column 'Cierre de mes'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 49ba3dd5-fcad-591c-93fd-73f4ca59b46e
+		summarizeBy: none
+		sourceColumn: fin_mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Clave hacia Cliente.
+	column 'Código de cliente'
+		dataType: string
+		isHidden
+		lineageTag: 4e57fdb2-a69f-5845-b060-ef499d5e9de0
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Servicio.
+	column 'Código de servicio'
+		dataType: string
+		isHidden
+		lineageTag: a7aee661-cb44-59ee-80ef-1bf75c24d789
+		summarizeBy: none
+		sourceColumn: servicio
+
+		annotation SummarizationSetBy = User
+
+	/// 1 = el servicio estaba activo ese día.
+	column Brindado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c42e6f8-73a0-5908-8494-e125da267250
+		summarizeBy: none
+		sourceColumn: brindado
+
+		annotation SummarizationSetBy = User
+
+	/// Siempre 1; se suma para el denominador de la cobertura.
+	column Aplicable
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3fd5b284-97f2-59b8-b463-55d51284f701
+		summarizeBy: none
+		sourceColumn: aplicable
+
+		annotation SummarizationSetBy = User
+
+	partition 'Servicio por mes' = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Servicio por mes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"cliente", type text}, {"servicio", type text}, {"fin_mes", type date}, {"brindado", Int64.Type}, {"aplicable", Int64.Type}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

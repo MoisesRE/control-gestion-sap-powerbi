@@ -1,0 +1,5 @@
+﻿codigo,nombre,peso,orden
+PRO,En proceso,,1
+STB,Stand-by,0,2
+APR,Aprobado,1,3
+REC,Rechazado,0,4

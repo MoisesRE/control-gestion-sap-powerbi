@@ -1,0 +1,5 @@
+﻿codigo,nombre,meta,orden
+servicios_por_cliente,Servicios por cliente,2.0,1
+cobertura,Cobertura,0.4,2
+multiservicio,Multiservicio,0.55,3
+tres_o_mas,Tres o más servicios,0.3,4

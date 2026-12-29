@@ -1,0 +1,8 @@
+﻿codigo,nombre,probabilidad,orden
+A,Exploración,0.1,1
+B,Levantamiento,0.2,2
+C,Propuesta,0.35,3
+D,En revisión,0.55,4
+E,Negociación,0.75,5
+F,Cierre,0.9,6
+G,Inicio de servicio,1.0,7

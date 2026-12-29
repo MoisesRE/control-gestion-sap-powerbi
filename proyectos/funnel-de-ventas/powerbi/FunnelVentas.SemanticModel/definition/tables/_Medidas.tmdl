@@ -1,0 +1,1495 @@
+/// Todas las medidas del modelo, por carpetas.
+table _Medidas
+	lineageTag: 0f0a6d16-6c05-5201-a3ba-475a08f66439
+
+	/// Paso 1. Valor anual de cada venta En proceso por la probabilidad declarada de su etapa, leída de la tabla Etapa.
+	measure 'Forecast declarado' =
+			CALCULATE(
+				SUMX(Oportunidad, Oportunidad[Valor] * RELATED(Etapa[Probabilidad declarada])),
+				KEEPFILTERS(Oportunidad[Código de estado] = "PRO")
+			)
+		displayFolder: 1 Forecast
+		lineageTag: 134b51e9-8687-553b-a7ed-8908dde11d67
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Forecast declarado]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Forecast declarado]), TextoSoles([Forecast declarado])))
+				)
+
+	/// Paso 2, con signo negativo. Parte del declarado que viene de ventas con más de 90 días sin mover.
+	measure Estancado = - CALCULATE([Forecast declarado], KEEPFILTERS(Oportunidad[Situación] = "Estancada"))
+		displayFolder: 1 Forecast
+		lineageTag: db55abdc-b628-518b-9b7a-7a0b5937b38c
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Estancado]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Estancado]), TextoSoles([Estancado])))
+				)
+
+	/// Paso 3. Cambio de probabilidad en las ventas vigentes: conversión observada menos probabilidad declarada. Puede sumar o restar.
+	measure 'Ajuste por conversión' =
+			CALCULATE(
+				SUMX(Oportunidad, Oportunidad[Valor] * (RELATED(Etapa[Tasa observada]) - RELATED(Etapa[Probabilidad declarada]))),
+				KEEPFILTERS(Oportunidad[Situación] = "Vigente")
+			)
+		displayFolder: 1 Forecast
+		lineageTag: 6e51e7ac-94e8-5e71-a252-b145acab5072
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ajuste por conversión]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Ajuste por conversión]), TextoSoles([Ajuste por conversión])))
+				)
+
+	/// Paso 4. Valor anual de las ventas vigentes por la conversión observada de su etapa. Es igual a declarado + estancado + ajuste.
+	measure 'Forecast creíble' =
+			CALCULATE(
+				SUMX(Oportunidad, Oportunidad[Valor] * RELATED(Etapa[Tasa observada])),
+				KEEPFILTERS(Oportunidad[Situación] = "Vigente")
+			)
+		displayFolder: 1 Forecast
+		lineageTag: ada90d42-e212-5eba-b852-ae9663c9b9de
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Forecast creíble]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Forecast creíble]), TextoSoles([Forecast creíble])))
+				)
+
+	/// Forecast declarado menos forecast creíble: lo que el comité espera y el método no respalda.
+	measure Faltante = [Forecast declarado] - [Forecast creíble]
+		displayFolder: 1 Forecast
+		lineageTag: 84b823e6-9490-56ce-abc8-6d895fffe593
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Faltante]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Faltante]), TextoSoles([Faltante])))
+				)
+
+	/// Qué parte del forecast declarado es creíble.
+	measure 'Creíble sobre declarado' = DIVIDE([Forecast creíble], [Forecast declarado])
+		displayFolder: 1 Forecast
+		lineageTag: 0169967d-4adb-5fce-82d3-841dda3e0619
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Creíble sobre declarado]),
+					FormatoFijo(TextoPorcentaje([Creíble sobre declarado]))
+				)
+
+	/// Valor mensual × 12 de las ventas, sin ponderar. Una venta sin valor registrado vale 0.
+	measure 'Valor anual' = SUM(Oportunidad[Valor])
+		displayFolder: 1 Forecast
+		lineageTag: 4f314861-ff83-514d-90d5-a3df0ee236a9
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Valor anual]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Valor anual]), TextoSoles([Valor anual])))
+				)
+
+	/// Código de la venta que más aporta al forecast creíble con los filtros elegidos.
+	measure 'Venta más grande' =
+			CONCATENATEX(
+				TOPN(1, FILTER(VALUES(Oportunidad[Venta]), [Forecast creíble] > 0), [Forecast creíble], DESC, Oportunidad[Venta], ASC),
+				Oportunidad[Venta]
+			)
+		displayFolder: 2 Concentración
+		lineageTag: a7e76d5b-1189-564f-b1d2-1f59dfaaec79
+
+	/// Valor anual, sin ponderar, de la venta que más aporta al forecast creíble.
+	measure 'Valor de la venta más grande' =
+			VAR _venta = [Venta más grande]
+			RETURN
+				CALCULATE([Valor anual], KEEPFILTERS(Oportunidad[Venta] = _venta))
+		displayFolder: 2 Concentración
+		lineageTag: cbf8600b-bf5b-52dd-8c4f-f1865ec70f74
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Valor de la venta más grande]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Valor de la venta más grande]), TextoSoles([Valor de la venta más grande])))
+				)
+
+	/// Cuánto pone en el declarado la venta que más aporta al creíble.
+	measure 'Aporte de la más grande al declarado' =
+			VAR _venta = [Venta más grande]
+			RETURN
+				CALCULATE([Forecast declarado], KEEPFILTERS(Oportunidad[Venta] = _venta))
+		displayFolder: 2 Concentración
+		lineageTag: 5f9ea9bf-b95d-5d73-8e1c-a696afddd4d5
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Aporte de la más grande al declarado]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Aporte de la más grande al declarado]), TextoSoles([Aporte de la más grande al declarado])))
+				)
+
+	/// Cuánto pone en el creíble la venta más grande.
+	measure 'Aporte de la más grande al creíble' =
+			VAR _venta = [Venta más grande]
+			RETURN
+				CALCULATE([Forecast creíble], KEEPFILTERS(Oportunidad[Venta] = _venta))
+		displayFolder: 2 Concentración
+		lineageTag: c6b24b38-52fb-57a9-988c-4c3728e5ea78
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Aporte de la más grande al creíble]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Aporte de la más grande al creíble]), TextoSoles([Aporte de la más grande al creíble])))
+				)
+
+	/// Parte del declarado que depende de una sola venta. Es también lo que cae si esa venta no entra.
+	measure 'Concentración en el declarado' = DIVIDE([Aporte de la más grande al declarado], [Forecast declarado])
+		displayFolder: 2 Concentración
+		lineageTag: a526d13e-2795-5dee-b3ab-8c6451aca13a
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Concentración en el declarado]),
+					FormatoFijo(TextoPorcentaje([Concentración en el declarado]))
+				)
+
+	/// Parte del creíble que depende de una sola venta. Es también lo que cae si esa venta no entra.
+	measure 'Concentración en el creíble' = DIVIDE([Aporte de la más grande al creíble], [Forecast creíble])
+		displayFolder: 2 Concentración
+		lineageTag: 9909312d-fa36-5d4b-9df3-a1cc6820d986
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Concentración en el creíble]),
+					FormatoFijo(TextoPorcentaje([Concentración en el creíble]))
+				)
+
+	/// Prueba de estrés: forecast declarado sin la venta más grande.
+	measure 'Declarado sin la más grande' = [Forecast declarado] - [Aporte de la más grande al declarado]
+		displayFolder: 2 Concentración
+		lineageTag: dd6717e7-83c0-579c-bd92-1e90ec1aa373
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Declarado sin la más grande]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Declarado sin la más grande]), TextoSoles([Declarado sin la más grande])))
+				)
+
+	/// Prueba de estrés: forecast creíble sin la venta más grande. Las tasas de conversión no cambian.
+	measure 'Creíble sin la más grande' = [Forecast creíble] - [Aporte de la más grande al creíble]
+		displayFolder: 2 Concentración
+		lineageTag: 9650a0a7-ee70-5150-853c-98716b9d4836
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Creíble sin la más grande]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Creíble sin la más grande]), TextoSoles([Creíble sin la más grande])))
+				)
+
+	/// Foto con la que se contrasta el método: 12 meses antes del corte.
+	measure 'Fecha del contraste' = EOMONTH(MAX('Parámetro'[Fecha de corte]), - MAX('Parámetro'[Plazo en meses]))
+		formatString: dd/mm/yyyy
+		displayFolder: 3 Contraste histórico
+		lineageTag: 98b5d294-592e-5e2d-8210-d95fe225728e
+
+	/// Ventas que estaban En proceso en la foto del contraste.
+	measure 'Ventas del contraste' =
+			VAR _foto = [Fecha del contraste]
+			RETURN
+				CALCULATE(COUNTROWS('Foto mensual'), 'Foto mensual'[Fecha de foto] = _foto, 'Foto mensual'[Estado en la foto] = "PRO")
+		displayFolder: 3 Contraste histórico
+		lineageTag: 85378c46-5c9b-5efd-abea-9f186b6c669e
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas del contraste]),
+					FormatoFijo(TextoNumero([Ventas del contraste], 0))
+				)
+
+	/// Forecast declarado en la foto del contraste.
+	measure 'Declarado del contraste' =
+			VAR _foto = [Fecha del contraste]
+			RETURN
+				CALCULATE(SUM('Foto mensual'[Declarado en la foto]), 'Foto mensual'[Fecha de foto] = _foto, 'Foto mensual'[Estado en la foto] = "PRO")
+		displayFolder: 3 Contraste histórico
+		lineageTag: d29b5c15-d2fe-5dec-8eca-115a5f325eef
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Declarado del contraste]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Declarado del contraste]), TextoSoles([Declarado del contraste])))
+				)
+
+	/// Forecast creíble en la foto del contraste, con las tasas medidas en el corte. No es una prueba independiente: las tasas salen del mismo periodo.
+	measure 'Creíble del contraste' =
+			VAR _foto = [Fecha del contraste]
+			RETURN
+				CALCULATE(SUM('Foto mensual'[Creíble en la foto]), 'Foto mensual'[Fecha de foto] = _foto, 'Foto mensual'[Estado en la foto] = "PRO")
+		displayFolder: 3 Contraste histórico
+		lineageTag: f9a353c9-f416-5dba-8470-a8829225d204
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Creíble del contraste]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Creíble del contraste]), TextoSoles([Creíble del contraste])))
+				)
+
+	/// Valor anual de lo que se aprobó, en los 12 meses siguientes, entre las ventas de esa foto.
+	measure 'Aprobado del contraste' =
+			VAR _foto = [Fecha del contraste]
+			RETURN
+				CALCULATE(CALCULATE(SUM('Foto mensual'[Valor en la foto]), 'Foto mensual'[Aprobada en el plazo] = TRUE()), 'Foto mensual'[Fecha de foto] = _foto, 'Foto mensual'[Estado en la foto] = "PRO")
+		displayFolder: 3 Contraste histórico
+		lineageTag: ae6a630e-6076-5139-aa4c-4dc4c9f41dbb
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Aprobado del contraste]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Aprobado del contraste]), TextoSoles([Aprobado del contraste])))
+				)
+
+	/// Cuánto quedó el declarado por encima (+) o por debajo (−) de lo aprobado.
+	measure 'Desvío del declarado' = DIVIDE([Declarado del contraste] - [Aprobado del contraste], [Aprobado del contraste])
+		displayFolder: 3 Contraste histórico
+		lineageTag: c43642d5-ea30-52b6-bd21-f478e182e237
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Desvío del declarado]),
+					FormatoFijo(TextoPorcentaje([Desvío del declarado]))
+				)
+
+	/// Cuánto quedó el creíble por encima (+) o por debajo (−) de lo aprobado.
+	measure 'Desvío del creíble' = DIVIDE([Creíble del contraste] - [Aprobado del contraste], [Aprobado del contraste])
+		displayFolder: 3 Contraste histórico
+		lineageTag: 42e4576a-626b-5d0c-ac9a-c04efedb807e
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Desvío del creíble]),
+					FormatoFijo(TextoPorcentaje([Desvío del creíble]))
+				)
+
+	/// Número de ventas del registro, en cualquier estado.
+	measure Ventas = COUNTROWS(Oportunidad)
+		displayFolder: 4 Funnel
+		lineageTag: 2bdc4452-7768-57e6-8c8c-5bea327c81d2
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas]),
+					FormatoFijo(TextoNumero([Ventas], 0))
+				)
+
+	/// Ventas con fecha registrada en la etapa hasta el corte, sin importar dónde estén hoy. Se lee etapa por etapa.
+	measure 'Llegaron a la etapa' =
+			VAR _etapas = VALUES(Etapa[Código de etapa])
+			RETURN
+				CALCULATE(
+					COUNTROWS('Movimiento de etapa'),
+					TREATAS(_etapas, 'Movimiento de etapa'[Etapa registrada]),
+					REMOVEFILTERS(Etapa)
+				)
+		displayFolder: 4 Funnel
+		lineageTag: b30c590e-f09c-58f9-8d52-e40f04a088f8
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Llegaron a la etapa]),
+					FormatoFijo(TextoNumero([Llegaron a la etapa], 0))
+				)
+
+	/// De las que llegaron, las que tienen registrada una etapa posterior.
+	measure 'Pasaron de la etapa' =
+			VAR _etapas = VALUES(Etapa[Código de etapa])
+			RETURN
+				CALCULATE(
+					CALCULATE(COUNTROWS('Movimiento de etapa'), NOT ISBLANK('Movimiento de etapa'[Etapa siguiente])),
+					TREATAS(_etapas, 'Movimiento de etapa'[Etapa registrada]),
+					REMOVEFILTERS(Etapa)
+				)
+		displayFolder: 4 Funnel
+		lineageTag: 54fbb1c4-913e-54a4-8645-9667d9878637
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Pasaron de la etapa]),
+					FormatoFijo(TextoNumero([Pasaron de la etapa], 0))
+				)
+
+	/// Pasaron / llegaron. Vacía en G, que es la última etapa.
+	measure 'Conversión a la etapa siguiente' =
+			IF(
+				SELECTEDVALUE(Etapa[Abierta]),
+				DIVIDE([Pasaron de la etapa] + 0, [Llegaron a la etapa])
+			)
+		displayFolder: 4 Funnel
+		lineageTag: bb94ca63-3dc9-5678-b5de-07353e94e79f
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Conversión a la etapa siguiente]),
+					FormatoFijo(TextoPorcentaje([Conversión a la etapa siguiente]))
+				)
+
+	/// Mediana de días hasta la siguiente etapa registrada. No entran los pares con fechas fuera de orden.
+	measure 'Mediana de días en la etapa' =
+			VAR _etapas = VALUES(Etapa[Código de etapa])
+			RETURN
+				CALCULATE(
+					MEDIAN('Movimiento de etapa'[Días en la etapa]),
+					TREATAS(_etapas, 'Movimiento de etapa'[Etapa registrada]),
+					REMOVEFILTERS(Etapa)
+				)
+		displayFolder: 4 Funnel
+		lineageTag: 7aa9e252-e9a3-5f37-ae0e-ac8abf9428a9
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Mediana de días en la etapa]),
+					FormatoFijo(TextoNumero([Mediana de días en la etapa], IF([Mediana de días en la etapa] = INT([Mediana de días en la etapa]), 0, 1)) & " días")
+				)
+
+	/// Probabilidad declarada (p) de la etapa elegida. Se lee de la tabla Etapa.
+	measure 'Probabilidad de la etapa' = SELECTEDVALUE(Etapa[Probabilidad declarada])
+		displayFolder: 4 Funnel
+		lineageTag: 381f9c78-5d0a-54bc-82e5-b750969041c6
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Probabilidad de la etapa]),
+					FormatoFijo(TextoPorcentaje([Probabilidad de la etapa]))
+				)
+
+	/// Conversión observada (c) de la etapa: aprobadas dentro de 12 meses, medida con ventas vigentes en 12 fotos. No cambia con los filtros de cliente, servicio o responsable, porque es la tasa que usa el forecast.
+	measure 'Conversión observada' = SELECTEDVALUE(Etapa[Tasa observada])
+		displayFolder: 4 Funnel
+		lineageTag: db94b032-fb66-5141-b9ad-a319e6683f3b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Conversión observada]),
+					FormatoFijo(TextoPorcentaje([Conversión observada]))
+				)
+
+	/// Ventas distintas con las que se midió la conversión observada de la etapa. El mínimo es 20.
+	measure 'Ventas medidas' = SUM(Etapa[Ventas medidas])
+		displayFolder: 4 Funnel
+		lineageTag: 34ca96f2-3e7f-59b6-82ca-7d4edcc0efae
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas medidas]),
+					FormatoFijo(TextoNumero([Ventas medidas], 0))
+				)
+
+	/// Casos (venta × foto) con los que se midió la conversión observada.
+	measure 'Casos medidos' = SUM(Etapa[Casos medidos])
+		displayFolder: 4 Funnel
+		lineageTag: eb624d13-79e1-5131-9fb4-af523a03b0c1
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Casos medidos]),
+					FormatoFijo(TextoNumero([Casos medidos], 0))
+				)
+
+	/// Casos aprobados dentro de los 12 meses siguientes a la foto.
+	measure 'Casos convertidos' = SUM(Etapa[Casos convertidos])
+		displayFolder: 4 Funnel
+		lineageTag: e6447f2f-368d-5d4e-9bda-b54764caf999
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Casos convertidos]),
+					FormatoFijo(TextoNumero([Casos convertidos], 0))
+				)
+
+	/// Ventas ganadas.
+	measure 'Ventas aprobadas' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Código de estado] = "APR")) + 0
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: 39c6e278-d9e3-5e4d-a669-d9fc8bee9a3e
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas aprobadas]),
+					FormatoFijo(TextoNumero([Ventas aprobadas], 0))
+				)
+
+	/// Ventas perdidas.
+	measure 'Ventas rechazadas' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Código de estado] = "REC")) + 0
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: 08d0be85-933e-5e75-a96b-2e805f6da8fe
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas rechazadas]),
+					FormatoFijo(TextoNumero([Ventas rechazadas], 0))
+				)
+
+	/// Ventas en pausa. Pesan 0 en el forecast y la tasa de cierre no las cuenta.
+	measure 'Ventas en Stand-by' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Código de estado] = "STB")) + 0
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: 037f8946-f673-5a67-aa13-a72ae02b74d9
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas en Stand-by]),
+					FormatoFijo(TextoNumero([Ventas en Stand-by], 0))
+				)
+
+	/// Parte de las ventas que está en pausa.
+	measure 'Stand-by sobre el total' = DIVIDE([Ventas en Stand-by], [Ventas])
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: b19673c9-52f2-5de1-a96e-c70c826b6277
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Stand-by sobre el total]),
+					FormatoFijo(TextoPorcentaje([Stand-by sobre el total]))
+				)
+
+	/// Aprobadas / (aprobadas + rechazadas).
+	measure 'Tasa de cierre' = DIVIDE([Ventas aprobadas], [Ventas aprobadas] + [Ventas rechazadas])
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: df9fb962-f32a-5aab-ae26-1f9920fb27cf
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Tasa de cierre]),
+					FormatoFijo(TextoPorcentaje([Tasa de cierre]))
+				)
+
+	/// Aprobadas / (aprobadas + rechazadas + Stand-by). Muestra lo que la tasa habitual no cuenta.
+	measure 'Tasa de cierre con pausadas' = DIVIDE([Ventas aprobadas], [Ventas aprobadas] + [Ventas rechazadas] + [Ventas en Stand-by])
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: b4d3173b-e51a-566f-a257-be64218ddfee
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Tasa de cierre con pausadas]),
+					FormatoFijo(TextoPorcentaje([Tasa de cierre con pausadas]))
+				)
+
+	/// Valor anual de las ventas aprobadas. Se muestra aparte: ya no es forecast.
+	measure Ganado = CALCULATE([Valor anual], KEEPFILTERS(Oportunidad[Código de estado] = "APR"))
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: 11911668-bb34-5830-bdad-882e28e73b06
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ganado]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Ganado]), TextoSoles([Ganado])))
+				)
+
+	/// Valor anual de lo aprobado en los 12 meses anteriores al corte.
+	measure 'Ganado en 12 meses' =
+			VAR _corte = MAX('Parámetro'[Fecha de corte])
+			VAR _desde = [Fecha del contraste]
+			RETURN
+				CALCULATE([Ganado], KEEPFILTERS(Oportunidad[Fecha de estado] > _desde && Oportunidad[Fecha de estado] <= _corte))
+		displayFolder: 4 Funnel\Cierre
+		lineageTag: 5a1ae4c0-57a5-5421-9831-57c6c35a9d6d
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ganado en 12 meses]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Ganado en 12 meses]), TextoSoles([Ganado en 12 meses])))
+				)
+
+	/// Ventas abiertas: la base del forecast.
+	measure 'Ventas En proceso' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Código de estado] = "PRO")) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 9da176a6-937c-5eec-b8f8-cc10211ff3ed
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas En proceso]),
+					FormatoFijo(TextoNumero([Ventas En proceso], 0))
+				)
+
+	/// Ventas En proceso con 90 días o menos sin mover.
+	measure 'Ventas vigentes' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Situación] = "Vigente")) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: a65a8e3d-d01b-5a72-a135-11465d65b184
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas vigentes]),
+					FormatoFijo(TextoNumero([Ventas vigentes], 0))
+				)
+
+	/// Ventas En proceso con más de 90 días sin cambiar de etapa.
+	measure 'Ventas estancadas' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Situación] = "Estancada")) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 900d60b6-841c-582c-98ae-ff41d57d6222
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas estancadas]),
+					FormatoFijo(TextoNumero([Ventas estancadas], 0))
+				)
+
+	/// Importe declarado que viene de ventas con más de 90 días sin mover, en positivo.
+	measure 'Declarado estancado' = - [Estancado]
+		displayFolder: 5 Riesgo
+		lineageTag: 655220ff-2509-549f-b32f-cfc1649d2937
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Declarado estancado]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Declarado estancado]), TextoSoles([Declarado estancado])))
+				)
+
+	/// Parte de las ventas En proceso que está estancada.
+	measure 'Estancadas sobre En proceso' = DIVIDE([Ventas estancadas], [Ventas En proceso])
+		displayFolder: 5 Riesgo
+		lineageTag: 92169909-9666-5aef-a0b8-b92997d2815a
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Estancadas sobre En proceso]),
+					FormatoFijo(TextoPorcentaje([Estancadas sobre En proceso]))
+				)
+
+	/// Ventas En proceso sin valor registrado. Aportan 0 al forecast.
+	measure 'Ventas sin valor' = CALCULATE([Ventas En proceso], KEEPFILTERS(Oportunidad[Sin valor] = TRUE())) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 13632031-b0c6-5744-ac0b-e14c830e6bd1
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas sin valor]),
+					FormatoFijo(TextoNumero([Ventas sin valor], 0))
+				)
+
+	/// Parte de las ventas En proceso sin valor registrado.
+	measure 'Sin valor sobre En proceso' = DIVIDE([Ventas sin valor], [Ventas En proceso])
+		displayFolder: 5 Riesgo
+		lineageTag: ce05fa20-6a07-538f-940d-57a337314f29
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Sin valor sobre En proceso]),
+					FormatoFijo(TextoPorcentaje([Sin valor sobre En proceso]))
+				)
+
+	/// Ventas En proceso sin ejecutivo asignado.
+	measure 'Ventas sin responsable' = CALCULATE([Ventas En proceso], KEEPFILTERS(Oportunidad[Sin responsable] = TRUE())) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 6064ec46-e839-5c46-9c66-17c23b2f2c68
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas sin responsable]),
+					FormatoFijo(TextoNumero([Ventas sin responsable], 0))
+				)
+
+	/// Parte de las ventas En proceso sin ejecutivo.
+	measure 'Sin responsable sobre En proceso' = DIVIDE([Ventas sin responsable], [Ventas En proceso])
+		displayFolder: 5 Riesgo
+		lineageTag: 5e3e50b3-865b-5690-8c4b-c371f3f12a7b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Sin responsable sobre En proceso]),
+					FormatoFijo(TextoPorcentaje([Sin responsable sobre En proceso]))
+				)
+
+	/// Parte del forecast declarado que nadie tiene a cargo.
+	measure 'Declarado sin responsable' = CALCULATE([Forecast declarado], KEEPFILTERS(Oportunidad[Sin responsable] = TRUE())) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 5caac0a6-6d1d-551f-a4f6-127a02d1197b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Declarado sin responsable]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Declarado sin responsable]), TextoSoles([Declarado sin responsable])))
+				)
+
+	/// Parte del forecast creíble que nadie tiene a cargo.
+	measure 'Creíble sin responsable' = CALCULATE([Forecast creíble], KEEPFILTERS(Oportunidad[Sin responsable] = TRUE())) + 0
+		displayFolder: 5 Riesgo
+		lineageTag: 5bf2a9de-4e08-5e8d-ad6f-8c082a317990
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Creíble sin responsable]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Creíble sin responsable]), TextoSoles([Creíble sin responsable])))
+				)
+
+	/// Días sin mover de la venta En proceso más antigua.
+	measure 'Mayor tiempo sin mover' = CALCULATE(MAX(Oportunidad[Días sin mover]), KEEPFILTERS(Oportunidad[Código de estado] = "PRO"))
+		displayFolder: 5 Riesgo
+		lineageTag: 4b3bd7e3-5277-5adf-98ec-789d7a3f8e0f
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Mayor tiempo sin mover]),
+					FormatoFijo(TextoNumero([Mayor tiempo sin mover], 0))
+				)
+
+	/// Ventas en las que una etapa tiene fecha anterior a la de la etapa previa.
+	measure 'Ventas con fechas fuera de orden' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Fuera de orden] = TRUE())) + 0
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: 81ad3c92-b05a-5495-b76d-9d2e73a4f236
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas con fechas fuera de orden]),
+					FormatoFijo(TextoNumero([Ventas con fechas fuera de orden], 0))
+				)
+
+	/// Pares de etapas seguidas con las fechas cruzadas. No entran en la mediana de días.
+	measure 'Pares de etapas fuera de orden' = CALCULATE(COUNTROWS('Movimiento de etapa'), 'Movimiento de etapa'[Par fuera de orden] = TRUE()) + 0
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: 02f064ee-a324-511e-92da-a9352f6b7976
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Pares de etapas fuera de orden]),
+					FormatoFijo(TextoNumero([Pares de etapas fuera de orden], 0))
+				)
+
+	/// Parte de las ventas con fechas de etapa cruzadas.
+	measure 'Fuera de orden sobre el total' = DIVIDE([Ventas con fechas fuera de orden], [Ventas])
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: c41564f3-de64-5699-956d-83ef874b667b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Fuera de orden sobre el total]),
+					FormatoFijo(TextoPorcentaje([Fuera de orden sobre el total]))
+				)
+
+	/// Ventas con una fecha de etapa posterior al corte. Esa fecha no se usa.
+	measure 'Ventas con fecha posterior al corte' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Fecha después del corte] = TRUE())) + 0
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: 23d3efdd-bfe5-58b8-b550-07a147df74b9
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Ventas con fecha posterior al corte]),
+					FormatoFijo(TextoNumero([Ventas con fecha posterior al corte], 0))
+				)
+
+	/// Ventas ganadas que en el registro se quedaron en Exploración o Levantamiento.
+	measure 'Aprobadas sin avance' = CALCULATE(COUNTROWS(Oportunidad), KEEPFILTERS(Oportunidad[Aprobada sin avance] = TRUE())) + 0
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: 63ac7f01-49c6-5a8b-b44d-469bde3a02ce
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Aprobadas sin avance]),
+					FormatoFijo(TextoNumero([Aprobadas sin avance], 0))
+				)
+
+	/// Parte de las aprobadas que nunca avanzó de etapa en el registro.
+	measure 'Sin avance sobre aprobadas' = DIVIDE([Aprobadas sin avance], [Ventas aprobadas])
+		displayFolder: 5 Riesgo\Calidad del registro
+		lineageTag: aaa5e3d4-39d3-5d7b-badf-624aa663a92c
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Sin avance sobre aprobadas]),
+					FormatoFijo(TextoPorcentaje([Sin avance sobre aprobadas]))
+				)
+
+	/// Todos los clientes del catálogo, con o sin servicios.
+	measure 'Clientes en cartera' = COUNTROWS(Cliente)
+		displayFolder: 6 Cartera
+		lineageTag: 58123420-e2dd-587a-883b-288688b53daf
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Clientes en cartera]),
+					FormatoFijo(TextoNumero([Clientes en cartera], 0))
+				)
+
+	/// Clientes con al menos un servicio activo al cierre del último mes del contexto.
+	measure 'Clientes activos' =
+			VAR _mes = MAX('Servicio por mes'[Cierre de mes])
+			RETURN
+				CALCULATE(CALCULATE(DISTINCTCOUNT('Servicio por mes'[Código de cliente]), 'Servicio por mes'[Brindado] = 1), 'Servicio por mes'[Cierre de mes] = _mes)
+		displayFolder: 6 Cartera
+		lineageTag: 55301583-3088-5352-bb9d-7db12cb12a6b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Clientes activos]),
+					FormatoFijo(TextoNumero([Clientes activos], 0))
+				)
+
+	/// Servicios activos al cierre del último mes del contexto; en un eje de meses, los de cada mes.
+	measure 'Servicios brindados' =
+			VAR _mes = MAX('Servicio por mes'[Cierre de mes])
+			RETURN
+				CALCULATE(SUM('Servicio por mes'[Brindado]), 'Servicio por mes'[Cierre de mes] = _mes)
+		displayFolder: 6 Cartera
+		lineageTag: 652218e2-b4f6-54ad-970e-16a606db7619
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Servicios brindados]),
+					FormatoFijo(TextoNumero([Servicios brindados], 0))
+				)
+
+	/// Servicios que aplican al segmento de cada cliente. «No aplica» no cuenta.
+	measure 'Servicios aplicables' =
+			VAR _mes = MAX('Servicio por mes'[Cierre de mes])
+			RETURN
+				CALCULATE(SUM('Servicio por mes'[Aplicable]), 'Servicio por mes'[Cierre de mes] = _mes)
+		displayFolder: 6 Cartera
+		lineageTag: 540d8eb6-b506-5e9f-a040-3cc8004343c2
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Servicios aplicables]),
+					FormatoFijo(TextoNumero([Servicios aplicables], 0))
+				)
+
+	/// Servicios aplicables que el cliente todavía no tiene.
+	measure 'Brecha de servicios' = [Servicios aplicables] - [Servicios brindados]
+		displayFolder: 6 Cartera
+		lineageTag: be8c8f8b-3989-5511-bf4f-8bfd27353314
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Brecha de servicios]),
+					FormatoFijo(TextoNumero([Brecha de servicios], 0))
+				)
+
+	/// Servicios brindados / clientes activos.
+	measure 'Servicios por cliente' = DIVIDE([Servicios brindados], [Clientes activos])
+		displayFolder: 6 Cartera
+		lineageTag: 44f8dd86-29cb-5e2a-9efe-b3e06e3baf74
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Servicios por cliente]),
+					FormatoFijo(TextoNumero([Servicios por cliente], 2))
+				)
+
+	/// Servicios brindados / servicios aplicables. En un grupo divide suma entre suma; no promedia porcentajes.
+	measure Cobertura = DIVIDE([Servicios brindados], [Servicios aplicables])
+		displayFolder: 6 Cartera
+		lineageTag: cfdbe361-1693-58b3-b9b8-32e5bcc2d4bd
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cobertura]),
+					FormatoFijo(TextoPorcentaje([Cobertura]))
+				)
+
+	/// Clientes con 2 o más servicios activos / clientes en cartera.
+	measure Multiservicio =
+			DIVIDE(
+				COUNTROWS(FILTER(VALUES(Cliente[Código de cliente]), [Servicios brindados] >= 2)) + 0,
+				[Clientes en cartera]
+			)
+		displayFolder: 6 Cartera
+		lineageTag: 616ab0b4-0b76-5508-b93c-80d37ef16456
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Multiservicio]),
+					FormatoFijo(TextoPorcentaje([Multiservicio]))
+				)
+
+	/// Clientes con 3 o más servicios activos / clientes en cartera.
+	measure 'Tres o más servicios' =
+			DIVIDE(
+				COUNTROWS(FILTER(VALUES(Cliente[Código de cliente]), [Servicios brindados] >= 3)) + 0,
+				[Clientes en cartera]
+			)
+		displayFolder: 6 Cartera
+		lineageTag: 8d08f80a-331b-50cc-9090-ef67e70140be
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Tres o más servicios]),
+					FormatoFijo(TextoPorcentaje([Tres o más servicios]))
+				)
+
+	/// Alta, Media o Baja según la cobertura: a menor cobertura, más por ofrecer. Los límites se leen de Parámetro.
+	measure 'Nivel de oportunidad' =
+			VAR _cobertura = [Cobertura]
+			RETURN
+				IF(
+					NOT ISBLANK(_cobertura),
+					SWITCH(
+						TRUE(),
+						_cobertura < MAX('Parámetro'[Límite de cobertura alta]), "Alta",
+						_cobertura <= MAX('Parámetro'[Límite de cobertura baja]), "Media",
+						"Baja"
+					)
+				)
+		displayFolder: 6 Cartera\Oportunidad
+		lineageTag: 7a143c48-e8dc-5623-b728-34ab904dd501
+
+	/// Clientes en cartera con nivel de oportunidad alta.
+	measure 'Clientes con oportunidad alta' = COUNTROWS(FILTER(VALUES(Cliente[Código de cliente]), [Nivel de oportunidad] = "Alta")) + 0
+		displayFolder: 6 Cartera\Oportunidad
+		lineageTag: 1e8c42ce-d666-58ce-95b2-58450a5f72fe
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Clientes con oportunidad alta]),
+					FormatoFijo(TextoNumero([Clientes con oportunidad alta], 0))
+				)
+
+	/// Clientes en cartera con nivel de oportunidad media.
+	measure 'Clientes con oportunidad media' = COUNTROWS(FILTER(VALUES(Cliente[Código de cliente]), [Nivel de oportunidad] = "Media")) + 0
+		displayFolder: 6 Cartera\Oportunidad
+		lineageTag: 955027ed-747e-5ca9-b85f-646c595b310b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Clientes con oportunidad media]),
+					FormatoFijo(TextoNumero([Clientes con oportunidad media], 0))
+				)
+
+	/// Clientes en cartera con nivel de oportunidad baja.
+	measure 'Clientes con oportunidad baja' = COUNTROWS(FILTER(VALUES(Cliente[Código de cliente]), [Nivel de oportunidad] = "Baja")) + 0
+		displayFolder: 6 Cartera\Oportunidad
+		lineageTag: 1a15fcef-1c13-5e2a-8ec0-b4dc2a6cdafb
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Clientes con oportunidad baja]),
+					FormatoFijo(TextoNumero([Clientes con oportunidad baja], 0))
+				)
+
+	/// Brecha × peso de la prioridad del cliente. Ordena a quién ofrecer primero.
+	measure Puntaje = SUMX(Cliente, [Brecha de servicios] * Cliente[Peso de la prioridad])
+		displayFolder: 6 Cartera\Oportunidad
+		lineageTag: d4887bc8-0170-5d29-9c87-19cb6e0618a2
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Puntaje]),
+					FormatoFijo(TextoNumero([Puntaje], 0))
+				)
+
+	/// Servicios aplicables que un cliente activo no tiene y que no están ya en el funnel.
+	measure 'Servicios por ofrecer' = COUNTROWS('Servicio por ofrecer')
+		displayFolder: 6 Cartera\Brecha en soles
+		lineageTag: a31a3e02-c696-5772-91ab-538f277a522b
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Servicios por ofrecer]),
+					FormatoFijo(TextoNumero([Servicios por ofrecer], 0))
+				)
+
+	/// Brecha en soles: valor anual típico de cada servicio por ofrecer × conversión observada de Exploración.
+	measure 'Potencial de cartera' = SUMX('Servicio por ofrecer', 'Servicio por ofrecer'[Valor típico] * 'Servicio por ofrecer'[Tasa aplicada])
+		displayFolder: 6 Cartera\Brecha en soles
+		lineageTag: 87fa52e4-d103-5ad4-a23d-7d2601fbe1bf
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Potencial de cartera]),
+					FormatoFijo(IF(ISINSCOPE(Oportunidad[Venta]), TextoSolesCompleto([Potencial de cartera]), TextoSoles([Potencial de cartera])))
+				)
+
+	/// Qué parte del faltante podría cubrir la cartera actual. No se limita a 100 %.
+	measure 'Potencial sobre faltante' = DIVIDE([Potencial de cartera], [Faltante])
+		displayFolder: 6 Cartera\Brecha en soles
+		lineageTag: 0de8bde6-505b-5d14-b558-0eed0b93b887
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Potencial sobre faltante]),
+					FormatoFijo(TextoPorcentaje([Potencial sobre faltante]))
+				)
+
+	/// Meta leída de la tabla Meta de cartera.
+	measure 'Meta de servicios por cliente' = LOOKUPVALUE('Meta de cartera'[Meta], 'Meta de cartera'[Código de indicador], "servicios_por_cliente")
+		displayFolder: 6 Cartera\Metas
+		lineageTag: 755b2f0d-40d0-567f-8c80-4dd2ef20bfd2
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Meta de servicios por cliente]),
+					FormatoFijo(TextoNumero([Meta de servicios por cliente], 2))
+				)
+
+	/// Meta leída de la tabla Meta de cartera.
+	measure 'Meta de cobertura' = LOOKUPVALUE('Meta de cartera'[Meta], 'Meta de cartera'[Código de indicador], "cobertura")
+		displayFolder: 6 Cartera\Metas
+		lineageTag: 31e73690-f57a-59b9-b4ce-a99698074001
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Meta de cobertura]),
+					FormatoFijo(TextoPorcentaje([Meta de cobertura]))
+				)
+
+	/// Meta leída de la tabla Meta de cartera.
+	measure 'Meta de multiservicio' = LOOKUPVALUE('Meta de cartera'[Meta], 'Meta de cartera'[Código de indicador], "multiservicio")
+		displayFolder: 6 Cartera\Metas
+		lineageTag: 563599ac-ee3e-55b6-a5a7-d11bd50e7d61
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Meta de multiservicio]),
+					FormatoFijo(TextoPorcentaje([Meta de multiservicio]))
+				)
+
+	/// Meta leída de la tabla Meta de cartera.
+	measure 'Meta de tres o más servicios' = LOOKUPVALUE('Meta de cartera'[Meta], 'Meta de cartera'[Código de indicador], "tres_o_mas")
+		displayFolder: 6 Cartera\Metas
+		lineageTag: 6cfdcdf1-43ed-53db-b124-0d8c11e00d11
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Meta de tres o más servicios]),
+					FormatoFijo(TextoPorcentaje([Meta de tres o más servicios]))
+				)
+
+	/// Conclusión de la página Forecast con los filtros elegidos.
+	measure 'Titular del forecast' =
+			IF(
+				[Forecast declarado] > 0,
+				"De " & TextoSoles([Forecast declarado]) & " declarados, " & TextoSoles([Forecast creíble]) & " son creíbles ("
+					& TextoPorcentaje([Creíble sobre declarado]) & ")"
+					& IF([Forecast creíble] > 0, ", y una sola venta sostiene el " & TextoPorcentaje([Concentración en el creíble]) & ".", "."),
+				"No hay ventas En proceso con estos filtros."
+			)
+		displayFolder: 7 Textos\Forecast
+		lineageTag: 153ba440-0699-5693-9845-9b48a572ab71
+
+	/// Subtítulo de la tarjeta del forecast declarado.
+	measure 'Detalle del declarado' = TextoCantidad([Ventas En proceso], "venta", "ventas") & " En proceso × su probabilidad"
+		displayFolder: 7 Textos\Forecast
+		lineageTag: f660093d-6501-5700-9333-9d6ce8230dbb
+
+	/// Subtítulo de la tarjeta del forecast creíble.
+	measure 'Detalle del creíble' = TextoPorcentaje([Creíble sobre declarado]) & " del declarado; " & TextoCantidad([Ventas vigentes], "venta vigente", "ventas vigentes")
+		displayFolder: 7 Textos\Forecast
+		lineageTag: 333f54bf-0880-58b2-8c0d-bd41e2b39a46
+
+	/// Subtítulo de la tarjeta del faltante.
+	measure 'Detalle del faltante' = TextoSoles(- [Estancado]) & " estancado y " & TextoSoles(- [Ajuste por conversión]) & " por conversión"
+		displayFolder: 7 Textos\Forecast
+		lineageTag: 27883481-55e1-55b9-9836-a128fd02636c
+
+	/// Subtítulo de la tarjeta de concentración.
+	measure 'Detalle de la concentración' = IF([Venta más grande] <> "", [Venta más grande] & " aporta " & TextoSoles([Aporte de la más grande al creíble]) & " al creíble", "Sin ventas vigentes con valor")
+		displayFolder: 7 Textos\Forecast
+		lineageTag: b0da6e64-89ea-589f-a05e-2eda2418fd75
+
+	/// Subtítulo de la tarjeta del creíble sin la venta más grande.
+	measure 'Detalle del estrés' = "El declarado bajaría a " & TextoSoles([Declarado sin la más grande])
+		displayFolder: 7 Textos\Forecast
+		lineageTag: f43a5bfc-e738-594b-bb98-0a04443fee20
+
+	/// Título de la cascada, con los importes del contexto.
+	measure 'Título de la cascada' = IF([Forecast declarado] > 0, "¿Por qué " & TextoSoles([Forecast declarado]) & " se quedan en " & TextoSoles([Forecast creíble]) & "?", "¿Cuánto del forecast es creíble?")
+		displayFolder: 7 Textos\Forecast
+		lineageTag: d76d0cbc-e101-56cb-b2e9-daacfaabebd0
+
+	/// Subtítulo de la cascada. El umbral se lee de Parámetro.
+	measure 'Subtítulo de la cascada' = "Sale lo que lleva más de " & MAX('Parámetro'[Umbral de días]) & " días sin mover; al resto se le aplica la conversión observada, no la declarada"
+		displayFolder: 7 Textos\Forecast
+		lineageTag: f3d72aa1-ac4b-50bf-90ed-ee1e5bad0256
+
+	/// Subtítulo del gráfico de las ventas que más aportan.
+	measure 'Subtítulo de las mayores' = IF([Venta más grande] <> "", "Forecast creíble por venta, las ocho mayores. " & [Venta más grande] & " vale " & TextoSoles([Valor de la venta más grande]) & " al año, sin ponderar", "Sin ventas vigentes con valor")
+		displayFolder: 7 Textos\Forecast
+		lineageTag: dd4b7e58-3286-5a32-8f5a-c30e81d071fb
+
+	/// Subtítulo de la prueba sin la venta más grande.
+	measure 'Subtítulo del estrés' = IF([Venta más grande] <> "", "Sin " & [Venta más grande] & ", el creíble cae " & TextoPorcentaje([Concentración en el creíble]) & " y el declarado, " & TextoPorcentaje([Concentración en el declarado]), "Sin ventas vigentes con valor")
+		displayFolder: 7 Textos\Forecast
+		lineageTag: abc67125-76cd-5e64-9a60-279724be53ff
+
+	/// Subtítulo del contraste histórico.
+	measure 'Subtítulo del contraste' =
+			VAR _d = [Desvío del declarado]
+			VAR _c = [Desvío del creíble]
+			RETURN
+				IF(
+					ISBLANK(_d),
+					"Sin ventas aprobadas para contrastar con estos filtros",
+					"Foto del " & FORMAT([Fecha del contraste], "dd/MM/yyyy", "es-ES") & " frente a lo aprobado en 12 meses: el declarado quedó " & TextoPorcentaje(ABS(_d)) & IF(_d >= 0, " por encima", " por debajo")
+						& " y el creíble, " & TextoPorcentaje(ABS(_c)) & IF(_c >= 0, " por encima", " por debajo")
+						& ". Referencia, no prueba independiente: las tasas se midieron en ese mismo periodo"
+				)
+		displayFolder: 7 Textos\Forecast
+		lineageTag: 1dffc099-0df8-5031-b3f8-404b026003a7
+
+	/// Etapa con la conversión más baja hacia la siguiente.
+	measure 'Etapa donde más se pierde' = CONCATENATEX(TOPN(1, FILTER(VALUES(Etapa[Etapa]), NOT ISBLANK([Conversión a la etapa siguiente])), [Conversión a la etapa siguiente], ASC, Etapa[Etapa], ASC), Etapa[Etapa])
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 9134e814-c212-580b-b199-c682ef5d1643
+
+	/// Parte de las ventas que no pasa de la etapa donde más se pierde.
+	measure 'Se queda en esa etapa' = VAR _min = MINX(VALUES(Etapa[Etapa]), [Conversión a la etapa siguiente]) RETURN IF(NOT ISBLANK(_min), 1 - _min)
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 5e6547e9-f852-5a54-9316-4e6d4a997f9c
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Se queda en esa etapa]),
+					FormatoFijo(TextoPorcentaje([Se queda en esa etapa]))
+				)
+
+	/// Etapa con la mediana de días más alta.
+	measure 'Etapa más lenta' = CONCATENATEX(TOPN(1, FILTER(VALUES(Etapa[Etapa]), NOT ISBLANK([Mediana de días en la etapa])), [Mediana de días en la etapa], DESC, Etapa[Etapa], ASC), Etapa[Etapa])
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 0efe0fbc-177c-5455-af89-04e56f61c5a2
+
+	/// Mediana de días de la etapa más lenta.
+	measure 'Días en la etapa más lenta' = MAXX(VALUES(Etapa[Etapa]), [Mediana de días en la etapa])
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 1d497f5f-77ea-5f51-a71e-5395eac81b87
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Días en la etapa más lenta]),
+					FormatoFijo(TextoNumero([Días en la etapa más lenta], IF([Días en la etapa más lenta] = INT([Días en la etapa más lenta]), 0, 1)) & " días")
+				)
+
+	/// Conclusión de la página Funnel con los filtros elegidos.
+	measure 'Titular del funnel' =
+			IF(
+				[Etapa donde más se pierde] <> "",
+				"La venta se traba al salir de " & [Etapa donde más se pierde] & ", donde se queda el " & TextoPorcentaje([Se queda en esa etapa])
+					& IF([Etapa más lenta] <> "", "; la etapa más lenta es " & [Etapa más lenta] & ", con " & TextoCantidad([Días en la etapa más lenta], "día", "días")) & ".",
+				"No hay ventas con estos filtros."
+			)
+		displayFolder: 7 Textos\Funnel
+		lineageTag: ac943593-1010-525b-81d4-485b5c3f65f2
+
+	/// Subtítulo de la tarjeta de tasa de cierre.
+	measure 'Detalle de la tasa' = TextoCantidad([Ventas aprobadas], "aprobada", "aprobadas") & " de " & TextoCantidad([Ventas aprobadas] + [Ventas rechazadas], "cerrada", "cerradas")
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 5eab6c02-a178-5c2c-8060-7ee2b0e2d1c8
+
+	/// Subtítulo de la tarjeta de tasa de cierre con pausadas.
+	measure 'Detalle de la tasa con pausadas' = "Si también cuentan las ventas en Stand-by: " & TextoNumero([Ventas en Stand-by], 0)
+		displayFolder: 7 Textos\Funnel
+		lineageTag: ecad779b-160a-586a-95c2-f028582810fa
+
+	/// Subtítulo de la tarjeta de ventas en pausa.
+	measure 'Detalle de Stand-by' = TextoPorcentaje([Stand-by sobre el total]) & " del registro: " & TextoCantidad([Ventas], "venta", "ventas")
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 050e3712-67bd-59fd-9add-543a22814d2b
+
+	/// Subtítulo de la tarjeta de la etapa donde más se pierde.
+	measure 'Detalle de la pérdida' = IF([Etapa donde más se pierde] <> "", "No pasan de " & [Etapa donde más se pierde], "Sin ventas con estos filtros")
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 260a84df-815e-55d2-be76-261860fd4e7b
+
+	/// Subtítulo de la tarjeta de la etapa más lenta.
+	measure 'Detalle de la lentitud' = IF([Etapa más lenta] <> "", "Mediana de la etapa " & [Etapa más lenta], "Sin ventas que hayan avanzado")
+		displayFolder: 7 Textos\Funnel
+		lineageTag: fea9e1c1-3d61-5199-b946-8adaea9964ff
+
+	/// Subtítulo del gráfico de funnel.
+	measure 'Subtítulo del funnel' = "Ventas que llegaron a cada etapa y parte de ellas que pasó a la siguiente. " & TextoCantidad([Aprobadas sin avance], "aprobada nunca pasó", "aprobadas nunca pasaron") & " de B en el registro"
+		displayFolder: 7 Textos\Funnel
+		lineageTag: f3cf060d-4710-57e2-9748-1dd72a5a3bba
+
+	/// Subtítulo del gráfico de motivos de pérdida.
+	measure 'Subtítulo de motivos' = TextoCantidad([Ventas rechazadas], "venta rechazada", "ventas rechazadas") & ", por motivo registrado"
+		displayFolder: 7 Textos\Funnel
+		lineageTag: 9f0ee458-fa4f-5f35-9a80-5be3dd411902
+
+	/// Conclusión de la página Riesgo con los filtros elegidos.
+	measure 'Titular del riesgo' =
+			VAR _umbral = MAX('Parámetro'[Umbral de días])
+			RETURN
+				SWITCH(
+					TRUE(),
+					[Ventas En proceso] = 0, "No hay ventas En proceso con estos filtros.",
+					[Ventas estancadas] = 0, "Ninguna venta En proceso lleva más de " & _umbral & " días sin mover.",
+					TextoNumero([Ventas estancadas], 0) & " de " & TextoCantidad([Ventas En proceso], "venta", "ventas") & " En proceso "
+						& IF([Ventas estancadas] = 1, "lleva", "llevan") & " más de " & _umbral & " días sin mover y todavía " & IF([Ventas estancadas] = 1, "suma ", "suman ")
+						& TextoSoles(- [Estancado]) & " al declarado."
+				)
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: 4848bbf3-c53c-54a1-96f1-cffbb4541cd1
+
+	/// Subtítulo de la tarjeta de estancadas.
+	measure 'Detalle de estancadas' = TextoPorcentaje([Estancadas sobre En proceso]) & " de " & TextoCantidad([Ventas En proceso], "venta", "ventas") & " En proceso"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: fa274bd8-8c27-5a51-a913-4b43a2f83d9b
+
+	/// Subtítulo de la tarjeta del declarado estancado.
+	measure 'Detalle del declarado estancado' = TextoPorcentaje(DIVIDE(- [Estancado], [Forecast declarado])) & " del forecast declarado"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: 83b0320f-2f5a-5881-a0f2-d83985670cd9
+
+	/// Subtítulo de la tarjeta de ventas sin valor.
+	measure 'Detalle de sin valor' = TextoPorcentaje([Sin valor sobre En proceso]) & " de las En proceso; suman S/ 0"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: 74c354ae-a7e2-5a62-aedf-1b8d7c145c82
+
+	/// Subtítulo de la tarjeta de ventas sin responsable.
+	measure 'Detalle de sin responsable' = TextoSoles([Declarado sin responsable]) & " del declarado sin nadie a cargo"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: c83d9c22-93c5-52e6-934b-837c8ae77036
+
+	/// Subtítulo de la tarjeta de errores de registro.
+	measure 'Detalle del registro' = "Además, " & TextoCantidad([Aprobadas sin avance], "aprobada que se quedó", "aprobadas que se quedaron") & " en A o B"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: bdd4ea3c-5199-516f-a27f-e425203c41c1
+
+	/// Subtítulo y leyenda de la tabla con semáforo.
+	measure 'Subtítulo de la tabla' = "En proceso, de mayor a menor declarado. ✕ más de " & MAX('Parámetro'[Umbral de días]) & " días sin mover, no suma al creíble · ◆ vigente, pero sin valor o sin responsable · ✓ vigente y completa"
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: f2f451d2-a106-5552-931b-4898d8927125
+
+	/// Subtítulo del gráfico de días sin mover.
+	measure 'Subtítulo de los tramos' = "Días de las ventas En proceso. Máximo: " & TextoCantidad([Mayor tiempo sin mover], "día", "días")
+		displayFolder: 7 Textos\Riesgo
+		lineageTag: 97217727-6ef7-532c-b5b2-3c6f584e4987
+
+	/// Conclusión de la página Cartera con los filtros elegidos.
+	measure 'Titular de la cartera' =
+			IF(
+				[Servicios por ofrecer] > 0,
+				TextoCantidad([Servicios por ofrecer], "servicio por ofrecer a clientes activos vale ", "servicios por ofrecer a clientes activos valen ") & TextoSoles([Potencial de cartera])
+					& IF([Faltante] > 0, ": el " & TextoPorcentaje([Potencial sobre faltante]) & " de lo que le falta al forecast.", "."),
+				"No hay servicios por ofrecer con estos filtros."
+			)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 01fcddc2-5f9a-51a8-8413-4ba401138d93
+
+	/// Subtítulo de la tarjeta: servicios por cliente frente a su meta y a 12 meses antes.
+	measure 'Detalle de servicios por cliente' =
+			VAR _fecha = [Fecha del contraste]
+			VAR _antes = CALCULATE([Servicios por cliente], Fecha[Fecha] = _fecha)
+			RETURN
+				IF([Servicios por cliente] >= [Meta de servicios por cliente], "▲ Sobre la meta de ", "▼ Bajo la meta de ") & TextoNumero([Meta de servicios por cliente], 2) & "; hace un año, " & TextoNumero(_antes, 2)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 8dfd03ae-5d07-5d6c-ad26-a3b20f2008ec
+
+	/// Subtítulo de la tarjeta: cobertura frente a su meta y a 12 meses antes.
+	measure 'Detalle de cobertura' =
+			VAR _fecha = [Fecha del contraste]
+			VAR _antes = CALCULATE([Cobertura], Fecha[Fecha] = _fecha)
+			RETURN
+				IF([Cobertura] >= [Meta de cobertura], "▲ Sobre la meta de ", "▼ Bajo la meta de ") & TextoPorcentaje([Meta de cobertura]) & "; hace un año, " & TextoPorcentaje(_antes)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: bac13290-a2b9-57f6-b121-f87ba1941eef
+
+	/// Subtítulo de la tarjeta: multiservicio frente a su meta y a 12 meses antes.
+	measure 'Detalle de multiservicio' =
+			VAR _fecha = [Fecha del contraste]
+			VAR _antes = CALCULATE([Multiservicio], Fecha[Fecha] = _fecha)
+			RETURN
+				IF([Multiservicio] >= [Meta de multiservicio], "▲ Sobre la meta de ", "▼ Bajo la meta de ") & TextoPorcentaje([Meta de multiservicio]) & "; hace un año, " & TextoPorcentaje(_antes)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 457a9026-0578-5092-929f-6765d1f6ec48
+
+	/// Subtítulo de la tarjeta: tres o más servicios frente a su meta y a 12 meses antes.
+	measure 'Detalle de tres o más' =
+			VAR _fecha = [Fecha del contraste]
+			VAR _antes = CALCULATE([Tres o más servicios], Fecha[Fecha] = _fecha)
+			RETURN
+				IF([Tres o más servicios] >= [Meta de tres o más servicios], "▲ Sobre la meta de ", "▼ Bajo la meta de ") & TextoPorcentaje([Meta de tres o más servicios]) & "; hace un año, " & TextoPorcentaje(_antes)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 789ecedb-0fd5-56a3-9c78-52c40751858f
+
+	/// Subtítulo de la tarjeta de brecha en soles.
+	measure 'Detalle del potencial' = IF([Faltante] > 0, "Cubriría el " & TextoPorcentaje([Potencial sobre faltante]) & " del faltante de " & TextoSoles([Faltante]), "Sin faltante que cubrir")
+		displayFolder: 7 Textos\Cartera
+		lineageTag: d669cc8e-e9de-5b7a-9d2a-7d19c22d72c0
+
+	/// Subtítulo del gráfico de brecha en soles por servicio.
+	measure 'Subtítulo del potencial' = "Valor anual típico × conversión observada de Exploración (" & TextoPorcentaje(MAXX(FILTER(ALL(Etapa), Etapa[Código de etapa] = "A"), Etapa[Tasa observada])) & ")"
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 78a5e00d-9a8e-5ae6-ad90-4626c2646fae
+
+	/// Subtítulo del gráfico de evolución.
+	measure 'Subtítulo de la evolución' = "Servicios por cliente activo, por mes. Línea punteada: meta, " & TextoNumero([Meta de servicios por cliente], 2)
+		displayFolder: 7 Textos\Cartera
+		lineageTag: f1777d37-fb0a-5403-8f40-b7274adef54b
+
+	/// Subtítulo de la matriz de cliente por servicio.
+	measure 'Subtítulo de la matriz' = "Cobertura: " & CONCATENATEX(VALUES(Cliente[Segmento]), Cliente[Segmento] & " " & TextoPorcentaje([Cobertura]), " y ", Cliente[Segmento], DESC) & ". ✓ ya lo tiene · número: potencial en miles de S/ · En curso: venta abierta, en pausa o por iniciar · – no aplica · vacío: cliente inactivo"
+		displayFolder: 7 Textos\Cartera
+		lineageTag: 82270609-cd67-5979-89f6-438ebd9d3435
+
+	/// Aviso de datos simulados y fecha de corte, visible en las cuatro páginas.
+	measure 'Pie de datos' = "Corte: " & FORMAT(MAX('Parámetro'[Fecha de corte]), "dd/MM/yyyy", "es-ES") & " · Datos 100 % simulados · " & MAX('Parámetro'[Empresa]) & " es una empresa ficticia"
+		displayFolder: 7 Textos
+		lineageTag: 3caf78f2-0aa6-5a4e-b9b6-3a91c3b74298
+
+	/// Tramo invisible que levanta las barras de la cascada.
+	measure 'Cascada: base' =
+			VAR _tras2 = [Forecast declarado] + [Estancado]
+			RETURN
+				SWITCH(
+					SELECTEDVALUE('Paso del forecast'[Orden de paso]),
+					2, _tras2,
+					3, _tras2 + MIN(0, [Ajuste por conversión])
+				)
+		isHidden
+		displayFolder: 8 Presentación\Cascada
+		lineageTag: 080e2325-127e-561f-826e-13151b42b033
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cascada: base]),
+					VAR _paso = [Cascada: baja] + [Cascada: alza]
+					RETURN
+						IF(
+							DIVIDE(_paso, MAX([Forecast declarado], [Forecast creíble])) < 0.08,
+							FormatoFijo(IF(ISBLANK([Cascada: alza]), TextoSoles(- [Cascada: baja]), "+" & TextoSoles([Cascada: alza]))),
+							FormatoFijo(" ")
+						)
+				)
+
+	/// Barra del forecast declarado.
+	measure 'Cascada: declarado' = IF(SELECTEDVALUE('Paso del forecast'[Orden de paso]) = 1, [Forecast declarado])
+		isHidden
+		displayFolder: 8 Presentación\Cascada
+		lineageTag: 37af5fde-5b62-5aca-b68d-f2cd461333ae
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cascada: declarado]),
+					FormatoFijo(TextoSoles([Cascada: declarado]))
+				)
+
+	/// Barra de los pasos que restan. El rótulo lleva el signo menos.
+	measure 'Cascada: baja' =
+			SWITCH(
+				SELECTEDVALUE('Paso del forecast'[Orden de paso]),
+				2, IF([Estancado] < 0, - [Estancado]),
+				3, IF([Ajuste por conversión] < 0, - [Ajuste por conversión])
+			)
+		isHidden
+		displayFolder: 8 Presentación\Cascada
+		lineageTag: fcf13327-99c2-52c8-9a48-86bed20b2efc
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cascada: baja]),
+					FormatoFijo(TextoSoles(- [Cascada: baja]))
+				)
+
+	/// Barra del ajuste cuando suma.
+	measure 'Cascada: alza' = IF(SELECTEDVALUE('Paso del forecast'[Orden de paso]) = 3 && [Ajuste por conversión] > 0, [Ajuste por conversión])
+		isHidden
+		displayFolder: 8 Presentación\Cascada
+		lineageTag: 298b9064-6988-5756-9917-d5ea3a64c4a0
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cascada: alza]),
+					FormatoFijo("+" & TextoSoles([Cascada: alza]))
+				)
+
+	/// Barra del forecast creíble.
+	measure 'Cascada: creíble' = IF(SELECTEDVALUE('Paso del forecast'[Orden de paso]) = 4, [Forecast creíble])
+		isHidden
+		displayFolder: 8 Presentación\Cascada
+		lineageTag: bb0815ec-0c29-5d36-a0e0-0d14768797c4
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cascada: creíble]),
+					FormatoFijo(TextoSoles([Cascada: creíble]))
+				)
+
+	/// Forecast declarado del escenario del eje.
+	measure 'Escenario: declarado' = SWITCH(SELECTEDVALUE(Escenario[Orden de escenario]), 1, [Forecast declarado], 2, [Declarado sin la más grande])
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: 14c9f27f-6d39-52f3-80a6-e4e3aeb7d3dc
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Escenario: declarado]),
+					FormatoFijo(TextoSoles([Escenario: declarado]))
+				)
+
+	/// Forecast creíble del escenario del eje.
+	measure 'Escenario: creíble' = SWITCH(SELECTEDVALUE(Escenario[Orden de escenario]), 1, [Forecast creíble], 2, [Creíble sin la más grande])
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: e2fdc33d-161f-51ba-888f-f9d9af3ccc1f
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Escenario: creíble]),
+					FormatoFijo(TextoSoles([Escenario: creíble]))
+				)
+
+	/// Importe de la cifra contrastada del eje.
+	measure 'Contraste: importe' = SWITCH(SELECTEDVALUE(Contraste[Orden de contraste]), 1, [Declarado del contraste], 2, [Creíble del contraste], 3, [Aprobado del contraste])
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: 8841713b-7bbb-5b5f-8a91-4dbbf391e3d7
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Contraste: importe]),
+					FormatoFijo(TextoSoles([Contraste: importe]))
+				)
+
+	/// Ventas que llegaron, con la conversión a la etapa siguiente en el rótulo.
+	measure 'Funnel: rótulo' = [Llegaron a la etapa]
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: d8ae484e-6e23-5ca1-8c20-7c333ea4abfd
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Funnel: rótulo]),
+					FormatoFijo(TextoNumero([Llegaron a la etapa], 0) & IF(NOT ISBLANK([Conversión a la etapa siguiente]), "  →  " & TextoPorcentaje([Conversión a la etapa siguiente]) & " pasa"))
+				)
+
+	/// Tasa de cierre, con la tasa que cuenta las pausadas en el rótulo.
+	measure 'Cierre: rótulo' = [Tasa de cierre]
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: ae69e078-2419-564b-bbb2-5834a7c6cb4f
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Cierre: rótulo]),
+					FormatoFijo(TextoPorcentaje([Tasa de cierre]) & " · " & TextoPorcentaje([Tasa de cierre con pausadas]))
+				)
+
+	/// Servicios por cliente en el primer mes, hace un año y en el corte: los puntos que llevan rótulo.
+	measure 'Evolución: rótulo' =
+			VAR _fecha = MAX(Fecha[Fecha])
+			VAR _primera = CALCULATE(MIN('Servicio por mes'[Cierre de mes]), REMOVEFILTERS(Fecha))
+			RETURN
+				IF(_fecha IN { _primera, [Fecha del contraste], MAX('Parámetro'[Fecha de corte]) }, [Servicios por cliente])
+		isHidden
+		displayFolder: 8 Presentación\Ejes
+		lineageTag: a7096675-5954-5b87-8ec0-8423663a6c31
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Evolución: rótulo]),
+					FormatoFijo(TextoNumero([Evolución: rótulo], 2))
+				)
+
+	/// Situación de un servicio en un cliente: Brindado, Por ofrecer, En curso (venta abierta, en pausa o ganada por iniciar), Cliente inactivo o No aplica.
+	measure 'Situación del servicio' =
+			IF(
+				HASONEVALUE(Cliente[Código de cliente]) && HASONEVALUE(Servicio[Código de servicio]),
+				SWITCH(
+					TRUE(),
+					ISBLANK([Servicios aplicables]), "No aplica",
+					[Servicios brindados] > 0, "Brindado",
+					[Servicios por ofrecer] > 0, "Por ofrecer",
+					CALCULATE(COUNTROWS(Oportunidad), Oportunidad[Código de estado] IN { "PRO", "STB", "APR" }) > 0, "En curso",
+					"Cliente inactivo"
+				)
+			)
+		displayFolder: 8 Presentación\Matriz
+		lineageTag: 5e70940d-f902-5ec1-a2c5-24eee6e618d6
+
+	/// Valor de la matriz de cliente por servicio. La celda muestra el potencial en miles de soles o la situación del servicio.
+	measure 'Matriz: potencial' =
+			IF(
+				ISINSCOPE(Cliente[Cliente]) && ISINSCOPE(Servicio[Servicio en columna]),
+				[Potencial de cartera] + 0,
+				[Potencial de cartera]
+			)
+		isHidden
+		displayFolder: 8 Presentación\Matriz
+		lineageTag: 936448da-7187-5613-b1a1-4d47688b8410
+
+		formatStringDefinition =
+				IF(
+					NOT ISBLANK([Matriz: potencial]),
+					VAR _celda = ISINSCOPE(Cliente[Cliente]) && ISINSCOPE(Servicio[Servicio en columna])
+					VAR _texto =
+						IF(
+							_celda,
+							SWITCH(
+								[Situación del servicio],
+								"Brindado", "✓",
+								"Por ofrecer", TextoNumero([Potencial de cartera] / 1000, 0),
+								"En curso", "En curso",
+								"No aplica", "–",
+								" "
+							),
+							TextoSoles([Potencial de cartera])
+						)
+					RETURN
+						FormatoFijo(_texto)
+				)
+
+	/// Color de fondo de la celda de la matriz.
+	measure 'Matriz: fondo' =
+			SWITCH(
+				[Situación del servicio],
+				"Brindado", "#0B6E69",
+				"En curso", "#CFE4E2",
+				"Por ofrecer", SWITCH(TRUE(), [Potencial de cartera] >= 60000, "#E3A857", [Potencial de cartera] >= 30000, "#F0C98F", "#FAE7CB"),
+				"#FFFFFF"
+			)
+		isHidden
+		displayFolder: 8 Presentación\Matriz
+		lineageTag: 60621506-ddbc-5fda-af28-e1afea9093c6
+
+	/// Color de letra de la celda de la matriz.
+	measure 'Matriz: letra' = SWITCH([Situación del servicio], "Brindado", "#FFFFFF", "En curso", "#0B5551", "Por ofrecer", "#3D2A08", "No aplica", "#9AA9AE", "#17333B")
+		isHidden
+		displayFolder: 8 Presentación\Matriz
+		lineageTag: 691c05f6-56e8-57b2-bcb3-905a6652951c
+
+	/// Color hexadecimal del semáforo, para el formato condicional.
+	measure 'Color del semáforo' = SWITCH(LEFT(MIN(Oportunidad[Semáforo]), 1), "✕", "#B3361E", "◆", "#8A5A00", "✓", "#2F7A3D")
+		isHidden
+		displayFolder: 8 Presentación\Colores
+		lineageTag: e16fb18e-13ca-5c92-ab30-7ae16f434eb3
+
+	/// Resalta la venta que más aporta.
+	measure 'Color de la más grande' =
+			VAR _mayor = CALCULATE([Venta más grande], ALLSELECTED(Oportunidad))
+			RETURN
+				IF(SELECTEDVALUE(Oportunidad[Venta]) = _mayor, "#C2553A", "#0B6E69")
+		isHidden
+		displayFolder: 8 Presentación\Colores
+		lineageTag: 8a144940-29ea-5b16-aace-cb3b6a4e3f2f
+
+	/// Rojo para los tramos de ventas estancadas.
+	measure 'Color del tramo' = IF(SELECTEDVALUE(Oportunidad[Orden de tramo]) > 3, "#C2553A", "#0B6E69")
+		isHidden
+		displayFolder: 8 Presentación\Colores
+		lineageTag: b7961951-bd1c-5dad-a88d-60bb86447bb8
+
+	/// Resalta la etapa más lenta.
+	measure 'Color de la lentitud' = IF(SELECTEDVALUE(Etapa[Etapa]) = CALCULATE([Etapa más lenta], ALLSELECTED(Etapa)), "#C2553A", "#0B6E69")
+		isHidden
+		displayFolder: 8 Presentación\Colores
+		lineageTag: f59bbaa0-7dc2-5361-a7e5-43b54612d96a
+
+	/// Color de cada cifra del contraste.
+	measure 'Color del contraste' = SWITCH(SELECTEDVALUE(Contraste[Orden de contraste]), 1, "#61767E", 2, "#0B6E69", "#17333B")
+		isHidden
+		displayFolder: 8 Presentación\Colores
+		lineageTag: f529dcc4-af5f-538b-9832-60b3d6c3056c
+
+	/// Columna técnica sin uso; permite que la tabla exista.
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 0157bffc-d08f-558d-8614-a41375aaa134
+		summarizeBy: none
+		sourceColumn: Columna
+
+		annotation SummarizationSetBy = User
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+					Tabla = #table(type table [Columna = text], {{""}})
+				in
+					Tabla
+
+	annotation PBI_ResultType = Table

@@ -14,7 +14,7 @@
      4. Cada visual se calcula sin errores en el estado inicial, con cada valor de cada
         segmentador y con cada selección cruzada posible (en un mapa de calor: filas, columnas
         y celdas); las cascadas cuadran.
-     5. Un embudo no tiene etapas negativas, y avisa si una etapa supera a la anterior. Un mapa
+     5. Un funnel no tiene etapas negativas, y avisa si una etapa supera a la anterior. Un mapa
         de calor no esconde una cifra detrás de «No aplica», y avisa si su escala no distingue nada.
    Devuelve 0 si todo está bien y 1 si algo falla.
    ========================================================================= */
@@ -89,7 +89,7 @@ function estadosDePagina(modelo, pag) {
   return estados;
 }
 
-function revisarEmbudo(d, donde) {
+function revisarFunnel(d, donde) {
   d.categorias.forEach((e, i) => {
     if (e.valor < 0) errores.push(`${donde}: la etapa "${e.nombre}" es negativa (${e.valor}); el ancho de la barra no puede mostrarla`);
     const ant = d.categorias[i - 1];
@@ -137,7 +137,7 @@ function simular(modelo, vista) {
             const vacio = (d.categorias && !d.categorias.length) || (d.filas && !d.filas.length) || (d.tipo === 'kpi' && d.valor === null);
             if (vacio) avisos.push(`Página "${pag.id}", visual "${v.id}": sin datos en el estado inicial`);
             const donde = `Página "${pag.id}", visual "${v.id}"`;
-            if (d.tipo === 'embudo') revisarEmbudo(d, donde);
+            if (d.tipo === 'funnel') revisarFunnel(d, donde);
             if (d.tipo === 'calor') revisarCalor(modelo, v, d, est.filtros, donde);
           }
         } catch (e) {

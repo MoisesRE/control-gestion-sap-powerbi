@@ -1,0 +1,34 @@
+/// Eje del contraste con lo aprobado después. Tres filas escritas en Power Query; sin datos del caso.
+table Contraste
+	lineageTag: e71e9bf9-48ec-57a2-8c90-a153a27fe5f5
+
+	/// De 1 a 3.
+	column 'Orden de contraste'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93052a7b-0448-53a5-b7c5-d2b208267fad
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	/// Declarado, creíble o aprobado.
+	column 'Cifra contrastada'
+		dataType: string
+		lineageTag: 0430a103-ba49-515b-ba79-ad94a0859e81
+		summarizeBy: none
+		sourceColumn: cifra
+		sortByColumn: 'Orden de contraste'
+
+		annotation SummarizationSetBy = User
+
+	partition Contraste = m
+		mode: import
+		source =
+				let
+					Tabla = #table(type table [orden = Int64.Type, cifra = text], {{1, "Declarado entonces"}, {2, "Creíble, con este método"}, {3, "Aprobado después"}})
+				in
+					Tabla
+
+	annotation PBI_ResultType = Table

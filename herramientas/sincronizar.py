@@ -82,6 +82,16 @@ PROYECTOS = {
         "incluir": ["README.md", "sql", "scripts", "tools", "powerbi", "plantilla_csv", "docs", "img"],
         "excluir": [],
     },
+    "funnel-de-ventas": {
+        "fuente": "gestion_comercial",
+        "incluir": ["README.md", "sql", "scripts", "powerbi", "plantilla_csv", "docs"],
+        "excluir": [],
+        # Datos 100 % simulados: los crea scripts/generar_datos.py
+        "datos_revisados": ["docs/cifras_control.csv"] + [f"data/{n}.csv" for n in (
+            "cambios_estado", "clientes", "contratos", "ejecutivos", "estados", "etapas",
+            "metas_cartera", "motivos_perdida", "movimientos_etapa", "oportunidades", "parametros",
+            "prioridades", "segmentos", "servicio_segmento", "servicios")],
+    },
 }
 
 # Se conservan en el destino (no los genera este script)

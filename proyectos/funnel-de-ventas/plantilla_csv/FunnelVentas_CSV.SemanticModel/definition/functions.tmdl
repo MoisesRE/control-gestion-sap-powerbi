@@ -1,0 +1,47 @@
+/// Importe abreviado con coma decimal, en cualquier equipo: S/ 10,45 M, S/ 759 mil o S/ 120.
+function TextoSoles =
+		(valor : Scalar Numeric) =>
+			VAR _abs = ABS(valor + 0)
+			VAR _texto =
+				SWITCH(
+					TRUE(),
+					_abs >= 999500, FORMAT(_abs / 1000000, "#,0.00", "es-ES") & " M",
+					_abs >= 1000, FORMAT(_abs / 1000, "#,0", "es-ES") & " mil",
+					FORMAT(_abs, "#,0", "es-ES")
+				)
+			RETURN
+				IF(valor < 0, "−") & "S/ " & _texto
+	lineageTag: 6d6903e8-2f5a-5e2a-bde0-ad47b9caa193
+
+/// Importe con todos sus dígitos y punto de miles: S/ 2.246.512.
+function TextoSolesCompleto =
+		(valor : Scalar Numeric) =>
+			IF(valor < 0, "−") & "S/ " & FORMAT(ABS(valor + 0), "#,0", "es-ES")
+	lineageTag: 8ae61377-d2fa-5dd9-91da-448bdb4f5884
+
+/// Porcentaje con un decimal y coma: 63,3 %.
+function TextoPorcentaje =
+		(valor : Scalar Numeric) =>
+			IF(valor < 0, "−") & FORMAT(ABS(valor + 0), "0.0 %", "es-ES")
+	lineageTag: de89edb8-266d-5fa4-8ae5-0ca7d01a01f8
+
+/// Número con los decimales que se pidan y coma decimal: 1,65 o 5.317.
+function TextoNumero =
+		(valor : Scalar Numeric, decimales : Scalar Int64) =>
+			FORMAT(valor + 0, IF(decimales = 0, "#,0", "#,0." & REPT("0", decimales)), "es-ES")
+	lineageTag: f5009f4c-43ac-5fd1-8acd-671d2869d8da
+
+/// Cantidad con su sustantivo en singular o plural: 1 venta, 139 ventas.
+function TextoCantidad =
+		(valor : Scalar Numeric, singular : Scalar String, plural : Scalar String) =>
+			FORMAT(valor + 0, "#,0", "es-ES") & " " & IF(valor = 1, singular, plural)
+	lineageTag: 0a787eaa-7d83-5060-9ffd-0c9280958665
+
+/// Convierte un texto en cadena de formato, para que el número conserve su valor y se lea siempre igual. Las tres secciones evitan que Power BI añada otro signo.
+function FormatoFijo =
+		(texto : Scalar String) =>
+			VAR _seccion = """" & texto & """"
+			RETURN
+				_seccion & ";" & _seccion & ";" & _seccion
+	lineageTag: e73ef700-a519-5191-af99-1e6d529a3074
+

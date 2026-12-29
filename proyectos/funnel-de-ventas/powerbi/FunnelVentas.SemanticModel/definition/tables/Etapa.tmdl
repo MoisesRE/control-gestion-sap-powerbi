@@ -1,0 +1,123 @@
+/// Las siete etapas, con la probabilidad declarada y la conversión observada. Único lugar del modelo con esas tasas: ninguna medida las escribe.
+table Etapa
+	lineageTag: 292eec96-c029-5ba1-bb8a-e45add49fbe1
+
+	/// Letra de la etapa, de A a G. Clave.
+	column 'Código de etapa'
+		dataType: string
+		lineageTag: 28b3eb03-8aac-52b7-9011-0ee909957dfa
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de la etapa.
+	column Etapa
+		dataType: string
+		lineageTag: 4cac042e-7016-5d48-8101-d0f17f7e295c
+		summarizeBy: none
+		sourceColumn: etapa_nombre
+		sortByColumn: 'Orden de etapa'
+
+		annotation SummarizationSetBy = User
+
+	/// Probabilidad con la que la empresa pondera cada venta (p). Viene de rpt.Etapa.
+	column 'Probabilidad declarada'
+		dataType: double
+		isHidden
+		formatString: 0.0 %
+		lineageTag: 5efe55f0-97eb-55b2-9355-f7d59bf0966b
+		summarizeBy: none
+		sourceColumn: probabilidad
+
+		annotation SummarizationSetBy = User
+
+	/// Parte de las ventas vigentes de la etapa que se aprobó en los 12 meses siguientes (c). Viene de rpt.FunnelEtapa; vacía en G.
+	column 'Tasa observada'
+		dataType: double
+		isHidden
+		formatString: 0.0 %
+		lineageTag: 26823444-fb41-500d-a775-9f4f679a3f32
+		summarizeBy: none
+		sourceColumn: observada_tasa
+
+		annotation SummarizationSetBy = User
+
+	/// Ventas distintas con las que se midió la tasa observada.
+	column 'Ventas medidas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a67af34-4e93-5dad-9d58-5c564cb5a6c9
+		summarizeBy: none
+		sourceColumn: observada_ventas
+
+		annotation SummarizationSetBy = User
+
+	/// Casos (venta × foto mensual) de la medición.
+	column 'Casos medidos'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc6f9160-9f6c-5d39-83f9-a0e52f9f14a2
+		summarizeBy: none
+		sourceColumn: observada_casos
+
+		annotation SummarizationSetBy = User
+
+	/// Casos aprobados dentro de los 12 meses siguientes a la foto.
+	column 'Casos convertidos'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 479aaa2c-f37b-501d-a617-ca0437e95492
+		summarizeBy: none
+		sourceColumn: observada_convertidos
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura.
+	column 'Orden de etapa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a00ec454-5f36-562b-98c2-f8712310d675
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = una venta En proceso puede estar en ella (A a F).
+	column Abierta
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: 94a24240-d3b0-55ba-acd9-973639062c52
+		summarizeBy: none
+		sourceColumn: abierta
+
+		annotation SummarizationSetBy = User
+
+	/// Letra y nombre de la etapa, por ejemplo E · Negociación.
+	column 'Etapa con letra' = Etapa[Código de etapa] & " · " & Etapa[Etapa]
+		dataType: string
+		lineageTag: 4a5a43fc-4ed7-575c-9ab7-487497d0a63e
+		summarizeBy: none
+		sortByColumn: 'Orden de etapa'
+
+		annotation SummarizationSetBy = User
+
+	partition Etapa = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Etapas = Origen{[Schema = "rpt", Item = "Etapa"]}[Data],
+					Funnel = Origen{[Schema = "rpt", Item = "FunnelEtapa"]}[Data],
+					Medicion = {"observada_ventas", "observada_casos", "observada_convertidos", "observada_tasa"},
+					Union = Table.NestedJoin(Etapas, {"etapa"}, Funnel, {"etapa"}, "medicion", JoinKind.LeftOuter),
+					Completa = Table.ExpandTableColumn(Union, "medicion", Medicion)
+				in
+					Completa
+
+	annotation PBI_ResultType = Table

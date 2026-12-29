@@ -1,0 +1,37 @@
+/// Ejecutivos a cargo de las ventas, más «Sin asignar». Una fila por ejecutivo. Nombres inventados.
+table Responsable
+	lineageTag: 087f736c-3dc2-5b84-9734-e82e09891724
+
+	/// Clave del ejecutivo; EJ-00 es «Sin asignar».
+	column 'Código de responsable'
+		dataType: string
+		isHidden
+		lineageTag: 8a45b260-ecb2-5c4d-b044-92b23603885d
+		summarizeBy: none
+		sourceColumn: ejecutivo
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre inventado del ejecutivo.
+	column Responsable
+		dataType: string
+		lineageTag: fb4c7c98-14ff-59b1-a6a8-9120f25d5f02
+		summarizeBy: none
+		sourceColumn: ejecutivo_nombre
+
+		annotation SummarizationSetBy = User
+
+	partition Responsable = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Responsable.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"ejecutivo", type text}, {"ejecutivo_nombre", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

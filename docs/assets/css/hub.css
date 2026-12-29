@@ -250,19 +250,21 @@
 .tarjeta:hover .tarjeta__boton svg { transform: translateX(3px); }
 
 /* Sexta celda: el repositorio. No es un proyecto, por eso no parece una tarjeta de proyecto */
-.tarjeta-repo {
+.tarjeta-repo {   /* franja bajo las tarjetas: no deja huecos sea cual sea el número de casos */
   display: grid;
-  grid-row: span 5;
-  align-content: center;
+  grid-column: 1 / -1;
   justify-items: start;
   gap: var(--e-3);
-  padding: var(--e-6) var(--e-5);
+  padding: var(--e-5);
   border: 1px dashed var(--color-linea-fuerte);
   border-radius: var(--radio-tarjeta);
 }
 .tarjeta-repo h3 { font-size: var(--t-21); }
 .tarjeta-repo .boton { margin-top: var(--e-2); }
-@media (max-width: 43.99rem) { .tarjeta-repo { grid-row: auto; } }
+@media (min-width: 44rem) {
+  .tarjeta-repo { grid-template-columns: 1fr auto; align-items: center; column-gap: var(--e-5); }
+  .tarjeta-repo .boton { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
 
 .sin-resultados { display: grid; justify-items: start; gap: var(--e-4); margin-top: var(--e-5); padding: var(--e-6) var(--e-5); border: 1px dashed var(--color-linea-fuerte); border-radius: var(--radio-tarjeta); }
 .sin-resultados[hidden] { display: none; }

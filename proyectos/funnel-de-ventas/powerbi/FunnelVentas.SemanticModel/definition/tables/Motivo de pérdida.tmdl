@@ -1,0 +1,44 @@
+/// Motivos de rechazo. Una fila por motivo.
+table 'Motivo de pérdida'
+	lineageTag: 29595835-7bb9-589c-ab3f-f48ac6e47509
+
+	/// Clave del motivo.
+	column 'Código de motivo'
+		dataType: string
+		isHidden
+		lineageTag: e68177ea-9258-5489-8c67-5e9bcb9d6000
+		summarizeBy: none
+		sourceColumn: motivo_perdida
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del motivo.
+	column 'Motivo de pérdida'
+		dataType: string
+		lineageTag: bad742a6-99ac-59f1-bce3-a12885e40917
+		summarizeBy: none
+		sourceColumn: motivo_nombre
+
+		annotation SummarizationSetBy = User
+
+	/// Orden de lectura.
+	column 'Orden de motivo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0709786a-ed39-509d-8405-a6e11fd1b51a
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	partition 'Motivo de pérdida' = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "MotivoPerdida"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table

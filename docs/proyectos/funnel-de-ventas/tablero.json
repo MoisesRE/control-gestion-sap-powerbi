@@ -1,0 +1,339 @@
+{
+  "contrato": "tablero-vista/1",
+  "modelo": "../../datos/funnel-de-ventas/modelo.json",
+  "titulo": "Funnel de ventas · Vitarenor",
+  "aviso_datos": "Empresa ficticia, datos simulados",
+  "paginas": [
+    {
+      "id": "forecast",
+      "titulo": "Forecast",
+      "pregunta": "¿Cuánto del forecast de ventas es creíble?",
+      "segmentadores": [
+        { "dimension": "segmento", "tipo": "botones" },
+        { "dimension": "servicio", "tipo": "desplegable" },
+        { "dimension": "responsable", "tipo": "desplegable" }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-declarado",
+          "tipo": "kpi",
+          "medida": "declarado",
+          "ancho": 3,
+          "ayuda": "Valor anual de cada venta En proceso × la probabilidad de su etapa. Es la cifra que recibe el comité."
+        },
+        {
+          "id": "kpi-creible",
+          "tipo": "kpi",
+          "medida": "creible",
+          "comparar": "declarado",
+          "delta": "absoluto",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al declarado",
+          "comparar_nombre": "Declarado",
+          "ancho": 3,
+          "ayuda": "Solo las ventas que se movieron en los últimos 90 días, valoradas con la conversión que de verdad tuvo su etapa."
+        },
+        {
+          "id": "kpi-parte",
+          "tipo": "kpi",
+          "medida": "creible_sobre_declarado",
+          "ancho": 3,
+          "ayuda": "Forecast creíble ÷ forecast declarado: qué parte de lo declarado tiene respaldo."
+        },
+        {
+          "id": "kpi-sin-mayor",
+          "tipo": "kpi",
+          "medida": "creible_sin_mayor",
+          "comparar": "creible",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al creíble",
+          "comparar_nombre": "Creíble",
+          "ancho": 3,
+          "ayuda": "Prueba de estrés: quita la venta que más aporta al creíble con los filtros elegidos. Sin filtros, es OP-305."
+        },
+        {
+          "id": "cascada",
+          "tipo": "cascada",
+          "titulo": "Del forecast declarado al creíble",
+          "subtitulo": "Primero sale lo estancado; después, lo vigente pasa a su conversión observada.",
+          "ayuda": "Estancado: ventas con más de 90 días sin cambiar de etapa. Ajuste: valor anual de las vigentes × (conversión observada − probabilidad declarada); puede sumar o restar.",
+          "inicio": { "medida": "declarado", "etiqueta": "Forecast declarado", "corto": "Declarado" },
+          "pasos": { "dimension": "paso", "medida": "paso_importe" },
+          "fin": { "medida": "creible", "etiqueta": "Forecast creíble", "corto": "Creíble" },
+          "ancho": 5,
+          "alto": "m"
+        },
+        {
+          "id": "mayores",
+          "tipo": "barras",
+          "titulo": "¿De qué ventas depende el forecast?",
+          "subtitulo": "Las ocho que más aportan al creíble. Elige una para filtrar.",
+          "ayuda": "Una barra creíble más corta que la declarada significa que su etapa cierra menos de lo que se supone.",
+          "eje": "venta",
+          "orientacion": "horizontal",
+          "orden": "desc",
+          "top": 8,
+          "otros": false,
+          "series": [
+            { "medida": "creible", "nombre": "Creíble", "color": "serie-1" },
+            { "medida": "declarado", "nombre": "Declarado", "color": "contexto" }
+          ],
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "por-etapa",
+          "tipo": "barras",
+          "titulo": "¿En qué etapa se aleja más lo declarado?",
+          "subtitulo": "Según la etapa actual de cada venta. Elige una etapa para filtrar.",
+          "eje": "etapa",
+          "orientacion": "vertical",
+          "series": [
+            { "medida": "declarado", "nombre": "Declarado", "color": "contexto" },
+            { "medida": "creible", "nombre": "Creíble", "color": "serie-1" }
+          ],
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "contraste",
+          "tipo": "barras",
+          "titulo": "Hace un año, ¿cuál se acercó más?",
+          "subtitulo": "Ventas abiertas al 30 nov 2025 y lo que se aprobó de ellas en 12 meses.",
+          "ayuda": "Es una referencia, no una prueba independiente: la conversión observada se midió en ese mismo periodo.",
+          "eje": "contraste",
+          "orientacion": "horizontal",
+          "series": [ { "medida": "contraste_importe", "nombre": "Valor anual", "color": "serie-3" } ],
+          "filtra": false,
+          "ancho": 5,
+          "alto": "m"
+        }
+      ]
+    },
+    {
+      "id": "funnel",
+      "titulo": "Funnel",
+      "pregunta": "¿Dónde se traban y se pierden las ventas?",
+      "segmentadores": [
+        { "dimension": "segmento", "tipo": "botones" },
+        { "dimension": "servicio", "tipo": "desplegable" },
+        { "dimension": "responsable", "tipo": "desplegable" }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-ventas",
+          "tipo": "kpi",
+          "etiqueta": "Ventas registradas",
+          "medida": "ventas",
+          "ancho": 3,
+          "ignora": ["motivo"],
+          "ayuda": "Todas las oportunidades registradas hasta el corte, en cualquier estado. Si eliges una etapa, cuenta solo las que llegaron a ella."
+        },
+        {
+          "id": "kpi-cierre",
+          "tipo": "kpi",
+          "medida": "tasa_cierre",
+          "ancho": 3,
+          "ignora": ["motivo"],
+          "ayuda": "Aprobadas ÷ (aprobadas + rechazadas). No cuenta las ventas en pausa."
+        },
+        {
+          "id": "kpi-cierre-pausadas",
+          "tipo": "kpi",
+          "medida": "tasa_cierre_pausadas",
+          "comparar": "tasa_cierre",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente a la tasa habitual",
+          "comparar_nombre": "Tasa de cierre",
+          "ancho": 3,
+          "ignora": ["motivo"],
+          "ayuda": "Aprobadas ÷ (aprobadas + rechazadas + pausadas). Muestra lo que la tasa habitual deja fuera."
+        },
+        {
+          "id": "kpi-pausa",
+          "tipo": "kpi",
+          "medida": "pausadas",
+          "ancho": 3,
+          "ignora": ["motivo"],
+          "ayuda": "Ventas pausadas por el cliente o por la empresa. Pesan cero en el forecast."
+        },
+        {
+          "id": "funnel-ventas",
+          "tipo": "funnel",
+          "titulo": "Ventas que llegaron a cada etapa",
+          "subtitulo": "Entre dos etapas, la parte que pasa a la siguiente. Elige una etapa para filtrar.",
+          "ayuda": "Cada barra cuenta las ventas que llegaron a esa etapa, aunque después avanzaran, se pausaran o se perdieran.",
+          "eje": "etapa",
+          "medida": "ventas_etapa",
+          "ancho": 7,
+          "alto": "l"
+        },
+        {
+          "id": "motivos",
+          "tipo": "barras",
+          "titulo": "¿Por qué se rechazan?",
+          "subtitulo": "Ventas rechazadas por motivo. Elige uno para ver hasta qué etapa llegaron.",
+          "eje": "motivo",
+          "orientacion": "horizontal",
+          "orden": "desc",
+          "series": [ { "medida": "rechazadas", "nombre": "Rechazadas", "color": "serie-4" } ],
+          "ancho": 5,
+          "alto": "l"
+        },
+        {
+          "id": "tasas",
+          "tipo": "barras",
+          "titulo": "Las últimas etapas prometen más de lo que cierran",
+          "subtitulo": "Probabilidad declarada y conversión observada. No cambian con los filtros.",
+          "ayuda": "Conversión observada: ventas vigentes en la etapa que se aprobaron en los 12 meses siguientes, medidas en 12 cierres de mes.",
+          "eje": "etapa",
+          "orientacion": "vertical",
+          "series": [
+            { "medida": "prob_declarada", "nombre": "Declarada", "color": "contexto" },
+            { "medida": "conv_observada", "nombre": "Observada", "color": "serie-1" }
+          ],
+          "ignora": ["etapa", "motivo"],
+          "filtra": false,
+          "ancho": 7,
+          "alto": "m"
+        },
+        {
+          "id": "dias",
+          "tipo": "barras",
+          "titulo": "¿Cuánto demora cada etapa?",
+          "subtitulo": "Mediana de días hasta la etapa siguiente. No cambia con los filtros.",
+          "ayuda": "En Cierre se cuentan la aprobación y la espera hasta que empieza el servicio.",
+          "eje": "etapa",
+          "orientacion": "horizontal",
+          "series": [ { "medida": "dias_etapa", "nombre": "Días", "color": "serie-2" } ],
+          "ignora": ["etapa", "motivo"],
+          "filtra": false,
+          "ancho": 5,
+          "alto": "m"
+        }
+      ]
+    },
+    {
+      "id": "cartera",
+      "titulo": "Cartera",
+      "pregunta": "¿Cuánto falta ofrecer a los clientes actuales?",
+      "segmentadores": [
+        { "dimension": "mes", "tipo": "desplegable", "obligatorio": true, "inicial": "ultimo" },
+        { "dimension": "segmento", "tipo": "botones" },
+        { "dimension": "prioridad", "tipo": "desplegable", "todos_texto": "Todas" }
+      ],
+      "visuales": [
+        {
+          "id": "kpi-servicios",
+          "tipo": "kpi",
+          "medida": "servicios_por_cliente",
+          "comparar": "meta_servicios",
+          "delta": "absoluto",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente a la meta",
+          "comparar_nombre": "Meta",
+          "ancho": 3,
+          "ignora": ["servicio"],
+          "ayuda": "Servicios contratados ÷ clientes con al menos un servicio en el mes elegido."
+        },
+        {
+          "id": "kpi-cobertura",
+          "tipo": "kpi",
+          "medida": "cobertura",
+          "comparar": "meta_cobertura",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente a la meta",
+          "comparar_nombre": "Meta",
+          "ancho": 3,
+          "ayuda": "Servicios contratados ÷ servicios aplicables. Lo que no aplica al segmento del cliente no cuenta en su contra."
+        },
+        {
+          "id": "kpi-multiservicio",
+          "tipo": "kpi",
+          "medida": "multiservicio",
+          "comparar": "meta_multiservicio",
+          "delta": "puntos",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente a la meta",
+          "comparar_nombre": "Meta",
+          "ancho": 3,
+          "ignora": ["servicio"],
+          "ayuda": "Clientes con dos o más servicios ÷ todos los clientes de la cartera, activos o no."
+        },
+        {
+          "id": "kpi-potencial",
+          "tipo": "kpi",
+          "etiqueta": "Potencial al 30 nov 2026",
+          "medida": "potencial",
+          "comparar": "faltante",
+          "delta": "porcentaje",
+          "sentido": "mayor_mejor",
+          "comparar_texto": "frente al faltante del forecast",
+          "comparar_nombre": "Faltante",
+          "ancho": 3,
+          "ayuda": "Valor anual típico de cada servicio por ofrecer × la conversión observada en Exploración. Compara tamaños: no es una promesa de venta. No cambia con el mes."
+        },
+        {
+          "id": "mapa",
+          "tipo": "calor",
+          "titulo": "Qué servicios tiene cada cliente y cuáles le faltan",
+          "subtitulo": "Los clientes con más servicios van primero. Elige un cliente, un servicio o una celda para filtrar.",
+          "ayuda": "1 es un servicio contratado al cierre del mes elegido. 0 es uno que aplica a su segmento y no tiene. La trama con «n/a» no aplica.",
+          "filas": "cliente",
+          "columnas": "servicio",
+          "medida": "servicios_brindados",
+          "aplica": "servicios_aplicables",
+          "umbrales": [1],
+          "etiquetas": ["Sin contratar", "Contratado"],
+          "orden": "desc",
+          "total": true,
+          "ancho": 12,
+          "alto": "l"
+        },
+        {
+          "id": "potencial-servicio",
+          "tipo": "barras",
+          "titulo": "¿Qué servicio tiene más potencial?",
+          "subtitulo": "Soles al año en clientes activos, al 30 nov 2026. Elige uno para filtrar.",
+          "ayuda": "Solo cuenta servicios que el cliente no tiene y que no están ya en el funnel ni vendidos por iniciar.",
+          "eje": "servicio",
+          "orientacion": "horizontal",
+          "orden": "desc",
+          "series": [ { "medida": "potencial", "nombre": "Potencial", "color": "serie-1" } ],
+          "ancho": 6,
+          "alto": "l"
+        },
+        {
+          "id": "potencial-cliente",
+          "tipo": "barras",
+          "titulo": "¿Qué clientes tienen más potencial?",
+          "subtitulo": "Los diez primeros, al 30 nov 2026. Arriba puedes filtrar por prioridad.",
+          "eje": "cliente",
+          "orientacion": "horizontal",
+          "orden": "desc",
+          "top": 10,
+          "otros": false,
+          "series": [ { "medida": "potencial", "nombre": "Potencial", "color": "serie-1", "formato": { "tipo": "moneda", "escala": "mil", "decimales": 0 } } ],
+          "ancho": 6,
+          "alto": "l"
+        },
+        {
+          "id": "evolucion",
+          "tipo": "lineas",
+          "titulo": "Servicios por cliente activo, mes a mes",
+          "subtitulo": "Muestra siempre los 24 meses, aunque elijas uno arriba.",
+          "eje": "mes",
+          "series": [ { "medida": "servicios_por_cliente", "nombre": "Servicios por cliente", "color": "serie-1" } ],
+          "referencia": { "valor": 2, "etiqueta": "Meta" },
+          "ignora": ["mes", "servicio"],
+          "filtra": false,
+          "ancho": 12,
+          "alto": "s"
+        }
+      ]
+    }
+  ]
+}

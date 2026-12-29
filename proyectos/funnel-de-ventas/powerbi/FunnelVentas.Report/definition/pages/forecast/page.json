@@ -1,0 +1,240 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "forecast",
+  "displayName": "Forecast",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6F6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6F6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_k1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_k2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_k3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_k4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_k5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_contraste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_mayores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_cascada",
+      "target": "forecast_estres",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_k1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_k2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_k3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_k4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_k5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_cascada",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_mayores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_contraste",
+      "target": "forecast_estres",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_k1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_k2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_k3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_k4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_k5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_cascada",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_contraste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_estres",
+      "target": "forecast_mayores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_k1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_k2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_k3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_k4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_k5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_cascada",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_contraste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "forecast_mayores",
+      "target": "forecast_estres",
+      "type": "NoFilter"
+    }
+  ]
+}

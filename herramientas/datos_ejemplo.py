@@ -2,7 +2,7 @@
 
 Escribe docs/datos/_ejemplo/modelo.json: una empresa inventada (Compañía Ejemplo
 S.A.C.), con un P&L mensual por unidad, la venta por cliente, el avance semanal de
-un portafolio de iniciativas, un embudo de ventas y la cartera de servicios por
+un portafolio de iniciativas, un funnel de ventas y la cartera de servicios por
 cuenta. No sale de ningún proyecto real.
 
 Las cifras del bloque `control` se calculan aquí con Python, sin pasar por el
@@ -57,7 +57,7 @@ INICIATIVAS = [
 ]
 
 
-# Embudo: etapa y parte de las ventas que pasa a la siguiente
+# Funnel: etapa y parte de las ventas que pasa a la siguiente
 ETAPAS = [
     ("E1", "Contacto", 0.74),
     ("E2", "Diagnóstico", 0.68),
@@ -90,7 +90,7 @@ def redondear(x: float, d: int = 2) -> float:
 
 
 def generar_comercial() -> dict:
-    """Embudo y cartera de servicios. Semilla propia: no mueve las cifras de las otras tablas."""
+    """Funnel y cartera de servicios. Semilla propia: no mueve las cifras de las otras tablas."""
     rnd = random.Random(2027)
     cuentas = [(f"{s}{i:02d}", f"{nombre} {i:02d}", s) for s, _, n, nombre in SEGMENTOS for i in range(1, n + 1)]
     aplica = {(c, s): seg not in fuera for c, _, seg in cuentas for s, _, _, _, fuera in SERVICIOS}
@@ -107,17 +107,17 @@ def generar_comercial() -> dict:
             # Algunos contratos activos no tienen valor registrado: la celda dice «Sin dato»
             filas_cartera.append([seg, c, s, 1, activo, None if activo and rnd.random() < 0.06 else valor])
 
-    # Embudo: una fila por venta y etapa a la que llegó
-    filas_embudo = []
+    # Funnel: una fila por venta y etapa a la que llegó
+    filas_funnel = []
     for _ in range(360):
         c, _, seg = rnd.choice(cuentas)
         s, _, _, tipico, _ = rnd.choice([x for x in SERVICIOS if aplica[c, x[0]]])
         valor = round(tipico * rnd.uniform(0.35, 1.9), -2)
         for e, _, pasa in ETAPAS:
-            filas_embudo.append([seg, c, s, e, 1, valor])
+            filas_funnel.append([seg, c, s, e, 1, valor])
             if pasa is None or rnd.random() > pasa:
                 break
-    return {"cuentas": cuentas, "cartera": filas_cartera, "embudo": filas_embudo}
+    return {"cuentas": cuentas, "cartera": filas_cartera, "funnel": filas_funnel}
 
 
 def generar(fecha_origen: str) -> dict:
@@ -160,7 +160,7 @@ def generar(fecha_origen: str) -> dict:
     }
 
     comercial = generar_comercial()
-    filas_emb, filas_car = comercial["embudo"], comercial["cartera"]
+    filas_emb, filas_car = comercial["funnel"], comercial["cartera"]
     dimensiones["segmento"] = {"etiqueta": "Segmento", "valores": [{"id": s, "nombre": n} for s, n, _, _ in SEGMENTOS]}
     dimensiones["etapa"] = {"etiqueta": "Etapa", "valores": [{"id": e, "nombre": n} for e, n, _ in ETAPAS]}
     dimensiones["cuenta"] = {"etiqueta": "Cuenta", "valores": [{"id": c, "nombre": n} for c, n, _ in comercial["cuentas"]]}
@@ -307,9 +307,9 @@ def generar(fecha_origen: str) -> dict:
         "spi": {"etiqueta": "SPI", "tipo": "cociente", "numerador": "avance_real", "denominador": "avance_plan", "formato": {"tipo": "indice", "decimales": 2}},
         "tareas_atrasadas": {"etiqueta": "Tareas atrasadas", "tipo": "suma", "tabla": "avance", "columna": "atrasadas", "semiaditiva": "semana", "formato": {"tipo": "numero"}},
         "dias_atraso": {"etiqueta": "Días de atraso", "tipo": "maximo", "tabla": "avance", "columna": "dias_atraso", "semiaditiva": "semana", "formato": {"tipo": "numero", "sufijo": "\u00a0d"}},
-        "ventas_etapa": {"etiqueta": "Ventas que llegaron", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "formato": {"tipo": "numero"}},
-        "ventas_ingresadas": {"etiqueta": "Ventas ingresadas", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "filtro": {"etapa": ["E1"]}, "formato": {"tipo": "numero"}},
-        "ventas_cerradas": {"etiqueta": "Ventas cerradas", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "filtro": {"etapa": ["E6"]}, "formato": {"tipo": "numero"}},
+        "ventas_etapa": {"etiqueta": "Ventas que llegaron", "tipo": "suma", "tabla": "funnel", "columna": "ventas", "formato": {"tipo": "numero"}},
+        "ventas_ingresadas": {"etiqueta": "Ventas ingresadas", "tipo": "suma", "tabla": "funnel", "columna": "ventas", "filtro": {"etapa": ["E1"]}, "formato": {"tipo": "numero"}},
+        "ventas_cerradas": {"etiqueta": "Ventas cerradas", "tipo": "suma", "tabla": "funnel", "columna": "ventas", "filtro": {"etapa": ["E6"]}, "formato": {"tipo": "numero"}},
         "tasa_cierre": {"etiqueta": "Llegan a Cierre", "tipo": "cociente", "numerador": "ventas_cerradas", "denominador": "ventas_ingresadas", "formato": {"tipo": "porcentaje", "decimales": 1}},
         "cartera_valor": {"etiqueta": "Valor anual contratado", "tipo": "suma", "tabla": "cartera", "columna": "valor", "formato": {"tipo": "moneda"}},
         "servicios_activos": {"etiqueta": "Servicios activos", "tipo": "suma", "tabla": "cartera", "columna": "activo", "formato": {"tipo": "numero"}},
@@ -338,7 +338,7 @@ def generar(fecha_origen: str) -> dict:
             "pl": {"descripcion": "P&L mensual por unidad y línea (S/).", "columnas": ["mes", "unidad", "linea", "real", "ppto", "anterior"], "filas": filas_pl},
             "ventas_cliente": {"descripcion": "Venta real mensual por cliente (S/).", "columnas": ["mes", "unidad", "cliente", "venta"], "filas": filas_cli},
             "avance": {"descripcion": "Foto semanal del avance acumulado por iniciativa.", "columnas": ["semana", "unidad", "iniciativa", "peso", "real_pond", "plan_pond", "atrasadas", "dias_atraso"], "filas": filas_av},
-            "embudo": {"descripcion": "Una fila por venta y etapa a la que llegó, con su valor anual (S/).", "columnas": ["segmento", "cuenta", "servicio", "etapa", "ventas", "valor"], "filas": filas_emb},
+            "funnel": {"descripcion": "Una fila por venta y etapa a la que llegó, con su valor anual (S/).", "columnas": ["segmento", "cuenta", "servicio", "etapa", "ventas", "valor"], "filas": filas_emb},
             "cartera": {"descripcion": "Una fila por cuenta y servicio aplicable; lo que no aplica no tiene fila.", "columnas": ["segmento", "cuenta", "servicio", "aplicable", "activo", "valor"], "filas": filas_car},
         },
         "medidas": medidas,

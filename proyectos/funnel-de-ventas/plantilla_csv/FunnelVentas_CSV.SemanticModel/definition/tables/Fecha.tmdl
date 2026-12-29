@@ -1,0 +1,132 @@
+/// Calendario diario y continuo, de enero de 2024 a diciembre de 2027. Única tabla de fechas: ubica en el tiempo las fotos del funnel y la cartera de cada mes.
+table Fecha
+	lineageTag: db14dc35-def5-532f-a49b-e90bb0e8e666
+	dataCategory: Time
+
+	/// Día del calendario. Clave de la tabla de fechas.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 309e1ca4-c084-5e38-8b94-1983454fe7ac
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Año calendario.
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: bb9d65cb-d619-5b82-a4ad-b9aa44b48d91
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	/// Mes de 1 a 12; ordena los nombres de mes.
+	column 'Número de mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3129b810-2230-5b93-b714-6f1f08abbd7c
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre del mes.
+	column Mes
+		dataType: string
+		lineageTag: c23a9bba-9be1-556f-9cd9-fdabf7121e9e
+		summarizeBy: none
+		sourceColumn: mes_nombre
+		sortByColumn: 'Número de mes'
+
+		annotation SummarizationSetBy = User
+
+	/// Tres letras del mes.
+	column 'Mes corto'
+		dataType: string
+		lineageTag: 7263cc92-e491-5500-87c6-7cbad320b793
+		summarizeBy: none
+		sourceColumn: mes_corto
+		sortByColumn: 'Número de mes'
+
+		annotation SummarizationSetBy = User
+
+	/// Trimestre del año, de 1 a 4.
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e0ddd41-6118-5219-a833-801cbea32d06
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	/// Último día del mes: la fecha de cada foto.
+	column 'Fin de mes'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 2465cf80-3bb7-54db-a71c-0dea1070be39
+		summarizeBy: none
+		sourceColumn: fin_mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Año y mes como AAAAMM; ordena la etiqueta de mes y año.
+	column 'Año y mes número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c11df48-c0da-53b9-ada8-24aa05de48e1
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = User
+
+	/// Etiqueta de mes para los ejes, por ejemplo Nov 26.
+	column 'Mes y año' = Fecha[Mes corto] & " " & RIGHT(Fecha[Año], 2)
+		dataType: string
+		lineageTag: 83a68531-9825-56f7-8fa1-384bc3f35639
+		summarizeBy: none
+		sortByColumn: 'Año y mes número'
+
+		annotation SummarizationSetBy = User
+
+	/// Año, trimestre y mes.
+	hierarchy Calendario
+		lineageTag: 49622eac-2808-5a55-b22e-fd9cb30fc067
+
+		level Año
+			lineageTag: 67c47eac-200b-59e4-a19d-3a002cb20165
+			column: Año
+
+		level Trimestre
+			lineageTag: 535d5095-1d29-54ee-b51b-4f182402989c
+			column: Trimestre
+
+		level Mes
+			lineageTag: 364fd432-0bca-5adc-b781-f1d284ab9170
+			column: Mes
+
+	partition Fecha = m
+		mode: import
+		source =
+				let
+					Carpeta = if Text.EndsWith(CarpetaDatos, "\") then CarpetaDatos else CarpetaDatos & "\",
+					Origen = Csv.Document(File.Contents(Carpeta & "Fecha.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+					Tipos = Table.TransformColumnTypes(Vacios, {{"mes_nombre", type text}, {"mes_corto", type text}, {"fecha", type date}, {"fin_mes", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"trimestre", Int64.Type}, {"anio_mes", Int64.Type}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
+

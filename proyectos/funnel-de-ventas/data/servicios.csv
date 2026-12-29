@@ -1,0 +1,11 @@
+﻿codigo,nombre,valor_minimo,valor_maximo,orden
+S01,Estudios de mercado,8000,30000,1
+S02,Formación técnica,4000,15000,2
+S03,Eventos y congresos,10000,45000,3
+S04,Contenido educativo,3000,12000,4
+S05,Almacenamiento y despacho,15000,60000,5
+S06,Asuntos regulatorios,5000,18000,6
+S07,Farmacovigilancia,6000,25000,7
+S08,Ensayos de estabilidad,12000,50000,8
+S09,Mantenimiento de equipos,8000,35000,9
+S10,Analítica de datos,5000,20000,10

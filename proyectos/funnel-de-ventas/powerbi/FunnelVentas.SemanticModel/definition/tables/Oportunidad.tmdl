@@ -1,0 +1,271 @@
+/// Hechos principales: cada venta leída en la fecha de corte. Una fila por venta. Los importes de la vista no se importan: los calculan las medidas y se contrastan con SQL.
+table Oportunidad
+	lineageTag: 2c9c7df5-3eca-5be3-bc04-447fcf975822
+
+	/// Código de la venta, de OP-001 a OP-400.
+	column Venta
+		dataType: string
+		lineageTag: 1f390b4c-567d-5ce3-ba50-1915b48a33ff
+		summarizeBy: none
+		sourceColumn: oportunidad
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Cliente.
+	column 'Código de cliente'
+		dataType: string
+		isHidden
+		lineageTag: bef6c9f5-b900-5935-b146-ee55c38e4bd8
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Servicio.
+	column 'Código de servicio'
+		dataType: string
+		isHidden
+		lineageTag: 1ac038ee-15e8-59ea-b577-711f54fc80d1
+		summarizeBy: none
+		sourceColumn: servicio
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Responsable.
+	column 'Código de responsable'
+		dataType: string
+		isHidden
+		lineageTag: fc75c518-7f01-5364-80c1-a05a5a9a7a72
+		summarizeBy: none
+		sourceColumn: ejecutivo
+
+		annotation SummarizationSetBy = User
+
+	/// Día en que la venta entró al funnel.
+	column 'Fecha de creación'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5cdf945b-c38d-58ff-862f-5abef11f853c
+		summarizeBy: none
+		sourceColumn: fecha_creacion
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Clave hacia Estado.
+	column 'Código de estado'
+		dataType: string
+		isHidden
+		lineageTag: 076aa804-b2f1-5c9c-b1fa-41aaac6144eb
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = User
+
+	/// Fecha del último cambio de estado.
+	column 'Fecha de estado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a7063494-21c8-54c2-9c2a-dd63c26d1a0f
+		summarizeBy: none
+		sourceColumn: fecha_estado
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Clave hacia Etapa: la más avanzada en el corte.
+	column 'Código de etapa'
+		dataType: string
+		isHidden
+		lineageTag: 9d268977-fa4c-5d3c-bc97-1fef54b1b068
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = User
+
+	/// La más reciente de sus fechas de etapa hasta el corte.
+	column 'Última fecha de etapa'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4a3094de-48bc-548a-9d5f-1dc276298201
+		summarizeBy: none
+		sourceColumn: ultima_fecha_etapa
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Fecha de corte menos última fecha de etapa.
+	column 'Días sin mover'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ab76468-bc7e-50ea-b1c4-2a14e30da140
+		summarizeBy: none
+		sourceColumn: dias_sin_mover
+
+		annotation SummarizationSetBy = User
+
+	/// Vigente (hasta 90 días sin mover) o Estancada; vacío si no está En proceso.
+	column Situación
+		dataType: string
+		lineageTag: 0aef3fae-5539-570e-abef-9616a0dd3fa4
+		summarizeBy: none
+		sourceColumn: situacion
+
+		annotation SummarizationSetBy = User
+
+	/// Valor mensual × 12, en soles; 0 si no tiene valor registrado.
+	column Valor
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: ca016bc5-7816-5ff5-a3a5-93888c52efe5
+		summarizeBy: none
+		sourceColumn: valor_anual
+
+		annotation SummarizationSetBy = User
+
+	/// Cliente nuevo o Venta cruzada.
+	column 'Tipo de venta'
+		dataType: string
+		lineageTag: 4c90a76a-9861-5d0e-aaaf-1dce0b31bdca
+		summarizeBy: none
+		sourceColumn: tipo_venta
+
+		annotation SummarizationSetBy = User
+
+	/// Clave hacia Motivo de pérdida; solo rechazadas.
+	column 'Código de motivo'
+		dataType: string
+		isHidden
+		lineageTag: 17f56b68-c965-55ca-b901-e841b9451a32
+		summarizeBy: none
+		sourceColumn: motivo_perdida
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = no tiene valor registrado.
+	column 'Sin valor'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: cd15c57b-e758-5941-bba0-fe1601bbe8ff
+		summarizeBy: none
+		sourceColumn: sin_valor
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = no tiene ejecutivo asignado.
+	column 'Sin responsable'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: 51415b3e-85b1-5bc9-b2af-b7f24b14d190
+		summarizeBy: none
+		sourceColumn: sin_responsable
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = una etapa tiene fecha anterior a la de la etapa previa.
+	column 'Fuera de orden'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: a445db82-3e86-5f52-8ff9-c51f1bdafd5a
+		summarizeBy: none
+		sourceColumn: fuera_de_orden
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = tiene una fecha de etapa posterior al corte, que no se usa.
+	column 'Fecha después del corte'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: b431466d-2223-50ee-8f65-efb3d3bdbb1e
+		summarizeBy: none
+		sourceColumn: fecha_despues_del_corte
+
+		annotation SummarizationSetBy = User
+
+	/// Sí = aprobada que se quedó en A o B en el registro.
+	column 'Aprobada sin avance'
+		dataType: boolean
+		isHidden
+		formatString: """Sí"";""Sí"";""No"""
+		lineageTag: 85f2ca3f-34e1-5c55-9ff2-3e1c1b3cf20a
+		summarizeBy: none
+		sourceColumn: aprobada_sin_avance
+
+		annotation SummarizationSetBy = User
+
+	/// Código de la venta y nombre del cliente, para los ejes.
+	column 'Venta y cliente' = Oportunidad[Venta] & " · " & RELATED(Cliente[Cliente])
+		dataType: string
+		lineageTag: 5981d11d-e7bd-5f8e-bf78-e096b81eb0bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Rojo: más de 90 días sin mover. Ámbar: vigente, pero sin valor o sin responsable. Verde: vigente y completa. Solo ventas En proceso.
+	column Semáforo =
+				IF(
+					Oportunidad[Código de estado] = "PRO",
+					SWITCH(
+						TRUE(),
+						Oportunidad[Situación] = "Estancada", "✕ Estancada",
+						Oportunidad[Sin valor] || Oportunidad[Sin responsable], "◆ Incompleta",
+						"✓ Al día"
+					)
+				)
+		dataType: string
+		lineageTag: 174972bc-449b-56d2-9a35-bdca13d3e3f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Orden del tramo de días sin mover, de 1 a 5. Los tramos se arman con el umbral de Parámetro.
+	column 'Orden de tramo' =
+				VAR _dias = Oportunidad[Días sin mover]
+				VAR _umbral = MAX('Parámetro'[Umbral de días])
+				RETURN
+					SWITCH(TRUE(), _dias <= _umbral / 3, 1, _dias <= _umbral * 2 / 3, 2, _dias <= _umbral, 3, _dias <= _umbral * 2, 4, 5)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3c66810-a68e-500f-92a6-4b2dae576be2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Tramo de días sin mover. Los tres primeros son de ventas vigentes; los dos últimos, de estancadas.
+	column 'Tramo de días' =
+				VAR _umbral = MAX('Parámetro'[Umbral de días])
+				RETURN
+					SWITCH(
+						Oportunidad[Orden de tramo],
+						1, "0 a " & _umbral / 3,
+						2, _umbral / 3 + 1 & " a " & _umbral * 2 / 3,
+						3, _umbral * 2 / 3 + 1 & " a " & _umbral,
+						4, _umbral + 1 & " a " & _umbral * 2,
+						"Más de " & _umbral * 2
+					)
+		dataType: string
+		lineageTag: b189ddd1-b781-5a20-b944-5b63cb7b5c1b
+		summarizeBy: none
+		sortByColumn: 'Orden de tramo'
+
+		annotation SummarizationSetBy = User
+
+	partition Oportunidad = m
+		mode: import
+		source =
+				let
+					Origen = Sql.Database(Servidor, BaseDatos),
+					Vista = Origen{[Schema = "rpt", Item = "Oportunidad"]}[Data]
+				in
+					Vista
+
+	annotation PBI_ResultType = Table
