@@ -12,7 +12,10 @@
      2. Las cifras del bloque `control` cuadran (cada una con su tolerancia).
      3. La vista cumple tablero-vista/1, apunta a este modelo y solo usa medidas y dimensiones que existen.
      4. Cada visual se calcula sin errores en el estado inicial, con cada valor de cada
-        segmentador y con cada selección cruzada posible; las cascadas cuadran.
+        segmentador y con cada selección cruzada posible (en un mapa de calor: filas, columnas
+        y celdas); las cascadas cuadran.
+     5. Un embudo no tiene etapas negativas, y avisa si una etapa supera a la anterior. Un mapa
+        de calor no esconde una cifra detrás de «No aplica», y avisa si su escala no distingue nada.
    Devuelve 0 si todo está bien y 1 si algo falla.
    ========================================================================= */
 'use strict';
@@ -86,6 +89,40 @@ function estadosDePagina(modelo, pag) {
   return estados;
 }
 
+function revisarEmbudo(d, donde) {
+  d.categorias.forEach((e, i) => {
+    if (e.valor < 0) errores.push(`${donde}: la etapa "${e.nombre}" es negativa (${e.valor}); el ancho de la barra no puede mostrarla`);
+    const ant = d.categorias[i - 1];
+    if (ant && ant.conversion !== null && ant.conversion > 1) {
+      avisos.push(`${donde}: "${e.nombre}" supera a "${ant.nombre}". Si la medida no cuenta lo que llegó a cada etapa, pon "conversion": false`);
+    }
+  });
+}
+
+function revisarCalor(modelo, v, d, filtros, donde) {
+  const propios = Object.fromEntries(Object.entries(filtros).filter(([dim]) => !(v.ignora || []).includes(dim)));
+  const con = (fila, col) => T.combinar(propios, { [v.filas]: [fila.id], [v.columnas]: [col.id] });
+  const niveles = new Set();
+  let negativos = false;
+  d.filas.forEach((fila) => fila.celdas.forEach((c, k) => {
+    if (c.estado === 'valor') { niveles.add(c.nivel); negativos = negativos || c.valor < 0; }
+    if (c.estado !== 'no-aplica') return;
+    const oculto = modelo.evaluar(v.medida, con(fila, d.columnas[k]));
+    if (oculto) errores.push(`${donde}: "${fila.nombre}" × "${d.columnas[k].nombre}" dice «No aplica», pero la medida vale ${oculto}`);
+  }));
+  if (d.filas.length > 1 && niveles.size === 1) avisos.push(`${donde}: todas las celdas tienen el mismo color («${[...niveles][0]}»); revisa "umbrales"`);
+  if (negativos && !v.umbrales) avisos.push(`${donde}: hay valores negativos y la escala va de claro a oscuro; fija "umbrales" y "etiquetas" para que se entiendan`);
+}
+
+/** Filtros que puede poner un visual al elegir en él: por cada dimensión suya y, en un mapa de calor, por celda. */
+function seleccionesDe(modelo, fuente) {
+  if (fuente.filtra === false) return [];
+  const dims = T.dimensionesDe(fuente);
+  const ids = dims.map((d) => modelo.dimensiones[d].valores.map((x) => x.id));
+  const una = dims.flatMap((d, i) => ids[i].map((id) => ({ [d]: [id] })));
+  return dims.length < 2 ? una : una.concat(ids[0].flatMap((a) => ids[1].map((b) => ({ [dims[0]]: [a], [dims[1]]: [b] }))));
+}
+
 function simular(modelo, vista) {
   let calculos = 0;
   vista.paginas.forEach((pag) => {
@@ -99,23 +136,23 @@ function simular(modelo, vista) {
           if (est.nombre === 'inicial') {
             const vacio = (d.categorias && !d.categorias.length) || (d.filas && !d.filas.length) || (d.tipo === 'kpi' && d.valor === null);
             if (vacio) avisos.push(`Página "${pag.id}", visual "${v.id}": sin datos en el estado inicial`);
+            const donde = `Página "${pag.id}", visual "${v.id}"`;
+            if (d.tipo === 'embudo') revisarEmbudo(d, donde);
+            if (d.tipo === 'calor') revisarCalor(modelo, v, d, est.filtros, donde);
           }
         } catch (e) {
           errores.push(`Página "${pag.id}", visual "${v.id}" (${est.nombre}): ${e.message}`);
         }
       });
-      // Selección cruzada: cada categoría de cada visual que filtra
+      // Selección cruzada: cada elemento de cada visual que filtra
       if (est.nombre !== 'inicial') return;
       pag.visuales.forEach((fuente) => {
-        const filtra = fuente.filtra !== false && ['barras', 'lineas', 'pareto', 'tabla'].includes(fuente.tipo);
-        if (!filtra) return;
-        const dim = fuente.tipo === 'tabla' ? fuente.filas : fuente.eje;
-        modelo.dimensiones[dim].valores.forEach((val) => {
-          const f = T.intersectar(est.filtros, dim, [val.id]);
+        seleccionesDe(modelo, fuente).forEach((sel) => {
+          const f = Object.keys(sel).reduce((x, dim) => T.intersectar(x, dim, sel[dim]), est.filtros);
           pag.visuales.forEach((v) => {
             if (v.id === fuente.id) return;
             try { T.calcularVisual(modelo, v, f); calculos++; } catch (e) {
-              errores.push(`Página "${pag.id}": al filtrar desde "${fuente.id}" por ${dim}=${val.id}, el visual "${v.id}" falla: ${e.message}`);
+              errores.push(`Página "${pag.id}": al filtrar desde "${fuente.id}" por ${Object.keys(sel).map((k) => `${k}=${sel[k]}`).join(' y ')}, el visual "${v.id}" falla: ${e.message}`);
             }
           });
         });

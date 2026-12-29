@@ -15,7 +15,7 @@ Informe ejecutivo en verde petróleo sobre blanco cálido, con cobre en detalles
 | `docs/assets/js/hub.js` | detalle del CV junto a su enlace (`cv.json`), cadena del método, búsqueda y filtro de tarjetas, vídeo de la tarjeta al pasar el cursor | solo `index.html` |
 | `docs/assets/proyectos.json` | registro único de proyectos: orden, títulos, categoría, etiquetas, problema y hallazgo de la tarjeta, palabras de búsqueda, medios y recursos | `generar_bloques.py` |
 | `docs/assets/fonts/` | Archivo (wght + wdth), subconjunto latino, OFL en `licencias/` | `tokens.css` |
-| `docs/assets/css/tablero.css` | tablero interactivo: barra del informe, segmentadores, rejilla de 12 columnas, KPI, tablas «Ver datos», semáforo, pestañas; **paleta de datos** (`--serie-1…4`, `--serie-contexto`, `--viz-total`, `--color-alerta`, validada para daltonismo) | páginas de caso |
+| `docs/assets/css/tablero.css` | tablero interactivo: barra del informe, segmentadores, rejilla de 12 columnas, KPI, tablas «Ver datos», semáforo, mapa de calor, pestañas; **paleta de datos** (`--serie-1…4`, `--serie-contexto`, `--viz-total`, `--color-alerta`, y `--calor-1…5` para el mapa de calor, validadas para daltonismo) | páginas de caso |
 | `docs/assets/css/caso.css` | cabecera del caso, resumen e indicadores, lectura del controller, recomendaciones, recursos y capturas, anexo técnico, proyecto anterior y siguiente | páginas de caso |
 | `docs/assets/js/caso.js` | vídeo en bucle (pausa fuera de pantalla; botón con movimiento reducido) y tabla de controles (`tablero:control`) | páginas de caso |
 | `docs/assets/js/tablero/` | motor del tablero (`modelo.js`, `visuales.js`, `tablero.js`); API en `LEEME.md`, formato de datos en `CONTRATO.md` | páginas de caso |
@@ -69,7 +69,7 @@ En la lectura, «Resultado observado» (borde continuo) sale del modelo e «Inte
 | `--color-acento-brillo` | `#E0AE7C` | cobre claro sobre petróleo: botón principal, foco, trazos (6,3:1) |
 | `--color-positivo` / `--color-negativo` | `#4C7A1E` / `#AE2F2A` | **solo** variaciones y semáforos |
 
-En los tableros, `--serie-1` (real) es `#00836E` y `--serie-2` (plan) `#C27B32`: el petróleo y el cobre de la marca, tal cual, no pasan la prueba de daltonismo.
+En los tableros, `--serie-1` (real) es `#00836E` y `--serie-2` (plan) `#C27B32`: el petróleo y el cobre de la marca, tal cual, no pasan la prueba de daltonismo. El mapa de calor usa un solo tono, el petróleo de `--calor-1` (poco) a `--calor-5` (mucho); «No aplica» lleva trama y «n/a», nunca otro color.
 
 Radios por jerarquía: `--radio-chip` 6, `--radio-boton` y `--radio-medio` 8, `--radio-tarjeta` 12 px. Sombra solo en lo que flota o responde (`--sombra-media`, `--sombra-panel`).
 

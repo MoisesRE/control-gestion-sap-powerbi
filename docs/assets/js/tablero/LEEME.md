@@ -16,19 +16,23 @@ node herramientas/verificar_tablero.js --slug <slug>
 | Archivo | Qué hace |
 |---|---|
 | `modelo.js` | Núcleo sin DOM: valida los contratos, crea el modelo, evalúa medidas, formatea cifras y calcula los datos de cada visual. Funciona igual en el navegador (`window.Tablero.modelo`) y en Node (`require`). |
-| `visuales.js` | Traduce los datos calculados a opciones de ECharts (líneas, barras, cascada, Pareto), lee la paleta desde CSS y arma las tablas «Ver datos». |
-| `tablero.js` | Monta el tablero en la página: barra del informe, segmentadores, rejilla de visuales, pestañas de página, filtrado cruzado, anuncios para lectores de pantalla y línea de control. |
-| `../../css/tablero.css` | Estilos del tablero y paleta de datos (variables `--serie-*`). |
+| `visuales.js` | Traduce los datos calculados a opciones de ECharts (líneas, barras, cascada, Pareto, embudo), lee la paleta desde CSS y arma las tablas «Ver datos». |
+| `tablero.js` | Monta el tablero en la página: barra del informe, segmentadores, rejilla de visuales, pestañas de página, filtrado cruzado, anuncios para lectores de pantalla y línea de control. Pinta las tablas y el mapa de calor, que son HTML y no ECharts. |
+| `../../css/tablero.css` | Estilos del tablero y paleta de datos (variables `--serie-*` y `--calor-*`). |
 | `../../vendor/echarts-5.6.0.min.js` | ECharts 5.6.0 sin cambios (licencia Apache 2.0). Se carga solo cuando el tablero se acerca a la pantalla. |
 
 Orden de carga (con `defer`, al final del `<head>`):
 
 ```html
-<link rel="stylesheet" href="../../assets/css/tablero.css">
-<script src="../../assets/js/tablero/modelo.js" defer></script>
-<script src="../../assets/js/tablero/visuales.js" defer></script>
-<script src="../../assets/js/tablero/tablero.js" defer></script>
+<link rel="stylesheet" href="../../assets/css/tablero.css?v=2">
+<script src="../../assets/js/tablero/modelo.js?v=2" defer></script>
+<script src="../../assets/js/tablero/visuales.js?v=2" defer></script>
+<script src="../../assets/js/tablero/tablero.js?v=2" defer></script>
 ```
+
+Al cambiar uno de estos cuatro archivos, sube su `?v=` en todas las páginas de caso, en `_ejemplo`
+y en `plantillas/caso/`: quien ya visitó la web vería el archivo viejo. `auditar.py` lo comprueba.
+ECharts lleva la versión en el nombre, y los JSON se piden siempre revalidando la copia guardada.
 
 ## Uso en una página
 
@@ -79,7 +83,7 @@ carga, contrato con N problemas, página abierta como `file://`) y el detalle va
 | `seleccionar(visualId, ids)` | Selección cruzada desde un visual, como un clic. `null` la quita. |
 | `quitarFiltros()` | Vuelve la página a su estado inicial (botón «Restablecer filtros»). |
 | `quitarSegmentador(dimension)` | Vuelve un segmentador a su valor inicial. |
-| `estadoPublico()` | `{ pagina, segmentadores, seleccion }`. |
+| `estadoPublico()` | `{ pagina, segmentadores, seleccion }`. Si se eligió una celda del mapa de calor, `seleccion.cruce` trae la segunda dimensión: `{ dimension, valores }`. |
 | `destruir()` | Libera los gráficos y vacía el nodo. |
 | `modelo` | El modelo: `modelo.evaluar('venta_real', { unidad: ['SUR'] })`, `modelo.controlar()`. |
 
@@ -109,6 +113,12 @@ Se emiten en el nodo y suben por el DOM.
   El visual de origen no se filtra: atenúa lo no elegido. Ctrl o Mayús suman elementos; un
   clic fuera del área de datos o la tecla Esc quitan la selección. Los visuales con
   `"filtra": false` no filtran a los demás, pero sí se filtran.
+- **Embudo**: elegir una etapa filtra por ella. El detalle dice cuánto llegó, qué parte es de la
+  primera etapa y cuánto pasa a la siguiente. Si los importes no caben (móvil), se abrevian: «S/ 6,9 M».
+- **Mapa de calor**: se puede elegir una fila, una columna o una celda; la celda filtra por las dos
+  dimensiones a la vez. Cabecera, nombres y totales quedan fijos al deslizar, y las cabeceras se
+  ponen en vertical si no caben. Las cifras van en una sola unidad, que dice la leyenda («en miles
+  de S/»); el valor completo está en el detalle y en «Ver datos».
 - Un filtro sobre una dimensión que una tabla no tiene no la afecta (igual que una
   relación inexistente en el modelo).
 - **Filtros aplicados**: cada segmentador distinto de su valor inicial y la selección cruzada
@@ -120,7 +130,8 @@ Se emiten en el nodo y suben por el DOM.
   con el cursor, clic o teclado; Esc la cierra.
 - **Tooltips**: valor primero y en negrita; en líneas, la cruz recorre el mes completo.
 - **«Ver datos»** en cada gráfico muestra la tabla con las mismas cifras; sus filas tienen
-  botones para filtrar, de modo que todo se puede hacer con teclado.
+  botones para filtrar, de modo que todo se puede hacer con teclado. Al filtrar u ordenar, el foco
+  se queda en el mismo botón y la tabla no pierde lo desplazado.
 - Las tablas ordenan al pulsar la cabecera y fijan su primera columna; si no caben, lo indican con
   una sombra y «Desliza la tabla para ver más columnas».
 
@@ -129,11 +140,16 @@ Se emiten en el nodo y suben por el DOM.
 - Pestañas con `role="tablist"` (flechas, Inicio y Fin); segmentadores con `aria-pressed`.
 - Cada cambio de filtro se anuncia por una región `aria-live` («Filtrado por Sur»).
 - Cada gráfico lleva un resumen en texto y su tabla «Ver datos».
+- El mapa de calor es una tabla (`role="grid"`) con una sola parada de tabulador. Flechas para
+  moverse, Inicio y Fin para ir al borde de la fila, Ctrl + Inicio y Ctrl + Fin a las esquinas,
+  RePág y AvPág de diez en diez filas, Intro o Espacio para filtrar y Esc para quitar el filtro.
+  Cada celda lee su estado completo: cifra y nivel, «No aplica» o «Sin dato».
 - La identidad de las series nunca depende solo del color: leyenda, estilo de línea y
-  etiquetas directas. El semáforo usa icono, color y texto.
+  etiquetas directas. El semáforo usa icono, color y texto. En el mapa de calor, cada celda escribe
+  su cifra, «n/a» sobre trama o «s/d».
 - **Movimiento reducido**: con `prefers-reduced-motion: reduce` no hay animación de entrada
   ni transiciones; los gráficos aparecen ya dibujados.
-- En modo de alto contraste (`forced-colors`) los marcos y estados usan colores del sistema.
+- En modo de alto contraste (`forced-colors`) los marcos y estados usan colores del sistema. Las celdas del mapa de calor conservan su tono, porque es el dato.
 
 ## Paleta de datos
 
@@ -150,6 +166,8 @@ Definida en `tablero.css` y validada para daltonismo sobre blanco (todas las pru
 | `--color-positivo` / `--color-negativo` | tokens del sitio | Cascada: suma / resta al resultado |
 | `--color-alerta` | `#915A10` | Semáforo «en riesgo» (siempre con icono y texto) |
 | `--viz-rejilla` / `--viz-eje` | `#ECE8E0` / `#B5BAB3` | Rejilla y ejes, recesivos |
+| `--calor-1` … `--calor-5` | `#E4EFEB` `#86C1B3` `#4A9F8E` `#157A68` `#0B4A40` | Mapa de calor: un solo tono, de poco a mucho. El 1 es casi blanco y se apoya en su cifra; del 2 al 5 pasan la prueba de escala ordenada |
+| `--calor-trama` | trama diagonal | Mapa de calor: «No aplica» |
 
 En la vista, cada serie elige `color`: `serie-1` … `serie-4` o `contexto`. Máximo 4 series
 por visual; un quinto concepto va a otra página o se agrupa en «Otros».
@@ -160,7 +178,7 @@ por visual; un quinto concepto va a otra página o se agrupa en «Otros».
 |---|---|
 | `modelo.json` | ≤ 800 KB recomendado; 1,5 MB máximo (el verificador falla por encima) |
 | `tablero.json` | ≤ 30 KB |
-| Motor (`modelo.js` + `visuales.js` + `tablero.js`) | ≈ 125 KB sin comprimir |
+| Motor (`modelo.js` + `visuales.js` + `tablero.js`) | ≈ 150 KB sin comprimir |
 | ECharts | 1 MB sin comprimir, ≈ 335 KB con gzip; se carga diferido |
 
 La carga inicial de la página (sin tablero ni vídeo) queda muy por debajo de 3 MB.

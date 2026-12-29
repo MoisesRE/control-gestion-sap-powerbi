@@ -17,7 +17,7 @@ node herramientas/verificar_tablero.js --slug <slug>
 ```
 
 Valida los dos contratos, el peso, las cifras de control y calcula cada visual con cada
-valor de cada segmentador y cada selección cruzada.
+valor de cada segmentador y cada selección cruzada (en un mapa de calor, también cada celda).
 
 ---
 
@@ -191,10 +191,10 @@ negocio que responde la página), `segmentadores` y `visuales`.
 | Campo | Regla |
 |---|---|
 | `id` | Único en la página |
-| `tipo` | `kpi`, `lineas`, `barras`, `cascada`, `pareto`, `tabla` |
+| `tipo` | `kpi`, `lineas`, `barras`, `cascada`, `pareto`, `embudo`, `tabla`, `calor` |
 | `titulo`, `subtitulo` | `titulo` obligatorio salvo en `kpi`. Que el título diga la conclusión o la pregunta. |
 | `ancho` | 2 a 12 columnas en escritorio (por defecto 6). En móvil todo ocupa el ancho, salvo las tarjetas KPI, de dos en dos. |
-| `alto` | `s`, `m` o `l` (220, 300 o 380 px) |
+| `alto` | `s`, `m` o `l` (220, 300 o 380 px). Un `embudo` crece si no llega a 46 px por etapa; en `calor` es un tope (320, 440 o 600 px, y nunca más del 70 % de la ventana): con más filas, se desliza por dentro. |
 | `ayuda` | Opcional, texto de una o dos frases: qué mide y cómo se calcula. Pone un «?» junto al título. Recomendado en todos los `kpi`. |
 | `filtra` | `false` para que no filtre a los demás |
 | `ignora` | Opcional, lista de dimensiones cuyos segmentadores y selecciones **no** filtran este visual (como «Editar interacciones → Ninguno» en Power BI; p. ej. `["mes"]` para que una curva S muestre siempre el año) |
@@ -239,6 +239,29 @@ verificador falla si la cascada no cuadra (revisa el signo del P&L).
 `unidad_plural` («clientes»). Dibuja la participación en barras y el acumulado en línea, en
 un solo eje de 0 a 100 %, y escribe «12 de 24 clientes concentran el 80 % del total».
 
+### `embudo`
+
+```json
+{ "tipo": "embudo", "eje": "etapa", "medida": "ventas_etapa" }
+```
+
+| Campo | Regla |
+|---|---|
+| `eje` | Dimensión con las etapas **en orden** (al menos dos). |
+| `medida` | Lo que **llegó** a cada etapa, en cantidad o en valor. |
+| `nombre`, `formato` | Opcionales; por defecto, los de la medida. |
+| `conversion` | `false` quita el porcentaje entre etapas. |
+
+Entre dos etapas escribe qué parte pasa a la siguiente, resalta el paso donde más se pierde y lo
+dice debajo («Donde más se pierde: de Propuesta a Revisión pasa el 48,2 %»). La conversión compara
+siempre etapas vecinas de la dimensión.
+
+**La medida cuenta lo que llegó, no lo que está ahora en la etapa.** El hecho lleva una fila por
+venta y etapa alcanzada: una venta que llegó a la tercera etapa tiene tres filas. Con la etapa
+actual de cada venta, los porcentajes no son conversiones; en ese caso, `"conversion": false`.
+Una etapa sin filas vale 0. El verificador falla si una etapa es negativa y avisa si una supera a
+la anterior.
+
 ### `tabla`
 
 `filas` (dimensión), `columnas` (`{ medida, titulo, formato }`), `semaforo`
@@ -250,6 +273,44 @@ un solo eje de 0 a 100 %, y escribe «12 de 24 clientes concentran el 80 % del t
 `filas`, las columnas son los valores de `pivote.dimension` (respetando sus filtros) y, si
 `total` no es `false`, una última columna con el total de la fila. `total` del visual agrega
 la fila de totales. No admite `semaforo` ni `orden`; sin subtotales anidados.
+
+### `calor` (mapa de calor)
+
+```json
+{ "tipo": "calor", "filas": "cuenta", "columnas": "servicio", "medida": "activos",
+  "aplica": "aplicables", "umbrales": [1], "etiquetas": ["Por ofrecer", "Contratado"],
+  "orden": "desc", "total": true, "ancho": 12, "alto": "l" }
+```
+
+| Campo | Regla |
+|---|---|
+| `filas`, `columnas` | Ids de dos dimensiones distintas. La más larga va en `filas`; hasta unas 12 columnas. |
+| `medida` | La cifra de la celda y su color. |
+| `nombre`, `formato` | Opcionales; por defecto, los de la medida. |
+| `aplica` | Opcional, otra medida: donde vale 0 o no hay filas, la celda es «No aplica». |
+| `umbrales` | Opcional, de 1 a 4 cortes en orden creciente. Cada nivel incluye su corte inferior: con `[1]`, «menos de 1» y «1 o más». |
+| `etiquetas` | Opcional, el nombre de cada nivel: un texto más que `umbrales`. |
+| `orden` | `dimension` (por defecto), `desc` o `asc` por el total de la fila. |
+| `total` | `true` agrega la columna y la fila de totales, calculadas con la medida (no se suman las celdas). |
+
+**Tres estados que no se confunden**, y ninguno depende solo del color:
+
+| Celda | Se ve | Cuándo |
+|---|---|---|
+| Con cifra | Un tono, de claro a oscuro, y la cifra; el 0 también es una cifra | La medida tiene valor |
+| No aplica | Trama diagonal y «n/a» | `aplica` vale 0 o no tiene filas |
+| Sin dato | Blanco y «s/d» | La medida no tiene valor en ese cruce |
+
+Para que «se puede ofrecer y no lo tiene» salga como 0 y no como «s/d», el hecho lleva una fila con
+0 por cada cruce que aplica. Las filas sin ninguna cifra no se muestran.
+
+Sin `umbrales`, la escala son tramos iguales y redondos, de hasta cinco niveles; el 0 tiene nivel
+propio si no hay negativos, y los conteos de hasta cinco enteros seguidos llevan un nivel por
+número. Se recalcula al filtrar: si los colores deben significar siempre lo mismo, fija
+`umbrales`. También con negativos: la escala va de claro a oscuro, no de rojo a verde.
+
+El verificador falla si una celda «No aplica» esconde una cifra, y avisa si todas las celdas caen
+en un solo color o si hay negativos sin `umbrales`.
 
 ---
 

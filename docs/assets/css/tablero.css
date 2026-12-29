@@ -13,6 +13,14 @@
   --viz-total: #46524D;          /* totales de la cascada: ni real ni variación */
   --serie-contexto: #A9AFA9;     /* gris de contexto: «Otros», año anterior, tendencias */
   --color-alerta: #915A10;       /* ámbar del semáforo: siempre con icono y texto */
+  /* Escala del mapa de calor: un solo tono, de claro a oscuro. Los pasos 2 a 5 pasan la prueba de
+     escala ordenada (luminosidad monótona y separada, ≥ 2:1); el 1 es «nada o casi nada» y se retira */
+  --calor-1: #E4EFEB;
+  --calor-2: #86C1B3;
+  --calor-3: #4A9F8E;
+  --calor-4: #157A68;
+  --calor-5: #0B4A40;
+  --calor-trama: repeating-linear-gradient(135deg, #CFCABF 0 1px, transparent 1px 6px);   /* «No aplica» */
   --viz-rejilla: #ECE8E0;
   --viz-eje: #B5BAB3;
 }
@@ -188,6 +196,17 @@
 .leyenda__marca--linea { width: 1rem; height: 0; border-top: 2px solid var(--color); }
 .leyenda__marca--discontinua { border-top-style: dashed; }
 .leyenda__marca--barra { width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--color); }
+.leyenda__marca--nivel, .leyenda__marca--no-aplica, .leyenda__marca--sin-dato {
+  width: 1.125rem;
+  height: 0.75rem;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: 2px;
+  background: var(--color);
+  forced-color-adjust: none;
+}
+.leyenda__marca--no-aplica { background: var(--calor-trama) var(--color-papel); }
+.leyenda__marca--sin-dato { background: var(--color-hoja); }
+.leyenda__unidad { color: var(--color-tinta); font-weight: 600; }
 
 .visual__cuerpo { position: relative; margin-top: var(--e-3); }
 .visual__grafico { width: 100%; height: 100%; }
@@ -332,6 +351,85 @@ th[aria-sort="descending"] .tabla-datos__orden::after { content: " ▾"; }
 .semaforo--bueno .semaforo__icono { fill: var(--color-positivo); }
 .semaforo--alerta .semaforo__icono { fill: var(--color-alerta); }
 .semaforo--malo .semaforo__icono { fill: var(--color-negativo); }
+
+/* «Ver datos» de un mapa de calor: muchas filas, así que baja dentro de su marco */
+.tabla-datos__marco--alto { max-height: min(37.5rem, 70vh); overflow: auto; }
+.tabla-datos__marco--alto thead th { position: sticky; top: -1px; z-index: 2; background: var(--color-hoja); white-space: normal; }
+.tabla-datos__marco--alto tfoot > tr > * { position: sticky; bottom: -1px; z-index: 1; background: var(--color-hoja); }
+.tabla-datos__marco--alto thead th:first-child, .tabla-datos__marco--alto tfoot th { z-index: 3; }
+
+/* --- Mapa de calor: tabla con cabecera, nombres y total fijos al desplazar ---
+   Lo fijo se mete 1 px en el borde: con la pantalla al 125 % asomaba una línea de la fila de detrás */
+.calor__marco { max-height: min(27.5rem, 70vh); overflow: auto; scroll-padding: 3.5rem 0.5rem 2.25rem 12.75rem; }
+.calor__marco--s { max-height: min(20rem, 70vh); }
+.calor__marco--l { max-height: min(37.5rem, 70vh); }
+.calor { width: 100%; min-width: calc(12.5rem + var(--columnas) * 3.25rem); border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.8125rem; }
+.calor th, .calor td {
+  height: 1.875rem;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid var(--color-hoja);   /* separa las celdas y tapa lo que pasa por debajo de lo fijo */
+  background: var(--color-hoja);
+  color: var(--color-tinta);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: center;
+  vertical-align: middle;
+}
+.calor thead th { position: sticky; top: -1px; z-index: 2; padding-bottom: 0.375rem; color: var(--color-grafito); font-size: 0.75rem; font-weight: 600; line-height: 1.25; vertical-align: bottom; }
+.calor .calor__esquina { left: 0; z-index: 3; width: 12.5rem; text-align: left; }
+.calor .calor__fila { position: sticky; left: 0; z-index: 1; padding-left: 0.375rem; font-weight: 400; line-height: 1.25; text-align: left; }
+.calor tfoot > tr > * { position: sticky; bottom: -1px; z-index: 1; border-top: 1px solid var(--color-petroleo); font-weight: 600; }
+.calor tfoot .calor__fila { z-index: 3; font-weight: 600; }
+.calor .calor__total { font-weight: 600; }
+.calor__filtra { cursor: pointer; }
+
+.calor__celda { forced-color-adjust: none; }   /* el color es el dato: se conserva en alto contraste */
+.calor .calor__celda--1 { background: var(--calor-1); }
+.calor .calor__celda--2 { background: var(--calor-2); }
+.calor .calor__celda--3 { background: var(--calor-3); }
+.calor .calor__celda--4 { background: var(--calor-4); color: #fff; }
+.calor .calor__celda--5 { background: var(--calor-5); color: #fff; }
+.calor .calor__celda--no-aplica, .calor .calor__celda--sin-dato { color: var(--color-grafito); font-size: 0.6875rem; }
+.calor .calor__celda--no-aplica { background: var(--calor-trama) var(--color-papel); }
+
+.calor th.es-senalada { background: var(--color-petroleo-suave); color: var(--color-tinta); }
+.calor td:hover, .calor td:focus-visible { box-shadow: inset 0 0 0 2px var(--color-tinta); }
+.calor__celda--4:hover, .calor__celda--5:hover { box-shadow: inset 0 0 0 2px var(--color-acento-brillo); }
+.calor [data-f]:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+.calor th.es-elegida { background: var(--color-petroleo-suave); box-shadow: inset 3px 0 0 var(--color-acento); color: var(--color-tinta); font-weight: 600; }
+.calor thead th.es-elegida { box-shadow: inset 0 -3px 0 var(--color-acento); }
+.calor td.es-atenuada { opacity: 0.35; }
+.calor th.es-atenuada { color: var(--color-grafito); }
+
+/* Las cabeceras se ponen en vertical si no caben (lo decide tablero.js según el ancho) */
+.calor--vertical .calor__columna span { display: inline-block; max-height: 9rem; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; }
+.calor--estrecho { min-width: calc(7.5rem + var(--columnas) * 2.75rem); }
+.calor--estrecho .calor__esquina { width: 7.5rem; }
+.calor__marco:has(.calor--vertical) { scroll-padding-top: 9.5rem; }
+.calor__marco:has(.calor--estrecho) { scroll-padding-left: 7.75rem; }
+
+.calor__detalle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  max-width: min(20rem, 100%);
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 4px;
+  background: var(--color-hoja);
+  box-shadow: 0 2px 10px rgba(37, 43, 41, 0.1);
+  color: var(--color-grafito);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.calor__detalle[hidden] { display: none; }
+.calor__detalle p:first-child { font-size: 0.75rem; }
+.calor__detalle b { color: var(--color-tinta); font-weight: 600; }
+.calor__pista { margin-top: var(--e-2); color: var(--color-grafito); font-size: 0.8125rem; }
+.calor__pista[hidden] { display: none; }
+
+@media print { .calor__marco, .tabla-datos__marco--alto { max-height: none; } }
 
 /* --- Pestañas de página: abajo, como en Power BI --- */
 .tablero__pestanas {

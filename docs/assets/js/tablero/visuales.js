@@ -1,6 +1,6 @@
 /* =========================================================================
    Tablero: opciones de ECharts por tipo de visual (líneas, barras, cascada,
-   Pareto). Recibe los datos ya calculados por modelo.js y devuelve la opción.
+   Pareto, embudo). Recibe los datos ya calculados por modelo.js y devuelve la opción.
    Reglas de marca (skill dataviz + DISENO.md): marcas finas, un solo eje,
    color por entidad y nunca por rango, texto siempre en tinta, rejilla tenue.
    ========================================================================= */
@@ -444,6 +444,101 @@
   }
 
   /* ---------------------------------------------------------------------
+     Embudo: una barra centrada por etapa y, entre dos etapas, lo que pasa
+     --------------------------------------------------------------------- */
+  var PORCENTAJE = { tipo: 'porcentaje', decimales: 1 };
+
+  function embudo(datos, visual, t, ctx) {
+    var o = base(t, ctx);
+    var etapas = datos.categorias;
+    var n = etapas.length;
+    var ancho = ctx.ancho || 600;
+    var color = t.serie['serie-1'];
+    var sel = ctx.seleccion && ctx.seleccion.length ? ctx.seleccion : null;
+    var opacidad = function (i) { return sel && sel.indexOf(etapas[i].id) < 0 ? OPACIDAD_ATENUADA : 1; };
+    var maximo = etapas.reduce(function (m, e) { return Math.max(m, e.valor); }, 0) || 1;
+    var texto = function (e, compacto) { return formatear(e.valor, datos.formato, { simbolo: ctx.simbolo, compacto: compacto }); };
+    var largoTexto = function (s) { return s.length * 7.5; };
+    // Los nombres saltan de línea entre palabras: la más larga tiene que caber entera
+    var palabra = Math.max.apply(null, etapas.map(function (e) {
+      return Math.max.apply(null, e.nombre.split(/\s+/).map(function (p) { return p.length; }));
+    }));
+    var anchoNombres = Math.min(Math.max(72, Math.min(180, ancho * 0.26), palabra * 7), ancho * 0.4);
+
+    o.grid = { left: 8, right: 8, top: 4, bottom: 4, containLabel: true };
+    o.xAxis = { type: 'value', show: false, min: -maximo / 2, max: maximo / 2 };
+    o.yAxis = ejeCategoria(t, etapas.map(function (e) { return e.nombre; }), {
+      inverse: true,
+      axisLine: { show: false },
+      axisLabel: { color: t.texto, fontSize: 12, interval: 0, margin: 12, width: Math.round(anchoNombres), overflow: 'break', lineHeight: 14 }
+    });
+    o.tooltip.trigger = 'item';
+    o.tooltip.formatter = function (p) {
+      var e = etapas[p.dataIndex], sig = etapas[p.dataIndex + 1];
+      return tituloTooltip(e.nombre, t) + filaTooltip(color, 'continua', texto(e), datos.medidaNombre, t) +
+        (e.delInicio !== null && p.dataIndex ? filaTooltip(null, null, formatear(e.delInicio, PORCENTAJE), 'de ' + etapas[0].nombre, t) : '') +
+        (e.conversion !== null ? filaTooltip(null, null, formatear(e.conversion, PORCENTAJE), 'pasa a ' + sig.nombre, t) : '');
+    };
+    o.series = [{
+      id: 'embudo', type: 'custom',
+      data: etapas.map(function (e, i) { return [e.valor, i]; }),
+      encode: { x: 0, y: 1 },
+      renderItem: function (params, api) {
+        var i = params.dataIndex;
+        var e = etapas[i], sig = etapas[i + 1];
+        var centro = api.coord([0, i]);
+        var banda = api.size([0, 1])[1];
+        var alto = Math.min(Math.round(banda * 0.54), 34);
+        var largo = function (valor) { return valor > 0 ? Math.max(api.size([valor, 0])[0], 2) : 0; };
+        var w = largo(e.valor);
+        var y = centro[1] - alto / 2;
+        // La cifra va dentro de la barra; si no cabe, a su derecha y en tinta. Si alguna no cabe
+        // en ningún lado (importes largos en móvil), todas se abrevian: «S/ 6,9 M»
+        var dentro = function (x, s) { return largo(x.valor) >= largoTexto(s) + 12; };
+        var abreviar = etapas.some(function (x) {
+          return !dentro(x, texto(x)) && largo(x.valor) / 2 + 6 + largoTexto(texto(x)) > params.coordSys.width / 2 + 8;
+        });
+        var rotulo = texto(e, abreviar);
+        var cabe = dentro(e, rotulo);
+        var hijos = [];
+        if (sig) {
+          var w2 = largo(sig.valor), y2 = y + banda;
+          hijos.push({
+            type: 'polygon', silent: true, style: { fill: color, opacity: 0.12 },
+            shape: { points: [[centro[0] - w / 2, y + alto], [centro[0] + w / 2, y + alto], [centro[0] + w2 / 2, y2], [centro[0] - w2 / 2, y2]] }
+          });
+        }
+        hijos.push({
+          type: 'rect',
+          shape: { x: centro[0] - w / 2, y: y, width: w, height: alto, r: 3 },
+          style: { fill: color, opacity: opacidad(i) }
+        });
+        hijos.push({
+          type: 'text', silent: true,
+          style: {
+            text: rotulo, x: cabe ? centro[0] : centro[0] + w / 2 + 6, y: centro[1],
+            align: cabe ? 'center' : 'left', verticalAlign: 'middle',
+            fill: cabe && opacidad(i) === 1 ? t.superficie : t.tinta, fontSize: 13, fontWeight: 600, fontFamily: t.fuente
+          }
+        });
+        if (e.conversion !== null) {
+          var menor = i === datos.menorPaso;   // el paso donde más se pierde, en tinta y negrita
+          hijos.push({
+            type: 'text', silent: true,
+            style: {
+              text: '\u2193 ' + formatear(e.conversion, PORCENTAJE), x: centro[0], y: y + alto + (banda - alto) / 2,
+              align: 'center', verticalAlign: 'middle',
+              fill: menor ? t.tinta : t.secundario, fontSize: 12, fontWeight: menor ? 700 : 500, fontFamily: t.fuente
+            }
+          });
+        }
+        return { type: 'group', children: hijos };
+      }
+    }];
+    return o;
+  }
+
+  /* ---------------------------------------------------------------------
      Leyenda y tabla de datos (vista accesible de cada gráfico)
      --------------------------------------------------------------------- */
   function leyenda(datos, t) {
@@ -467,10 +562,22 @@
         { nombre: 'Resta al resultado', color: t.negativo, forma: 'barra' }
       ];
     }
+    if (datos.tipo === 'calor') {
+      return datos.niveles.map(function (n) { return { nombre: n.texto, color: 'var(--calor-' + n.tono + ')', forma: 'nivel' }; })
+        .concat(datos.hayNoAplica ? [{ nombre: 'No aplica', forma: 'no-aplica' }] : [])
+        .concat(datos.haySinDato ? [{ nombre: 'Sin dato', forma: 'sin-dato' }] : []);
+    }
     return [];
   }
 
-  /** Datos en filas para la vista «Ver datos»: { columnas, filas: [{ id, celdas }] } */
+  /** Lo que dice una celda del mapa de calor: su cifra completa o por qué no la tiene. */
+  function textoCelda(celda, datos, modelo) {
+    if (celda.estado === 'no-aplica') return 'No aplica';
+    if (celda.estado === 'sin-dato') return 'Sin dato';
+    return modelo.formatear(celda.valor, datos.formato);
+  }
+
+  /** Datos en filas para la vista «Ver datos»: { columnas, filas: [{ id, celdas }], pie } */
   function tablaDeDatos(datos, modelo, etiquetaDimension) {
     var fm = function (x, f, o) { return modelo.formatear(x, f, o); };
     if (datos.tipo === 'lineas' || datos.tipo === 'barras') {
@@ -499,7 +606,33 @@
         })
       };
     }
+    if (datos.tipo === 'embudo') {
+      return {
+        columnas: [etiquetaDimension, datos.medidaNombre].concat(datos.conConversion ? ['Pasa a la siguiente', 'Del inicio'] : []),
+        filas: datos.categorias.map(function (e) {
+          return { id: e.id, nombre: e.nombre, celdas: [fm(e.valor, datos.formato)].concat(datos.conConversion ? [fm(e.conversion, PORCENTAJE), fm(e.delInicio, PORCENTAJE)] : []) };
+        })
+      };
+    }
+    if (datos.tipo === 'calor') {
+      var conTotal = !!datos.total;
+      return {
+        columnas: [etiquetaDimension].concat(datos.columnas.map(function (c) { return c.nombre; }), conTotal ? [datos.total.nombre] : []),
+        filas: datos.filas.map(function (f) {
+          return { id: f.id, nombre: f.nombre, celdas: f.celdas.map(function (c) { return textoCelda(c, datos, modelo); }).concat(conTotal ? [fm(f.total, datos.formato)] : []) };
+        }),
+        pie: conTotal ? { nombre: datos.total.nombre, celdas: datos.total.valores.concat(datos.total.total).map(function (x) { return fm(x, datos.formato); }) } : null
+      };
+    }
     return { columnas: [], filas: [] };
+  }
+
+  /** Dónde se pierde más y cuánto llega al final; va escrito debajo del embudo. */
+  function notaEmbudo(datos) {
+    if (datos.menorPaso === null) return '';
+    var e = datos.categorias, i = datos.menorPaso, fin = e[e.length - 1];
+    return 'Donde más se pierde: de ' + e[i].nombre + ' a ' + e[i + 1].nombre + ' pasa el ' + formatear(e[i].conversion, PORCENTAJE) + '.' +
+      (e.length > 2 && fin.delInicio !== null ? ' A ' + fin.nombre + ' llega el ' + formatear(fin.delInicio, PORCENTAJE) + ' de ' + e[0].nombre + '.' : '');
   }
 
   /** Resumen en una frase para el aria-label del gráfico. */
@@ -521,6 +654,12 @@
       if (datos.tipo === 'pareto' && datos.alcanzaUmbral) {
         return datos.alcanzaUmbral + ' de ' + datos.categoriasTotales + ' concentran el ' + Math.round(datos.umbral * 100) + ' % del total.';
       }
+      if (datos.tipo === 'embudo') {
+        return datos.categorias.map(function (e) { return e.nombre + ' ' + modelo.formatear(e.valor, datos.formato); }).join(', ') + '. ' + notaEmbudo(datos);
+      }
+      if (datos.tipo === 'calor') {
+        return datos.filas.length + ' filas de ' + datos.filasEtiqueta + ' por ' + datos.columnas.length + ' columnas de ' + datos.columnasEtiqueta + '. Medida: ' + datos.medidaNombre + '.';
+      }
     } catch (e) { /* el resumen es opcional */ }
     return '';
   }
@@ -528,8 +667,10 @@
   T.visuales = {
     tema: tema,
     escapar: escapar,
-    opciones: { lineas: lineas, barras: barras, cascada: cascada, pareto: pareto },
+    opciones: { lineas: lineas, barras: barras, cascada: cascada, pareto: pareto, embudo: embudo },
     leyenda: leyenda,
+    notaEmbudo: notaEmbudo,
+    textoCelda: textoCelda,
     tablaDeDatos: tablaDeDatos,
     resumen: resumen
   };

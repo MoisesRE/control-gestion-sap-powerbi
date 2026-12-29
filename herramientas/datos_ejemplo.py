@@ -1,8 +1,9 @@
 """Genera los datos de prueba del tablero de ejemplo (contrato tablero-modelo/1).
 
 Escribe docs/datos/_ejemplo/modelo.json: una empresa inventada (Compañía Ejemplo
-S.A.C.), con un P&L mensual por unidad, la venta por cliente y el avance semanal
-de un portafolio de iniciativas. No sale de ningún proyecto real.
+S.A.C.), con un P&L mensual por unidad, la venta por cliente, el avance semanal de
+un portafolio de iniciativas, un embudo de ventas y la cartera de servicios por
+cuenta. No sale de ningún proyecto real.
 
 Las cifras del bloque `control` se calculan aquí con Python, sin pasar por el
 motor del tablero: así `herramientas/verificar_tablero.js` comprueba de verdad
@@ -56,8 +57,67 @@ INICIATIVAS = [
 ]
 
 
+# Embudo: etapa y parte de las ventas que pasa a la siguiente
+ETAPAS = [
+    ("E1", "Contacto", 0.74),
+    ("E2", "Diagnóstico", 0.68),
+    ("E3", "Propuesta", 0.52),
+    ("E4", "Revisión", 0.77),
+    ("E5", "Negociación", 0.71),
+    ("E6", "Cierre", None),
+]
+
+# Segmento, nombre, cuentas y nombre de cada cuenta
+SEGMENTOS = [("MAY", "Mayoristas", 38, "Mayorista Ejemplo"), ("MIN", "Minoristas", 22, "Minorista Ejemplo")]
+
+# Servicio, nombre, nombre corto, valor anual típico y segmentos a los que NO aplica
+SERVICIOS = [
+    ("S01", "Abastecimiento", None, 90_000, ()),
+    ("S02", "Transporte", None, 60_000, ()),
+    ("S03", "Almacenaje", None, 48_000, ("MIN",)),
+    ("S04", "Promoción en punto de venta", "Promoción", 26_000, ("MAY",)),
+    ("S05", "Capacitación", None, 9_000, ()),
+    ("S06", "Mercadeo compartido", None, 35_000, ()),
+    ("S07", "Devoluciones", None, 14_000, ()),
+    ("S08", "Cadena de frío", None, 75_000, ("MIN",)),
+    ("S09", "Facturación integrada", "Facturación", 12_000, ()),
+    ("S10", "Reposición", None, 21_000, ()),
+]
+
+
 def redondear(x: float, d: int = 2) -> float:
     return round(x + 0.0, d)
+
+
+def generar_comercial() -> dict:
+    """Embudo y cartera de servicios. Semilla propia: no mueve las cifras de las otras tablas."""
+    rnd = random.Random(2027)
+    cuentas = [(f"{s}{i:02d}", f"{nombre} {i:02d}", s) for s, _, n, nombre in SEGMENTOS for i in range(1, n + 1)]
+    aplica = {(c, s): seg not in fuera for c, _, seg in cuentas for s, _, _, _, fuera in SERVICIOS}
+
+    # Cartera: una fila por cuenta y servicio aplicable; «No aplica» no tiene fila
+    filas_cartera = []
+    for c, _, seg in cuentas:
+        interes = rnd.uniform(0.02, 0.42) if seg == "MAY" else rnd.uniform(0.0, 0.26)
+        for s, _, _, tipico, _ in SERVICIOS:
+            if not aplica[c, s]:
+                continue
+            activo = int(rnd.random() < interes)
+            valor = round(tipico * rnd.uniform(0.35, 1.9), -2) if activo else 0
+            # Algunos contratos activos no tienen valor registrado: la celda dice «Sin dato»
+            filas_cartera.append([seg, c, s, 1, activo, None if activo and rnd.random() < 0.06 else valor])
+
+    # Embudo: una fila por venta y etapa a la que llegó
+    filas_embudo = []
+    for _ in range(360):
+        c, _, seg = rnd.choice(cuentas)
+        s, _, _, tipico, _ = rnd.choice([x for x in SERVICIOS if aplica[c, x[0]]])
+        valor = round(tipico * rnd.uniform(0.35, 1.9), -2)
+        for e, _, pasa in ETAPAS:
+            filas_embudo.append([seg, c, s, e, 1, valor])
+            if pasa is None or rnd.random() > pasa:
+                break
+    return {"cuentas": cuentas, "cartera": filas_cartera, "embudo": filas_embudo}
 
 
 def generar(fecha_origen: str) -> dict:
@@ -97,6 +157,16 @@ def generar(fecha_origen: str) -> dict:
             "etiqueta": "Iniciativa",
             "valores": [{"id": i, "nombre": n} for i, n, _ in INICIATIVAS],
         },
+    }
+
+    comercial = generar_comercial()
+    filas_emb, filas_car = comercial["embudo"], comercial["cartera"]
+    dimensiones["segmento"] = {"etiqueta": "Segmento", "valores": [{"id": s, "nombre": n} for s, n, _, _ in SEGMENTOS]}
+    dimensiones["etapa"] = {"etiqueta": "Etapa", "valores": [{"id": e, "nombre": n} for e, n, _ in ETAPAS]}
+    dimensiones["cuenta"] = {"etiqueta": "Cuenta", "valores": [{"id": c, "nombre": n} for c, n, _ in comercial["cuentas"]]}
+    dimensiones["servicio"] = {
+        "etiqueta": "Servicio",
+        "valores": [{"id": s, "nombre": n, **({"corto": corto} if corto else {})} for s, n, corto, _, _ in SERVICIOS],
     }
 
     # --- Clientes: seis por unidad, con pesos de cola larga ----------------
@@ -190,6 +260,9 @@ def generar(fecha_origen: str) -> dict:
     avance_real = sum(f[4] for f in foto) / sum(f[3] for f in foto)
     avance_plan = sum(f[5] for f in foto) / sum(f[3] for f in foto)
     atrasadas = sum(f[6] for f in foto)
+    llegaron = {e: sum(1 for f in filas_emb if f[3] == e) for e, _, _ in ETAPAS}
+    activos = sum(f[4] for f in filas_car)
+    cartera_frio = sum(f[5] or 0 for f in filas_car if f[2] == "S08")
 
     fuente = "Cálculo independiente en herramientas/datos_ejemplo.py (Python, sin el motor)"
     control = {
@@ -205,6 +278,10 @@ def generar(fecha_origen: str) -> dict:
             {"id": "avance-real", "etiqueta": "Avance real ponderado al último corte", "medida": "avance_real", "esperado": round(avance_real, 6), "tolerancia": 0.00005, "fuente": fuente},
             {"id": "spi", "etiqueta": "SPI al último corte", "medida": "spi", "esperado": round(avance_real / avance_plan, 6), "tolerancia": 0.00005, "fuente": fuente},
             {"id": "tareas-atrasadas", "etiqueta": "Tareas atrasadas al último corte", "medida": "tareas_atrasadas", "esperado": atrasadas, "tolerancia": 0, "fuente": fuente},
+            {"id": "ventas-propuesta", "etiqueta": "Ventas que llegaron a Propuesta", "medida": "ventas_etapa", "filtros": {"etapa": ["E3"]}, "esperado": llegaron["E3"], "tolerancia": 0, "fuente": fuente},
+            {"id": "tasa-cierre", "etiqueta": "Ventas que llegan a Cierre", "medida": "tasa_cierre", "esperado": round(llegaron["E6"] / llegaron["E1"], 6), "tolerancia": 0.00005, "fuente": fuente},
+            {"id": "cartera-frio", "etiqueta": "Cartera anual de Cadena de frío", "medida": "cartera_valor", "filtros": {"servicio": ["S08"]}, "esperado": cartera_frio, "fuente": fuente},
+            {"id": "cobertura", "etiqueta": "Cobertura de servicios (sin contar «No aplica»)", "medida": "cobertura", "esperado": round(activos / len(filas_car), 6), "tolerancia": 0.00005, "fuente": fuente},
         ],
     }
 
@@ -230,6 +307,14 @@ def generar(fecha_origen: str) -> dict:
         "spi": {"etiqueta": "SPI", "tipo": "cociente", "numerador": "avance_real", "denominador": "avance_plan", "formato": {"tipo": "indice", "decimales": 2}},
         "tareas_atrasadas": {"etiqueta": "Tareas atrasadas", "tipo": "suma", "tabla": "avance", "columna": "atrasadas", "semiaditiva": "semana", "formato": {"tipo": "numero"}},
         "dias_atraso": {"etiqueta": "Días de atraso", "tipo": "maximo", "tabla": "avance", "columna": "dias_atraso", "semiaditiva": "semana", "formato": {"tipo": "numero", "sufijo": "\u00a0d"}},
+        "ventas_etapa": {"etiqueta": "Ventas que llegaron", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "formato": {"tipo": "numero"}},
+        "ventas_ingresadas": {"etiqueta": "Ventas ingresadas", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "filtro": {"etapa": ["E1"]}, "formato": {"tipo": "numero"}},
+        "ventas_cerradas": {"etiqueta": "Ventas cerradas", "tipo": "suma", "tabla": "embudo", "columna": "ventas", "filtro": {"etapa": ["E6"]}, "formato": {"tipo": "numero"}},
+        "tasa_cierre": {"etiqueta": "Llegan a Cierre", "tipo": "cociente", "numerador": "ventas_cerradas", "denominador": "ventas_ingresadas", "formato": {"tipo": "porcentaje", "decimales": 1}},
+        "cartera_valor": {"etiqueta": "Valor anual contratado", "tipo": "suma", "tabla": "cartera", "columna": "valor", "formato": {"tipo": "moneda"}},
+        "servicios_activos": {"etiqueta": "Servicios activos", "tipo": "suma", "tabla": "cartera", "columna": "activo", "formato": {"tipo": "numero"}},
+        "servicios_aplicables": {"etiqueta": "Servicios aplicables", "tipo": "suma", "tabla": "cartera", "columna": "aplicable", "formato": {"tipo": "numero"}},
+        "cobertura": {"etiqueta": "Cobertura de servicios", "tipo": "cociente", "numerador": "servicios_activos", "denominador": "servicios_aplicables", "formato": {"tipo": "porcentaje", "decimales": 1}},
     }
 
     return {
@@ -253,6 +338,8 @@ def generar(fecha_origen: str) -> dict:
             "pl": {"descripcion": "P&L mensual por unidad y línea (S/).", "columnas": ["mes", "unidad", "linea", "real", "ppto", "anterior"], "filas": filas_pl},
             "ventas_cliente": {"descripcion": "Venta real mensual por cliente (S/).", "columnas": ["mes", "unidad", "cliente", "venta"], "filas": filas_cli},
             "avance": {"descripcion": "Foto semanal del avance acumulado por iniciativa.", "columnas": ["semana", "unidad", "iniciativa", "peso", "real_pond", "plan_pond", "atrasadas", "dias_atraso"], "filas": filas_av},
+            "embudo": {"descripcion": "Una fila por venta y etapa a la que llegó, con su valor anual (S/).", "columnas": ["segmento", "cuenta", "servicio", "etapa", "ventas", "valor"], "filas": filas_emb},
+            "cartera": {"descripcion": "Una fila por cuenta y servicio aplicable; lo que no aplica no tiene fila.", "columnas": ["segmento", "cuenta", "servicio", "aplicable", "activo", "valor"], "filas": filas_car},
         },
         "medidas": medidas,
         "control": control,

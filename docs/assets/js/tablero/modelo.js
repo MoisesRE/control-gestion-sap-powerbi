@@ -24,7 +24,8 @@
   var TIPOS_BASE = ['suma', 'conteo', 'conteo_distinto', 'promedio', 'minimo', 'maximo'];
   var TIPOS_COMPUESTOS = ['cociente', 'diferencia', 'variacion', 'negativo'];
   var TIPOS_FORMATO = ['numero', 'moneda', 'porcentaje', 'puntos', 'indice'];
-  var TIPOS_VISUAL = ['kpi', 'lineas', 'barras', 'cascada', 'pareto', 'tabla'];
+  var TIPOS_VISUAL = ['kpi', 'lineas', 'barras', 'cascada', 'pareto', 'tabla', 'embudo', 'calor'];
+  var NIVELES_CALOR = 5;         // tonos del mapa de calor (--calor-1 … --calor-5)
   var TIPOS_SEGMENTADOR = ['botones', 'desplegable'];
 
   /* ---------------------------------------------------------------------
@@ -628,6 +629,30 @@
               if (s && s.sentido !== undefined && ['mayor_mejor', 'menor_mejor'].indexOf(s.sentido) < 0) p.push(dv + ': "semaforo.sentido" debe ser mayor_mejor o menor_mejor');
             }
             break;
+          case 'embudo':
+            dim(v.eje, 'eje'); med(v.medida, 'medida');
+            validarFormato(v.formato, dv, p);
+            if (v.conversion !== undefined && typeof v.conversion !== 'boolean') p.push(dv + ': "conversion" debe ser true o false');
+            if (m && tieneDim(v.eje) && m.dimensiones[v.eje].valores.length < 2) p.push(dv + ': el embudo necesita al menos dos etapas en "' + v.eje + '"');
+            break;
+          case 'calor':
+            dim(v.filas, 'filas'); med(v.medida, 'medida');
+            if (Array.isArray(v.columnas)) p.push(dv + ': en un mapa de calor "columnas" es el id de una dimensión, no una lista de medidas');
+            else dim(v.columnas, 'columnas');
+            validarFormato(v.formato, dv, p);
+            if (v.filas !== undefined && v.filas === v.columnas) p.push(dv + ': "columnas" debe ser una dimensión distinta de "filas"');
+            if (v.aplica !== undefined) med(v.aplica, 'aplica');
+            if (v.total !== undefined && typeof v.total !== 'boolean') p.push(dv + ': "total" debe ser true o false');
+            if (v.orden !== undefined && ['dimension', 'desc', 'asc'].indexOf(v.orden) < 0) p.push(dv + ': "orden" debe ser dimension, desc o asc');
+            var u = v.umbrales;
+            var creciente = Array.isArray(u) && u.length >= 1 && u.length < NIVELES_CALOR &&
+              u.every(function (x, i) { return esNumero(x) && (i === 0 || x > u[i - 1]); });
+            if (u !== undefined && !creciente) p.push(dv + ': "umbrales" debe ser una lista creciente de 1 a ' + (NIVELES_CALOR - 1) + ' números');
+            if (v.etiquetas !== undefined) {
+              if (!Array.isArray(v.etiquetas) || !v.etiquetas.every(esTexto)) p.push(dv + ': "etiquetas" debe ser una lista de textos');
+              else if (!Array.isArray(u) || v.etiquetas.length !== u.length + 1) p.push(dv + ': "etiquetas" necesita "umbrales" y un texto más que ellos');
+            }
+            break;
         }
       });
     });
@@ -681,6 +706,161 @@
     return {
       tipo: 'tabla', dimension: v.filas, dimensionEtiqueta: modelo.dimensiones[v.filas].etiqueta,
       columnas: cols, filas: filasT, total: totalT, semaforoTitulo: null
+    };
+  }
+
+  /** Dimensiones por las que un visual puede filtrar a los demás; la primera es la principal. */
+  function dimensionesDe(def) {
+    switch (def.tipo) {
+      case 'barras': case 'lineas': case 'pareto': case 'embudo': return [def.eje];
+      case 'tabla': return [def.filas];
+      case 'calor': return [def.filas, def.columnas];
+    }
+    return [];
+  }
+
+  /** Embudo: etapas en el orden de la dimensión, con lo que pasa de cada una a la siguiente. */
+  function calcularEmbudo(modelo, v, f) {
+    var indice = modelo.dimensiones[v.eje].indice;
+    var grupos = modelo.agruparPor([v.medida], v.eje, f, { conVacios: true });
+    // Una etapa sin filas es un cero (nadie llegó); si no hay ninguna fila, no hay embudo
+    var hay = grupos.some(function (g) { return g.valores[0] !== null; });
+    var etapas = hay ? grupos.map(function (g) { return { id: g.id, nombre: g.nombre, corto: g.corto, valor: g.valores[0] || 0 }; }) : [];
+    var conConversion = v.conversion !== false;
+    var menor = null;
+    etapas.forEach(function (e, i) {
+      var sig = etapas[i + 1];
+      e.delInicio = conConversion && etapas[0].valor ? e.valor / etapas[0].valor : null;
+      // Solo entre etapas vecinas: con un filtro que salta etapas, la división no diría nada
+      e.conversion = conConversion && sig && e.valor && indice[sig.id] === indice[e.id] + 1 ? sig.valor / e.valor : null;
+      if (e.conversion !== null && (menor === null || e.conversion < etapas[menor].conversion)) menor = i;
+    });
+    return {
+      tipo: 'embudo', dimension: v.eje, categorias: etapas, conConversion: conConversion, menorPaso: menor,
+      medidaNombre: nombreMedida(modelo, v.medida, v.nombre), formato: v.formato || modelo.formatoDe(v.medida)
+    };
+  }
+
+  /** Paso redondo (1, 2, 2,5 o 5 × 10ⁿ) para partir un rango en tramos. */
+  function pasoRedondo(rango, partes) {
+    var bruto = rango / partes;
+    var base = Math.pow(10, Math.floor(Math.log10(bruto)));
+    var f = bruto / base - 1e-9;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * base;
+  }
+
+  /** Formato corto de un corte de la escala, sin redondear lo que dice: 12 500 → «12,5 mil». */
+  function formatoCorte(x, formato) {
+    var f = combinar(formato, null);
+    var a = Math.abs(x), factor = 1;
+    if (f.tipo === 'porcentaje' || f.tipo === 'puntos') factor = 0.01;
+    else if (f.tipo !== 'indice') {
+      f.escala = a >= 1e6 ? 'M' : (a >= 1e4 ? 'mil' : null);
+      factor = f.escala === 'M' ? 1e6 : (f.escala === 'mil' ? 1e3 : 1);
+    }
+    var n = a / factor;
+    f.decimales = 0;
+    while (f.decimales < 4 && Math.abs(Number(n.toFixed(f.decimales)) - n) > 1e-9 * Math.max(1, n)) f.decimales++;
+    return f;
+  }
+
+  /**
+   * Niveles de color: cada uno va de `desde` (incluido) a `hasta` (sin incluir). Con `umbrales`,
+   * los que fija la vista. Sin ellos, tramos iguales y redondos; si hay ceros y ningún negativo,
+   * el cero ocupa solo el primer nivel, para que «nada» no se confunda con «poco». Los conteos
+   * pequeños (hasta cinco enteros seguidos, como 0 y 1) llevan un nivel por número.
+   */
+  function nivelesCalor(valores, visual, texto) {
+    if (!valores.length) return [];
+    var cortes = visual.umbrales;
+    var conCero = false, uno = false;
+    if (!cortes) {
+      var min = Math.min.apply(null, valores), max = Math.max.apply(null, valores);
+      var enteros = valores.every(Number.isInteger);
+      cortes = [];
+      uno = enteros && max - min < NIVELES_CALOR;
+      if (uno) {
+        for (var x = min + 1; x <= max; x++) cortes.push(x);
+      } else {
+        conCero = min === 0;
+        var base = Math.min(min, 0);
+        var partes = conCero ? NIVELES_CALOR - 1 : NIVELES_CALOR;
+        var paso = pasoRedondo(Math.max(max, 0) - base, partes);
+        if (enteros) paso = Math.ceil(paso);
+        var inicio = Math.floor(base / paso + 1e-9) * paso;
+        if (conCero) cortes.push(Number.MIN_VALUE);
+        for (var i = 1; i < partes && inicio + i * paso <= max; i++) cortes.push(Number((inicio + i * paso).toPrecision(12)));
+      }
+    }
+    var n = cortes.length + 1;
+    // Con menos de cinco niveles, los tonos se reparten para que sigan bien separados
+    var tonos = [[max > 0 ? 4 : 1], [1, 4], [1, 3, 5], [1, 2, 4, 5], [1, 2, 3, 4, 5]][n - 1];
+    return tonos.map(function (tono, k) {
+      var hasta = k < n - 1 ? cortes[k] : Infinity;
+      var t;
+      if (visual.etiquetas) t = visual.etiquetas[k];
+      else if (uno) t = texto(min + k);
+      else if (conCero && k === 0) t = texto(0);
+      else if (k === 0 || (conCero && k === 1)) t = hasta === Infinity ? 'Más de ' + texto(0) : 'Menos de ' + texto(hasta);
+      else t = hasta === Infinity ? texto(cortes[k - 1]) + ' o más' : texto(cortes[k - 1]) + ' a ' + texto(hasta);
+      return { hasta: hasta, texto: t, tono: tono };
+    });
+  }
+
+  /** Mapa de calor: dos dimensiones, una medida y el nivel de color de cada celda. */
+  function calcularCalor(modelo, v, f) {
+    var formato = v.formato || modelo.formatoDe(v.medida);
+    var porTotal = v.orden === 'desc' || v.orden === 'asc';
+    var valoresDe = function (d) {
+      var elegidos = f[d];
+      return modelo.dimensiones[d].valores.filter(function (x) { return !elegidos || elegidos.indexOf(x.id) >= 0; });
+    };
+    var en = function (fila, columna) {
+      var extra = {};
+      if (fila) extra[v.filas] = [fila.id];
+      if (columna) extra[v.columnas] = [columna.id];
+      return combinar(f, extra);
+    };
+    var columnas = valoresDe(v.columnas);
+    var filas = valoresDe(v.filas).map(function (x) {
+      return {
+        id: x.id, nombre: x.nombre,
+        celdas: columnas.map(function (c) {
+          var ctx = en(x, c);
+          if (v.aplica && !modelo.evaluar(v.aplica, ctx)) return { estado: 'no-aplica', valor: null };
+          var valor = modelo.evaluar(v.medida, ctx);
+          return { estado: valor === null ? 'sin-dato' : 'valor', valor: valor };
+        }),
+        total: v.total || porTotal ? modelo.evaluar(v.medida, en(x, null)) : null
+      };
+    }).filter(function (fila) { return fila.celdas.some(function (c) { return c.estado === 'valor'; }); });
+    if (porTotal) {
+      var signo = v.orden === 'desc' ? -1 : 1;
+      filas.sort(function (a, b) {
+        if (a.total === null) return 1;
+        if (b.total === null) return -1;
+        return signo * (a.total - b.total);
+      });
+    }
+
+    var celdas = filas.reduce(function (l, fila) { return l.concat(fila.celdas); }, []);
+    var conValor = celdas.filter(function (c) { return c.estado === 'valor'; });
+    var niveles = nivelesCalor(conValor.map(function (c) { return c.valor; }), v, function (x) { return modelo.formatear(x, formatoCorte(x, formato)); });
+    conValor.forEach(function (c) {
+      var nivel = niveles.filter(function (n) { return c.valor < n.hasta; })[0];
+      c.tono = nivel.tono;
+      c.nivel = nivel.texto;
+    });
+    var hay = function (estado) { return celdas.some(function (c) { return c.estado === estado; }); };
+    return {
+      tipo: 'calor', dimension: v.filas, dimensionColumnas: v.columnas,
+      filasEtiqueta: modelo.dimensiones[v.filas].etiqueta, columnasEtiqueta: modelo.dimensiones[v.columnas].etiqueta,
+      columnas: columnas.map(function (c) { return { id: c.id, nombre: c.nombre, corto: c.corto || c.nombre }; }),
+      filas: filas, niveles: niveles, hayNoAplica: hay('no-aplica'), haySinDato: hay('sin-dato'),
+      total: v.total && filas.length ? {
+        nombre: 'Total', valores: columnas.map(function (c) { return modelo.evaluar(v.medida, en(null, c)); }), total: modelo.evaluar(v.medida, f)
+      } : null,
+      medidaNombre: nombreMedida(modelo, v.medida, v.nombre), formato: formato
     };
   }
 
@@ -811,6 +991,8 @@
           medidaNombre: nombreMedida(modelo, v.medida, v.nombre), formato: v.formato || modelo.formatoDe(v.medida)
         };
       }
+      case 'embudo': return calcularEmbudo(modelo, v, f);
+      case 'calor': return calcularCalor(modelo, v, f);
       case 'tabla': {
         if (v.pivote) return tablaPivote(modelo, v, f);
         var cols = v.columnas.map(function (c) {
@@ -860,6 +1042,7 @@
     combinar: combinar,
     intersectar: intersectar,
     claveFiltros: claveFiltros,
+    dimensionesDe: dimensionesDe,
     calcularVisual: calcularVisual
   };
 }));

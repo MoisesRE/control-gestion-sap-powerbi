@@ -1,6 +1,6 @@
 /* =========================================================================
-   Tablero: montaje en la página (DOM, segmentadores, filtrado cruzado,
-   KPI, tabla con semáforo, pestañas de página y carga diferida de ECharts).
+   Tablero: montaje en la página (DOM, segmentadores, filtrado cruzado, KPI, tabla
+   con semáforo, mapa de calor, pestañas de página y carga diferida de ECharts).
    Requiere modelo.js y visuales.js antes que este archivo.
    Uso: <div class="tablero" data-tablero="tablero.json"></div>. API en LEEME.md.
    ========================================================================= */
@@ -14,6 +14,7 @@
   var guion = document.currentScript;
   var RUTA_ECHARTS = guion ? new URL('../../vendor/echarts-5.6.0.min.js', guion.src).href : null;
   var ALTOS = { s: 220, m: 300, l: 380 };
+  var ETAPA_EMBUDO = 46;   // alto mínimo de cada etapa: la barra y el porcentaje que pasa a la siguiente
   var preferencia = raiz.matchMedia ? raiz.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var contador = 0;
 
@@ -189,7 +190,10 @@
   Instancia.prototype.filtrosPara = function (visualId) {
     var f = this.filtrosSegmentadores();
     var sel = this.estado().seleccion;
-    if (sel && sel.visual !== visualId) f = M.intersectar(f, sel.dimension, sel.valores);
+    if (sel && sel.visual !== visualId) {
+      f = M.intersectar(f, sel.dimension, sel.valores);
+      if (sel.cruce) f = M.intersectar(f, sel.cruce.dimension, sel.cruce.valores);
+    }
     return f;
   };
 
@@ -400,7 +404,7 @@
       v.botonTabla.addEventListener('click', function () {
         v.verTabla = !v.verTabla;
         v.botonTabla.setAttribute('aria-pressed', String(v.verTabla));
-        v.botonTabla.textContent = v.verTabla ? 'Ver gráfico' : 'Ver datos';
+        v.botonTabla.textContent = v.verTabla ? (def.tipo === 'calor' ? 'Ver mapa' : 'Ver gráfico') : 'Ver datos';
         self.pintarVisual(v, {});
       });
       cabecera.appendChild(v.botonTabla);
@@ -415,12 +419,11 @@
   };
 
   Instancia.prototype.filtra = function (def) {
-    if (def.filtra === false) return false;
-    return def.tipo === 'barras' || def.tipo === 'lineas' || def.tipo === 'pareto' || def.tipo === 'tabla';
+    return def.filtra !== false && M.dimensionesDe(def).length > 0;
   };
 
   Instancia.prototype.dimensionDe = function (def) {
-    return def.tipo === 'tabla' ? def.filas : def.eje;
+    return M.dimensionesDe(def)[0];
   };
 
   /* --- Recalcular y pintar todos los visuales de la página --- */
@@ -442,6 +445,7 @@
     var self = this;
     this.visuales.forEach(function (v) {
       self.marcarDesborde(v);
+      if (v.calor) self.ajustarCalor(v);
       if (v.grafico && !v.verTabla) {
         v.grafico.resize();
         var ancho = v.cuerpo.clientWidth;
@@ -458,16 +462,16 @@
 
     var t = V.tema(this.nodo);
     var leyenda = V.leyenda(datos, t);
-    v.leyenda.hidden = !leyenda.length;
+    v.leyenda.hidden = !leyenda.length || (def.tipo === 'calor' && v.verTabla);   // la tabla no usa colores
     v.leyenda.replaceChildren.apply(v.leyenda, leyenda.map(function (l) {
-      return el('li', { style: '--color:' + l.color }, [
+      return el('li', { style: l.color ? '--color:' + l.color : null }, [
         el('span', { clase: 'leyenda__marca leyenda__marca--' + l.forma + (l.estilo === 'discontinua' ? ' leyenda__marca--discontinua' : ''), 'aria-hidden': 'true' }),
         l.nombre
       ]);
     }));
 
-    // Nota: Pareto (concentración) y descuadre de la cascada
-    var nota = '';
+    // Nota: Pareto (concentración), embudo (dónde se pierde más) y descuadre de la cascada
+    var nota = datos.tipo === 'embudo' ? V.notaEmbudo(datos) : '';
     if (datos.tipo === 'pareto' && datos.alcanzaUmbral) {
       nota = datos.alcanzaUmbral + ' de ' + datos.categoriasTotales + ' ' + (def.unidad_plural || 'elementos') +
         ' concentran el ' + Math.round(datos.umbral * 100) + ' % del total.';
@@ -480,6 +484,7 @@
     v.nota.hidden = !nota;
 
     var vacio = (datos.categorias && !datos.categorias.length) || (datos.filas && !datos.filas.length);
+    if (vacio || v.verTabla) v.calor = null;
     if (vacio) {
       if (v.grafico) { v.grafico.dispose(); v.grafico = null; }
       v.cuerpo.style.height = '';
@@ -490,13 +495,14 @@
     if (v.verTabla) {
       if (v.grafico) { v.grafico.dispose(); v.grafico = null; }
       v.cuerpo.style.height = '';
-      v.cuerpo.replaceChildren(this.tablaDeDatos(v));
-      this.marcarDesborde(v);
+      this.ponerTabla(v, this.tablaDeDatos(v));
       return;
     }
+    if (def.tipo === 'calor') return this.pintarCalor(v);
 
     var alto = ALTOS[def.alto || 'm'];
     if (def.tipo === 'barras' && def.orientacion === 'horizontal') alto = Math.max(alto, datos.categorias.length * 30 + 24);
+    if (def.tipo === 'embudo') alto = Math.max(alto, datos.categorias.length * ETAPA_EMBUDO + 8);
     if (!v.grafico) {
       v.lienzoGrafico = el('div', { clase: 'visual__grafico', role: 'img' });
       v.cuerpo.replaceChildren(v.lienzoGrafico);
@@ -514,9 +520,10 @@
       ancho: v.cuerpo.clientWidth, simbolo: this.modelo.meta.moneda.simbolo
     };
     var opcion = V.opciones[def.tipo](datos, def, t, ctx);
-    /* La cascada es una serie propia: si cambian sus pasos, ECharts mezclaría el dibujo anterior
-       con el nuevo (trazos y rótulos sobrantes, posiciones NaN). En ese caso se borra antes. */
+    /* La cascada y el embudo son series propias: si cambian sus pasos, ECharts mezclaría el dibujo
+       anterior con el nuevo (trazos y rótulos sobrantes, posiciones NaN). En ese caso se borra antes. */
     var pasos = datos.barras ? datos.barras.map(function (b) { return b.nombre + b.tipo; }).join('|') : '';
+    if (def.tipo === 'embudo') pasos = datos.categorias.map(function (e) { return e.id + (e.conversion !== null); }).join('|');
     if (v.pasosPintados !== undefined && pasos !== v.pasosPintados) v.grafico.clear();
     v.pasosPintados = pasos;
     v.grafico.setOption(opcion, { notMerge: !o.transicion, lazyUpdate: false });
@@ -591,7 +598,7 @@
       var datos = v.datos;
       if (!v.grafico.containPixel({ gridIndex: 0 }, punto)) { if (self.estado().seleccion) self.limpiarSeleccion(); return; }
       var coord = v.grafico.convertFromPixel({ gridIndex: 0 }, punto);
-      var horizontal = v.def.tipo === 'barras' && v.def.orientacion === 'horizontal';
+      var horizontal = v.def.tipo === 'embudo' || (v.def.tipo === 'barras' && v.def.orientacion === 'horizontal');
       var i = Math.round(horizontal ? coord[1] : coord[0]);
       var lista = datos.categorias || datos.filas;
       if (!lista || i < 0 || i >= lista.length) return;
@@ -602,24 +609,35 @@
     });
   };
 
-  Instancia.prototype.alternar = function (visualId, dimension, id, aditivo) {
+  /** `cruce` ({ dimension, valores }): segunda dimensión, al elegir una celda del mapa de calor. */
+  Instancia.prototype.alternar = function (visualId, dimension, id, aditivo, cruce) {
     var e = this.estado();
     var sel = e.seleccion;
     var valores;
-    if (sel && sel.visual === visualId) {
+    if (cruce) {
+      var misma = sel && sel.visual === visualId && sel.cruce && sel.valores[0] === id && sel.cruce.valores[0] === cruce.valores[0];
+      valores = misma ? [] : [id];
+    } else if (sel && sel.visual === visualId && sel.dimension === dimension && !sel.cruce) {
       var esta = sel.valores.indexOf(id) >= 0;
       if (aditivo) valores = esta ? sel.valores.filter(function (x) { return x !== id; }) : sel.valores.concat(id);
       else valores = (esta && sel.valores.length === 1) ? [] : [id];
     } else valores = [id];
     e.seleccion = valores.length ? { visual: visualId, dimension: dimension, valores: valores } : null;
+    if (cruce && e.seleccion) e.seleccion.cruce = cruce;
     var self = this;
     var dim = this.modelo.dimensiones[dimension];
     this.actualizar({
       transicion: true,
       anuncio: e.seleccion
-        ? 'Filtrado por ' + dim.etiqueta + ': ' + valores.map(function (x) { return self.modelo.nombre(dimension, x); }).join(', ') + '. Los demás visuales se actualizaron.'
+        ? 'Filtrado por ' + dim.etiqueta + ': ' + valores.map(function (x) { return self.modelo.nombre(dimension, x); }).join(', ') + this.textoCruce(e.seleccion) + '. Los demás visuales se actualizaron.'
         : 'Se quitó el filtro de ' + dim.etiqueta + '.'
     });
+  };
+
+  /** « · Servicio: Capacitación» cuando la selección es una celda; si no, vacío. */
+  Instancia.prototype.textoCruce = function (sel) {
+    if (!sel.cruce) return '';
+    return ' · ' + this.modelo.dimensiones[sel.cruce.dimension].etiqueta + ': ' + this.modelo.nombre(sel.cruce.dimension, sel.cruce.valores[0]);
   };
 
   Instancia.prototype.limpiarSeleccion = function () {
@@ -670,7 +688,7 @@
     });
     if (e.seleccion) {
       var visual = this.visuales.filter(function (v) { return v.def.id === e.seleccion.visual; })[0];
-      chip(this.modelo.dimensiones[e.seleccion.dimension].etiqueta, nombres(e.seleccion.dimension, e.seleccion.valores).join(', '),
+      chip(this.modelo.dimensiones[e.seleccion.dimension].etiqueta, nombres(e.seleccion.dimension, e.seleccion.valores).join(', ') + this.textoCruce(e.seleccion),
         'elegido en «' + (visual && (visual.def.titulo || visual.def.etiqueta) || e.seleccion.visual) + '»', function () { self.limpiarSeleccion(); });
     }
     this.activos.hidden = !chips.length;
@@ -760,6 +778,7 @@
         v.orden = { columna: k, sentido: sentido };
         self.pintarTabla(v);
       });
+      b.clave = 'columna ' + k;
       return el('th', { scope: 'col', clase: numerica ? 'num' : null, 'aria-sort': activo ? (v.orden.sentido > 0 ? 'ascending' : 'descending') : null }, [b]);
     };
     var encabezados = [cabecera(d.dimensionEtiqueta, -1, false)]
@@ -774,7 +793,10 @@
       var nombre = filtra
         ? el('button', { type: 'button', clase: 'tabla-datos__filtro', 'aria-pressed': String(!!elegido), texto: f.nombre })
         : f.nombre;
-      if (filtra) nombre.addEventListener('click', function (e) { self.alternar(v.def.id, d.dimension, f.id, e.ctrlKey || e.metaKey || e.shiftKey); });
+      if (filtra) {
+        nombre.clave = 'fila ' + f.id;
+        nombre.addEventListener('click', function (e) { self.alternar(v.def.id, d.dimension, f.id, e.ctrlKey || e.metaKey || e.shiftKey); });
+      }
       var tr = el('tr', { clase: elegido ? 'es-elegida' : (propia ? 'es-atenuada' : null) },
         [el('th', { scope: 'row' }, [nombre])]
           .concat(d.columnas.map(function (c, k) { return el('td', { clase: 'num', texto: m.formatear(f.valores[k], c.formato) }); })));
@@ -790,7 +812,22 @@
       el('tbody', {}, cuerpo),
       pie
     ]);
-    v.cuerpo.replaceChildren(el('div', { clase: 'tabla-datos__marco', tabindex: '0', role: 'region', 'aria-label': v.def.titulo }, [tabla]));
+    this.ponerTabla(v, el('div', { clase: 'tabla-datos__marco', tabindex: '0', role: 'region', 'aria-label': v.def.titulo }, [tabla]));
+  };
+
+  /** Cambia la tabla del visual por la nueva sin perder el foco ni lo desplazado. */
+  Instancia.prototype.ponerTabla = function (v, marco) {
+    var previo = v.cuerpo.querySelector('.tabla-datos__marco');
+    var foco = previo && previo.contains(document.activeElement) ? document.activeElement : null;
+    var arriba = previo ? previo.scrollTop : 0, lado = previo ? previo.scrollLeft : 0;
+    v.cuerpo.replaceChildren(marco);
+    marco.scrollTop = arriba;
+    marco.scrollLeft = lado;
+    if (foco) {
+      // El mismo botón en la tabla nueva; si ya no está, la tabla
+      var igual = Array.prototype.filter.call(marco.querySelectorAll('button'), function (b) { return b.clave === foco.clave; })[0];
+      (igual || marco).focus({ preventScroll: true });
+    }
     this.marcarDesborde(v);
   };
 
@@ -811,6 +848,187 @@
     marco.classList.toggle('tabla-datos__marco--sigue', sobra && marco.scrollLeft + marco.clientWidth < marco.scrollWidth - 4);
   };
 
+  /* --- Mapa de calor: una tabla HTML con cabecera y nombres fijos ---
+     Es una cuadrícula (role="grid") con una sola parada de tabulador: las flechas recorren
+     nombres, cabeceras y celdas; Intro o Espacio filtra por la fila, la columna o la celda. */
+  Instancia.prototype.pintarCalor = function (v) {
+    var self = this;
+    var d = v.datos;
+    var def = v.def;
+    var m = this.modelo;
+    var filtra = this.filtra(def);
+    var sel = this.estado().seleccion;
+    sel = sel && sel.visual === def.id ? sel : null;
+    var filasPintadas = d.filas.map(function (x) { return x.id; }).join('|');
+    // Al repintar se conservan el foco, la celda actual y lo desplazado; con otras filas se vuelve arriba
+    var previo = v.calor && v.calor.filas === filasPintadas ? v.calor : null;
+    var arriba = previo ? previo.marco.scrollTop : 0, lado = previo ? previo.marco.scrollLeft : 0;
+    var teniaFoco = v.cuerpo.contains(document.activeElement);
+    var nf = d.filas.length, nc = d.columnas.length;
+    var idUso = this.id + '-uso-' + def.id;
+
+    var elegida = function (f, c) {   // f = -1: cabecera de columna; c = -1: nombre de la fila
+      if (!sel) return false;
+      var fila = f >= 0 && sel.valores.indexOf(d.filas[f].id) >= 0;
+      if (sel.cruce) return fila && c >= 0 && sel.cruce.valores[0] === d.columnas[c].id;
+      return sel.dimension === d.dimension ? fila : c >= 0 && sel.valores.indexOf(d.columnas[c].id) >= 0;
+    };
+    /** Celda de la cuadrícula: f y c son su posición (-1 = cabecera, nf y nc = totales). */
+    var celda = function (etiqueta, f, c, clase, atributos, hijos) {
+      var filtrable = filtra && f < nf && c < nc && (f >= 0 || c >= 0) && !(f >= 0 && c >= 0 && d.filas[f].celdas[c].estado === 'no-aplica');
+      var activa = filtrable && elegida(f, c);
+      var a = { clase: clase + (filtrable ? ' calor__filtra' : '') + (activa ? ' es-elegida' : (sel && f < nf && c < nc && (f >= 0 || c >= 0) ? ' es-atenuada' : '')), 'data-f': f, 'data-c': c, tabindex: '-1' };
+      if (filtrable) a['aria-selected'] = String(activa);
+      Object.keys(atributos || {}).forEach(function (k) { a[k] = atributos[k]; });
+      return el(etiqueta, a, hijos);
+    };
+    var corta = this.cifraCorta(d);
+    var numero = function (x) { return x === null ? '—' : corta.texto(x); };
+
+    var cabecera = el('tr', {}, [celda('th', -1, -1, 'calor__esquina', { scope: 'col' }, [d.filasEtiqueta])]
+      .concat(d.columnas.map(function (c, k) {
+        return celda('th', -1, k, 'calor__columna', { scope: 'col', 'aria-label': c.nombre }, [el('span', { texto: c.corto })]);
+      }), d.total ? [celda('th', -1, nc, 'calor__columna calor__total', { scope: 'col' }, [el('span', { texto: d.total.nombre })])] : []));
+    var cuerpo = d.filas.map(function (fila, f) {
+      return el('tr', {}, [celda('th', f, -1, 'calor__fila', { scope: 'row' }, [fila.nombre])]
+        .concat(fila.celdas.map(function (x, c) {
+          var texto = x.estado === 'valor' ? corta.texto(x.valor) : (x.estado === 'no-aplica' ? 'n/a' : 's/d');
+          return celda('td', f, c, 'calor__celda calor__celda--' + (x.tono || x.estado),
+            { 'aria-label': V.textoCelda(x, d, m) + (def.etiquetas && x.nivel ? ', ' + x.nivel : '') }, [texto]);
+        }), d.total ? [celda('td', f, nc, 'calor__total', { 'aria-label': m.formatear(fila.total, d.formato) }, [numero(fila.total)])] : []));
+    });
+    var pie = d.total ? el('tfoot', {}, [el('tr', {}, [celda('th', nf, -1, 'calor__fila', { scope: 'row' }, [d.total.nombre])]
+      .concat(d.total.valores.concat(d.total.total).map(function (x, c) {
+        return celda('td', nf, c, 'calor__total', { 'aria-label': m.formatear(x, d.formato) }, [numero(x)]);
+      })))]) : null;
+
+    var tabla = el('table', { clase: 'calor', style: '--columnas:' + (nc + (d.total ? 1 : 0)), role: 'grid', 'aria-label': def.titulo, 'aria-describedby': idUso, 'aria-multiselectable': filtra ? 'true' : null },
+      [el('thead', {}, [cabecera]), el('tbody', {}, cuerpo), pie]);
+    var marco = el('div', { clase: 'calor__marco calor__marco--' + (def.alto || 'm') }, [tabla]);
+    var detalle = el('div', { clase: 'calor__detalle', 'aria-hidden': 'true' });
+    detalle.hidden = true;
+    v.cuerpo.style.height = '';
+    v.cuerpo.replaceChildren(
+      el('p', { clase: 'solo-lectores', id: idUso, texto: 'Mapa de calor. ' + V.resumen(d, m) + ' Recórrelo con las flechas' + (filtra ? '; Intro filtra el resto del tablero por esa fila, columna o celda' : '') + '. «Ver datos» muestra todas las cifras.' }),
+      marco, detalle, el('p', { clase: 'calor__pista', 'aria-hidden': 'true' }));
+    v.calor = { tabla: tabla, marco: marco, detalle: detalle, filas: filasPintadas, f: previo ? Math.min(previo.f, nf - 1) : 0, c: previo ? Math.min(previo.c, nc - 1) : 0 };
+    if (corta.unidad) v.leyenda.prepend(el('li', { clase: 'leyenda__unidad', texto: d.medidaNombre + ', ' + corta.unidad }));
+
+    var de = function (e) { return e.target.closest ? e.target.closest('[data-f]') : null; };
+    var posicion = function (nodo) { return [Number(nodo.getAttribute('data-f')), Number(nodo.getAttribute('data-c'))]; };
+    var activar = function (nodo, aditivo) {
+      if (!nodo || !nodo.classList.contains('calor__filtra')) return;
+      var p = posicion(nodo), f = p[0], c = p[1];
+      if (f < 0) self.alternar(def.id, d.dimensionColumnas, d.columnas[c].id, aditivo);
+      else if (c < 0) self.alternar(def.id, d.dimension, d.filas[f].id, aditivo);
+      else self.alternar(def.id, d.dimension, d.filas[f].id, false, { dimension: d.dimensionColumnas, valores: [d.columnas[c].id] });
+    };
+    tabla.addEventListener('click', function (e) {
+      var nodo = de(e);
+      if (nodo) { var p = posicion(nodo); self.enfocarCalor(v, p[0], p[1], true); }
+      activar(nodo, e.ctrlKey || e.metaKey || e.shiftKey);
+    });
+    tabla.addEventListener('keydown', function (e) {
+      var nodo = de(e);
+      if (!nodo) return;
+      var p = posicion(nodo), f = p[0], c = p[1];
+      var maxF = d.total ? nf : nf - 1, maxC = d.total ? nc : nc - 1;
+      switch (e.key) {
+        case 'ArrowUp': f--; break;
+        case 'ArrowDown': f++; break;
+        case 'ArrowLeft': c--; break;
+        case 'ArrowRight': c++; break;
+        case 'PageUp': f = Math.max(f - 10, 0); break;
+        case 'PageDown': f += 10; break;
+        case 'Home': c = -1; if (e.ctrlKey) f = -1; break;
+        case 'End': c = maxC; if (e.ctrlKey) f = maxF; break;
+        case 'Enter': case ' ': e.preventDefault(); activar(nodo, e.ctrlKey || e.metaKey || e.shiftKey); return;
+        default: return;
+      }
+      e.preventDefault();
+      self.enfocarCalor(v, Math.max(-1, Math.min(f, maxF)), Math.max(-1, Math.min(c, maxC)));
+    });
+    tabla.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') self.detalleCalor(v, de(e)); });
+    tabla.addEventListener('pointerleave', function () { self.detalleCalor(v, null); });
+    tabla.addEventListener('focusin', function (e) { self.detalleCalor(v, de(e)); });
+    tabla.addEventListener('focusout', function () { self.detalleCalor(v, null); });
+    marco.addEventListener('scroll', function () { if (!tabla.contains(document.activeElement)) self.detalleCalor(v, null); }, { passive: true });
+
+    this.ajustarCalor(v);
+    marco.scrollTop = arriba;
+    marco.scrollLeft = lado;
+    this.enfocarCalor(v, v.calor.f, v.calor.c, !teniaFoco);
+  };
+
+  /** Cifras de las celdas: todas en la misma unidad, que se dice una vez en la leyenda. */
+  Instancia.prototype.cifraCorta = function (d) {
+    var m = this.modelo, f = d.formato;
+    if (f.tipo === 'moneda' || f.tipo === 'numero' || !f.tipo) {
+      var maximo = d.filas.reduce(function (x, fila) { return fila.celdas.reduce(function (y, c) { return Math.max(y, Math.abs(c.valor || 0)); }, x); }, 0);
+      var simbolo = f.tipo === 'moneda' ? ' de ' + m.meta.moneda.simbolo : '';
+      var escala = maximo >= 1e7 ? [1e6, 'en millones' + simbolo, 1] : (maximo >= 1e4 ? [1e3, 'en miles' + simbolo, 0] : [1, simbolo ? 'en ' + m.meta.moneda.simbolo : '', f.escala ? 0 : f.decimales]);
+      return {
+        unidad: escala[1],
+        // Con una sola cifra se añade un decimal: 1 400 en miles se lee «1,4» y no «1»
+        texto: function (x) { var y = x / escala[0]; return m.formatear(y, { tipo: 'numero', decimales: escala[0] > 1 && y !== 0 && Math.abs(y) < 9.95 ? 1 : escala[2] }); }
+      };
+    }
+    return { unidad: '', texto: function (x) { return m.formatear(x, f, { compacto: true }); } };
+  };
+
+  /** Mueve la única parada de tabulador de la cuadrícula; `callado` no lleva el foco. */
+  Instancia.prototype.enfocarCalor = function (v, f, c, callado) {
+    var k = v.calor;
+    var nuevo = k.tabla.querySelector('[data-f="' + f + '"][data-c="' + c + '"]');
+    if (!nuevo) return;
+    var antes = k.tabla.querySelector('[tabindex="0"]');
+    if (antes) antes.tabIndex = -1;
+    nuevo.tabIndex = 0;
+    k.f = f;
+    k.c = c;
+    if (!callado) nuevo.focus();
+  };
+
+  /** Detalle de la celda señalada (cursor o foco), con su fila y su columna marcadas. */
+  Instancia.prototype.detalleCalor = function (v, nodo) {
+    var k = v.calor, d = v.datos;
+    if (!k) return;
+    Array.prototype.forEach.call(k.tabla.querySelectorAll('.es-senalada'), function (x) { x.classList.remove('es-senalada'); });
+    var f = nodo ? Number(nodo.getAttribute('data-f')) : -1, c = nodo ? Number(nodo.getAttribute('data-c')) : -1;
+    if (f < 0 || c < 0) { k.detalle.hidden = true; return; }
+    [[f, -1], [-1, c]].forEach(function (p) { k.tabla.querySelector('[data-f="' + p[0] + '"][data-c="' + p[1] + '"]').classList.add('es-senalada'); });
+    var fila = f < d.filas.length ? d.filas[f] : null, columna = c < d.columnas.length ? d.columnas[c] : null;
+    var x = fila && columna ? fila.celdas[c] : null;
+    var valor = x ? V.textoCelda(x, d, this.modelo) : this.modelo.formatear(fila ? fila.total : (columna ? d.total.valores[c] : d.total.total), d.formato);
+    k.detalle.replaceChildren(
+      el('p', { texto: (fila ? fila.nombre : 'Total') + ' · ' + (columna ? columna.nombre : 'Total') }),
+      el('p', {}, [el('b', { texto: valor }), x && x.estado !== 'valor' ? '' : ' ' + d.medidaNombre]),
+      x && x.nivel && v.def.etiquetas ? el('p', { texto: x.nivel }) : '');
+    k.detalle.hidden = false;
+    // Encima de la celda; si no cabe, debajo. Nunca sale del visual
+    var caja = v.cuerpo.getBoundingClientRect(), r = nodo.getBoundingClientRect(), t = k.detalle.getBoundingClientRect();
+    var x0 = Math.max(0, Math.min(r.left - caja.left + r.width / 2 - t.width / 2, caja.width - t.width));
+    var y0 = r.top - caja.top - t.height - 6;
+    k.detalle.style.transform = 'translate(' + Math.round(x0) + 'px,' + Math.round(y0 >= -8 ? y0 : r.bottom - caja.top + 6) + 'px)';
+  };
+
+  /** Cabeceras en vertical si no caben a lo ancho, y aviso de lo que queda por ver. */
+  Instancia.prototype.ajustarCalor = function (v) {
+    var k = v.calor, d = v.datos;
+    var ancho = v.cuerpo.clientWidth;
+    var estrecho = ancho < 560;
+    var porColumna = (ancho - (estrecho ? 120 : 200)) / (d.columnas.length + (d.total ? 1 : 0));
+    var palabra = d.columnas.reduce(function (x, c) { return c.corto.split(/\s+/).reduce(function (y, p) { return Math.max(y, p.length); }, x); }, 0);
+    k.tabla.classList.toggle('calor--estrecho', estrecho);
+    k.tabla.classList.toggle('calor--vertical', porColumna < palabra * 6.8 + 10);
+    var masColumnas = k.marco.scrollWidth - k.marco.clientWidth > 4, masFilas = k.marco.scrollHeight - k.marco.clientHeight > 4;
+    var pista = v.cuerpo.querySelector('.calor__pista');
+    var cuenta = function (n, cosa) { return n + ' ' + cosa + (n === 1 ? '' : 's'); };
+    pista.textContent = masColumnas || masFilas
+      ? cuenta(d.filas.length, 'fila') + ' y ' + cuenta(d.columnas.length, 'columna') + '. Desliza dentro del mapa para ver ' + (masFilas && masColumnas ? 'más filas y columnas' : (masFilas ? 'más filas' : 'más columnas')) + '.' : '';
+    pista.hidden = !pista.textContent;
+  };
+
   /* --- Vista «Ver datos» de un gráfico --- */
   Instancia.prototype.tablaDeDatos = function (v) {
     var self = this;
@@ -820,7 +1038,9 @@
     var filtra = this.filtra(v.def);
     var sel = this.estado().seleccion;
     var propia = sel && sel.visual === v.def.id ? sel.valores : null;
-    return el('div', { clase: 'tabla-datos__marco', tabindex: '0', role: 'region', 'aria-label': 'Datos de ' + v.def.titulo }, [
+    var pie = tabla.pie ? el('tfoot', {}, [el('tr', {}, [el('th', { scope: 'row', texto: tabla.pie.nombre })]
+      .concat(tabla.pie.celdas.map(function (c) { return el('td', { clase: 'num', texto: c }); })))]) : null;
+    return el('div', { clase: 'tabla-datos__marco' + (v.def.tipo === 'calor' ? ' tabla-datos__marco--alto' : ''), tabindex: '0', role: 'region', 'aria-label': 'Datos de ' + v.def.titulo }, [
       el('table', { clase: 'tabla-datos' }, [
         el('caption', { clase: 'solo-lectores', texto: 'Datos de ' + v.def.titulo }),
         el('thead', {}, [el('tr', {}, tabla.columnas.map(function (c, k) { return el('th', { scope: 'col', clase: k ? 'num' : null, texto: c }); }))]),
@@ -829,10 +1049,14 @@
           var nombre = filtra && f.id !== null
             ? el('button', { type: 'button', clase: 'tabla-datos__filtro', 'aria-pressed': String(!!elegido), texto: f.nombre })
             : f.nombre;
-          if (typeof nombre !== 'string') nombre.addEventListener('click', function (e) { self.alternar(v.def.id, dimension, f.id, e.ctrlKey || e.metaKey || e.shiftKey); });
+          if (typeof nombre !== 'string') {
+            nombre.clave = 'fila ' + f.id;
+            nombre.addEventListener('click', function (e) { self.alternar(v.def.id, dimension, f.id, e.ctrlKey || e.metaKey || e.shiftKey); });
+          }
           return el('tr', { clase: elegido ? 'es-elegida' : null }, [el('th', { scope: 'row' }, [nombre])]
             .concat(f.celdas.map(function (c) { return el('td', { clase: 'num', texto: c }); })));
-        }))
+        })),
+        pie
       ])
     ]);
   };
