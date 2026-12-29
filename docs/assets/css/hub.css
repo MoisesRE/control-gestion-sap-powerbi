@@ -109,10 +109,13 @@
   margin-top: var(--e-5);
   font-size: clamp(1.875rem, 1.1rem + 3.1vw, 2.75rem);
   font-weight: 680;
-  line-height: 1.12;
+  line-height: 1.2;
   letter-spacing: -0.022em;
 }
 @media (min-width: 64rem) { .titular { font-size: clamp(1.875rem, 2.9vw, 2.75rem); } }
+/* Una especialidad por línea, con un trazo de cobre delante (borde y no fondo: también sale al imprimir) */
+.titular__linea { display: block; position: relative; padding-left: 1.15em; }
+.titular__linea::before { content: ""; position: absolute; left: 0; top: 0.56em; width: 0.72em; border-top: 0.085em solid var(--color-acento-brillo); }
 .portada__entrada { max-width: 36rem; margin-top: var(--e-4); font-size: var(--t-18); line-height: 1.55; }
 
 .acciones {
@@ -130,6 +133,9 @@
   .identidad { gap: var(--e-4); }
   .identidad__foto { width: 5.5rem; }
   .identidad__nombre { font-size: var(--t-21); }
+  .titular { font-size: clamp(1.1875rem, 6.1vw, 2.25rem); line-height: 1.28; }     /* cada especialidad cabe en una línea */
+  .titular__linea { padding-left: 0.9em; }
+  .titular__linea::before { top: 0.6em; width: 0.58em; border-top-width: 2px; }
   .portada__entrada { font-size: var(--t-16); }
   .portada .acciones { display: grid; grid-template-columns: 1fr 1fr; }
   .portada .acciones .boton { padding-inline: var(--e-2); font-size: 0.9375rem; }
