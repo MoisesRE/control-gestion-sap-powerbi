@@ -66,6 +66,29 @@ def test_el_nombre_de_la_base_tiene_que_ser_un_identificador(nombre):
         cs.ConfigSqlServer(base_datos=nombre)
 
 
+@pytest.mark.parametrize(("respuesta", "opciones", "carga"), [
+    ("no", ["--recrear"], False),
+    ("", ["--recrear"], False),
+    (EOFError, ["--recrear"], False),
+    ("finanzas_pl_pruebas", ["--recrear"], True),
+    (AssertionError, ["--recrear", "--sin-preguntar"], True),
+    (AssertionError, [], True),
+])
+def test_recrear_pide_el_nombre_de_la_base(monkeypatch, respuesta, opciones, carga):
+    llamadas = []
+
+    def contestar(_):
+        if isinstance(respuesta, str):
+            return respuesta
+        raise respuesta
+
+    monkeypatch.setattr("builtins.input", contestar)
+    monkeypatch.setattr(cs, "ejecutar", lambda *a, **k: llamadas.append(k["recrear"]))
+    monkeypatch.setattr(cs, "_resumen", lambda _: [])
+    assert cs.main(["--base", BASE_PRUEBAS, *opciones]) == (0 if carga else 2)
+    assert llamadas == ([bool(opciones)] if carga else [])
+
+
 def test_a_decimal_recupera_el_centimo_y_rechaza_mas_decimales():
     assert cs.a_decimal(0.1 + 0.2) == Decimal("0.30")
     assert cs.a_decimal(-4868750.2) == Decimal("-4868750.20")

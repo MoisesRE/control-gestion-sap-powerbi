@@ -4,6 +4,8 @@
   python scripts/ejecutar_todo.py --recrear    elimina BSC_QoriValle y la reconstruye desde cero
   python scripts/ejecutar_todo.py --prueba     reconstruye desde cero dos veces y compara todo
 
+--recrear y --prueba piden escribir el nombre de la base antes de borrarla (--sin-preguntar lo omite).
+
 En cada ejecución la carga se corre dos veces seguidas para probar que no duplica filas.
 Requisitos: sqlcmd, un controlador ODBC de SQL Server, pandas, numpy y pyodbc.
 """
@@ -186,11 +188,24 @@ def proceso(recrear):
     return cn, id2, h2, csvs
 
 
+def confirma_borrado():
+    """Pide escribir el nombre de la base antes de borrarla. Sin consola, no confirma."""
+    print(f"ATENCIÓN: se borrará la base {BASE} de {SERVIDOR} y se volverá a crear.")
+    try:
+        return input(f"Para seguir, escribe el nombre de la base ({BASE}): ").strip().lower() == BASE.lower()
+    except EOFError:
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--recrear", action="store_true", help="elimina y reconstruye BSC_QoriValle")
     ap.add_argument("--prueba", action="store_true", help="reconstruye desde cero dos veces y compara")
+    ap.add_argument("--sin-preguntar", action="store_true", help="no pide confirmación antes de borrar la base")
     a = ap.parse_args()
+    if (a.recrear or a.prueba) and not a.sin_preguntar and not confirma_borrado():
+        print("Cancelado: no se tocó la base.")
+        sys.exit(2)
     repetido = None
     if a.prueba:
         print("=== Primera ejecución desde cero ===")

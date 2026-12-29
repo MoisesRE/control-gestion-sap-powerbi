@@ -13,7 +13,8 @@
     4. Copia el resultado a docs/cv/CV_Moises_Retuerto.pdf y escribe docs/assets/cv.json
        (el hub muestra «CV actualizado: <mes año>», con la fecha del archivo original).
     5. Corre herramientas/auditar.py si ya existe.
-    6. Solo si la rama tiene upstream (después del lanzamiento, S6) hace commit y push de esos dos archivos.
+    6. Solo si la rama tiene upstream (después del lanzamiento, S6) pide confirmación y hace commit y push
+       de esos dos archivos. Sin un «SI» escrito no se publica nada.
 
 .PARAMETER Origen
   Ruta del CV completo. Por defecto: Escritorio\CV_Moises_Retuerto.pdf
@@ -23,12 +24,16 @@
 
 .PARAMETER SinGit
   No intenta hacer commit ni push aunque haya upstream.
+
+.PARAMETER SinPreguntar
+  Publica sin pedir confirmación.
 #>
 [CmdletBinding()]
 param(
   [string]$Origen = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'CV_Moises_Retuerto.pdf'),
   [int]$MinCaracteres = 400,
-  [switch]$SinGit
+  [switch]$SinGit,
+  [switch]$SinPreguntar
 )
 
 $ErrorActionPreference = 'Stop'
@@ -232,6 +237,22 @@ if (-not $tieneUpstream) {
   if (-not $hayCambios) {
     Write-Paso 'Sin cambios: el CV publicado ya era este.'
   } else {
+    if (-not $SinPreguntar) {
+      Write-Host ''
+      Write-Host "El CV nuevo se va a publicar en la web ($upstream)." -ForegroundColor Yellow
+      # git push sube toda la rama: se avisa si lleva algo más que el CV
+      $otros = @(& git -C $Sitio log --oneline '@{u}..HEAD')
+      if ($otros.Count -gt 0) {
+        Write-Host "También se publicarían $($otros.Count) commit(s) que aún no están en GitHub:" -ForegroundColor Yellow
+        $otros | ForEach-Object { Write-Host "      $_" }
+      }
+      if ((Read-Host 'Escribe SI para publicar') -notin @('SI', 'SÍ')) {
+        Invoke-Externo 'git' (@('-C', $Sitio, 'reset', '--quiet', '--') + $rutas) | Out-Null
+        Write-Host ''
+        Write-Host 'No se publicó. El CV quedó preparado en tu PC; vuelve a ejecutar este archivo para publicarlo.' -ForegroundColor Yellow
+        exit 0
+      }
+    }
     if ((Invoke-Externo 'git' (@('-C', $Sitio, 'commit', '-m', "CV actualizado ($mes)", '--') + $rutas)) -ne 0) {
       Stop-ConError 'git commit falló.'
     }

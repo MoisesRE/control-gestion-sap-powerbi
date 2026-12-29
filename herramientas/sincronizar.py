@@ -3,8 +3,9 @@
 Lista blanca por proyecto (qué carpetas y archivos entran) más exclusiones globales
 (nunca: .env, _original/, .pbi/, *.pbix, *.abf, datos crudos, verificar_confidencialidad.py…).
 Los datos de origen solo entran si están revisados y nombrados uno a uno en «datos_revisados».
-Borra lo que copió antes y vuelve a copiar; lo que ya está en proyectos/<slug>/animacion/
-(guion de la animación) se mantiene.
+Deja la copia igual a la fuente: escribe lo que cambió, borra lo que sobra y no toca lo demás.
+Lo que está en proyectos/<slug>/animacion/ (guion de la animación) se mantiene. Una edición hecha
+en la copia se reemplaza: si no está en Git, antes se guarda aparte (respaldo.py).
 
 Sustituciones: algunos textos del código fuente (nombres de líneas del P&L, comentarios)
 coinciden con la lista privada de términos. Se reemplazan en la copia con las reglas de
@@ -20,9 +21,10 @@ import fnmatch
 import json
 import os
 import re
-import shutil
 import sys
 from pathlib import Path
+
+import respaldo
 
 SITIO = Path(__file__).resolve().parents[1]
 PORTAFOLIO = SITIO.parent
@@ -131,6 +133,18 @@ def cargar_sustituciones() -> dict[str, list[tuple[re.Pattern, str]]]:
     return {k: [(re.compile(a), b) for a, b in v] for k, v in datos.items() if not k.startswith("_")}
 
 
+def contenido_publicable(origen: Path, reglas: list) -> tuple[bytes, bool]:
+    """(contenido del archivo con las sustituciones aplicadas, si hubo alguna)."""
+    crudo = origen.read_bytes()
+    if not reglas or origen.suffix.lower() not in TEXTO:
+        return crudo, False
+    texto = re.sub("\r\n?", "\n", crudo.decode("utf-8", "surrogateescape"))
+    nuevo = texto
+    for patron, reemplazo in reglas:
+        nuevo = patron.sub(lambda _m: reemplazo, nuevo)
+    return (crudo, False) if nuevo == texto else (nuevo.encode("utf-8", "surrogateescape"), True)
+
+
 def sincronizar(slug: str, simular: bool, reglas: list) -> tuple[int, int]:
     cfg = PROYECTOS[slug]
     fuente = PORTAFOLIO / cfg["fuente"]
@@ -166,26 +180,31 @@ def sincronizar(slug: str, simular: bool, reglas: list) -> tuple[int, int]:
             print(f"  {slug}/{rel.as_posix()}")
         return len(copiar), saltados
 
-    cambiados = [0]
-    destino.mkdir(parents=True, exist_ok=True)
-    for hijo in destino.iterdir():
-        if hijo.name in CONSERVAR:
-            continue
-        shutil.rmtree(hijo) if hijo.is_dir() else hijo.unlink()
+    sustituidos = 0
+    escribir: dict[Path, bytes] = {}   # solo lo que no está ya igual en la copia
     for rel in copiar:
+        contenido, sustituido = contenido_publicable(fuente / rel, reglas)
+        sustituidos += sustituido
         d = destino / rel
+        if not d.is_file() or d.read_bytes() != contenido:
+            escribir[d] = contenido
+    queda = {destino / rel for rel in copiar}
+    actuales = [f for f in destino.rglob("*")
+                if f.is_file() and f.relative_to(destino).parts[0] not in CONSERVAR]
+    sobran = [f for f in actuales if f not in queda]
+    respaldo.respaldar([f for f in actuales if f in escribir or f not in queda], destino)
+
+    for f in sobran:
+        f.unlink()
+    for d, contenido in escribir.items():
         d.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(fuente / rel, d)
-        if reglas and rel.suffix.lower() in TEXTO:
-            texto = d.read_text(encoding="utf-8", errors="surrogateescape")
-            nuevo = texto
-            for patron, reemplazo in reglas:
-                nuevo = patron.sub(lambda _m: reemplazo, nuevo)
-            if nuevo != texto:
-                d.write_text(nuevo, encoding="utf-8", errors="surrogateescape", newline="")
-                cambiados[0] += 1
-    if cambiados[0]:
-        print(f"  {slug}: sustituciones aplicadas en {cambiados[0]} archivo(s)")
+        d.write_bytes(contenido)
+    for carpeta in sorted((c for c in destino.rglob("*") if c.is_dir()), reverse=True):
+        if carpeta.relative_to(destino).parts[0] not in CONSERVAR and not any(carpeta.iterdir()):
+            carpeta.rmdir()
+    if sustituidos:
+        print(f"  {slug}: sustituciones aplicadas en {sustituidos} archivo(s)")
+    print(f"  {slug}: {len(escribir)} escrito(s), {len(sobran)} borrado(s), {len(copiar) - len(escribir)} sin cambios")
     return len(copiar), saltados
 
 
@@ -199,7 +218,7 @@ def main() -> None:
         if slug not in PROYECTOS:
             sys.exit(f"Slug desconocido: {slug}")
         n, s = sincronizar(slug, a.simular, reglas.get(slug, []))
-        print(f"{slug}: {n} archivo(s) copiados, {s} excluidos")
+        print(f"{slug}: {n} archivo(s) en la copia, {s} excluidos")
     if not a.simular:
         print("Ahora: python herramientas/auditar.py")
 

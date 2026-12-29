@@ -1,7 +1,7 @@
 """Carga del Excel simulado en SQL Server.
 
     python -m finanzas_etl.carga_sqlserver               # aplica el DDL y carga
-    python -m finanzas_etl.carga_sqlserver --recrear     # borra la base antes
+    python -m finanzas_etl.carga_sqlserver --recrear     # borra la base antes (pide confirmacion)
     python -m finanzas_etl.carga_sqlserver --base otra   # otra base de datos
 
 Tres pasos, siempre los tres:
@@ -450,6 +450,16 @@ def _resumen(config: ConfigSqlServer) -> Iterable[str]:
             yield f"    {escenario}  {total:>18,.2f}"
 
 
+def _confirma_borrado(config: ConfigSqlServer) -> bool:
+    """Pide escribir el nombre de la base antes de borrarla. Sin consola, no confirma."""
+    print(f"ATENCION: --recrear borra la base {config.base_datos} de {config.servidor} si ya existe.")
+    try:
+        respuesta = input(f"Para seguir, escribe el nombre de la base ({config.base_datos}): ")
+    except EOFError:
+        return False
+    return respuesta.strip().lower() == config.base_datos.lower()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         prog="python -m finanzas_etl.carga_sqlserver",
@@ -459,10 +469,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--servidor", help=f"instancia de SQL Server (por defecto {SERVIDOR})")
     p.add_argument("--base", help=f"base de datos (por defecto {BASE_DATOS})")
     p.add_argument("--recrear", action="store_true", help="borra la base antes de crearla y cargarla")
+    p.add_argument("--sin-preguntar", action="store_true", help="con --recrear, no pide confirmacion")
     args = p.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
     config = ConfigSqlServer.desde_entorno(args.servidor, args.base)
+    if args.recrear and not args.sin_preguntar and not _confirma_borrado(config):
+        print("Cancelado: no se toco la base.")
+        return 2
     inicio = time.perf_counter()
     try:
         ejecutar(config, args.excel, recrear=args.recrear)

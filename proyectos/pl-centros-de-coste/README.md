@@ -42,7 +42,7 @@ $env:PYTHONPATH = "src"; python -m pytest -o addopts="" -q # pruebas
 
 En un clon del repositorio hay que empezar por `generar_excel.py`: el Excel no se
 versiona porque sale idéntico del catálogo. `--recrear` borra la base `finanzas_pl` si
-ya existe; usa `--base` para cargar en otra.
+ya existe, después de pedir su nombre (`--sin-preguntar` lo omite); usa `--base` para cargar en otra.
 
 `carga_sqlserver` acepta `--servidor` y `--base` (o `FINANZAS_SQLSERVER_SERVIDOR`
 y `FINANZAS_SQLSERVER_BASE`). El modelo de Power BI lee de los parámetros

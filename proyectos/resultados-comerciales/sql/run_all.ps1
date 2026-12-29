@@ -2,7 +2,11 @@
 # run_all.ps1
 # Ejecuta de punta a punta la construcción del DW (idempotente).
 # Uso:  pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_all.ps1
+# Si la base ya existe, pide escribir su nombre antes de vaciar las tablas
+# (-SinPreguntar lo omite).
 # ============================================================
+param([switch]$SinPreguntar)
+
 $ErrorActionPreference = "Stop"
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path   # sql\
@@ -19,6 +23,19 @@ if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { throw "No se encu
 if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) { throw "No se encuentra Python en el PATH." }
 & $Python $Cargador --comprobar
 if ($LASTEXITCODE -ne 0) { throw "Faltan datos en $DatosDir o paquetes de Python (etl\requirements.txt). No se ha tocado la base." }
+
+if (-not $SinPreguntar) {
+    $Base = "RutaAndina_DW"
+    $Existe = sqlcmd -S localhost -E -C -b -h -1 -W -Q "SET NOCOUNT ON; SELECT CASE WHEN DB_ID(N'$Base') IS NULL THEN 0 ELSE 1 END;"
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo consultar localhost. No se ha tocado la base." }
+    if ("$Existe".Trim() -ne "0") {
+        Write-Host "Atención: la base $Base ya existe. Se vaciarán sus tablas y se cargarán de nuevo." -ForegroundColor Yellow
+        if ((Read-Host "Para seguir, escribe el nombre de la base ($Base)") -ne $Base) {
+            Write-Host "Cancelado: no se ha tocado la base."
+            exit 2
+        }
+    }
+}
 
 function Invoke-SqlFile([string]$File) {
     Write-Host "=== sqlcmd: $File ==="

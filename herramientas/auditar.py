@@ -18,6 +18,8 @@ Falla (sale con 1) si:
      no está instalado, solo avisa.
   6. Un bloque compartido (menú, tarjetas, descargas, migas…) no coincide con lo que
      escribe generar_bloques.py a partir de assets/proyectos.json.
+  7. Un CSS o JS cambió respecto de lo publicado (origin/main) y una página lo sigue pidiendo
+     con la misma versión (?v=): quien ya visitó la web vería el archivo viejo.
 
 Sale con 2 si falta la lista privada de términos (sin lista no hay revisión). Nunca
 muestra términos de la lista: eso lo hace revisar_terminos.py, que solo da ruta y columna.
@@ -329,6 +331,52 @@ def revisar_bloques() -> list[str]:
         return [f"generar_bloques.py no pudo revisar las páginas: {e}"]
 
 
+# ------------------------------------------------------------ 7. versión de CSS y JS
+PUBLICADO = "origin/main"
+
+
+def _git(*args: str) -> str | None:
+    try:
+        r = subprocess.run(["git", "--no-optional-locks", "-C", str(SITIO), *args], capture_output=True, check=True)
+        return r.stdout.decode("utf-8", "replace")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _versiones(pagina: Path, texto: str) -> dict[Path, str]:
+    """{CSS o JS que pide la página: su parámetro de versión, vacío si no lleva}."""
+    e = Enlaces()
+    e.feed(_sin_comentarios(texto))
+    pedidos = {}
+    for _, atributo, valor in e.rutas:
+        if atributo in ("href", "src") and urlsplit(valor).path.lower().endswith((".css", ".js")):
+            destino, _, _ = resolver(pagina, valor)
+            if destino is not None:
+                pedidos[destino.resolve()] = urlsplit(valor).query
+    return pedidos
+
+
+def versiones_viejas() -> tuple[list[str], list[str]]:
+    fallos: list[str] = []
+    # Solo los que ya estaban publicados: un archivo nuevo no está en la caché de nadie
+    lista = _git("diff", "--name-only", "--diff-filter=M", "-z", PUBLICADO, "--", "docs/assets/")
+    if lista is None:
+        return fallos, [f"no pude comparar con {PUBLICADO}: no revisé la versión de los CSS y JS"]
+    cambiados = {(SITIO / x).resolve(): x for x in lista.split("\0") if x.lower().endswith((".css", ".js"))}
+    if not cambiados:
+        return fallos, []
+    for p in sorted(DOCS.rglob("*.htm*")):
+        publicada = _git("show", f"{PUBLICADO}:{rel(p)}")
+        if publicada is None:
+            continue   # página nueva o que no se publica
+        antes = _versiones(p, publicada)
+        for destino, version in _versiones(p, p.read_text(encoding="utf-8", errors="replace")).items():
+            if destino in cambiados and antes.get(destino) == version:
+                fallos.append(f"{rel(p)}: {cambiados[destino]} cambió, pero la página lo pide con la misma versión "
+                              f"({'?' + version if version else 'sin ?v='}); súbela")
+    return fallos, []
+
+
 # ------------------------------------------------------------ principal
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
@@ -349,6 +397,8 @@ def main() -> int:
     fallos_cv, avisos_cv = revisar_cv()
     resultados.append(("5. CV publicado sin «DNI»", fallos_cv))
     resultados.append(("6. Bloques compartidos al día (generar_bloques.py)", revisar_bloques()))
+    fallos_ver, avisos_ver = versiones_viejas()
+    resultados.append(("7. CSS y JS cambiados, con versión nueva en las páginas", fallos_ver))
 
     print("\n=== Resumen")
     total = 0
@@ -359,7 +409,7 @@ def main() -> int:
         if len(fallos) > 50:
             print(f"         … y {len(fallos) - 50} más")
         total += len(fallos)
-    for a in avisos_cv:
+    for a in avisos_cv + avisos_ver:
         print(f"  AVISO {a}")
     if falta_lista:
         print("\n✗ Sin la lista privada de términos no hay auditoría (código 2).")

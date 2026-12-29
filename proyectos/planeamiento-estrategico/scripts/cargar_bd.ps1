@@ -9,6 +9,7 @@
     y al final, si hay Python con pandas y pyodbc, contrasta los resultados de SQL
     contra un cálculo independiente sobre los CSV (scripts/validar_contra_csv.py).
     Se detiene en el primer error (sqlcmd -b) o si alguna validación falla.
+    Si la base ya existe, pide escribir su nombre antes de borrarla (-SinPreguntar lo omite).
 
 .EXAMPLE
     .\scripts\cargar_bd.ps1
@@ -18,7 +19,8 @@
 param(
     [string] $Servidor  = 'localhost',
     [string] $RutaDatos = (Join-Path (Split-Path $PSScriptRoot -Parent) 'data\anonimizado'),
-    [switch] $SinContraste
+    [switch] $SinContraste,
+    [switch] $SinPreguntar
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,6 +52,20 @@ function Get-FilasCsv([string] $Nombre) {
 
 $inicio = Get-Date
 Write-Host "Servidor: $Servidor | Datos: $RutaDatos"
+
+# 00_crear_bd.sql borra la base si ya existe, y eso no se puede deshacer.
+if (-not $SinPreguntar) {
+    $base = 'PlaneamientoEstrategico'
+    $existe = & sqlcmd -S $Servidor -E -C -b -h -1 -W -Q "SET NOCOUNT ON; SELECT CASE WHEN DB_ID(N'$base') IS NULL THEN 0 ELSE 1 END;"
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo consultar $Servidor. No se tocó ninguna base." }
+    if ("$existe".Trim() -ne '0') {
+        Write-Host "Atención: la base $base ya existe en $Servidor. Se borrará y se volverá a crear." -ForegroundColor Yellow
+        if ((Read-Host "Para seguir, escribe el nombre de la base ($base)") -ne $base) {
+            Write-Host 'Cancelado: no se tocó la base.'
+            exit 2
+        }
+    }
+}
 
 Invoke-ScriptSql '00_crear_bd.sql'
 Invoke-ScriptSql '01_esquemas.sql'

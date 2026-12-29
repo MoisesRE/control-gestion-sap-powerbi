@@ -92,13 +92,13 @@ En los dos últimos cortes, la curva S cae de 63,6 % a 51,8 % (real) y de 96,3 %
 
 **Requisitos:** Windows, SQL Server 2022 o superior (Express sirve) con autenticación Windows, la utilidad `sqlcmd` y Power BI Desktop. Python con pandas es opcional, para el contraste independiente.
 
-1. Crear y cargar la base (unos 30 s) desde los 5 CSV incluidos en `data/anonimizado/`. Si la base `PlaneamientoEstrategico` ya existe, se borra y se vuelve a crear:
+1. Crear y cargar la base (unos 30 s) desde los 5 CSV incluidos en `data/anonimizado/`. Si la base `PlaneamientoEstrategico` ya existe, el script pide confirmación, la borra y la vuelve a crear:
 
    ```powershell
    .\scripts\cargar_bd.ps1
    ```
 
-   Opciones: `-Servidor "localhost\SQLEXPRESS"` si la instancia tiene nombre, `-SinContraste` para omitir la validación con pandas. Si `BULK INSERT` no puede leer los CSV, revisa la nota de permisos en [`sql/README.md`](sql/README.md).
+   Opciones: `-Servidor "localhost\SQLEXPRESS"` si la instancia tiene nombre, `-SinContraste` para omitir la validación con pandas, `-SinPreguntar` para omitir la confirmación. Si `BULK INSERT` no puede leer los CSV, revisa la nota de permisos en [`sql/README.md`](sql/README.md).
 2. Abrir `powerbi/PlaneamientoEstrategico.pbip` en Power BI Desktop. Si el servidor no es `localhost`, cambiarlo en *Transformar datos → Editar parámetros* (`Servidor`, `Base de Datos`).
 3. Pulsar **Actualizar**. El modelo es Import y no se publica con datos en caché.
 4. El cronograma usa el visual *Gantt Chart by MAQ Software* de AppSource: Desktop lo descarga al abrir el reporte, así que necesita conexión a internet.

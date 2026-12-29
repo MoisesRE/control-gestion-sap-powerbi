@@ -11,6 +11,7 @@
   porque dejarían el hecho vacío o desalineado con las dimensiones.
   Datos: si faltan CSV en data/anon/, se extraen de data/anon_zip/ antes de cargar el staging (script 11).
   -SoloDatos: únicamente extrae los CSV que falten y termina, sin tocar SQL Server.
+  -DesdeCero pide escribir el nombre de la base antes de borrarla; -SinPreguntar omite la pregunta.
 .EXAMPLE   powershell -File sql/run_all.ps1 -DesdeCero
 .EXAMPLE   powershell -File sql/run_all.ps1 -Desde 40 -Hasta 59
 #>
@@ -23,7 +24,8 @@ param(
     [int]$Hasta = 99,
     [switch]$Reparto,
     [switch]$DesdeCero,
-    [switch]$SoloDatos
+    [switch]$SoloDatos,
+    [switch]$SinPreguntar
 )
 
 Set-StrictMode -Version Latest
@@ -43,6 +45,15 @@ $RaizPortafolio = Split-Path -Parent $PSScriptRoot
 $CarpetaSql = $PSScriptRoot
 $RutaDatos = (Resolve-Path -LiteralPath (Join-Path $RaizPortafolio 'data')).ProviderPath
 $BaseDatos = 'CostosABC_Portafolio'
+
+# El borrado no se puede deshacer: se confirma escribiendo el nombre de la base.
+if ($DesdeCero -and -not $SoloDatos -and -not $SinPreguntar) {
+    Write-Host "ATENCIÓN: -DesdeCero borra la base $BaseDatos de $Servidor y la reconstruye (unos 11 minutos)." -ForegroundColor Yellow
+    if ((Read-Host "Para seguir, escribe el nombre de la base ($BaseDatos)") -ne $BaseDatos) {
+        Write-Host 'Cancelado: no se tocó la base.'
+        exit 2
+    }
+}
 
 # Solo scripts numerados NN_*.sql; el orden es numérico y luego alfabético.
 $Scripts = @(

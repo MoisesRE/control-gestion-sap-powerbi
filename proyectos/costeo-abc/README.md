@@ -217,7 +217,8 @@ Server 2025 y Power BI Desktop de octubre de 2026.
 
 1. Reconstruye la base desde cero. Tarda **unos 11 minutos**, de los que el reparto toma cerca de 8.
 
-   > Este comando **borra** la base `CostosABC_Portafolio` si ya existe.
+   > Este comando **borra** la base `CostosABC_Portafolio` si ya existe. Antes pide escribir su nombre;
+   > `-SinPreguntar` omite la pregunta.
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File sql/run_all.ps1 -DesdeCero

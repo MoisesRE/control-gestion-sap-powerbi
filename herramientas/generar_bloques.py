@@ -9,7 +9,8 @@ Bloques comunes:       iconos, cabecera, pie
 Solo en el hub:        filtros, tarjetas
 Solo en cada caso:     migas, subnav, recursos, entre-casos, contacto
 
-El resto de cada página se escribe a mano. No edites dentro de las marcas: se pierde.
+El resto de cada página se escribe a mano. No edites dentro de las marcas: se reemplaza. Si la página
+tiene cambios que no están en Git, antes se guarda una copia aparte (respaldo.py).
 
 Uso:  python herramientas/generar_bloques.py               escribe los bloques
       python herramientas/generar_bloques.py --comprobar   solo avisa si algo quedó desactualizado
@@ -399,6 +400,8 @@ def main() -> int:
         avisos = revisar()
         print("\n".join(f"✗ {a}" for a in avisos) or "✓ Todas las páginas están al día.")
         return 1 if avisos else 0
+    import respaldo   # aquí y no arriba: auditar.py carga este archivo sin su carpeta en sys.path
+
     datos = leer_registro()
     fallo = 0
     for pag, nombres in paginas(datos):
@@ -407,6 +410,7 @@ def main() -> int:
             print(f"✗ {p}")
             fallo = 1
         if antes != despues:
+            respaldo.respaldar([pag.ruta], pag.ruta)
             pag.ruta.write_bytes(despues.encode("utf-8"))
         print(f"{'escrita ' if antes != despues else 'sin cambios'}  {pag.ruta.relative_to(SITIO).as_posix()}")
     return fallo
