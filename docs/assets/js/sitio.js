@@ -1,4 +1,4 @@
-/* Lo común a todas las páginas: menú con desplegable de proyectos, sección activa y volver arriba.
+/* Lo común a todas las páginas: menú con desplegable de proyectos, sección activa, cielo del cierre y volver arriba.
    El HTML del menú lo escribe herramientas/generar_bloques.py; aquí solo está el comportamiento. */
 (function () {
   'use strict';
@@ -161,6 +161,31 @@
     // Al recargar o volver atrás manda la posición que recuerda el navegador
     var llegada = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     if (location.hash && (!llegada || llegada.type === 'navigate')) seguir(location.hash);
+  }
+
+  /* --- Cierre con el atardecer: los rayos del sol, los astros pequeños y las estrellas se mueven solo con la
+         sección a la vista, y se pueden pausar --- */
+  var cierre = document.getElementById('contacto');
+  var pausaCielo = document.querySelector('[data-pausa-cielo]');
+  if (cierre && pausaCielo && !sinMovimiento.matches && 'IntersectionObserver' in window) {
+    var cieloVisible = false;
+    var cieloPausado = false;
+    var fijarCielo = function () {
+      cierre.setAttribute('data-cielo', cieloVisible && !cieloPausado ? 'corre' : 'quieto');
+    };
+    pausaCielo.addEventListener('click', function () {
+      cieloPausado = !cieloPausado;
+      var rotulo = (cieloPausado ? 'Reanudar' : 'Pausar') + ' el movimiento del fondo';
+      pausaCielo.setAttribute('aria-label', rotulo);
+      pausaCielo.setAttribute('title', rotulo);
+      pausaCielo.querySelector('use').setAttribute('href', cieloPausado ? '#i-reproducir' : '#i-pausa');
+      fijarCielo();
+    });
+    new IntersectionObserver(function (entradas) {
+      cieloVisible = entradas[entradas.length - 1].isIntersecting;
+      fijarCielo();
+    }, { threshold: 0.4 }).observe(cierre);
+    fijarCielo();
   }
 
   /* --- Volver arriba --- */

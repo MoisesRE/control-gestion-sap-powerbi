@@ -67,7 +67,7 @@ ICONOS = {
 DEL_MENU = ["flecha", "arriba", "descarga"]
 ICONOS_HUB = DEL_MENU + ["siguiente", "buscar", "codigo", "whatsapp", "linkedin", "correo", "lugar", "pausa", "reproducir", "repetir"]
 ICONOS_CASO = DEL_MENU + ["anterior", "siguiente", "externo", "informe", "datos", "documento", "imagen",
-                          "codigo", "whatsapp", "linkedin", "correo", "telefono"]
+                          "codigo", "whatsapp", "linkedin", "correo", "telefono", "pausa", "reproducir"]
 
 
 def usar(icono: str, clase: str = "") -> str:
@@ -312,7 +312,7 @@ def b_entre_casos(pag: Pagina, datos: dict) -> str:
 
 def b_contacto(pag: Pagina, datos: dict) -> str:
     return f"""<section class="caso-cierre con-atardecer sobre-petroleo" id="contacto" aria-labelledby="titulo-contacto">
-  <div class="universo" aria-hidden="true"><i class="universo__astro universo__astro--planeta"></i></div>
+  <div class="universo" aria-hidden="true"><i class="universo__estrellas"></i><i class="universo__estrellas universo__estrellas--2"></i><i class="universo__fugaz"></i><i class="universo__fugaz universo__fugaz--2"></i><i class="universo__alba"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--roca"></i></div>
   <div class="contenedor caso-cierre__rejilla">
     <div>
       <h2 id="titulo-contacto">Conversemos sobre este caso</h2>
@@ -329,6 +329,7 @@ def b_contacto(pag: Pagina, datos: dict) -> str:
         <a href="tel:+51955833558">{usar('telefono')}+51 955 833 558</a>
       </p>
     </div>
+    <button class="pausa-cielo" type="button" data-pausa-cielo aria-label="Pausar el movimiento del fondo" title="Pausar el movimiento del fondo">{usar('pausa')}</button>
   </div>
 </section>"""
 

@@ -336,7 +336,7 @@ html:not(.con-js) .nav__grupo:focus-within > .submenu,
 .universo__astro { position: absolute; background: center / contain no-repeat; }
 .universo__astro--planeta { background-image: url("../img/universo/planeta.webp"); }
 
-/* El atardecer, quieto. --suelo es el alto libre bajo los textos; --escena y --cielo, el ancho y el alto de la imagen */
+/* El atardecer. --suelo es el alto libre bajo los textos; --escena y --cielo, el ancho y el alto de la imagen */
 .con-atardecer {
   --suelo: 14rem;
   --escena: 900px;
@@ -365,7 +365,141 @@ html:not(.con-js) .nav__grupo:focus-within > .submenu,
   .con-atardecer .universo__astro { right: 2.5rem; top: 2.25rem; width: 3.5rem; height: 3.5rem; }
 }
 @media (min-width: 64rem) {
-  .con-atardecer { --suelo: clamp(13.5rem, 17vw, 15rem); --escena: max(2560px, 100%); --cielo: 720px; }
+  .con-atardecer {
+    --suelo: clamp(13.5rem, 17vw, 15rem);
+    --escena: max(2560px, 100vw);
+    --cielo: 720px;
+    --sol-x: max(13vw, 100vw - var(--escena) * 0.787);
+    --sol-y: calc(var(--escena) * 0.0572);
+    --franja: 3.75rem;                                    /* cielo libre sobre los textos */
+    --fugaz-y: calc(100% - var(--suelo) - 3.5rem);        /* la segunda estrella fugaz, bajo los textos */
+    --fugaz-1: 171deg;                                    /* inclinación de cada una */
+    --fugaz-2: 160deg;
+  }
+}
+/* El cielo de los cierres se mueve en escritorio: el planeta grande y el sol quedan quietos; tiemblan apenas los rayos, pasa
+   alguna estrella fugaz y se mueven los astros pequeños y las estrellas. Solo con la sección a la vista (data-cielo en sitio.js)
+   y con su botón de pausa. --sol-x y --sol-y sitúan el sol: en la imagen de 2560 x 720 está a 545 px de la izquierda y 146 del pie */
+.universo__astro--roca { background-image: url("../img/universo/roca.webp"); }
+.universo__astro--roca, .universo__fugaz, .universo__estrellas, .universo__alba { display: none; }
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .universo__fugaz {
+    display: block;
+    position: absolute;
+    left: calc(50% + var(--fx));
+    top: var(--fy);
+    width: 130px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 244, 226, 0.45) 60%, #FFF8EA);
+    transform-origin: 0 50%;
+    rotate: var(--fa);
+    opacity: 0;
+    animation: universo-fugaz 12s linear infinite;
+  }
+  .universo__fugaz--2 { width: 100px; animation-name: universo-fugaz-2; }
+}
+@keyframes universo-flota {
+  from { transform: translate(calc(-1 * var(--dx, 14px)), calc(-1 * var(--dy, -9px))); }
+  to { transform: translate(var(--dx, 14px), var(--dy, -9px)); }
+}
+@keyframes universo-fugaz {
+  0%, 22% { opacity: 0; transform: translateX(0) scaleX(0.3); }
+  24% { opacity: 1; }
+  29% { opacity: 0.9; }
+  32%, 100% { opacity: 0; transform: translateX(var(--fl)) scaleX(1); }
+}
+@keyframes universo-fugaz-2 {
+  0%, 68% { opacity: 0; transform: translateX(0) scaleX(0.3); }
+  70% { opacity: 0.9; }
+  73% { opacity: 0.8; }
+  76%, 100% { opacity: 0; transform: translateX(var(--fl)) scaleX(1); }
+}
+.pausa-cielo { display: none; }
+@media (min-width: 64rem) {
+  .con-atardecer .universo::before { background-position: calc(var(--sol-x) - var(--escena) * 0.2131) bottom; }
+  .universo__alba {      /* rayos tenues sobre el sol de la imagen, con el recorte inclinado como el borde del planeta */
+    display: block;
+    position: absolute;
+    left: calc(var(--sol-x) - 20em);
+    bottom: var(--sol-y);
+    width: 40em;
+    height: 20em;
+    font-size: calc(var(--escena) / 160);
+    z-index: 1;
+    overflow: hidden;
+    transform-origin: 50% 100%;
+    rotate: -4.3deg;
+  }
+  .universo__alba::before, .universo__alba::after { content: ""; position: absolute; left: 50%; border-radius: 50%; }
+  .universo__alba::before, .universo__alba::after {      /* dos capas de rayos desiguales: una ancha y larga, otra fina y corta */
+    --nada: rgba(255, 232, 198, 0);
+    bottom: -18.8em;
+    width: 38em;
+    height: 38em;
+    margin-left: -19em;
+    background: conic-gradient(var(--nada) 0deg, var(--nada) 1deg, rgba(255, 232, 198, 0.2) 8deg, var(--nada) 15deg, var(--nada) 25deg, rgba(255, 232, 198, 0.28) 29deg, var(--nada) 33deg, var(--nada) 43deg, rgba(255, 232, 198, 0.15) 51deg, var(--nada) 59deg, var(--nada) 69deg, rgba(255, 232, 198, 0.2) 74deg, var(--nada) 79deg, var(--nada) 281deg, rgba(255, 232, 198, 0.16) 287deg, var(--nada) 293deg, var(--nada) 305deg, rgba(255, 232, 198, 0.3) 309deg, var(--nada) 313deg, var(--nada) 323deg, rgba(255, 232, 198, 0.18) 331deg, var(--nada) 339deg, var(--nada) 347deg, rgba(255, 232, 198, 0.26) 351deg, var(--nada) 355deg, var(--nada) 360deg);
+    -webkit-mask: radial-gradient(closest-side, #000 5%, rgba(0, 0, 0, 0.42) 32%, transparent 88%);
+    mask: radial-gradient(closest-side, #000 5%, rgba(0, 0, 0, 0.42) 32%, transparent 88%);
+    filter: blur(3px);
+    opacity: 0.45;
+  }
+  .universo__alba::after {
+    background: conic-gradient(var(--nada) 0deg, var(--nada) 1.4deg, rgba(255, 232, 198, 0.34) 3deg, var(--nada) 4.6deg, var(--nada) 16deg, rgba(255, 232, 198, 0.22) 18deg, var(--nada) 20deg, var(--nada) 35.6deg, rgba(255, 232, 198, 0.32) 37deg, var(--nada) 38.4deg, var(--nada) 40.6deg, rgba(255, 232, 198, 0.16) 43deg, var(--nada) 45.4deg, var(--nada) 60.4deg, rgba(255, 232, 198, 0.26) 62deg, var(--nada) 63.6deg, var(--nada) 79deg, rgba(255, 232, 198, 0.16) 81deg, var(--nada) 83deg, var(--nada) 277deg, rgba(255, 232, 198, 0.18) 279deg, var(--nada) 281deg, var(--nada) 296.5deg, rgba(255, 232, 198, 0.3) 298deg, var(--nada) 299.5deg, var(--nada) 314.6deg, rgba(255, 232, 198, 0.2) 317deg, var(--nada) 319.4deg, var(--nada) 322.6deg, rgba(255, 232, 198, 0.3) 324deg, var(--nada) 325.4deg, var(--nada) 341.2deg, rgba(255, 232, 198, 0.26) 343deg, var(--nada) 344.8deg, var(--nada) 360deg);
+    -webkit-mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, 0.38) 24%, transparent 60%);
+    mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, 0.38) 24%, transparent 60%);
+    filter: blur(1.2px);
+  }
+  .con-atardecer .universo__astro--roca { display: block; right: auto; left: calc(50% + 21rem); top: auto; bottom: calc(var(--suelo) - 2.4rem); width: 1.6rem; height: 1.6rem; }
+  .universo__estrellas {      /* las de la portada, en espejo: aquí el lado oscuro es el derecho */
+    display: block;
+    position: absolute;
+    inset: 0;
+    scale: -1 1;
+    background: url("../img/universo/estrellas-1.svg") center top / max(2560px, 100%) auto no-repeat;
+    /* Sin estrellas detrás de los textos: sobre una letra parecen tildes. Quedan la franja de arriba y los dos lados */
+    --lado: linear-gradient(to top, transparent calc(var(--suelo) - 2rem), #000 calc(var(--suelo) + 4rem));
+    -webkit-mask: linear-gradient(#000 calc(var(--franja) - 1.25rem), transparent var(--franja)), var(--lado) left / max(0px, 50% - 29rem) 100% no-repeat, var(--lado) right / max(0px, 50% - 46rem) 100% no-repeat;
+    mask: linear-gradient(#000 calc(var(--franja) - 1.25rem), transparent var(--franja)), var(--lado) left / max(0px, 50% - 29rem) 100% no-repeat, var(--lado) right / max(0px, 50% - 46rem) 100% no-repeat;
+  }
+  .universo__estrellas--2 { background-image: url("../img/universo/estrellas-2.svg"); }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .con-atardecer .universo__estrellas { animation: ocaso-estrellas 3s ease-in-out infinite alternate; }
+  .con-atardecer .universo__estrellas--2 { --dx: -7px; animation-duration: 4.1s; animation-delay: -2s; animation-direction: alternate-reverse; }
+  .con-atardecer .universo__fugaz { --fx: 380px; --fy: 10px; --fa: var(--fugaz-1); --fl: 250px; animation-duration: 11s; }
+  .con-atardecer .universo__fugaz--2 { --fx: -30px; --fy: var(--fugaz-y); --fa: var(--fugaz-2); --fl: 200px; animation-duration: 16s; }
+  .con-atardecer .universo__astro { --dx: 20px; --dy: -12px; animation: universo-flota 9s ease-in-out -4.5s infinite alternate; }
+  .con-atardecer .universo__astro--roca { --dx: 34px; --dy: -7px; animation-duration: 10s; animation-delay: -5s; animation-direction: alternate-reverse; }
+  .universo__alba::before { animation: alba-rayos 7s ease-in-out infinite alternate; }
+  .universo__alba::after { animation: alba-rayos 5.5s ease-in-out -2.5s infinite alternate-reverse; }
+  .con-atardecer:not([data-cielo="corre"]) .universo > *,
+  .con-atardecer:not([data-cielo="corre"]) .universo__alba::before,
+  .con-atardecer:not([data-cielo="corre"]) .universo__alba::after { animation-play-state: paused; }
+  .con-atardecer:not([data-cielo="corre"]) .universo__fugaz { visibility: hidden; }
+  .con-atardecer[data-cielo] .pausa-cielo {
+    position: absolute;
+    left: var(--margen-lateral);
+    bottom: calc(var(--e-4) - var(--suelo));
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba(251, 246, 236, 0.4);
+    border-radius: 50%;
+    background: rgba(3, 18, 22, 0.6);
+    color: var(--color-sobre-noche);
+    cursor: pointer;
+  }
+  .con-atardecer[data-cielo] .pausa-cielo:hover { background: rgba(3, 18, 22, 0.85); }
+  .pausa-cielo svg { width: 1.125rem; height: 1.125rem; }
+}
+@media print, (forced-colors: active) { .con-atardecer[data-cielo] .pausa-cielo { display: none; } }
+@keyframes alba-rayos { from { opacity: 0.2; transform: rotate(-1deg) scale(0.97); } to { opacity: 0.6; transform: rotate(1deg) scale(1.03); } }
+@keyframes ocaso-estrellas {
+  from { opacity: 1; transform: translateX(calc(-1 * var(--dx, 7px))); }
+  to { opacity: 0.12; transform: translateX(var(--dx, 7px)); }
 }
 /* Impresión y alto contraste: sin cielo, y al imprimir los textos claros pasan a tinta */
 @media print, (forced-colors: active) {

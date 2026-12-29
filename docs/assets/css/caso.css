@@ -310,7 +310,7 @@
 /* --- 9. Contacto --- */
 .caso-cierre { --suelo: 10rem; --escena: 700px; --cielo: 590px; padding-top: var(--e-7); }     /* .con-atardecer, más bajo que en el inicio */
 @media (min-width: 40rem) { .caso-cierre { --suelo: 9.5rem; --escena: 1600px; --cielo: 450px; } }
-@media (min-width: 64rem) { .caso-cierre { --suelo: max(12rem, 8.6vw); --escena: max(2000px, 100%); --cielo: 562px; } }
+@media (min-width: 64rem) { .caso-cierre { --suelo: max(12rem, 8.6vw); --escena: max(2000px, 100vw); --cielo: 562px; --franja: 2.75rem; --fugaz-y: calc(100% - var(--suelo) + 0.25rem); --fugaz-1: 174deg; --fugaz-2: 171deg; } }
 .caso-cierre__rejilla { position: relative; display: grid; gap: var(--e-5) var(--e-7); }
 @media (min-width: 64rem) {
   .caso-cierre__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }

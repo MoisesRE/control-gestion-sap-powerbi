@@ -8,9 +8,8 @@
 /* --- Portada: el amanecer. Lo común del universo está en componentes.css; aquí todo se coloca desde
    el centro de la página, así la escena no se mueve al cambiar el ancho --- */
 .universo__sol { position: absolute; }
-.universo__sol, .universo__astro--luna, .universo__astro--roca { display: none; }
+.universo__sol, .universo__astro--luna { display: none; }
 .universo__astro--luna { background-image: url("../img/universo/luna.webp"); }
-.universo__astro--roca { background-image: url("../img/universo/roca.webp"); }
 
 .portada { --lona: 2560px; position: relative; padding-block: var(--e-6) var(--e-7); overflow: hidden; }
 .portada::before {
@@ -77,18 +76,22 @@
 /* El cielo se mueve solo en escritorio y mientras corre la tarjeta: «Pausar» detiene las dos cosas,
    y al terminar sus dos vueltas también queda quieto */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .portada .universo::before { animation: universo-titila 5s ease-in-out infinite alternate; }
-  .portada .universo::after { animation: universo-titila 7s ease-in-out -4s infinite alternate-reverse; }
-  .universo__sol { animation: universo-sol 9s ease-in-out infinite alternate; }
-  .portada .universo__astro { animation: universo-flota 40s ease-in-out infinite alternate; }
-  .portada .universo__astro--luna { animation-duration: 28s; animation-direction: alternate-reverse; }
+  .portada .universo::before { animation: universo-titila 2.8s ease-in-out infinite alternate; }
+  .portada .universo::after { animation: universo-titila 3.7s ease-in-out -2s infinite alternate-reverse; }
+  .universo__sol { animation: universo-sol 6s ease-in-out infinite alternate; }
+  .portada .universo__astro { animation: universo-flota 12s ease-in-out -6s infinite alternate; }
+  .portada .universo__astro--luna { --dx: 8px; --dy: -11px; animation-duration: 9s; animation-delay: -4.5s; animation-direction: alternate-reverse; }
+  .portada .universo__astro--roca { --dx: 18px; --dy: 5px; animation-duration: 10s; animation-delay: -5s; }
+  /* Dos estrellas fugaces por vuelta de la tarjeta: sobre ella y sobre la foto, lejos de los textos */
+  .portada .universo__fugaz { --fx: 330px; --fy: 8px; --fa: 164deg; --fl: 330px; }
+  .portada .universo__fugaz--2 { --fx: -250px; --fy: 6px; --fa: 168deg; --fl: 150px; }
+  .portada:not(:has(.demo[data-estado="corre"]:not([data-visible="no"]))) .universo__fugaz { visibility: hidden; }
   .portada:not(:has(.demo[data-estado="corre"]:not([data-visible="no"]))) .universo::before,
   .portada:not(:has(.demo[data-estado="corre"]:not([data-visible="no"]))) .universo::after,
   .portada:not(:has(.demo[data-estado="corre"]:not([data-visible="no"]))) .universo > * { animation-play-state: paused; }
 }
-@keyframes universo-titila { from { opacity: 1; } to { opacity: 0.35; } }
-@keyframes universo-sol { from { opacity: 0.7; } to { opacity: 1; } }
-@keyframes universo-flota { from { transform: translate(-5px, 3px); } to { transform: translate(6px, -4px); } }
+@keyframes universo-titila { from { opacity: 1; } to { opacity: 0.15; } }
+@keyframes universo-sol { from { opacity: 0.5; transform: scale(0.94); } to { opacity: 1; transform: scale(1.06); } }
 
 /* Textos sobre el cielo */
 .portada__texto { color: var(--color-sobre-petroleo-suave); }
@@ -284,7 +287,7 @@
 @media (min-width: 48rem) { .habilidad { grid-template-columns: 13rem minmax(0, 1fr); align-items: center; } }
 .formacion { margin-block: var(--e-6) var(--e-5); }
 
-/* --- Contacto: el atardecer (.con-atardecer) está en componentes.css --- */
+/* --- Contacto: el atardecer (.con-atardecer), su movimiento y su pausa están en componentes.css --- */
 .cierre h2 { color: #fff; font-size: clamp(var(--t-30), 4vw, var(--t-48)); }
 .cierre__entrada { max-width: 34rem; margin-top: var(--e-4); color: var(--color-sobre-petroleo-suave); font-size: var(--t-18); }
 .cierre__rejilla { position: relative; display: grid; gap: var(--e-7); }

@@ -21,8 +21,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wght-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=2">
-  <link rel="stylesheet" href="assets/css/componentes.css?v=2">
-  <link rel="stylesheet" href="assets/css/hub.css?v=5">
+  <link rel="stylesheet" href="assets/css/componentes.css?v=3">
+  <link rel="stylesheet" href="assets/css/hub.css?v=12">
   <link rel="stylesheet" href="assets/css/escena.css?v=2">
   <script type="application/ld+json">
   {
@@ -35,7 +35,7 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" }
   }
   </script>
-  <script src="assets/js/sitio.js" defer></script>
+  <script src="assets/js/sitio.js?v=2" defer></script>
   <script src="assets/js/hub.js" defer></script>
   <script src="assets/js/escena.js" defer></script>
 </head>
@@ -114,7 +114,7 @@
   <main id="contenido">
     <!-- 1. Portada: quién soy y qué hago; al lado, la animación de los datos a la decisión (escena.css y escena.js) -->
     <section class="portada" id="inicio" aria-labelledby="titulo-portada">
-      <div class="universo" aria-hidden="true"><i class="universo__sol"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--luna"></i><i class="universo__astro universo__astro--roca"></i></div>
+      <div class="universo" aria-hidden="true"><i class="universo__sol"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--luna"></i><i class="universo__astro universo__astro--roca"></i><i class="universo__fugaz"></i><i class="universo__fugaz universo__fugaz--2"></i></div>
       <div class="contenedor portada__rejilla">
         <div class="portada__texto sobre-petroleo">
           <div class="identidad">
@@ -582,7 +582,7 @@
 
     <!-- 6. Contacto -->
     <section class="cierre con-atardecer sobre-petroleo" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="universo" aria-hidden="true"><i class="universo__astro universo__astro--planeta"></i></div>
+      <div class="universo" aria-hidden="true"><i class="universo__estrellas"></i><i class="universo__estrellas universo__estrellas--2"></i><i class="universo__fugaz"></i><i class="universo__fugaz universo__fugaz--2"></i><i class="universo__alba"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--roca"></i></div>
       <div class="contenedor cierre__rejilla">
         <div>
           <h2 id="titulo-contacto">Contacto profesional</h2>
@@ -624,6 +624,7 @@
             </tr>
           </tbody>
         </table>
+        <button class="pausa-cielo" type="button" data-pausa-cielo aria-label="Pausar el movimiento del fondo" title="Pausar el movimiento del fondo"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
       </div>
     </section>
   </main>

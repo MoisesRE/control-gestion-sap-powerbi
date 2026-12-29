@@ -21,10 +21,10 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/archivo-latin-wght-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/componentes.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/componentes.css?v=3">
   <link rel="stylesheet" href="../../assets/css/tablero.css">
-  <link rel="stylesheet" href="../../assets/css/caso.css?v=2">
-  <script src="../../assets/js/sitio.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/caso.css?v=3">
+  <script src="../../assets/js/sitio.js?v=2" defer></script>
   <script src="../../assets/js/tablero/modelo.js" defer></script>
   <script src="../../assets/js/tablero/visuales.js" defer></script>
   <script src="../../assets/js/tablero/tablero.js" defer></script>
@@ -49,6 +49,8 @@
       <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.4"/><path d="M7.8 10.4v6.2M7.8 7.4v.1M11.4 16.6v-6.2M11.4 13.2c0-1.6 1-2.9 2.5-2.9s2.4 1 2.4 2.8v3.5"/></symbol>
       <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="1.6"/><path d="M3.8 6.4l8.2 6.4 8.2-6.4"/></symbol>
       <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 3.6h2.5l1.4 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.4v2.5a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z"/></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 5.4v13.2M15.4 5.4v13.2"/></symbol>
+      <symbol id="i-reproducir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L18.8 12z"/></symbol>
     </defs>
   </svg>
   <!-- /bloque:iconos -->
@@ -500,7 +502,7 @@ RETURN
 
     <!-- bloque:contacto -->
     <section class="caso-cierre con-atardecer sobre-petroleo" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="universo" aria-hidden="true"><i class="universo__astro universo__astro--planeta"></i></div>
+      <div class="universo" aria-hidden="true"><i class="universo__estrellas"></i><i class="universo__estrellas universo__estrellas--2"></i><i class="universo__fugaz"></i><i class="universo__fugaz universo__fugaz--2"></i><i class="universo__alba"></i><i class="universo__astro universo__astro--planeta"></i><i class="universo__astro universo__astro--roca"></i></div>
       <div class="contenedor caso-cierre__rejilla">
         <div>
           <h2 id="titulo-contacto">Conversemos sobre este caso</h2>
@@ -517,6 +519,7 @@ RETURN
             <a href="tel:+51955833558"><svg aria-hidden="true"><use href="#i-telefono"/></svg>+51 955 833 558</a>
           </p>
         </div>
+        <button class="pausa-cielo" type="button" data-pausa-cielo aria-label="Pausar el movimiento del fondo" title="Pausar el movimiento del fondo"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
       </div>
     </section>
     <!-- /bloque:contacto -->
